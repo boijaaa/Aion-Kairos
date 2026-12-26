@@ -6,6 +6,10 @@
 
 [初回実験](v0.6/original/) · [追試と再現手順](v0.6/) · [再探索で悪化した5件](v0.6/loss.csv)
 
+### [1ビット記憶の追試](v0.6/memory/)
+
+代表回路も質問番号も捨て、固定分業で第二節の順序を反転しました。個別回答1個では最高476回路、複数回答の偶奇を1ビット残すと63組中3組で480回路すべての32問に正解しました。共通辞書と追加10手を利用し、同じ480回路で保存する組を探索・評価しています。
+
 ## v0.5
 
 **Structural integration, false correspondence, and joint prediction under partial observation**
