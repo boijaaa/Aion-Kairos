@@ -1,4 +1,12 @@
-# Aion–Kairos v0.5
+# Aion–Kairos
+
+## [v0.6　圧縮後の再探索と操作順序](v0.6/)
+
+480回路を使い、最初の6手を終えた後にどの情報を残せば、通常出力と介入可否を推定できるか調べました。代表回路と質問番号2個を残すと478回路、4個では480回路で全32問に正解しました。質問をすべて捨てて再出発した場合は437回路でした。
+
+[初回実験](v0.6/original/) · [追試と再現手順](v0.6/) · [再探索で悪化した5件](v0.6/loss.csv)
+
+## v0.5
 
 **Structural integration, false correspondence, and joint prediction under partial observation**
 
