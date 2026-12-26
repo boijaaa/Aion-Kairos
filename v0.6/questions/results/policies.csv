@@ -1,0 +1,6 @@
+policy,perfect,total_errors,wrong_without_contradiction
+old,390,354,84
+reset,437,114,
+split,475,10,0
+balanced,480,0,0
+retain,480,0,
