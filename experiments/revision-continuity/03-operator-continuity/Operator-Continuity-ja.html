@@ -1,0 +1,41 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>更新を続ける主体を識別できるか</title><style>
+*{box-sizing:border-box}body{background:#f6f6f0;color:#162f37;font:16px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP",sans-serif;margin:0;font-variant-numeric:tabular-nums}main{max-width:780px;margin:auto;padding:34px 23px 72px}h1,h2,p{margin:0}h1{font:700 clamp(27px,5vw,40px)/1.48 serif;margin:12px 0 18px}h2{font-size:21px;margin:30px 0 10px;line-height:1.55;border-top:1px solid #bac9c2;padding-top:20px}strong,.head{color:#07695e}p+p{margin-top:13px}small,.note,figcaption{display:block;font-size:13px;line-height:1.75;color:#50666b}.head{font-size:13px;letter-spacing:.08em;font-weight:bold}figure,details{margin:16px 0;background:white;border-radius:12px;border:1px solid #d7dfdb;padding:17px}summary{cursor:pointer;font-weight:bold}details p{margin-top:10px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 5px;border-bottom:1px solid #dce3e0;text-align:right}th{font-size:13px;color:#486267}td:first-child,th:first-child{text-align:left}tr.hi{background:#e4f3ee;font-weight:650}.row{display:grid;grid-template-columns:100px 1fr 64px;gap:10px;align-items:center;font-size:14px;margin:14px 0}.row b{text-align:right}.track{height:18px;background:#edf0ed;position:relative}.track i{display:block;background:#1c786c;height:100%}.track:after{position:absolute;top:-3px;bottom:-3px;left:12.5%;content:"";border-left:1px dashed #19343a}.call{padding:13px 16px;background:#e2f0ed;border-left:3px solid #227d72;margin:18px 0}figcaption{margin-top:12px}@media(max-width:540px){main{padding:24px 15px 44px}body{font-size:15px}figure,details{padding:12px}.row{grid-template-columns:84px 1fr 57px;gap:7px;font-size:13px}td,th{font-size:12px;padding:9px 3px}}
+</style></head><body><main><div class="head">合成実験　／　8主体 × 256反復　／　2026年12月28日</div><h1>更新を続ける主体を<wbr>識別できるか</h1>
+<p>512回更新した後、最初と最後の行動だけを比べた識別率は14.45%。検査の総数を変えずに、8回おきの行動を順につないだ場合は<strong>79.25%</strong>でした。</p>
+<figure><strong>512回後の識別率</strong>
+<div class="row"><span>両端だけ</span><div class="track"><i style="width:14.45%;background:#718694"></i></div><b>14.45%</b></div>
+<div class="row"><span>128回おき</span><div class="track"><i style="width:13.13%"></i></div><b>13.13%</b></div>
+<div class="row"><span>32回おき</span><div class="track"><i style="width:36.08%"></i></div><b>36.08%</b></div>
+<div class="row"><span>8回おき</span><div class="track"><i style="width:79.25%"></i></div><b>79.25%</b></div>
+<figcaption>点線は8択の偶然水準12.5%。1主体・1情報源あたり合計33,280回の応答を検査した追加実験です。両端との差は＋64.79ポイント（95%区間 ＋61.82〜＋67.68）。</figcaption></figure>
+<h2>同じ条件で、選択した履歴だけが分かれる</h2>
+<p>8主体に同じ初期値と同じ学習手順を与えました。各時点に用意した8情報源の助言と正解も共通です。各主体はどの情報源を参照するかを独立に抽選し、当たったかどうかで、その情報源を次に信頼する度合いを更新しました。</p>
+<p>事前学習1,024回の後、全情報源が正解率70%の環境から、4つが85%、残りが35%の環境へ移しました。識別器に見せたのは、今の答えと反対の助言が来たときに答えを変えた割合です。主体番号や内部の重みは見せていません。</p>
+<h2>最初の記録だけでは、いつまで分かるか</h2>
+<figure><table><thead><tr><th>更新回数</th><th>現在の答え</th><th>情報源別の反応</th><th>重み固定時の反応</th></tr></thead><tbody>
+<tr><td>0</td><td>23.97%</td><td>67.26%</td><td>66.58%</td></tr>
+<tr><td>8</td><td>11.95%</td><td>56.88%</td><td>66.50%</td></tr>
+<tr class="hi"><td>32</td><td>12.40%</td><td>35.33%</td><td>66.99%</td></tr>
+<tr><td>128</td><td>12.87%</td><td>18.68%</td><td>67.72%</td></tr>
+<tr><td>512</td><td>12.24%</td><td>12.18%</td><td>68.60%</td></tr>
+<tr><td>2,048</td><td>12.63%</td><td>12.40%</td><td>66.02%</td></tr>
+</tbody></table><figcaption>主実験では各時点・各情報源32回の検査。最も近い事前記録を各主体について別々に選択。冒頭の追加実験は検査回数と照合方法が異なります。</figcaption></figure>
+<p>32回後には全主体が少なくとも一度は答えを変え、平均変更回数は11.23回でした。この時点では情報源別の反応から35.33%（33.52〜37.13%）を識別できました。512回後は12.18%（11.16〜13.21%）で、偶然水準を含みます。</p>
+<h2>識別の手掛かりは何と一緒に移るか</h2>
+<p>学習直後に現在の答えだけを入れ替えると、元の席と一致した率は65.75%。情報源への信頼度だけを入れ替えると、元の席とは4.74%、重みの提供者とは64.15%一致しました。重みが同じになるよう全員に同一の情報を参照させると12.38%でした。</p>
+<p class="note">検査は反対の助言への反応に限定しています。学習した信頼度は内部状態の一部で、更新アルゴリズム自体は全員共通です。</p>
+<h2>途中の記録が役立つ条件</h2>
+<p>各観測時点で8主体の順序を混ぜ、前後で反応の差が最小になるよう8対8で対応付けました。中間時点の正しい対応は教えていません。途中の誤対応は最後の判定にも影響します。</p>
+<figure><table><thead><tr><th>総検査数</th><th>両端だけ</th><th>8回おき</th><th>差</th></tr></thead><tbody>
+<tr><td>2,080</td><td>14.70%</td><td>12.35%</td><td>−2.34</td></tr>
+<tr><td>8,320</td><td>14.26%</td><td>29.54%</td><td>＋15.28</td></tr>
+<tr class="hi"><td>33,280</td><td>14.45%</td><td>79.25%</td><td>＋64.79</td></tr></tbody></table><figcaption>検査数は1主体・1情報源あたり。差はポイント。総数33,280なら、両端のみは各16,640回、8回おきは65時点に各512回です。値は丸める前に差を計算しました。</figcaption></figure>
+<p>全主体の重みを毎回集団平均にそろえた対照では、最大の総検査数でも8回おきの識別率は13.43%でした。観測を細かくするだけで高精度になるわけではありません。</p>
+<h2>発見や自己との差を直接報酬にしないとき</h2>
+<p>別課題で、二つの手掛かりのどちらを調べるかを、後の問題に正解したかだけで学ばせました。両方の既知・未知と前回の選択が入力です。256反復、各4,096回の学習後に全8状態を均等に評価しました。</p>
+<p>未知の手掛かりが正解に役立つと、既知と未知の二択で未知を調べる確率は90.00%でした。調べても役に立たない対照では51.17%。どちらを選んでも情報価値が同じときに前回と違う方を選ぶ確率は50.78%（48.36〜53.20%）でした。</p>
+<p class="note">20%の無作為探索を残したため上限は90%。既知・未知の区別は入力済みです。得られたのは正解のための選択傾向であり、内発的な報酬関数を獲得した証拠にはなりません。自己差は直前の選択との比較だけです。</p>
+<div class="call"><strong>結論</strong>　最初の状態からの識別が難しくなっても、十分な精度の中間記録があれば、同じ主体の変化を追跡できる場合があります。識別器が追ったのは学習履歴に由来する反応の違いです。人の自己同一性や意識についての判定はできません。</div>
+<details><summary>検査方法と制約</summary><p>情報源を選ぶ確率は信頼度の4倍の指数に比例。初期信頼度0.5。助言が現在の答えと異なるとき、信頼度に等しい確率で変更。選んだ情報源の信頼度は以前の値の90%と直近の正誤の10%で更新します。外部環境と学習への入力は区別され、全員が同じ情報にアクセスできますが、実際に学ぶのは選んだ情報です。</p>
+<p>状態を変えずに同じ状況を抽選し直せる合成検査です。情報源の対応は全時点で維持。追跡では8主体の脱落や追加はありません。各反復で8主体の結果を平均し、独立した256反復を1万回再抽出して百分位95%区間を計算しました。追加比較は探索的で多重性の補正はありません。</p><p>全件を再実行し、5個のCSVと検査記録を照合。表示値は丸めています。</p></details>
+</main></body></html>

@@ -4,6 +4,10 @@
 
 [実験の再現と検査](#verification) · [修正履歴](CHANGES.md)
 
+## [追加実験　方針が変わり続けるとき、途中の記録は役に立つか](experiments/revision-continuity/)
+
+[方針転換の入れ子](experiments/revision-continuity/01-nested-revision/)と[報酬条件の比較](experiments/revision-continuity/02-nested-revision-rewards/)に続き、[8主体の追跡](experiments/revision-continuity/03-operator-continuity/)を調べました。512回の更新後に同じ主体を識別する課題で、検査の総数をそろえ、最初と最後だけの観測と、8回おきの観測を比べました。1主体・1情報源あたりの検査が33,280回のとき、識別率は **14.45%から79.25%** に上がりました。2,080回では14.70%から12.35%に下がりました。
+
 ## [追加実験　指摘の規則が変わったとき、過去のどこを使えるか](experiments/rule-memory/)
 
 [$A1](v0.7/mixed-reference/)から続く8つの実験です。誤りを見つける手がかりから、規則が変わった後の記憶の使い方までを調べました。
@@ -159,6 +163,7 @@ python -m venv .venv
 | [追加対照Q](v0.7/series-and-parallel/natural-agreement/question-only/) | natural-agreement | `python question_only.py` の後に `python check_question_only.py` |
 | [RSSIの順序付き到達性](experiments/rssi-ordered-reachability/) | experiments/rssi-ordered-reachability | `python check.py` で再計算と独立検算 |
 | [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
+| [方針転換と更新履歴の3実験](experiments/revision-continuity/) | experiments/revision-continuity | `python check.py` でZIPと主要な集計を検査。各ZIPの `python reproduce.py` で全件再計算 |
 | [指摘規則と記憶の8実験](experiments/rule-memory/) | experiments/rule-memory | `python check.py` でZIPと主要な集計を検査。個別の再現手順は各実験のページに掲載 |
 | [v0.9　自己適用](v0.9/) | v0.9 | `python check.py` で集計を検算、`python check.py --full` で回路から再計算 |
 
