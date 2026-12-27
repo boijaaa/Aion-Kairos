@@ -1,0 +1,9 @@
+proposals,left,right,left_only,right_only,histories,mean_difference_points,ci95_low_points,ci95_high_points
+alike,replay/any,match/any,932,18,2414,37.8625,35.8667,39.8582
+alike,replay/wiring_far,replay/any,79,66,2414,0.5385,-0.4391,1.5162
+alike,match/wiring_far,match/any,629,170,2414,19.0141,16.8476,21.1806
+alike,replay/near,replay/far,76,164,2414,-3.6454,-4.8951,-2.3957
+scattered,replay/any,match/any,745,2,2443,30.4134,28.5817,32.2451
+scattered,replay/wiring_far,replay/any,9,9,2443,0.0,-0.3405,0.3405
+scattered,match/wiring_far,match/any,507,143,2443,14.8997,12.9411,16.8584
+scattered,replay/near,replay/far,17,20,2443,-0.1228,-0.6109,0.3653

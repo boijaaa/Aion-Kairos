@@ -1,0 +1,10 @@
+python 3.12.3 (Linux x86_64)
+python3.12 run_main.py
+計算を始める前の 予想.md の SHA-256: 5463379c00a069c10dbae2d058526ad9f94bab9fc12504c7a39b8e25f1776e04
+回路 480、応答列 264 種類、答えが一定でない問い 30
+alike: 採用 2414 件、5案後の replay 候補回路数 ÷ match 候補回路数の平均 38.2565%
+scattered: 採用 2443 件、5案後の replay 候補回路数 ÷ match 候補回路数の平均 40.7512%
+bbfed8d8dc6086db6ad9b01c4b2926dc2badbedd7b0c82f6e0be776b64936183  main/history_raw.csv
+368a53ee023fd5bd69f250283efb8ddfe69b60ffb92854ea55a09f8ebdac3bdb  main/history_results.csv
+80be1271e6687ba8925ff357bfe1805c4fc0e69744a5991803b1afd58c1a597f  main/history_pairs.csv
+かかった時間 8 秒

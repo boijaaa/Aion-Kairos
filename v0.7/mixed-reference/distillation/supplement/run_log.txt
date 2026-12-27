@@ -1,0 +1,13 @@
+python 3.12.3 (Linux x86_64)
+python3.12 run_supplement.py 2
+主シードの履歴を読んだファイル: main/history_raw.csv  SHA-256 bbfed8d8dc6086db6ad9b01c4b2926dc2badbedd7b0c82f6e0be776b64936183
+主シードの採用履歴 4857 件、追加10組の採用履歴 48604 件
+確率の合計が1、h0 = c0 × a、h - h0 の分解は、53461 件すべてで分数のまま成り立った
+e26ec195219fc7b0f7a3fbac96837d9efc8d52dda592548339a7df4835d6bc48  supplement/supplement_after_a_miss.csv
+c883413710639e8580f1fabdfeec47fb4f17769da411ee742b7a5ba58c2a7093  supplement/supplement_both_missed.csv
+922f54117364d58c84c34490e0a100c79ec28b348ecf904660815a029d9b1896  supplement/supplement_change.csv
+fc59d49c54b22451e93c79576e49f8f560eb7c2e2a317de641edab09b44e3a58  supplement/supplement_first_look.csv
+6a088fbc478e0996d91447045306d28bf65712c93f32fd18a398230684b2cd52  supplement/supplement_looks.csv
+abe0a37e2684f19289493f751d9e42dd9123cc13c156fde177342406c686e48f  supplement/supplement_parts.csv
+51b6c5ef30cfa150bcb32b64eb2e239ef12b0f344f0f972d64d79f88a05c86a7  supplement/supplement_seeds.csv
+かかった時間 78 秒

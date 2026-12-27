@@ -66,6 +66,8 @@ Aは規則を言わず、Bの選択に承認か拒否だけを返します。40�
 
 表計算の複合参照。蹴った案の合っている所を1つだけ残し、残りを替えながら正解の回路を探します。案5本を含めて8本見るうちに着いた割合は、目立つ所を残して作りを替えると75.3%と82.9%（似た案とばらばらの案）、違う所を無作為に1つ言うと57.2%と60.7%でした。残す所が無作為だと9〜29%です。「作りを替える」は、最初の結果を見てから足した探索的な比較です。
 
+[=DISTILLATION($A1)](v0.7/mixed-reference/distillation/)では、「合っている」という指摘だけでなく、その指摘の選ばれ方まで使う場合を比べました。5案がすべて外れたあと、3案以内に着いた割合は、無作為に選ぶだけでも55.8%から93.6%、69.0%から99.4%に上がりました（似た案とばらばらの案）。「作りを替える」の優位は、指摘だけなら19.0と14.9ポイントありましたが、選ばれ方まで使うと確認できませんでした。モデルの蒸留ではなく、論理回路の計算です。
+
 ## [v0.6　圧縮後の再探索と操作順序](v0.6/)
 
 480回路を使い、最初の6手を終えた後にどの情報を残せば、通常出力と介入可否を推定できるか調べました。代表回路と質問番号2個を残すと478回路、4個では480回路で全32問に正解しました。質問をすべて捨てて再出発した場合は437回路でした。
@@ -137,6 +139,7 @@ python -m venv .venv
 | [質問](v0.6/questions/) | v0.6/questions | `python verify.py` |
 | [二者](v0.6/pair/) | v0.6/pair | `python pair.py` の後に `python check_pair.py` |
 | v0.7 各実験 | 各実験のディレクトリ | `python run.py` の後に `python check.py` |
+| [=DISTILLATION($A1)](v0.7/mixed-reference/distillation/) | v0.7/mixed-reference/distillation | `python run_main.py`、`python run_supplement.py` の後に `python check.py` |
 | [追加対照Q](v0.7/series-and-parallel/natural-agreement/question-only/) | natural-agreement | `python question_only.py` の後に `python check_question_only.py` |
 | [v0.9　自己適用](v0.9/) | v0.9 | `python check.py` で集計を検算、`python check.py --full` で回路から再計算 |
 

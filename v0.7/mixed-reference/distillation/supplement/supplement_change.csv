@@ -1,0 +1,9 @@
+source,proposals,by_look,histories,gain_under_match_points,gain_under_replay_points,reduction_points,ci95_low_points,ci95_high_points
+main seed,alike,6,2414,13.9188,-1.4085,15.3273,13.2013,17.4532
+main seed,alike,8,2414,19.0141,0.5385,18.4756,16.3031,20.648
+main seed,scattered,6,2443,8.4323,-0.0409,8.4732,6.2271,10.7193
+main seed,scattered,8,2443,14.8997,0.0,14.8997,12.9378,16.8617
+ten extra seeds,alike,6,24070,14.2709,0.3739,13.897,13.1967,14.5972
+ten extra seeds,alike,8,24070,18.9572,0.241,18.7162,18.009,19.4235
+ten extra seeds,scattered,6,24534,6.6275,0.163,6.4645,5.735,7.194
+ten extra seeds,scattered,8,24534,14.2211,-0.0734,14.2944,13.6638,14.9251

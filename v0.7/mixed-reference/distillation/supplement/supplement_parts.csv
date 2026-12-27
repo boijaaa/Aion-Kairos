@@ -1,0 +1,37 @@
+source,proposals,way,part,histories,points,ci95_low_points,ci95_high_points
+main seed,alike,match/near,total,2414,-5.5556,-6.5063,-4.6049
+main seed,alike,match/near,avoiding_circuits_ruled_out_by_replay,2414,-5.8324,-6.7341,-4.9307
+main seed,alike,match/near,choice_among_circuits_still_possible,2414,0.2768,0.0197,0.5339
+main seed,alike,match/far,total,2414,3.5957,2.2707,4.9206
+main seed,alike,match/far,avoiding_circuits_ruled_out_by_replay,2414,4.385,3.0828,5.6872
+main seed,alike,match/far,choice_among_circuits_still_possible,2414,-0.7894,-1.1586,-0.4201
+main seed,alike,match/wiring_far,total,2414,14.0255,12.6848,15.3661
+main seed,alike,match/wiring_far,avoiding_circuits_ruled_out_by_replay,2414,13.8354,12.5341,15.1367
+main seed,alike,match/wiring_far,choice_among_circuits_still_possible,2414,0.1901,-0.112,0.4922
+main seed,scattered,match/near,total,2443,13.171,11.5738,14.7681
+main seed,scattered,match/near,avoiding_circuits_ruled_out_by_replay,2443,13.0036,11.4593,14.548
+main seed,scattered,match/near,choice_among_circuits_still_possible,2443,0.1673,-0.1788,0.5134
+main seed,scattered,match/far,total,2443,-17.6774,-18.7257,-16.6292
+main seed,scattered,match/far,avoiding_circuits_ruled_out_by_replay,2443,-17.1566,-18.1895,-16.1237
+main seed,scattered,match/far,choice_among_circuits_still_possible,2443,-0.5209,-0.7724,-0.2693
+main seed,scattered,match/wiring_far,total,2443,7.0121,5.5757,8.4484
+main seed,scattered,match/wiring_far,avoiding_circuits_ruled_out_by_replay,2443,6.6421,5.2398,8.0444
+main seed,scattered,match/wiring_far,choice_among_circuits_still_possible,2443,0.37,0.1122,0.6278
+ten extra seeds,alike,match/near,total,24070,-5.4468,-5.7489,-5.1447
+ten extra seeds,alike,match/near,avoiding_circuits_ruled_out_by_replay,24070,-5.6712,-5.9592,-5.3833
+ten extra seeds,alike,match/near,choice_among_circuits_still_possible,24070,0.2244,0.1415,0.3073
+ten extra seeds,alike,match/far,total,24070,3.3376,2.9313,3.7439
+ten extra seeds,alike,match/far,avoiding_circuits_ruled_out_by_replay,24070,3.8672,3.4687,4.2657
+ten extra seeds,alike,match/far,choice_among_circuits_still_possible,24070,-0.5296,-0.6381,-0.4211
+ten extra seeds,alike,match/wiring_far,total,24070,13.7827,13.366,14.1994
+ten extra seeds,alike,match/wiring_far,avoiding_circuits_ruled_out_by_replay,24070,13.3954,12.9914,13.7994
+ten extra seeds,alike,match/wiring_far,choice_among_circuits_still_possible,24070,0.3873,0.296,0.4786
+ten extra seeds,scattered,match/near,total,24534,14.2337,13.7209,14.7465
+ten extra seeds,scattered,match/near,avoiding_circuits_ruled_out_by_replay,24534,13.8199,13.3231,14.3168
+ten extra seeds,scattered,match/near,choice_among_circuits_still_possible,24534,0.4137,0.3032,0.5243
+ten extra seeds,scattered,match/far,total,24534,-16.2374,-16.5677,-15.9071
+ten extra seeds,scattered,match/far,avoiding_circuits_ruled_out_by_replay,24534,-15.7508,-16.0762,-15.4254
+ten extra seeds,scattered,match/far,choice_among_circuits_still_possible,24534,-0.4866,-0.5693,-0.404
+ten extra seeds,scattered,match/wiring_far,total,24534,7.128,6.6722,7.5838
+ten extra seeds,scattered,match/wiring_far,avoiding_circuits_ruled_out_by_replay,24534,6.688,6.2439,7.1321
+ten extra seeds,scattered,match/wiring_far,choice_among_circuits_still_possible,24534,0.44,0.3546,0.5253

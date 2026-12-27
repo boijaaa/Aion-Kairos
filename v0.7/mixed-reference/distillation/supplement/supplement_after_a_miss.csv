@@ -1,0 +1,33 @@
+source,proposals,way,missed_at_look_6,circuits_left_before_look_7,look_7_pct,by_look_8_pct
+main seed,alike,match/any,1972,20.5446,24.4929,45.8418
+main seed,alike,match/near,2065,24.1632,19.2252,36.9976
+main seed,alike,match/far,1874,18.0518,21.6115,43.6499
+main seed,alike,match/wiring_far,1636,19.2928,35.0856,62.7751
+main seed,alike,replay/any,917,6.578,56.9248,83.2061
+main seed,alike,replay/near,871,8.0379,49.2537,75.0861
+main seed,alike,replay/far,1041,5.7762,63.0163,87.6081
+main seed,alike,replay/wiring_far,951,6.4164,58.4648,85.1735
+main seed,scattered,match/any,1694,14.8135,34.3566,55.2538
+main seed,scattered,match/near,1355,15.7306,47.0849,70.8487
+main seed,scattered,match/far,2115,13.4028,22.1277,43.7352
+main seed,scattered,match/wiring_far,1488,13.9684,43.0108,73.5215
+main seed,scattered,replay/any,431,2.7425,76.1021,96.5197
+main seed,scattered,replay/near,450,2.9489,76.4444,95.3333
+main seed,scattered,replay/far,504,2.752,82.3413,96.4286
+main seed,scattered,replay/wiring_far,432,2.7315,79.1667,96.5278
+ten extra seeds,alike,match/any,19676,21.0337,23.9276,45.4157
+ten extra seeds,alike,match/near,20872,24.3275,18.853,36.5178
+ten extra seeds,alike,match/far,18765,18.2161,22.9683,45.036
+ten extra seeds,alike,match/wiring_far,16241,19.76,34.5668,61.9666
+ten extra seeds,alike,replay/any,9495,6.7324,55.3239,83.8231
+ten extra seeds,alike,replay/near,9408,8.4044,47.4915,75.9991
+ten extra seeds,alike,replay/far,10498,5.9681,60.8783,87.0452
+ten extra seeds,alike,replay/wiring_far,9405,6.7137,57.2993,84.285
+ten extra seeds,scattered,match/any,17080,15.1384,32.7049,54.1511
+ten extra seeds,scattered,match/near,13673,16.1988,44.0796,69.7725
+ten extra seeds,scattered,match/far,21138,13.7711,21.2272,42.4449
+ten extra seeds,scattered,match/wiring_far,15454,14.459,42.6621,71.9037
+ten extra seeds,scattered,replay/any,4620,2.7173,76.9481,95.8658
+ten extra seeds,scattered,replay/near,4551,3.109,71.2151,93.3201
+ten extra seeds,scattered,replay/far,5187,2.7316,79.9692,96.5683
+ten extra seeds,scattered,replay/wiring_far,4580,2.8133,76.8996,95.4367

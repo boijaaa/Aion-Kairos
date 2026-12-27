@@ -1,0 +1,19 @@
+python 3.12.3 (Linux x86_64)
+python3.12 verify.py 2
+回路 480、応答列 264 種類、答えが一定でない問い 30
+予想.md は、本実験を始めた時点の記録と同じ
+生データ: 5000 行を作り直して比べた。採用 4857 件 × 8通り、提案 70669 本の回路番号・指摘・候補数・到達手
+  不一致なし
+わざと1か所ずらした生データ 6 通りのうち、ずらした組・条件・手を言い当てたもの: 6
+main/history_results.csv: 20 行、数字 60 個 不一致なし
+main/history_pairs.csv: 8 行、数字 48 個 不一致なし
+supplement/supplement_looks.csv: 72 行、数字 432 個 不一致なし
+supplement/supplement_change.csv: 8 行、数字 48 個 不一致なし
+supplement/supplement_seeds.csv: 104 行、数字 624 個 不一致なし
+supplement/supplement_after_a_miss.csv: 32 行、数字 128 個 不一致なし
+supplement/supplement_both_missed.csv: 16 行、数字 128 個 不一致なし
+supplement/supplement_first_look.csv: 36 行、数字 240 個 不一致なし
+supplement/supplement_parts.csv: 36 行、数字 144 個 不一致なし
+6本目の成功確率(期待値)と実際の到達率のずれ: 32 通りで最大 2.69 標準誤差
+不一致の合計: 0
+かかった時間 36 秒
