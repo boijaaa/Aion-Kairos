@@ -1,0 +1,7 @@
+habit,condition,cases,perfect_pct
+same,own/stay,110592000,59.7648
+same,swap_both/stay,110592000,59.759
+same,own/reopen,110592000,76.1277
+opposite,own/stay,110592000,72.9803
+opposite,swap_both/stay,110592000,83.1343
+opposite,own/reopen,110592000,90.2314
