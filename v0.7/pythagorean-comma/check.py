@@ -1,5 +1,8 @@
 """Replay results/runs.csv in plain Python, looking at every circuit one by one, and count the steps of results/structure.csv with sets.
 Does not use gcc, engine.c or run.py. Python 3.10+."""
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 import csv
 import json
 from pathlib import Path

@@ -29,7 +29,8 @@ static int gate(int j,int x,int k){int z[NI+1];for(int i=0;i<NI;i++)z[i]=x>>(NI-
 static int moved(int*a,int*b){int n=2;for(int i=0;i<2;i++)for(int k=0;k<2;k++)n-=a[i]==b[k];return n;}
 int nworld(void){return N;}
 int init(void){int n=0;for(int i=0;i<NI;i++)for(int k=i+1;k<NI;k++){A1[n][0]=i;A1[n++][1]=k;}n=0;for(int i=0;i<=NI;i++)for(int k=i+1;k<=NI;k++){A2[n][0]=i;A2[n++][1]=k;}
-  if(!RING)RING=malloc(sizeof(u64)*N*NL*WD);memset(RING,0,sizeof(u64)*N*NL*WD);memset(MQ,0,sizeof MQ);memset(ALLP,0,sizeof ALLP);
+  if(!RING)RING=malloc(sizeof(u64)*N*NL*WD);
+  memset(RING,0,sizeof(u64)*N*NL*WD);memset(MQ,0,sizeof MQ);memset(ALLP,0,sizeof ALLP);
   for(int j=0;j<N;j++){ALLP[j>>6]|=1ull<<(j&63);S[j]=0;for(int x=0;x<PL;x++){int y=gate(j,x,0),e=(y^gate(j,x,1))|(y^gate(j,x,2));S[j]|=(u64)y<<x|(u64)e<<(PL+x);}}
   for(int i=0;i<N;i++)for(int j=0;j<N;j++){
 #ifdef BY_ANSWERS
@@ -46,13 +47,28 @@ u64 sheet(int j){return S[j];}
 #else
 #define PICK(x) __builtin_ctzll(x)
 #endif
-static inline int nearest(int g,const u64*p){for(int d=0;d<NL;d++)for(int i=0;i<WD;i++){u64 x=RING[g][d][i]&p[i];if(x)return i*64+PICK(x);}return -1;}
+// HIGHTIES only changes the repair step. Search blocks and bits in the same direction.
+static inline int nearest(int g, const u64 *p) {
+  for (int d = 0; d < NL; d++) {
+    for (int block = 0; block < WD; block++) {
+#ifdef HIGHTIES
+      int i = WD - 1 - block;
+#else
+      int i = block;
+#endif
+      u64 x = RING[g][d][i] & p[i];
+      if (x) return i*64 + PICK(x);
+    }
+  }
+  return -1;
+}
 static inline int other(int g,const u64*p,u64 m){for(int d=1;d<NL;d++)for(int i=0;i<WD;i++){u64 x=RING[g][d][i]&p[i];while(x){int h=i*64+__builtin_ctzll(x);if((S[h]^S[g])&m)return h;x&=x-1;}}return -1;}
 static inline int middle(int a,int b,const u64*p){if(S[a]==S[b])return a<b?a:b;int best=-1,bk=1<<30;for(int i=0;i<WD;i++){u64 x=p[i];while(x){int h=i*64+__builtin_ctzll(x);x&=x-1;int u=D[h][a],v=D[h][b],k=(u+v)*16+abs(u-v);if(k<bk){bk=k;best=h;}}}return best;}
 typedef struct{int g[2];u64 asked,pool[WD];}St;
 // ops: 0 own, 1 back, 2 both. after: 0 stay, 1 the first speaker after AB reopens (record checked), 2 same without the record, 3 at hands 7 and 13 if they agree, AB or not
 static inline int kindof(int ops,int t,int X){if(!ops)return X;if(t<12||ops==1)return t&1;static const int f[4]={1,0,0,1};return f[t-12];}
 static inline void hand(St*s,int t,int X,int o,int may,u64 T,const u8*ord){
+  (void)t;
   u64 dom=(o?KINDMASK<<PL:KINDMASK)&~s->asked,df=(S[s->g[0]]^S[s->g[1]])&~s->asked,dm=df&dom;
   if(!df&&may){int h=other(s->g[X],may==2?ALLP:s->pool,dom);if(h>=0){s->g[X]=h;dm=(S[s->g[0]]^S[s->g[1]])&dom;}}
   if(!dm){dm=dom;

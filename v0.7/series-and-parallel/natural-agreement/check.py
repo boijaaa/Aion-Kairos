@@ -1,7 +1,12 @@
 """Replay results/steps.csv event by event, count results/totals.csv again and work out results/effects.csv again, all with plain lists.
 Looks at every circuit one by one. Does not use gcc, engine.c or run.py. Python 3.10+."""
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 import csv
 import json
+from math import exp, log
+from statistics import mean, stdev
 from itertools import combinations, groupby
 from pathlib import Path
 
@@ -10,7 +15,7 @@ GATE1, GATE2 = list(combinations(range(4), 2)), list(combinations(range(5), 2))
 PARTS = [(set(GATE1[j // 80]), set(GATE2[j // 8 % 10]), format(j % 8, '03b')) for j in range(480)]
 PLACES = {'A': list(range(16)), 'B': list(range(16, 32))}                               # A sees what comes out, B tries whether an inner change can flip it
 JOIN = {'E', 'F'}                                                                       # a joint answer in the middle
-MAY_REOPEN = {'B': {1}, 'C': {2}, 'D': {1, 2}, 'E': {1, 2}}                             # in which half the next to speak may take another circuit
+MAY_REOPEN = {'B': {1}, 'C': {2}, 'D': {1, 2}, 'E': {1, 2}, 'Q': {1, 2}}                             # in which half the next to speak may take another circuit
 
 
 def answers(j):
@@ -39,6 +44,7 @@ def play(condition, w, a0, b0, looks):
         partner = 'BA'['AB'.index(who)]
         same, why = ANS[head['A']] == ANS[head['B']], 'differ'
         agreed.append(same)
+        prior = head[who]
         if same and half in MAY_REOPEN.get(condition, ()):
             c = [h for h in fits if any(q in open_ and ANS[h][q] != ANS[head[who]][q] for q in PLACES[who])]
             if c:
@@ -54,6 +60,8 @@ def play(condition, w, a0, b0, looks):
         q = min(choice, key=looks[who].index)
         if why == 'reopen':
             opened[-1].append(ANS[head[partner]][q] != truth[q])
+        if condition == 'Q':       # restore the original circuit before receiving the answer
+            head[who] = prior
         open_.discard(q)
         fits = [h for h in fits if ANS[h][q] == truth[q]]
         for z in 'AB':
@@ -101,7 +109,7 @@ def recount(condition, looks, step, size=24):
             for e, row in enumerate([None] + log):
                 if row and row[0] != 'AB':
                     q, why = int(row[3]), ('differ', 'reopen', 'habit').index(row[2])
-                    wrong = 1 if why == 1 else (ANS[a][q] != truth[q]) + (ANS[b][q] != truth[q])
+                    wrong = 1 if why == 1 and condition != 'Q' else (ANS[a][q] != truth[q]) + (ANS[b][q] != truth[q])
                     out['why'][e][why] += weight
                     out['hit'][e] += weight * (wrong > 0)
                     out['hit2'][e] += weight * (wrong == 2)
@@ -121,8 +129,81 @@ def table(name):
         return list(csv.DictReader(f))
 
 
+def check_tables():
+    sizes = dict(conditions=6, course=124, effects=11, looks=400, pairs=400,
+                 ratios=6, reopening=6, steps=23600, times=6, totals=24)
+    for name, n in sizes.items():
+        assert len(table(name)) == n, name
+    ids = [str(i) for i in range(400)]
+    pairs = table('pairs')
+    assert [r['pair'] for r in pairs] == ids
+    assert [r['id'] for r in table('looks')] == ids
+
+    def earlier(name):
+        with (HERE.parent / 'results' / (name + '.csv')).open(encoding='utf-8', newline='') as f:
+            return list(csv.DictReader(f))
+
+    prev = earlier('pairs') + earlier('pairs_new_pairs')
+    assert [r['pair'] for r in prev] == ids
+    for p, old in zip(pairs, prev):
+        for k, key in [('A', 'question'), ('E', 'ab_reopen+2'), ('F', 'ab+2')]:
+            assert p[k] == old[key], (p['pair'], k)
+    for new, old in zip(table('looks'), earlier('looks'), strict=True):
+        assert all(new[k] == old[k] for k in ('id', 'a', 'b')), new['id']
+
+    # Rounding to five decimal places in pairs.csv still identifies the unique integer count.
+    n = 913994
+    def error(rate):
+        actual = round(float(rate) * n / 100) * 100 / n
+        assert 0 <= actual <= 100 and round(actual, 5) == float(rate), rate
+        return actual
+
+    values = {k: [error(p[k]) for p in pairs] for k in 'ABCDEF'}
+    assert [r['condition'] for r in table('conditions')] == list(values)
+    for r in table('conditions'):
+        k = r['condition']
+        v = values[k]
+        assert int(r['pairs_of_looking_orders']) == 400 and int(r['cases']) == n * 400
+        for name, value in [('errors_left_pct', mean(v)), ('standard_error_over_pairs', stdev(v) / 20),
+                            ('first_100_pairs_pct', mean(v[:100])), ('new_300_pairs_pct', mean(v[100:]))]:
+            assert round(value, 4) == float(r[name]), (k, name)
+        last = [x for x in table('course') if x['condition'] == k and x['what'] == 'last AB']
+        assert len(last) == 1 and last[0]['both_wrong'] == r['both_wrong_at_the_end']
+
+    signs = {f'{x} - {y}': {x: 1, y: -1} for x, y in ('BA','CA','DA','EA','FA','DE','EF','DB','DC')}
+    signs['interaction D - B - C + A'] = {'D': 1, 'B': -1, 'C': -1, 'A': 1}
+    signs['forced agreement x reopening (E - F) - (D - A)'] = {'E': 1, 'F': -1, 'D': -1, 'A': 1}
+    for r in table('effects'):
+        weights = signs.pop(r['difference'])
+        v = [sum(w * values[k][i] for k, w in weights.items()) for i in range(400)]
+        for name, value in [('mean_points', mean(v)), ('standard_error', stdev(v) / 20),
+                            ('smallest', min(v)), ('largest', max(v))]:
+            assert round(value, 4) == float(r[name]), r
+        counts = [sum(x < 0 for x in v), sum(x > 0 for x in v), v.count(0)]
+        assert counts == [int(r[k]) for k in ('pairs_below_zero', 'pairs_above_zero', 'pairs_equal')], r
+
+    def ratio(up, down):
+        def estimate(i):
+            def part(k):
+                v = values[k]
+                return log(mean(v)) if i is None else log((sum(v) - v[i]) / 399)
+            return sum(map(part, up)) - sum(map(part, down))
+        full = estimate(None)
+        return exp(full), full, stdev(map(estimate, range(400))) * 399 / 20
+
+    specs = [('B','A'), ('C','A'), ('D','A'), ('E','F'), ('D','E'), ('DA','BC')]
+    for r, (x, y) in zip(table('ratios'), specs, strict=True):
+        label = f'{x} / {y}' if len(x) == 1 else '(D x A) / (B x C)'
+        assert r['ratio_of_means'] == label
+        assert [round(v, 4) for v in ratio(x, y)] == [float(r[k]) for k in
+                ('value', 'logarithm', 'standard_error_of_logarithm')], r
+    comparison, _, se = ratio('DF', 'AE')
+    print(f'400 paired IDs, A/E/F, 11 differences and 6 ratios verified. (D/A)/(E/F) = {comparison:.5f}, log SE {se:.5f}')
+
+
 if __name__ == '__main__':
     csv.field_size_limit(10 ** 9)
+    check_tables()
     LOOKS = {r['id']: {'A': list(map(int, r['a'].split())), 'B': list(map(int, r['b'].split()))} for r in table('looks')}
     runs = events = 0
     for (condition, _), g in groupby(table('steps'), key=lambda r: (r['condition'], r['run'])):
@@ -131,19 +212,12 @@ if __name__ == '__main__':
         r = g[0]
         assert play(condition, int(r['true_circuit']), int(r['first_a']), int(r['first_b']), LOOKS[r['looks']])[0] == saved, (condition, r['run'])
         runs, events = runs + 1, events + len(saved)
+    assert (runs, events) == (1200, 23600)
     print('replayed', runs, 'runs,', events, 'events: identical')
     runs = 0
     for r in table('totals'):
         again, n = recount(r['condition'], LOOKS[r['looks']], int(r['step']))
         assert again == json.loads(r['counted']), r['condition']
         runs += n
+    assert runs == 50688
     print('counted', runs, 'runs again: every total identical')
-    if (HERE / 'results' / 'effects.csv').exists():
-        pairs, signs = table('pairs'), {'interaction D - B - C + A': {'D': 1, 'B': -1, 'C': -1, 'A': 1}, 'forced agreement x reopening (E - F) - (D - A)': {'E': 1, 'F': -1, 'D': -1, 'A': 1}}
-        for r in table('effects'):
-            weights = signs.get(r['difference']) or {r['difference'][0]: 1, r['difference'][-1]: -1}
-            v = [sum(w * float(p[k]) for k, w in weights.items()) for p in pairs]
-            m = sum(v) / len(v)
-            assert abs(m - float(r['mean_points'])) < 1e-4 and abs((sum((x - m) ** 2 for x in v) / (len(v) - 1) / len(v)) ** .5 - float(r['standard_error'])) < 1e-4, r
-            assert abs(sum(x < 0 for x in v) - int(r['pairs_below_zero'])) <= 1 and abs(sum(x > 0 for x in v) - int(r['pairs_above_zero'])) <= 1, r
-        print('worked out', len(table('effects')), 'differences again from', len(pairs), 'pairs: identical')

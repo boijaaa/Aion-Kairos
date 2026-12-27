@@ -7,6 +7,7 @@ import json
 import random
 import subprocess
 import tempfile
+from functools import cache
 from pathlib import Path
 from statistics import mean, stdev
 
@@ -68,16 +69,16 @@ class Acc(ct.Structure):
     _fields_ = [('n', U), ('perfect', U)] + [(k, U * EV) for k in ('both', 'one', 'none', 'differ')] + [('why', (U * 5) * EV), ('hit', U * EV), ('hit2', U * EV)]
 
 
+@cache
 def build():
-    lib = Path(tempfile.mkdtemp()) / 'engine.so'
-    subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-shared', '-fPIC', '-o', str(lib), str(HERE / 'engine.c')], check=True)
-    lib = ct.CDLL(str(lib))
+    with tempfile.TemporaryDirectory() as directory:
+        lib = Path(directory) / 'engine.so'
+        subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-shared', '-fPIC', '-o', str(lib), str(HERE / 'engine.c')], check=True)
+        lib = ct.CDLL(str(lib))
     lib.init()
-    assert (lib.accsize(), lib.plansize()) == (ct.sizeof(Acc), ct.sizeof(Plan))
+    if (lib.accsize(), lib.plansize()) != (ct.sizeof(Acc), ct.sizeof(Plan)):
+        raise RuntimeError('Unexpected C structure size')
     return lib
-
-
-E = build()
 
 
 def looking_orders():
@@ -99,7 +100,7 @@ LOOKS = looking_orders()
 
 
 def set_looks(i):
-    E.setord((ct.c_int * 96)(*[q for order in LOOKS[i] for q in order]))
+    build().setord((ct.c_int * 96)(*[q for order in LOOKS[i] for q in order]))
 
 
 def cplan(events):
@@ -111,7 +112,7 @@ def cplan(events):
 
 def sweep(c, step=STEP):
     a = Acc()
-    E.sweep(ct.byref(c), step, ct.byref(a))
+    build().sweep(ct.byref(c), step, ct.byref(a))
     return a
 
 
@@ -132,6 +133,7 @@ def title(kind, variant, swap):
 
 def measure(conditions, pairs, step=STEP):
     """per condition: errors left (%) for every pair of looking orders, and the totals of everything the engine counts"""
+    pairs = tuple(pairs)
     left, total = {}, {}
     for c in conditions:
         built, left[c], add = cplan(plan(c[0], c[2], c[1])), [], None
@@ -143,10 +145,10 @@ def measure(conditions, pairs, step=STEP):
             add = v if add is None else {f: (add[f] + v[f] if isinstance(v[f], int) else [[x + y for x, y in zip(p, q)] for p, q in zip(add[f], v[f])] if f == 'why' else [x + y for x, y in zip(add[f], v[f])]) for f in v}
         total[c] = add
         print(title(*c), f'errors left {mean(left[c]):.2f}%', flush=True)
-    return left, total
+    return left, total, pairs
 
 
-def tables(name, left, total):
+def tables(name, left, total, pairs):
     rows, course, middle = [], [], []
     for c, t in total.items():
         n, names = t['n'], labels(c[0], c[2], c[1])
@@ -159,7 +161,7 @@ def tables(name, left, total):
     save('conditions' + name, 'condition questions pairs_of_looking_orders cases errors_left_pct standard_error_over_pairs both_wrong_at_the_end', rows)
     save('course' + name, 'condition step what both_right one_wrong both_wrong answers_differ_pct', course)
     save('middle' + name, 'condition place where_answers_differ_pct after_reopening_pct by_looking_order_pct asked_together_pct one_was_wrong_pct both_were_wrong_pct', middle)
-    save('pairs' + name, 'pair ' + ' '.join(title(*c) for c in total), [[i, *[round(left[c][i], 5) for c in total]] for i in range(len(next(iter(left.values()))))])
+    save('pairs' + name, 'pair ' + ' '.join(title(*c) for c in total), [[pair, *[round(left[c][i], 5) for c in total]] for i, pair in enumerate(pairs)])
 
 
 def steps(per=40):
@@ -171,7 +173,7 @@ def steps(per=40):
             look, w, a0, b0 = rng.randrange(len(LOOKS)), *[rng.randrange(480) for _ in range(3)]
             set_looks(look)
             log = (ct.c_int * (5 * EV))()
-            E.trace(ct.byref(cplan(events)), w, a0, b0, log)
+            build().trace(ct.byref(cplan(events)), w, a0, b0, log)
             for e, (what, who, kind) in enumerate(events):
                 why, q, v, a, b = log[5 * e:5 * e + 5]
                 rows.append([title(*c), i, look, w, a0, b0, who, *(['', '', '', ''] if what == AB else [('look', 'poke')[q > 15], WHY[why], q, v]), a, b])

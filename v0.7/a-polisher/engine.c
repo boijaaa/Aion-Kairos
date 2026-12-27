@@ -18,16 +18,41 @@ static double U(u64*r){u64 x=(*r+=0x9E3779B97F4A7C15ull);x=(x^x>>30)*0xBF58476D1
 static int M,SIZE[MAXR],CNT[MAXR],LIT[MAXR][3];static u8*ACC;static double PRIOR[MAXR];static u64 MASK[MAXR][8];static int FIRST[5];
 static void addrule(int sz,int a,int b,int c,int*hash,int H){u64 m[8]={0};int n=0;int L[3]={a,b,c};
   for(int j=0;j<N;j++){int ok=1;for(int i=0;i<sz;i++)ok&=(int)(S[j]>>(L[i]>>1)&1)==(L[i]&1);if(ok){m[j>>6]|=1ull<<(j&63);n++;}}
-  if(n<MINOK||(sz&&n==N))return;u64 h=1469598103934665603ull;for(int i=0;i<8;i++)h=(h^m[i])*1099511628211ull,h^=h>>29;int s=h%H;
+  if(n<MINOK||(sz&&n==N))return;
+  u64 h=1469598103934665603ull;
+  for(int i=0;i<8;i++){
+    h=(h^m[i])*1099511628211ull;
+    h^=h>>29;
+  }
+  int s=h%H;
   while(hash[s]>=0){if(!memcmp(MASK[hash[s]],m,64))return;s=(s+1)%H;}hash[s]=M;memcpy(MASK[M],m,64);SIZE[M]=sz;CNT[M]=n;for(int i=0;i<3;i++)LIT[M][i]=i<sz?L[i]:-1;M++;}
 int init(void){M=0;for(int j=0;j<N;j++){S[j]=0;for(int x=0;x<16;x++){int y=gate(j,x,0),e=(y^gate(j,x,1))|(y^gate(j,x,2));S[j]|=(u32)y<<x|(u32)e<<(16+x);}}
   for(int i=0;i<N;i++){int n=0;for(int j=0;j<N;j++){int a=moved(P4[i/80],P4[j/80]),b=moved(P5[i/8%10],P5[j/8%10]),g=(i%8)^(j%8);if(a+b+__builtin_popcount(g)==1){NB[i][n]=j;WAY[i][n++]=a?0:b?1:g==4?2:g==2?3:4;}}if(n!=13)return -1;}
   int H=200003,*hash=malloc(H*sizeof(int));for(int i=0;i<H;i++)hash[i]=-1;int lit[60],l=0;for(int q=0;q<32;q++){int n=0;for(int j=0;j<N;j++)n+=S[j]>>q&1;if(n&&n<N){lit[l++]=q*2;lit[l++]=q*2+1;}}
   FIRST[0]=0;addrule(0,0,0,0,hash,H);FIRST[1]=M;for(int a=0;a<l;a++)addrule(1,lit[a],0,0,hash,H);FIRST[2]=M;
-  for(int a=0;a<l;a++)for(int b=a+1;b<l;b++)if(lit[a]>>1!=lit[b]>>1)addrule(2,lit[a],lit[b],0,hash,H);FIRST[3]=M;
-  for(int a=0;a<l;a++)for(int b=a+1;b<l;b++)if(lit[a]>>1!=lit[b]>>1)for(int c=b+1;c<l;c++)if(lit[c]>>1!=lit[b]>>1)addrule(3,lit[a],lit[b],lit[c],hash,H);FIRST[4]=M;free(hash);
+  for(int a=0;a<l;a++)for(int b=a+1;b<l;b++)
+    if((lit[a]>>1)!=(lit[b]>>1))addrule(2,lit[a],lit[b],0,hash,H);
+  FIRST[3]=M;
+  for(int a=0;a<l;a++)for(int b=a+1;b<l;b++){
+    if((lit[a]>>1)==(lit[b]>>1))continue;
+    for(int c=b+1;c<l;c++)
+      if((lit[c]>>1)!=(lit[b]>>1))addrule(3,lit[a],lit[b],lit[c],hash,H);
+  }
+  FIRST[4]=M;
+  free(hash);
   ACC=realloc(ACC,(size_t)N*M);for(int j=0;j<N;j++)for(int h=0;h<M;h++)ACC[(size_t)j*M+h]=MASK[h][j>>6]>>(j&63)&1;
-  for(int h=0;h<M;h++)PRIOR[h]=.25/(FIRST[SIZE[h]+1]-FIRST[SIZE[h]]);return M;}
+  for(int h=0;h<M;h++)PRIOR[h]=.25/(FIRST[SIZE[h]+1]-FIRST[SIZE[h]]);
+  return M;
+}
+
+// An OR of two distinct questions may accept exactly the same set as a dictionary rule.
+static int equivalent_size(int a,int b){
+  u64 accepted[8];
+  for(int i=0;i<8;i++)accepted[i]=MASK[a][i]|MASK[b][i];
+  for(int h=0;h<M;h++)
+    if(!memcmp(accepted,MASK[h],sizeof accepted))return SIZE[h];
+  return -1;
+}
 int info(int h,int*o){o[0]=SIZE[h];o[1]=CNT[h];for(int i=0;i<3;i++)o[2+i]=LIT[h][i];return 0;}
 int first(int s){return FIRST[s];} u32 sheet(int j){return S[j];} int neighbour(int j,int k){return NB[j][k];} int way(int j,int k){return WAY[j][k];}
 // rules about the way of moving: habit length 0-3 (a way used in the last n accepted moves is refused) x going back to a visited state is refused or not
@@ -38,11 +63,11 @@ typedef struct{int k;     // options
   int wide;               // 1: B also considers rules about the way of moving
   int leak;               // 1: B uses the promise that at least one option is acceptable
   int soft;               // 1: B allows for a wrong verdict (rate eps) instead of striking rules out
-  int kind;               // A: 0 fixed rule of 1-3 places, 1 rule about the way of moving only, 2 both, 3 outside: either of two places will do, 4 no rule at all
+  int kind;               // A: 0 fixed rule of 1-3 places, 1 rule about the way of moving only, 2 both, 3 either of two places will do, 4 no rule at all
   int T,cap;double eps,flip;}Cfg;   // flip: how often A's verdict is the opposite of its rule
 #define CP 12
 static const int CHECK[CP]={0,1,2,3,5,8,12,20,30,40,100,200};
-typedef struct{double n,refused[CP],firsttry[64],known[CP],miss[CP],wrong[CP],near[CP],left[CP],stuck,empty,emptyat,back,redo,bits[2],nbits[2],changed,sizeright[CP],refhist[64],refseen;}Out;
+typedef struct{double n,refused[CP],firsttry[200],known[CP],miss[CP],wrong[CP],near[CP],left[CP],stuck,empty,emptyat,back,redo,bits[2],nbits[2],changed,sizeright[CP],refhist[64],refseen,or_known[4],outside,detected_outside;}Out;
 static const u8 PC[256]={
 #define B2(n) n,n+1,n+1,n+2
 #define B4(n) B2(n),B2(n+1),B2(n+1),B2(n+2)
@@ -61,7 +86,17 @@ static void run(const Cfg*c,u64 r,Out*o,Bel*b,int*log,int*ln){
   int truth=0,tm=0,la=0,lb=0;for(int i=0;i<3;i++)U(&r);
   if(c->kind==0||c->kind==2){int s=1+(int)(U(&r)*3);truth=FIRST[s]+(int)(U(&r)*(FIRST[s+1]-FIRST[s]));}
   if(c->kind==1||c->kind==2)tm=(1+(int)(U(&r)*3))*2+1;
-  if(c->kind==3){do{la=FIRST[1]+(int)(U(&r)*(FIRST[2]-FIRST[1]));lb=FIRST[1]+(int)(U(&r)*(FIRST[2]-FIRST[1]));}while(LIT[la][0]>>1==LIT[lb][0]>>1);}
+  int outside=0;
+  if(c->kind==3){
+    do{
+      la=FIRST[1]+(int)(U(&r)*(FIRST[2]-FIRST[1]));
+      lb=FIRST[1]+(int)(U(&r)*(FIRST[2]-FIRST[1]));
+    }while((LIT[la][0]>>1)==(LIT[lb][0]>>1));
+    int size=equivalent_size(la,lb);
+    outside=(size<0);
+    if(outside)o->outside++;
+    else o->or_known[size]++;
+  }
   #define OKS(j) (c->kind==3?(ACC[(size_t)(j)*M+la]|ACC[(size_t)(j)*M+lb]):ACC[(size_t)(j)*M+truth])
   int s;for(int g=0;;g++){s=U(&r)*N;if(!OKS(s))continue;int a=0;for(int i=0;i<13;i++)a+=OKS(NB[s][i]);if(a||g>5000)break;}
   int path[512],ways[512],np=1,nw=0;u8 seen[N]={0};path[0]=s;seen[s]=1;start(b,c);learn(b,c,s,255,1);o->n++;
@@ -76,7 +111,12 @@ static void run(const Cfg*c,u64 r,Out*o,Bel*b,int*log,int*ln){
     if(t==c->T)break;
     int ok[13],okm[13],na;                                  // which next states would A accept?
     for(;;){na=0;for(int i=0;i<13;i++){int j=NB[s][i];okm[i]=okmoves(WAY[s][i],seen[j],ways,nw);ok[i]=OKS(j)&&(okm[i]>>tm&1);na+=ok[i];}
-      if(na||np==1)break;np--;s=path[np-1];if(nw)nw--;o->back++;}
+      if(na||np==1)break;
+      np--;
+      s=path[np-1];
+      if(nw)nw--;
+      o->back++;
+    }
     int done=0,tries=0;
     while(!done){
       int opt[13],ord[13];for(int i=0;i<13;i++)ord[i]=i;
@@ -91,14 +131,29 @@ static void run(const Cfg*c,u64 r,Out*o,Bel*b,int*log,int*ln){
         else{double best=-1;int ties=0;int sure=1;if(c->pick==2){for(int i=0;i<left;i++)if((p[i]<.5?p[i]:1-p[i])>(c->soft?c->eps+.02:1e-9))sure=0;}
           for(int i=0;i<left;i++){double v=c->pick==2&&!sure?(p[i]<.5?p[i]:1-p[i]):p[i];if(v>best+1e-9){best=v;q=i;ties=1;}else if(v>best-1e-9&&U(&r)*++ties<1)q=i;}}
         int a=opt[q],j=NB[s][a],v=ok[a];if(c->flip>0&&U(&r)<c->flip)v=!v;
-        if(tries==0&&t<64)o->firsttry[t]+=v;tries++;
+        if(tries==0&&t<200)o->firsttry[t]+=v;
+        tries++;
         if(log){int*L=log+*ln*8;L[0]=t;L[1]=s;L[2]=j;L[3]=v;L[4]=left;L[5]=truth;L[6]=tm;L[7]=c->soft?0:b->n;++*ln;}
         if(c->pick&&(v||c->keep)&&!c->soft){double pr=chance(b,c,j,okm[a]);pr=v?pr:1-pr;if(pr>0){o->bits[v]-=log2(pr);o->nbits[v]++;}}
-        if(v||c->keep){learn(b,c,j,okm[a],v);if(!c->soft&&b->n==0){if(!emptied){emptied=1;o->empty++;o->emptyat+=t+1;}start(b,c);learn(b,c,j,okm[a],v);if(b->n==0)start(b,c);}}
+        if(v||c->keep){
+          learn(b,c,j,okm[a],v);
+          if(!c->soft&&b->n==0){
+            if(!emptied){
+              emptied=1;
+              o->empty++;
+              o->emptyat+=t+1;
+              o->detected_outside+=outside;
+            }
+            start(b,c);
+            learn(b,c,j,okm[a],v);
+            if(b->n==0)start(b,c);
+          }
+        }
         if(v){done=1;o->changed+=__builtin_popcount(S[s]^S[j]);ways[nw++]=WAY[s][a];s=j;path[np++]=s;seen[s]=1;}
         else{ref++;o->refseen+=seen[j];if(t<64)o->refhist[t]++;if(c->keep){opt[q]=opt[--left];}if(tries>=c->cap){stuck=1;break;}}
       }
-      if(stuck)break;if(!done)o->redo++;
+      if(stuck)break;
+      if(!done)o->redo++;
     }
     if(stuck){o->stuck++;for(;cp<CP&&CHECK[cp]<=c->T;cp++)o->refused[cp]+=ref;break;}
   }}

@@ -1,3 +1,6 @@
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 import csv,statistics
 from collections import defaultdict
 D=defaultdict(list)

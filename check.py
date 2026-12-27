@@ -1,9 +1,65 @@
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 from run import *
 from follow import test
 from analyze import load
 from scipy.stats import norm
-from scipy.special import logsumexp
-import csv
+
+
+def check_effects(e):
+    """Rebuild thresholds from discovery data alone and verify the held-out tables."""
+    arms = ('merged', 'late', 'zero_first', 'late_completed', 'no_a', 'no_b')
+    assert set(e.seed) == set(range(512)) | set(range(1024, 1536))
+    assert set(e.edge) == set(range(D)) and not e.duplicated(['seed', 'edge']).any()
+    assert e.path.isin([0, 1]).all() and np.isfinite(e.to_numpy()).all()
+    table = pd.read_csv(OUT / 'effects_summary.csv').set_index(
+        ['phase', 'arm', 'threshold_type'], verify_integrity=True)
+    assert len(table) == 4 * len(arms)
+    discovery, zeros, paths = e.seed < 512, e.truth.abs() < 1e-12, e.path == 1
+    assert (discovery & zeros).sum() == 5622 and (~discovery & zeros).sum() == 5795
+    assert (~discovery & paths).sum() == 145 and e.loc[~discovery & paths, 'seed'].nunique() == 115
+    # Correct directions on 145 held-out paths and false positives on 5,795 null entries.
+    expected = {'merged': (104, 276), 'late_completed': (102, 264), 'late': (4, 284),
+                'zero_first': (42, 288), 'no_a': (2, 252), 'no_b': (2, 251)}
+    hits = {}
+    for arm in arms:
+        strength = e[arm].abs()
+        cut = np.quantile(strength[discovery & zeros], .95, method='higher')
+        right = np.sign(e[arm]) == np.sign(e.truth)
+        for phase, subset in [('main', discovery), ('test', ~discovery)]:
+            for name, threshold in [('fixed', .05), ('calibrated', cut)]:
+                row = table.loc[phase, arm, name]
+                selected = strength >= threshold
+                hit = subset & paths & selected & right
+                flagged = (subset & zeros & selected).sum()
+                n, null_n = (subset & paths).sum(), (subset & zeros).sum()
+                assert (row.cross_n, row.cross_hits, row.zeros_n, row.zeros_flagged) == (
+                    n, hit.sum(), null_n, flagged), (phase, arm, name)
+                np.testing.assert_allclose([row.threshold, row.fpr, row.hit_rate],
+                                           [threshold, flagged / null_n, hit.sum() / n],
+                                           rtol=0, atol=1e-14)
+                if phase == 'test' and name == 'calibrated':
+                    assert (hit.sum(), flagged) == expected[arm], arm
+                    hits[arm] = hit
+    assert (hits['merged'] & hits['late_completed']).sum() == 101
+    assert (hits['merged'] & ~hits['no_a'] & ~hits['no_b'] & ~hits['late']).sum() == 99
+
+
+def check_adoption(f):
+    """The two gates use the same 512 cases per setting."""
+    summary = pd.read_csv(OUT / 'follow_summary.csv').set_index(['kind', 'mode'], verify_integrity=True)
+    for kind, expected in [('unrelated', (1, 413)), ('paired', (429, 495))]:
+        data = f[(f.kind == kind) & (f['mode'] == 'switch')]
+        assert len(data) == 512 and set(data.seed) == set(range(512, 1024))
+        accepted = data.log_bf > np.log(19)
+        confident = data.confidence >= .9
+        assert (data.accept == accepted).all() and (data.confident == confident).all()
+        assert (accepted.sum(), confident.sum()) == expected
+        row = summary.loc[kind, 'switch']
+        assert row.n == 512 and (row.accepted, row.confident) == expected
+
+
 def main():
     d,l,p,f,e=[load(k) for k in ('decision','matches','path','follow','effects')]
     assert (len(d),len(l),len(p),len(f),len(e))==(16384,4096,4608,6400,30720)
@@ -50,14 +106,8 @@ def main():
     for arm in ('merged','late','zero_first','no_a','no_b','late_completed'):
         before=e[e.seed<512]
         assert ((before.path==1)&(abs(before[arm])>=.05)&(np.sign(before[arm])==np.sign(before.truth))).sum()==p[p.arm==arm].hits.sum()
-    thresholds=pd.read_csv(OUT/'effects_summary.csv')
-    kept=thresholds.query('phase=="test" and threshold_type=="calibrated"').set_index('arm').threshold
-    unseen=e[(e.path==1)&(e.seed>=1024)]
-    def hit(k):
-        return (abs(unseen[k])>=kept[k]) & (np.sign(unseen[k])==np.sign(unseen.truth))
-    assert len(unseen)==145 and unseen.seed.nunique()==115
-    assert hit('merged').sum()==104 and hit('late').sum()==4
-    assert sum(hit('merged')&~hit('no_a')&~hit('no_b')&~hit('late'))==99
+    check_effects(e)
+    check_adoption(f)
     case=json.loads((OUT/'case62.json').read_text())
     mat10=np.loadtxt(OUT/'aligned_observations.csv',delimiter=',').reshape(10,6,6)
     final=np.loadtxt(OUT/'final_logos.csv',delimiter=',')

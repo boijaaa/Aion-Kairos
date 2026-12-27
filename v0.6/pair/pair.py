@@ -1,4 +1,5 @@
-"""Two observers who each hold ONE guess. Python 3.10+, standard library only.
+"""Two observers who each present one guess, backed by a pool of fitting circuits.
+Python 3.10+, standard library only.
 Circuits, first six questions and scoring come from ../memory/bits.py.
 Run: python pair.py            (rewrites results/, a few minutes)"""
 import csv, random, sys
@@ -101,7 +102,9 @@ def partner(kind, rate, pool, guess, rng):
 def pair(j, kind, rng, rate=1, strict=False, world=ALL, after='number', log=None):
     """kind: nods | random_questions | ignores_evidence | fits_evidence
     strict: after a contradiction A takes another single guess; otherwise A reopens every fitting circuit (the v0.6 rule).
-    world: circuits both observers can think of. after: where to look once the guesses agree."""
+    world: circuits both observers can think of.
+    after: number = deterministic fallback; random = randomize when no allowed
+    disagreement remains; random_global = require agreement on all 32 answers."""
     if world == ALL:
         guess, qs, pool = INIT[j]
     else:
@@ -120,7 +123,9 @@ def pair(j, kind, rng, rate=1, strict=False, world=ALL, after='number', log=None
         differ = [q for q in ok if R[guess][q] != R[other][q]]
         if opened:
             q = choose(opened, a, CAP[j], used)
-        elif kind == 'random_questions' or not differ and after == 'random':
+        elif (kind == 'random_questions'
+              or (after == 'random' and not differ)
+              or (after == 'random_global' and ANS[guess] == ANS[other])):
             q = rng.choice([q for q in ok if q // 16 == a])
         else:
             q = min(differ or ok, key=lambda q: (q // 16 != a, q))
@@ -199,7 +204,8 @@ def holes(n=20):
     for name, fam in FAMILIES.items():
         world = {f: sum(1 << h for h in IDS if fam(h) != f) for f in {fam(j) for j in IDS}}
         for label, kind, after in (('nods', 'nods', 'number'), ('random_questions', 'random_questions', 'number'),
-                                   ('fits_evidence', 'fits_evidence', 'number'), ('fits_evidence_then_random', 'fits_evidence', 'random')):
+                                   ('fits_evidence', 'fits_evidence', 'number'), ('fits_evidence_then_random', 'fits_evidence', 'random'),
+                                   ('fits_evidence_then_random_global', 'fits_evidence', 'random_global')):
             for s in range(1 if kind == 'nods' else n):
                 rng = random.Random(700 + s)
                 c = Counter()

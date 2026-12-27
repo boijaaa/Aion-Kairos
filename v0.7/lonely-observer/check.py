@@ -1,8 +1,12 @@
 """Check results/ with plain Python lists: replay every logged run from its seed, and count the endings again.
 Does not use gcc, engine.c, run.py or the tables of v0.6. Python 3.10+."""
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 import csv
 import itertools
 from pathlib import Path
+from statistics import mean, stdev
 
 HERE = Path(__file__).resolve().parent
 M64 = (1 << 64) - 1
@@ -161,18 +165,20 @@ def check_steps():
 def check_endings():
     """another path = no single inner flip changes the ending"""
     count = {'another_path': [0, 0], 'one_path': [0, 0]}
-    fewest = 13
+    fewest = dict.fromkeys(count, 13)
     for j in range(480):
         for x in range(16):
             k = 'one_path' if ANS[j][16 + x] else 'another_path'
             changed = sum(ANS[n][x] != ANS[j][x] for n in NEXT[j])
             count[k][0] += 1
             count[k][1] += changed
-            fewest = min(fewest, 13 - changed)
+            fewest[k] = min(fewest[k], 13 - changed)
             assert all(ANS[j][16 + x] and ANS[n][16 + x] for n in NEXT[j] if ANS[n][x] != ANS[j][x])
-    for r in rows('endings'):
+    endings = rows('endings')
+    assert sorted(r['kind'] for r in endings) == sorted(count)
+    for r in endings:
         assert [int(r['situations']), int(r['changed_next_second'])] == count[r['kind']]
-        assert int(r['moves']) == 13 * count[r['kind']][0] and int(r['fewest_safe_next_lines']) == fewest
+        assert int(r['moves']) == 13 * count[r['kind']][0] and int(r['fewest_safe_next_lines_by_kind']) == fewest[r['kind']]
     # number of 13-way paths on which the ending never changed, in whole numbers
     live = [x for x in range(16) if x not in FIXED]
     stay = {'another_path': [0] * 17, 'one_path': [0] * 17}
@@ -192,6 +198,39 @@ def check_endings():
     print('endings and survival: identical')
 
 
+def check_sensitivity():
+    """Recompute means and standard errors from raw per-seed counts."""
+    conditions = {-1, 0, 1, 2, 4, 8}
+    counts = rows('memory_counts')
+    report = rows('memory_sensitivity')
+    assert len(counts) == len(conditions) * 8
+    assert {int(r['b_memory']) for r in counts} == conditions
+    assert sorted(int(r['b_memory']) for r in report) == sorted(conditions)
+    for r in report:
+        group = [c for c in counts if c['b_memory'] == r['b_memory']]
+        assert sorted(int(c['seed']) for c in group) == list(range(100, 108))
+        rates = []
+        for c in group:
+            assert int(c['looks_seed']) == int(c['seed']) + 400
+            n = int(c['trials'])
+            nofit, a, b = (int(c[k]) for k in ('nofit_at_8', 'a_right_total_at_16', 'b_right_total_at_16'))
+            assert n == 100000 and 0 <= nofit <= n and 0 <= min(a, b) <= max(a, b) <= 32 * n
+            rates.append([100 * nofit / n, a / n, b / n])
+        for v, name, se in zip(zip(*rates), ('nofit_at_8_pct', 'a_right_at_16', 'b_right_at_16'), ('nofit_se_pct', 'a_se', 'b_se')):
+            assert float(r[name]) == round(mean(v), 4)
+            assert float(r[se]) == round(stdev(v) / 8 ** .5, 4)
+    # The original two settings also have independently generated time series.
+    at8 = next(r for r in rows('noticing') if r['second'] == '8')
+    original = {r['pair']: r for r in rows('lonely')}
+    for code, name in [('-1', 'only_a_remembers'), ('0', 'both_remember')]:
+        r = next(r for r in report if r['b_memory'] == code)
+        assert float(r['nofit_at_8_pct']) == float(at8[name + '_pct'])
+        for who in 'ab':
+            assert float(r[who + '_right_at_16']) == float(original[name][who + '_right_at_16s'])
+    print('memory controls: 6 settings, 48 seed totals and original baselines verified')
+
+
 if __name__ == '__main__':
     check_endings()
+    check_sensitivity()
     check_steps()

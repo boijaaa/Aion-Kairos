@@ -6,6 +6,7 @@ import ctypes as ct
 import random
 import subprocess
 import tempfile
+from functools import lru_cache
 from pathlib import Path
 from statistics import mean, stdev
 
@@ -29,21 +30,29 @@ class Acc(ct.Structure):
     _fields_ = [('n', ct.c_long), ('right', L19 * 2)] + [(k, L19) for k in 'none onew same stale nofit heard span trusted asked_diff a_was_right'.split()]
 
 
+@lru_cache(maxsize=1)
 def build():
-    lib = Path(tempfile.mkdtemp()) / 'engine.so'
-    subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-shared', '-fPIC', '-o', str(lib), str(HERE / 'engine.c'), '-lm'], check=True)
-    lib = ct.CDLL(str(lib))
-    assert lib.init() == 0
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / 'engine.so'
+        subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-shared', '-fPIC', '-o', str(path), str(HERE / 'engine.c'), '-lm'], check=True)
+        lib = ct.CDLL(str(path))
+    if lib.init() != 0:
+        raise RuntimeError('Invalid circuit neighbourhood')
+    lib.sheet.restype = ct.c_uint32
     lib.accsize.restype = ct.c_size_t
-    assert lib.accsize() == ct.sizeof(Acc)
+    if lib.accsize() != ct.sizeof(Acc):
+        raise RuntimeError('C and Python Acc sizes differ')
     lib.trace.argtypes = [ct.c_void_p, ct.c_uint64, ct.c_void_p, ct.c_void_p]
     return lib
 
 
-E = build()
-ANS = [[E.sheet(j) >> q & 1 for q in range(32)] for j in range(480)]
-NEXT = [[E.neighbour(j, k) for k in range(13)] for j in range(480)]
-FIXED = {q for q in range(32) if len({a[q] for a in ANS}) == 1}
+@lru_cache(maxsize=1)
+def world():
+    lib = build()
+    ans = [[lib.sheet(j) >> q & 1 for q in range(32)] for j in range(480)]
+    neighbours = [[lib.neighbour(j, k) for k in range(13)] for j in range(480)]
+    fixed = {q for q in range(32) if len({a[q] for a in ans}) == 1}
+    return ans, neighbours, fixed
 
 
 def save(name, columns, rows):
@@ -67,15 +76,22 @@ def cfg(speed=1, mem=(KEPT, KEPT), after=0, ab=1, cycles=20, skip=2, one=0, firs
     return Cfg(speed, move, (ct.c_int * 2)(*mem), after, ab, cycles, skip, one, first)
 
 
-def repeat(f, n, k=8, **kw):
-    """k repeats with other seeds and other looking orders: means and standard errors of the numbers f returns"""
-    c, got = cfg(**kw), []
+def samples(n, k=8, **kw):
+    lib, c = build(), cfg(**kw)
     for i in range(k):
         a = Acc()
-        E.sweep(ct.byref(c), ct.c_long(n), ct.c_uint64(100 + i), LOOKS[i], NLOOKS, ct.byref(a))
-        got.append(f(a))
+        lib.sweep(ct.byref(c), ct.c_long(n), ct.c_uint64(100 + i), LOOKS[i], NLOOKS, ct.byref(a))
+        yield a
+
+
+def summary(got):
     cols = list(zip(*got))
-    return [round(mean(x), 4) for x in cols], [round(stdev(x) / k ** .5, 4) for x in cols]
+    return [round(mean(x), 4) for x in cols], [round(stdev(x) / len(x) ** .5, 4) for x in cols]
+
+
+def repeat(f, n, k=8, **kw):
+    """k repeats with other seeds and other looking orders: means and standard errors of the numbers f returns"""
+    return summary(f(a) for a in samples(n, k, **kw))
 
 
 def average(a, field):
@@ -88,18 +104,18 @@ def right(a):
 
 def ideal(speed, keep=0, single=0, n=1500):
     r = (ct.c_double * 2)()
-    E.ideal(speed, 0, ct.c_long(n), 112, 32, ct.c_uint64(5), keep, 1, single, r)
+    build().ideal(speed, 0, ct.c_long(n), 112, 32, ct.c_uint64(5), keep, 1, single, r)
     return round(r[0], 3), round(r[1], 3)
 
 
 # 1. When does one step change an ending? Counted over all world lines, inputs and next world lines.
 def endings():
+    ANS, NEXT, FIXED = world()
     kinds = {'another_path': [], 'one_path': []}
     for j in range(480):
         for x in range(16):
             kinds['one_path' if ANS[j][16 + x] else 'another_path'].append(sum(ANS[k][x] != ANS[j][x] for k in NEXT[j]))
-    safe = 13 - max(max(v) for v in kinds.values())
-    save('endings', 'kind situations moves changed_next_second fewest_safe_next_lines', [[k, len(v), 13 * len(v), sum(v), safe] for k, v in kinds.items()])
+    save('endings', 'kind situations moves changed_next_second fewest_safe_next_lines_by_kind', [[k, len(v), 13 * len(v), sum(v), 13 - max(v)] for k, v in kinds.items()])
     alive, n = {k: [0.0] * 17 for k in kinds}, dict.fromkeys(kinds, 0)      # endings that differ between world lines only
     for x in (x for x in range(16) if x not in FIXED):
         p = [1.0] * 480
@@ -120,6 +136,7 @@ def endings():
 
 # 2. How much of the present world can they tell?
 def present():
+    ANS, _, _ = world()
     commonest = sum(max(s, 480 - s) for s in (sum(a[q] for a in ANS) for q in range(32))) / 480
     rows = []
     for gap in GAPS:
@@ -156,6 +173,8 @@ def memory():
 
 # 4. The lonely observer: A remembers, B's memory is rewritten whenever the world line moves
 def lonely():
+    E = build()
+    ANS, NEXT, FIXED = world()
     pairs = {'only_a_remembers': (KEPT, REWRITTEN), 'both_remember': (KEPT, KEPT)}
     curve, rows = {}, []
     for name, mem in pairs.items():
@@ -163,7 +182,7 @@ def lonely():
         m, s = repeat(lambda a: [a.right[0][17] / a.n, a.right[1][17] / a.n, 100 * sum(a.a_was_right[i] for i in HANDS) / max(1, sum(a.asked_diff[i] for i in HANDS))],
                       100000, speed=1, mem=mem, cycles=1, skip=0)
         rows.append([name, *m, max(s)])
-        print(name, 'knows after 8 s %.1f%%' % curve[name][7], 'right after 16 s', m[:2], flush=True)
+        print(name, 'no fixed circuit fits after 8 s %.1f%%' % curve[name][7], 'right after 16 s', m[:2], flush=True)
     n = 2000000
     buf = (ct.c_long * 64)()
     E.watch(1, 0, ct.c_long(n), 16, ct.c_uint64(11), buf)
@@ -191,8 +210,25 @@ def lonely():
     save('lonely', 'pair a_right_at_16s b_right_at_16s a_right_when_they_differed_pct standard_error asked_again_of_16 of_these_changed_pct', [r + again[r[0]] for r in rows])
 
 
+def memory_sensitivity():
+    """Compare rewriting B's past with trusting unchanged records for a shorter time."""
+    counts, rows = [], []
+    for b in (REWRITTEN, KEPT, 1, 2, 4, 8):
+        rates = []
+        for i, a in enumerate(samples(100000, speed=1, mem=(KEPT, b), cycles=1, skip=0)):
+            nofit = a.nofit[HANDS[7]]
+            ra, rb = (r[HANDS[15]] for r in a.right)
+            counts.append([b, 100 + i, 500 + i, a.n, nofit, ra, rb])
+            rates.append([100 * nofit / a.n, ra / a.n, rb / a.n])
+        m, se = summary(rates)
+        rows.append([b, *m, *se])
+    save('memory_counts', 'b_memory seed looks_seed trials nofit_at_8 a_right_total_at_16 b_right_total_at_16', counts)
+    save('memory_sensitivity', 'b_memory nofit_at_8_pct a_right_at_16 b_right_at_16 nofit_se_pct a_se b_se', rows)
+
+
 # 5. Logs of whole runs, for check.py
 def steps(n=600):
+    E = build()
     g, rows = random.Random(77), []
     for run in range(n):
         mem = g.choice([(0, 0), (0, -1), (0, -1), (1, 1), (3, 3), (8, 8), (16, 3), (3, 16)])
@@ -210,5 +246,6 @@ if __name__ == '__main__':
     endings()
     steps()
     lonely()
+    memory_sensitivity()
     present()
     memory()

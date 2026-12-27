@@ -1,4 +1,7 @@
 """Offline audit using the adjacent Aion-Kairos v0.6/memory/bits.py (Python 3.10+)."""
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 import csv
 from pathlib import Path
 from random import Random

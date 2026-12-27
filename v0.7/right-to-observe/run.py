@@ -5,15 +5,11 @@ import ctypes as ct
 import random
 import subprocess
 import tempfile
+from functools import cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'results'
-LIB = Path(tempfile.mkdtemp()) / 'engine.so'
-subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-shared', '-fPIC', '-o', str(LIB), str(HERE / 'engine.c')], check=True)
-E = ct.CDLL(str(LIB))
-E.init()
-E.accsize.restype = ct.c_size_t
 G = ct.c_long
 ORDER = 'ABABABBABABAABAB'
 CODE = sum((x == 'B') << i for i, x in enumerate(ORDER))
@@ -30,7 +26,17 @@ class Acc(ct.Structure):
                 ('right6', ((G * 2) * 7) * 2), ('len', (G * 17) * 3), ('nab', G * 8)]
 
 
-assert E.accsize() == ct.sizeof(Acc)
+@cache
+def build():
+    with tempfile.TemporaryDirectory() as directory:
+        lib = Path(directory) / 'engine.so'
+        subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-shared', '-fPIC', '-o', str(lib), str(HERE / 'engine.c')], check=True)
+        lib = ct.CDLL(str(lib))
+    lib.init()
+    lib.accsize.restype = ct.c_size_t
+    if lib.accsize() != ct.sizeof(Acc):
+        raise RuntimeError('Unexpected C structure size')
+    return lib
 
 
 def looking_orders(k, seed=7):
@@ -46,7 +52,7 @@ LOOKS = looking_orders(NL)
 
 def contest(n=2_000_000, **k):
     a, h = Acc(), (G * 65536)()
-    E.contest(ct.byref(Cfg(**(dict(rule=0, priv=0, race=0, emerge=0, anykind=0, forced=-1) | k))), G(n), ct.c_uint64(3), LOOKS, NL, ct.byref(a), h)
+    build().contest(ct.byref(Cfg(**(dict(rule=0, priv=0, race=0, emerge=0, anykind=0, forced=-1) | k))), G(n), ct.c_uint64(3), LOOKS, NL, ct.byref(a), h)
     return a, h
 
 
@@ -122,7 +128,7 @@ def steps(per=4):
             w, a, b, coins, look = *[rng.randrange(480) for _ in range(3)], rng.getrandbits(40), rng.randrange(40)
             used[look] = list(LOOKS[look * 64:look * 64 + 64])
             buf = (ct.c_int * 512)()
-            n = E.trace(ct.byref(Cfg(*c, -1)), w, a, b, (ct.c_uint8 * 64)(*used[look]), ct.c_uint64(coins), buf)
+            n = build().trace(ct.byref(Cfg(*c, -1)), w, a, b, (ct.c_uint8 * 64)(*used[look]), ct.c_uint64(coins), buf)
             rows += [['-'.join(map(str, c)), i, look, coins, w, a, b, ('ask', 'ab', 'open')[buf[t * 8]], *buf[t * 8 + 1:t * 8 + 7]] for t in range(n)]
     save('steps', 'rule_private_race_emerge_bothkinds run looks coins true_circuit first_a first_b event who x y z head_a head_b', rows)
     save('looks', 'id order', [[k, ' '.join(map(str, v))] for k, v in sorted(used.items())])

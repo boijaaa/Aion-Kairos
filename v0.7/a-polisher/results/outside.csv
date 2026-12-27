@@ -1,0 +1,9 @@
+setting,seed,runs,equivalent_size_0,equivalent_size_1,equivalent_size_2,equivalent_size_3,outside_runs,contradicted,outside_contradicted,contradicted_pct,outside_contradicted_pct
+polishes_outside,11,500,9,18,0,0,473,66,66,13.2,13.9535
+polishes_outside,12,500,11,23,0,0,466,66,66,13.2,14.1631
+polishes_outside,13,500,10,21,0,0,469,72,72,14.4,15.3518
+polishes_outside,14,500,17,20,0,0,463,59,59,11.8,12.743
+probes_outside,11,500,9,18,0,0,473,192,192,38.4,40.592
+probes_outside,12,500,11,23,0,0,466,207,207,41.4,44.4206
+probes_outside,13,500,10,21,0,0,469,221,221,44.2,47.1215
+probes_outside,14,500,17,20,0,0,463,216,216,43.2,46.6523

@@ -93,8 +93,9 @@ static inline int run(const Cond*c,u32 T,int a0,int b0,u64 w,Acc*A,int log){
       if(h<0&&c->ops==3){h=other(g[X],pp,dom[1-o]&~asked,ht);if(h>=0)o=1-o;}
       if(h>=0){g[X]=h;kind=1;dm=(S[g[0]]^S[g[1]])&~asked&dom[o];credit(&cr,T,g,Z,0,3,src);}}
     if(!dm){o=own;kind=2;dm=dom[o]&~asked;if(c->skipconst&&(dm&~CONSTQ))dm&=~CONSTQ;}
-    if(c->hfo)hl=o&c->look;int q=c->useord?byorder(c->hfo?o:X,dm):hl?31-__builtin_clz(dm):__builtin_ctz(dm);int v=T>>q&1;
-    int bad0=(S[g[0]]>>q&1)!=v,bad1=(S[g[1]]>>q&1)!=v;
+    if(c->hfo)hl=o&c->look;
+    int q=c->useord?byorder(c->hfo?o:X,dm):hl?31-__builtin_clz(dm):__builtin_ctz(dm);int v=T>>q&1;
+    int bad0=(int)(S[g[0]]>>q&1)!=v,bad1=(int)(S[g[1]]>>q&1)!=v;
     asked|=1u<<q;for(int i=0;i<8;i++)pool[i]&=v?MQ[q][i]:~MQ[q][i];
     if(bad0)g[0]=nearest(g[0],pool,0);
     if(bad1)g[1]=nearest(g[1],pool,c->tie);

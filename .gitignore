@@ -1,3 +1,6 @@
 .venv/
 __pycache__/
 *.py[cod]
+/v0.6/episodes.csv
+/v0.6/original/episodes.csv
+/v0.6/control_runs.csv

@@ -1,6 +1,10 @@
 """Replay results/runs.csv in plain Python with exact fractions, every rule checked one by one.
 Does not use gcc, engine.c, run.py or the tables of v0.6. Python 3.10+; about a minute."""
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 import csv
+from collections import Counter
 from fractions import Fraction as Fr
 from itertools import combinations, groupby
 from pathlib import Path
@@ -150,7 +154,74 @@ def play(k, pick, keep, wide, kind, steps, cap, seed):
     return log
 
 
+def table(name):
+    with (HERE / 'results' / (name + '.csv')).open(encoding='utf-8', newline='') as stream:
+        return list(csv.DictReader(stream))
+
+
+def check_windows(outcomes):
+    rows = table('first_try_windows')
+    expected = {'polishes': 99.33, 'probes': 99.35, 'polishes_200_steps': 99.98, 'probes_200_steps': 100.0}
+    assert len(rows) == len(expected) * 4 * 10
+    for name, rate in expected.items():
+        r = outcomes[name]
+        target = 200 if name.endswith('_200_steps') else 40
+        assert int(r['acceptances']) == target
+        part = [x for x in rows if x['setting'] == name]
+        times = range(target - 9, target + 1)
+        assert sorted((int(x['seed']), int(x['acceptance'])) for x in part) == [
+            (seed, t) for seed in range(11, 15) for t in times]
+        assert all(int(x['target']) == target and 4 * int(x['runs']) == int(r['runs'])
+                   and 0 <= int(x['first_try_accepted']) <= int(x['runs']) for x in part)
+        hits = sum(int(x['first_try_accepted']) for x in part)
+        assert round(10 * hits / int(r['runs']), 2) == rate == float(r['first_try_accepted_last10_pct'])
+    print('Checked first choices at acceptances 31-40 and 191-200 for both policies')
+
+
+def check_outside(outcomes):
+    # The OR generator samples two distinct questions. Compare their union over
+    # all 480 states with each rule, including the rule that accepts everything.
+    sizes = {states: size for size, states in RULES}
+    literals = [states for size, states in RULES if size == 1]
+    assert len(sizes) == 17716 and len(literals) == 60
+    expected = {}
+    for seed in range(11, 15):
+        counts = Counter()
+        for i in range(500):
+            rand = Dice(seed * 1000003 + i * 7919)
+            for _ in range(3):
+                rand()
+            while True:
+                a, b = int(rand() * len(literals)), int(rand() * len(literals))
+                if a // 2 != b // 2:
+                    break
+            counts[sizes.get(literals[a] | literals[b], -1)] += 1
+        expected[seed] = counts
+    rows = table('outside')
+    assert len(rows) == 8
+    for name, detected in [('polishes_outside', 263), ('probes_outside', 836)]:
+        part = [x for x in rows if x['setting'] == name]
+        assert sorted(int(x['seed']) for x in part) == sorted(expected)
+        for x in part:
+            counts = expected[int(x['seed'])]
+            assert int(x['runs']) == sum(counts.values()) == 500
+            assert all(int(x[f'equivalent_size_{k}']) == counts[k] for k in range(4))
+            assert int(x['outside_runs']) == counts[-1]
+            n = int(x['outside_contradicted'])
+            assert 0 <= n <= counts[-1] and n == int(x['contradicted'])
+            assert round(100 * n / counts[-1], 4) == float(x['outside_contradicted_pct'])
+            assert round(100 * n / 500, 4) == float(x['contradicted_pct'])
+        assert sum(int(x['outside_runs']) for x in part) == 1871
+        assert sum(int(x['outside_contradicted']) for x in part) == detected
+        assert int(outcomes[name]['runs']) == 2000
+        assert 100 * detected / 2000 == float(outcomes[name]['contradicted_pct'])
+        print(name, 'all OR / outside dictionary:', detected, '/ 2000,', detected, '/ 1871')
+
+
 if __name__ == '__main__':
+    outcomes = {r['setting']: r for r in table('outcomes')}
+    check_windows(outcomes)
+    check_outside(outcomes)
     runs = choices = 0
     with (HERE / 'results' / 'runs.csv').open(encoding='utf-8', newline='') as f:
         for _, part in groupby(csv.DictReader(f), key=lambda r: r['run']):

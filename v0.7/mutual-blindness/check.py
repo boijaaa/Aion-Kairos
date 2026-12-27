@@ -1,4 +1,7 @@
 """Replay results/steps.csv hand by hand with plain lists. No gcc, engine.c, world.c or run.py. Python 3.10+."""
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 import csv
 import sys
 from itertools import combinations, groupby

@@ -7,6 +7,7 @@ import random
 import subprocess
 import sys
 import tempfile
+from functools import cache
 from collections import Counter
 from pathlib import Path
 from statistics import mean
@@ -17,7 +18,6 @@ sys.path.insert(0, str(HERE.parent.parent / 'v0.6' / 'memory'))
 from bits import ALL, R, keep
 
 OUT = HERE / 'results'
-BUILD = Path(tempfile.mkdtemp())
 ANSWERS = [tuple(r[:32]) for r in R]
 ORDER, NO_REVERSAL = 'ABABABBABABAABAB', 'ABABABABABABABAB'
 LABELS = ['start'] + [x for s, n in (('ABABAB', 1), ('BABABA', 2), ('ABAB', 3)) for x in [*s, 'AB']]
@@ -49,9 +49,10 @@ class Acc(ct.Structure):
 
 
 def build(source, name, *flags):
-    lib = BUILD / (name + '.so')
-    subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-shared', '-fPIC', *flags, '-o', str(lib), str(HERE / source)], check=True)
-    lib = ct.CDLL(str(lib))
+    with tempfile.TemporaryDirectory() as directory:
+        lib = Path(directory) / (name + '.so')
+        subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-shared', '-fPIC', *flags, '-o', str(lib), str(HERE / source)], check=True)
+        lib = ct.CDLL(str(lib))
     lib.init()
     return lib
 
@@ -75,9 +76,13 @@ def name(ops, after, order, ab):
     return '/'.join([ops, after] + ['ab_only_at_end'] * (ab == 4) + ['no_reversal'] * (order == NO_REVERSAL))
 
 
-E = build('engine.c', 'engine')
-assert list((ct.c_uint32 * 480).in_dll(E, 'S')) == [sum(v << q for q, v in enumerate(a)) for a in ANSWERS]
-assert E.accsize() == ct.sizeof(Acc)
+@cache
+def engine():
+    lib = build('engine.c', 'engine')
+    expected = [sum(v << q for q, v in enumerate(a)) for a in ANSWERS]
+    if list((ct.c_uint32 * 480).in_dll(lib, 'S')) != expected or lib.accsize() != ct.sizeof(Acc):
+        raise RuntimeError('C answer table or accumulator layout mismatch')
+    return lib
 
 
 def looking_orders(n=100):
@@ -96,12 +101,12 @@ LOOKS = looking_orders()
 
 def set_looks(i):
     a, b = LOOKS[i]
-    E.setord((ct.c_int * 64)(*a, *b))
+    engine().setord((ct.c_int * 64)(*a, *b))
 
 
 def sweep(c, step):
     a = Acc()
-    E.sweep(ct.byref(c), step, ct.byref(a))
+    engine().sweep(ct.byref(c), step, ct.byref(a))
     return a
 
 
@@ -214,7 +219,7 @@ def orders(w4, n=500000):
 
 # 4. The same two questions in the two possible orders. Same evidence, is the head the same?
 def two_questions(n=60000):
-    dist = (ct.c_uint8 * (480 * 480)).in_dll(E, 'D')
+    dist = (ct.c_uint8 * (480 * 480)).in_dll(engine(), 'D')
     ring = [[sum(1 << j for j in range(480) if dist[g * 480 + j] == d) for d in range(8)] for g in range(480)]
 
     def ask(g, pool, q, truth):
@@ -251,7 +256,7 @@ def steps(per=40):
             look, w, a0, b0 = rng.randrange(len(LOOKS)), *[rng.randrange(480) for _ in range(3)]
             set_looks(look)
             buf, k = (ct.c_int * 180)(), 0
-            for t in range(E.trace(ct.byref(cond(*c)), w, a0, b0, buf)):
+            for t in range(engine().trace(ct.byref(cond(*c)), w, a0, b0, buf)):
                 r = buf[t * 9:t * 9 + 9]
                 if r[0] < 0:
                     if c[3] >> k & 1:

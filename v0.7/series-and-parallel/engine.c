@@ -29,7 +29,9 @@ void setord(const int*o){for(int p=0;p<3;p++)for(int r=0;r<32;r++)ORD[p][r]=o[p*
 static inline int first(int p,u32 m){for(int r=0;r<32;r++)if(m>>ORD[p][r]&1)return ORD[p][r];return -1;}
 static inline int nearest(int g,const u64*pool){for(int d=0;d<8;d++)for(int i=0;i<8;i++){u64 x=RING[g][d][i]&pool[i];if(x)return i*64+__builtin_ctzll(x);}return -1;}
 static inline int other(int g,const u64*pool,u32 mask){                     // nearest circuit that fits the record and answers something in mask differently
-  for(int d=1;d<8;d++)for(int i=0;i<8;i++){u64 x=RING[g][d][i]&pool[i];while(x){int h=i*64+__builtin_ctzll(x);if((S[h]^S[g])&mask)return h;x&=x-1;}}return -1;}
+  for(int d=1;d<8;d++)for(int i=0;i<8;i++){u64 x=RING[g][d][i]&pool[i];while(x){int h=i*64+__builtin_ctzll(x);if((S[h]^S[g])&mask)return h;x&=x-1;}}
+  return -1;
+}
 static inline int middle(int a,int b,const u64*pool){if(S[a]==S[b])return a<b?a:b;
   int best=-1,bk=1<<30;for(int i=0;i<8;i++){u64 x=pool[i];while(x){int h=i*64+__builtin_ctzll(x);x&=x-1;int u=D[h][a],v=D[h][b],k=(u+v)*16+abs(u-v);if(k<bk){bk=k;best=h;}}}return best;}
 static inline void snap(Acc*A,int s,u32 truth,const int*g,u64 w){u32 a=S[g[0]]^truth,b=S[g[1]]^truth;
@@ -45,9 +47,10 @@ static void run(const Plan*c,u32 truth,int a0,int b0,u64 w,Acc*A,int*log){
         if(!df&&what==REOPEN){int h=other(g[X],pool,dom&~asked);if(h>=0){g[X]=h;why=1;m=(S[g[0]]^S[g[1]])&~asked&dom;}}
         if(!m){why=2;m=dom&~asked;if(m&~CONSTQ)m&=~CONSTQ;}
         q=first(X,m);}
-      v=truth>>q&1;int bad0=(S[g[0]]>>q&1)!=v,bad1=(S[g[1]]>>q&1)!=v;asked|=1u<<q;
+      v=truth>>q&1;int bad0=(int)(S[g[0]]>>q&1)!=v,bad1=(int)(S[g[1]]>>q&1)!=v;asked|=1u<<q;
       for(int i=0;i<8;i++)pool[i]&=v?MQ[q][i]:~MQ[q][i];
-      if(bad0)g[0]=nearest(g[0],pool);if(bad1)g[1]=nearest(g[1],pool);
+      if(bad0)g[0]=nearest(g[0],pool);
+      if(bad1)g[1]=nearest(g[1],pool);
       if(A){A->why[e+1][why]+=w;A->hit[e+1]+=w*(bad0||bad1);A->hit2[e+1]+=w*(bad0&&bad1);}}
     if(A)snap(A,e+1,truth,g,w);
     if(log){int*L=log+e*5;L[0]=why;L[1]=q;L[2]=v;L[3]=g[0];L[4]=g[1];}}

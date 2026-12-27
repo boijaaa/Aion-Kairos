@@ -1,4 +1,7 @@
 """Replay results/runs.csv one run at a time in plain Python, without gcc or engine.c. Python 3.10+."""
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 import csv
 from itertools import combinations
 from pathlib import Path

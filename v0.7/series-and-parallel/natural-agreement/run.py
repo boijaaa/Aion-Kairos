@@ -7,6 +7,7 @@ import json
 import random
 import subprocess
 import tempfile
+from functools import cache
 from math import log
 from pathlib import Path
 from statistics import mean, stdev
@@ -14,20 +15,20 @@ from statistics import mean, stdev
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'results'
 EV, U, STEP = 24, ct.c_uint64, 121                       # one in 121 of all pairs of first beliefs, as in series-and-parallel
-ASK, REOPEN, _, _, AB = range(5)
+ASK, REOPEN, _, _, AB, QUESTION_ONLY = range(6)
 WHY = ('differ', 'reopen', 'habit', 'together')
 # what happens in the first and in the second half: (joint answer in the middle, the next to speak may reopen)
 PLAIN, NATURAL, FORCED_REOPEN, FORCED = (0, 0), (0, 1), (1, 1), (1, 0)
 CONDITIONS = {'A': (PLAIN, PLAIN), 'B': (NATURAL, PLAIN), 'C': (PLAIN, NATURAL), 'D': (NATURAL, NATURAL), 'E': (FORCED_REOPEN, FORCED_REOPEN), 'F': (FORCED, FORCED)}
 
 
-def plan(halves, questions_in_the_middle=True):
+def plan(halves, questions_in_the_middle=True, *, reopen=REOPEN):
     """a run as a list of events (what, who, kind) with a name for each; kind 0 what comes out, 1 can an inner change flip it"""
     own, events, names, hand = {'A': 0, 'B': 1}, [], [], 0
     for s, speakers in enumerate(('ABABAB', 'BABABA', 'ABAB')):
         for i, x in enumerate(speakers):
             hand += 1
-            events.append((REOPEN if s and i == 0 and halves[s - 1][1] else ASK, x, own[x]))
+            events.append((reopen if s and i == 0 and halves[s - 1][1] else ASK, x, own[x]))
             names.append(f'hand {hand}')
         if s < 2:
             if questions_in_the_middle:
@@ -48,16 +49,16 @@ class Acc(ct.Structure):
         [(k, U * EV) for k in ('hit', 'hit2', 'agree', 'fresh', 'opened', 'found')] + [('times', U * 3)]
 
 
+@cache
 def build():
-    lib = Path(tempfile.mkdtemp()) / 'engine.so'
-    subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-shared', '-fPIC', '-o', str(lib), str(HERE / 'engine.c')], check=True)
-    lib = ct.CDLL(str(lib))
+    with tempfile.TemporaryDirectory() as directory:
+        lib = Path(directory) / 'engine.so'
+        subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-shared', '-fPIC', '-o', str(lib), str(HERE / 'engine.c')], check=True)
+        lib = ct.CDLL(str(lib))
     lib.init()
-    assert (lib.accsize(), lib.plansize()) == (ct.sizeof(Acc), ct.sizeof(Plan))
+    if (lib.accsize(), lib.plansize()) != (ct.sizeof(Acc), ct.sizeof(Plan)):
+        raise RuntimeError('Unexpected C structure size')
     return lib
-
-
-E = build()
 
 
 def looking_orders():
@@ -79,7 +80,7 @@ LOOKS = looking_orders()
 
 def set_looks(i):
     a, b = LOOKS[i]
-    E.setord((ct.c_int * 96)(*a, *b, *range(32)))          # the third order is for asking together, which is not used here
+    build().setord((ct.c_int * 96)(*a, *b, *range(32)))          # the third order is for asking together, which is not used here
 
 
 def cplan(events):
@@ -91,7 +92,7 @@ def cplan(events):
 
 def sweep(c, step=STEP):
     a = Acc()
-    E.sweep(ct.byref(c), step, ct.byref(a))
+    build().sweep(ct.byref(c), step, ct.byref(a))
     return {f: getattr(a, f) if t is U else [list(x) for x in getattr(a, f)] if f == 'why' else list(getattr(a, f)) for f, t in Acc._fields_}
 
 
@@ -164,7 +165,7 @@ def steps(per=200):
             look, w, a0, b0 = rng.randrange(len(LOOKS)), *[rng.randrange(480) for _ in range(3)]
             set_looks(look)
             out = (ct.c_int * (5 * EV))()
-            E.trace(ct.byref(cplan(events)), w, a0, b0, out)
+            build().trace(ct.byref(cplan(events)), w, a0, b0, out)
             for e, (what, who, _) in enumerate(events):
                 why, q, v, a, b = out[5 * e:5 * e + 5]
                 rows.append([k, i, look, w, a0, b0, who, *(['', '', '', ''] if what == AB else [('look', 'poke')[q > 15], WHY[why], q, v]), a, b])

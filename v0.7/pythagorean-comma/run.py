@@ -8,6 +8,7 @@ import json
 import random
 import subprocess
 import tempfile
+from functools import cache
 from pathlib import Path
 from statistics import mean, stdev
 
@@ -40,20 +41,23 @@ class Out(ct.Structure):
         [(k, D) for k in 'allright allwrong some gone none born own got made wown wmade blind0 found spread'.split()] + [('cerr', D * T), ('cperfect', D * T), ('csplit', D * T)]
 
 
+@cache
 def build():
-    lib = Path(tempfile.mkdtemp()) / 'engine.so'
-    subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-shared', '-fPIC', '-w', '-o', str(lib), str(HERE / 'engine.c')], check=True)
-    lib = ct.CDLL(str(lib))
-    assert (lib.cfgsize(), lib.outsize()) == (ct.sizeof(Cfg), ct.sizeof(Out))
+    with tempfile.TemporaryDirectory() as directory:
+        lib = Path(directory) / 'engine.so'
+        subprocess.run(['gcc', '-O3', '-march=native', '-fopenmp', '-shared', '-fPIC', '-o', str(lib), str(HERE / 'engine.c')], check=True)
+        lib = ct.CDLL(str(lib))
+    if (lib.cfgsize(), lib.outsize()) != (ct.sizeof(Cfg), ct.sizeof(Out)):
+        raise RuntimeError('Unexpected C structure size')
     return lib
 
 
-E, NOW = build(), [None]
+NOW = [None]
 
 
 def cfg(parts, call, count, ni=4, facts=0, hear=0, start=1, mark=-1, checks=0, pick=0, right=.7, odd=.1):
     if NOW[0] != ni:
-        E.init(ni)
+        build().init(ni)
         NOW[0] = ni
     pad = lambda rows, z: list(rows) + [z] * (S - len(parts))
     grid = lambda rows: ((ct.c_int * P) * S)(*[(ct.c_int * P)(*x) for x in pad(rows, ZERO)])
@@ -65,7 +69,7 @@ def measure(parts, call, count, n=40000, reps=8, seed=901, **kw):
     c, got = cfg(parts, call, count, **kw), []
     for r in range(reps):
         o = Out()
-        E.sweep(ct.byref(c), ct.c_long(n // reps), ct.c_uint64(seed + r), ct.byref(o))
+        build().sweep(ct.byref(c), ct.c_long(n // reps), ct.c_uint64(seed + r), ct.byref(o))
         got.append({k: ([x / o.n for x in v] if k in ('err', 'perfect', 'split', 'cerr', 'cperfect', 'csplit') else
                         [sum(v[p][i] for p in range(P)) / o.n / P for i in range(5)] if k == 'cat' else v / o.n) for k, _ in Out._fields_ if k != 'n' for v in [getattr(o, k)]})
     fold = lambda f, k: [f(x) for x in zip(*(g[k] for g in got))] if isinstance(got[0][k], list) else f([g[k] for g in got])
@@ -177,13 +181,22 @@ def outcomes():
     save('checks', 'setting shared how_the_place_is_chosen regrouping checks wrong standard_error split_among_twelve', curves)
 
 
-def other_pairs(k=400):
-    g, units, rows = random.Random(5), [], []
+PAIRING_DRAWS = 400
+
+
+def sample_pairings(k):
+    """Draw with replacement. Pair and unit order are irrelevant to grouping identity."""
+    g, units = random.Random(5), []
     while len(units) < k:
         q = list(range(12))
         g.shuffle(q)
         if all(q[2 * i] // 3 != q[2 * i + 1] // 3 for i in range(5)):
             units.append([min(q.index(n) // 2, 5) + (q.index(n) == 11) for n in range(12)])
+    return units
+
+
+def other_pairs(k=PAIRING_DRAWS):
+    units, rows = sample_pairings(k), []
     for setting, n in (('480 circuits, one question each', 1000), ('480 circuits, song section 1', 1000), ('1200 circuits, song section 1', 240)):
         got = []
         for i, unit in enumerate(units):
@@ -192,7 +205,7 @@ def other_pairs(k=400):
         rows.append([setting, 'other pairings', k * n, *[f(x) for x in zip(*got) for f in (mean, lambda x: stdev(x) / k ** .5)]])
         m, e = regroup(setting, MOD[7], 1, checks=7, n=k * n, seed=77)
         rows.append([setting, 'mod 7', k * n, *[x for a, b in ((m['err'][2], e['err'][2]), (m['gone'], e['gone']), (m['wmade'], e['wmade']), (m['cerr'][7], e['cerr'][7])) for x in (a, b)]])
-    save('other_pairs', 'setting pairing runs wrong_after se gone se made_sure se wrong_after_7_checks se', rows)
+    save('other_pairs', 'setting pairing runs wrong_after wrong_after_se gone gone_se made_sure made_sure_se wrong_after_7_checks wrong_after_7_checks_se', rows)
 
 
 def song():
@@ -225,7 +238,7 @@ def runs(n=160):
         s = dict(ni=g.choice([4, 5]) if facts else 4, facts=facts, parts=[g.choice([GROUPS, GROUPS, MOD[3], MOD[7], g.choice(list(REGROUP.values()))]) for _ in range(k)], call=[g.choice([0, 1, 1, 2]) for _ in range(k)],
                  count=[g.choice([ZERO, ONE, *SONG]) for _ in range(k)], hear=g.choice([0, 0, 1]), start=1, right=.7, odd=.1, mark=g.randrange(-1, k), checks=g.choice([7, 12]), pick=g.choice([0, 0, 1]))
         c, o, buf, seed = cfg(**s), Out(), (ct.c_int * (17 * 900))(), g.getrandbits(60)
-        lines = E.trace(ct.byref(c), ct.c_uint64(seed), ct.byref(o), buf)
+        lines = build().trace(ct.byref(c), ct.c_uint64(seed), ct.byref(o), buf)
         size = {'err': k + 1, 'perfect': k + 1, 'split': k + 1, 'cerr': s['checks'] + 1, 'cperfect': s['checks'] + 1, 'csplit': s['checks'] + 1}
         got = {f: [round(x, 9) for x in (list(v)[:size[f]] if f in size else [x for p in v for x in p] if f == 'cat' else [v])] for f, _ in Out._fields_ if f != 'n' for v in [getattr(o, f)]}
         rows.append([i, json.dumps({**s, 'seed': seed}), ';'.join(' '.join(map(str, buf[j * 17:j * 17 + 17])) for j in range(lines)), json.dumps(got)])

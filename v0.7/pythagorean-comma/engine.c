@@ -39,25 +39,30 @@ static inline u64 ans(const St*s,int p,int k){return s->c->world?s->bel[p][k]:A[
 static int nearest(int g,const u64*p){for(int d=0;d<8;d++)for(int i=0;i<WD;i++){u64 x=RING[g][d][i]&p[i];if(x)return i*64+__builtin_ctzll(x);}return -1;}
 static void hear(St*s,int p,int k,int x,int v){if(s->rec[p][k]>>x&1)return;s->rec[p][k]|=1ull<<x;
   if(s->c->world){s->bel[p][k]=(s->bel[p][k]&~(1ull<<x))|(u64)v<<x;return;}
-  for(int i=0;i<WD;i++)s->pool[p][i]&=v?MQ[k][x][i]:~MQ[k][x][i];if((int)(A[s->head[p]][k]>>x&1)!=v)s->head[p]=nearest(s->head[p],s->pool[p]);}
+  for(int i=0;i<WD;i++)s->pool[p][i]&=v?MQ[k][x][i]:~MQ[k][x][i];
+  if((int)(A[s->head[p]][k]>>x&1)!=v)s->head[p]=nearest(s->head[p],s->pool[p]);}
 static void note(St*s,int a,int b,int c,int d,int e){if(s->log){int*L=s->log+s->ln*(5+P);L[0]=a;L[1]=b;L[2]=c;L[3]=d;L[4]=e;for(int p=0;p<P;p++)L[5+p]=s->c->world?__builtin_popcountll(s->bel[p][0]^s->tw[0])+__builtin_popcountll(s->bel[p][1]^s->tw[1])+__builtin_popcountll(s->bel[p][2]^s->tw[2]):s->head[p];s->ln++;}}
 static void solo(St*s,int me,const int*un,int n){int k=me%3;u64 mine=ans(s,me,k),df=0,open=~s->rec[me][k]&(s->c->world?ALLX:LIVE[k]);
-  for(int i=0;i<n;i++)df|=mine^ans(s,un[i],k);df&=open;u64 m=df?df:open;if(!m){note(s,0,me,-1,-1,-1);return;}
+  for(int i=0;i<n;i++)df|=mine^ans(s,un[i],k);
+  df&=open;u64 m=df?df:open;if(!m){note(s,0,me,-1,-1,-1);return;}
   int x=-1;for(int i=0;i<X;i++)if(m>>s->ord[me][i]&1){x=s->ord[me][i];break;}int v=s->tw[k]>>x&1;
   if(s->c->hear)for(int p=0;p<P;p++)hear(s,p,k,x,v);else for(int i=0;i<n;i++)hear(s,un[i],k,x,v);note(s,0,me,k,x,v);}
 static void lean(St*s,const int*un,int n){                    // mode 2: towards the middle of the heads, each keeping to what he knows himself
   if(s->c->world){for(int k=0;k<3;k++){u64 b=0;for(int x=0;x<X;x++){int y=0;for(int i=0;i<n;i++)y+=s->bel[un[i]][k]>>x&1;b|=(u64)(2*y>n||(2*y==n&&U(&s->r)<.5))<<x;}for(int i=0;i<n;i++){int q=un[i];s->bel[q][k]=(s->bel[q][k]&s->rec[q][k])|(b&~s->rec[q][k]);}}note(s,1,un[0],n,1,0);return;}
   int best=-1,bs=1<<30;for(int c=0;c<NC;c++){int t=0,m=0;for(int i=0;i<n;i++){int d=D[s->head[un[i]]][c];t+=d;if(d>m)m=d;}t=t*16+m;if(t<bs){bs=t;best=c;}}
-  for(int i=0;i<n;i++)s->head[un[i]]=nearest(best,s->pool[un[i]]);note(s,1,un[0],n,1,0);}
+  for(int i=0;i<n;i++)s->head[un[i]]=nearest(best,s->pool[un[i]]);
+  note(s,1,un[0],n,1,0);}
 static void call(St*s,const int*un,int n){u64 rec[3]={0};for(int i=0;i<n;i++)for(int k=0;k<3;k++)rec[k]|=s->rec[un[i]][k];
   if(s->c->world){for(int k=0;k<3;k++){u64 b=0;for(int x=0;x<X;x++){int y=0;for(int i=0;i<n;i++)y+=s->bel[un[i]][k]>>x&1;int v=rec[k]>>x&1?(int)(s->tw[k]>>x&1):2*y>n||(2*y==n&&U(&s->r)<.5);b|=(u64)v<<x;}for(int i=0;i<n;i++){s->bel[un[i]][k]=b;s->rec[un[i]][k]=rec[k];}}note(s,1,un[0],n,0,0);return;}
   u64 p[MAXW];for(int j=0;j<WD;j++){p[j]=FULL[j];for(int i=0;i<n;i++)p[j]&=s->pool[un[i]][j];}
   int best=-1,bs=1<<30;for(int j=0;j<WD;j++){u64 y=p[j];while(y){int c=j*64+__builtin_ctzll(y);y&=y-1;int t=0,m=0;for(int i=0;i<n;i++){int d=D[s->head[un[i]]][c];t+=d;if(d>m)m=d;}t=t*16+m;if(t<bs){bs=t;best=c;}}}
   for(int i=0;i<n;i++){int q=un[i];s->head[q]=best;memcpy(s->pool[q],p,WD*8);for(int k=0;k<3;k++)s->rec[q][k]=rec[k];}note(s,1,un[0],n,0,0);}
 static u64 sure(const St*s,int p,int k){if(s->c->world)return s->rec[p][k];u64 r=0;             // questions that p's answers settle
-  for(int x=0;x<X;x++)if(LIVE[k]>>x&1){int a=0,b=0;for(int i=0;i<WD;i++){a|=(s->pool[p][i]&MQ[k][x][i])!=0;b|=(s->pool[p][i]&~MQ[k][x][i])!=0;}if(a!=b)r|=1ull<<x;}return r;}
+  for(int x=0;x<X;x++)if(LIVE[k]>>x&1){int a=0,b=0;for(int i=0;i<WD;i++){a|=(s->pool[p][i]&MQ[k][x][i])!=0;b|=(s->pool[p][i]&~MQ[k][x][i])!=0;}if(a!=b)r|=1ull<<x;}
+  return r;}
 static void state(St*s,int i){Out*o=s->o;int e=0,pf=1,sp=0;for(int k=0;k<3;k++)for(int p=0;p<P;p++){int n=BITS(ans(s,p,k)^s->tw[k]);e+=n;pf&=!n;}
-  for(int g=0;g<4;g++)for(int k=0;k<3;k++)sp+=BITS((ans(s,g*3,k)^ans(s,g*3+1,k))|(ans(s,g*3,k)^ans(s,g*3+2,k)));o->err[i]+=e/12.;o->perfect[i]+=pf;o->split[i]+=sp/4.;}
+  for(int g=0;g<4;g++)for(int k=0;k<3;k++)sp+=BITS((ans(s,g*3,k)^ans(s,g*3+1,k))|(ans(s,g*3,k)^ans(s,g*3+2,k)));
+  o->err[i]+=e/12.;o->perfect[i]+=pf;o->split[i]+=sp/4.;}
 static void blind(St*s,u64 bl[4][3]){for(int k=0;k<3;k++){u64 aw=~0ull;for(int p=0;p<P;p++)aw&=ans(s,p,k)^s->tw[k];for(int g=0;g<4;g++){u64 w=~aw;for(int i=0;i<3;i++)w&=ans(s,g*3+i,k)^s->tw[k];bl[g][k]=w;}}}
 static void section(St*s,int sec){const Cfg*c=s->c;int un[P][P],sz[P]={0},mk=sec==c->mark;Out*o=s->o;u64 rb[P][3],ra[P][3],kb[P][3],za[P][3];
   for(int p=0;p<P;p++){int u=c->part[sec][p];un[u][sz[u]++]=p;}

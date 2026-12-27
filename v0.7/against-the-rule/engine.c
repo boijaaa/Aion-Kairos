@@ -33,11 +33,14 @@ void sweep(const char*ops,double g,double r,double pass,double think,double trus
         else if(*c=='O'){double e[32]={0};for(int j=0;j<N;j++)for(int q=0;q<32;q++)if(S[j]>>q&1)e[q]+=p[j];
           double b=-1;int q=0,ties=0;for(int a=0;a<32;a++){double d=e[a]<.5?e[a]:1-e[a];if(d>b+1e-9){b=d;q=a;ties=1;}else if(d>b-1e-9&&U(&s)*++ties<1)q=a;}
           int v;if(U(&s)<r)v=S[w]>>q&1;else if(fill)v=e[q]>.5;else continue;
-          for(int j=0;j<N;j++)p[j]*=(int)(S[j]>>q&1)==v?trust:1-trust;norm(p);}
-        else{for(int j=0;j<N;j++)p[j]=p[j]>0?pow(p[j],g):0;norm(p);}}
+          for(int j=0;j<N;j++)p[j]*=(int)(S[j]>>q&1)==v?trust:1-trust;
+          norm(p);}
+        else{for(int j=0;j<N;j++)p[j]=p[j]>0?pow(p[j],g):0;
+          norm(p);}}
       double e[32]={0};for(int j=0;j<N;j++)for(int q=0;q<32;q++)if(S[j]>>q&1)e[q]+=p[j];
       double own=0,ok=0;for(int q=0;q<32;q++){own+=e[q]>.5?e[q]:1-e[q];ok+=(e[q]>.5)==(int)(S[w]>>q&1);}
       pt[t*4]+=own;pt[t*4+1]+=ok;double pg=0;for(int j=0;j<N;j++)if(S[j]==S[goal])pg+=p[j];int at=S[w]==S[goal];pt[t*4+2]+=pg;pt[t*4+3]+=at;
       if(pg>=stop){done=1;o[0]++;o[at?1:2]++;o[4]+=t+1;if(log)log[i]=(t+1)*2+at;}}
     if(!done&&S[w]==S[goal])o[3]++;}
-  for(int k=0;k<6;k++)out[k]=o[k]/n;for(int k=0;k<4*T;k++)perT[k]=pt[k]/n;}
+  for(int k=0;k<6;k++)out[k]=o[k]/n;
+  for(int k=0;k<4*T;k++)perT[k]=pt[k]/n;}

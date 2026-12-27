@@ -1,3 +1,6 @@
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 from bits import *
 c=(False,False)
 xs=[transcript(j,c) for j in ids]

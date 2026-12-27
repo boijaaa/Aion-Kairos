@@ -1,3 +1,3 @@
-kind,situations,moves,changed_next_second,fewest_safe_next_lines
-another_path,1920,24960,0,4
+kind,situations,moves,changed_next_second,fewest_safe_next_lines_by_kind
+another_path,1920,24960,0,13
 one_path,5760,74880,16128,4

@@ -1,4 +1,7 @@
 """Replay results/steps.csv event by event and count results/totals.csv again with plain lists, looking at every circuit one by one. Does not use gcc, engine.c or run.py. Python 3.10+."""
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 import csv
 import json
 from itertools import combinations, groupby
@@ -125,6 +128,10 @@ def recount(condition, looks, step, size=24):
 
 if __name__ == '__main__':
     csv.field_size_limit(10 ** 9)
+    ids = [str(i) for i in range(400)]
+    assert [r['id'] for r in table('looks')] == ids
+    assert [r['pair'] for r in table('pairs')] == ids[:100]
+    assert [r['pair'] for r in table('pairs_new_pairs')] == ids[100:]
     LOOKS = {r['id']: {'A': list(map(int, r['a'].split())), 'B': list(map(int, r['b'].split())), 'shared': list(map(int, r['shared'].split()))} for r in table('looks')}
     runs = events = 0
     for (condition, _), g in groupby(table('steps'), key=lambda r: (r['condition'], r['run'])):
@@ -133,10 +140,12 @@ if __name__ == '__main__':
         r = g[0]
         assert play(condition, int(r['true_circuit']), int(r['first_a']), int(r['first_b']), LOOKS[r['looks']]) == saved, (condition, r['run'])
         runs, events = runs + 1, events + len(saved)
+    assert (runs, events) == (1040, 20720)
     print('replayed', runs, 'runs,', events, 'events: identical')
     runs = 0
     for r in table('totals'):
         again, n = recount(r['condition'], LOOKS[r['looks']], int(r['step']))
         assert again == json.loads(r['counted']), r['condition']
         runs += n
+    assert runs == 54912
     print('counted', runs, 'runs again: every total identical')

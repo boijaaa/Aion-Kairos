@@ -1,4 +1,7 @@
 """Step real circuits hand by hand and try every choice of B, without run.py. Python 3.10+."""
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 import csv
 from collections import Counter
 from itertools import product

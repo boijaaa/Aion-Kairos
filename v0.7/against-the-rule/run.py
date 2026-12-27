@@ -6,6 +6,7 @@ import ctypes as ct
 import itertools
 import subprocess
 import tempfile
+from functools import cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -14,21 +15,20 @@ GAINS = [.85, .9, 1, 1.1, 1.18, 1.3, 1.6]
 D = ct.c_double
 
 
+@cache
 def build():
-    lib = Path(tempfile.mkdtemp()) / 'engine.so'
-    subprocess.run(['gcc', '-O3', '-march=native', '-ffp-contract=off', '-fopenmp', '-shared', '-fPIC', '-w', '-o', str(lib), str(HERE / 'engine.c'), '-lm'], check=True)
-    lib = ct.CDLL(str(lib))
+    with tempfile.TemporaryDirectory() as directory:
+        lib = Path(directory) / 'engine.so'
+        subprocess.run(['gcc', '-O3', '-march=native', '-ffp-contract=off', '-fopenmp', '-shared', '-fPIC', '-o', str(lib), str(HERE / 'engine.c'), '-lm'], check=True)
+        lib = ct.CDLL(str(lib))
     lib.init()
     return lib
-
-
-E = build()
 
 
 def go(ops='IOMI', gain=1.18, read=.5, passes=.7, thinks=.9, trust=.9, fill=1, rule=0, rounds=20, stop=.95, n=10000, seed=1, log=None):
     """ops: I intervene, O observe, M amplify. fill=1: an unread reply becomes the expected one; 0: admitted as unread."""
     o, p = (D * 6)(), (D * (4 * rounds))()
-    E.sweep(ops.encode(), D(gain), D(read), D(passes), D(thinks), D(trust), fill, rule, rounds, D(stop), ct.c_long(n), ct.c_uint64(seed), o, p, log)
+    build().sweep(ops.encode(), D(gain), D(read), D(passes), D(thinks), D(trust), fill, rule, rounds, D(stop), ct.c_long(n), ct.c_uint64(seed), o, p, log)
     ended, true, false = (100 * x for x in o[:3])
     return [round(true, 2), round(false, 2), round(100 - ended, 2), round(o[4] / o[0], 2) if o[0] else ''], [p[i * 4:i * 4 + 4] for i in range(rounds)]
 

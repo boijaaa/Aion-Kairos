@@ -39,11 +39,9 @@ b.set_xticks(range(6), ['1', '2', '4', '8', '16', '動かない'])
 b.set_title('今の世界を正しく言えた数')
 c.plot(range(1, 17), col(n, 'only_a_remembers_pct'), '-o', color=RED, ms=5, lw=2.4)
 c.plot(range(1, 17), col(n, 'both_remember_pct'), '-s', color=BLUE, ms=4.5, lw=2)
-c.plot(range(1, 17), [0] * 16, color='#9A9A9A', lw=1.6, zorder=0)
-c.text(4.4, 64, 'Aだけが\n覚えている', color=RED, ha='right', va='center', size=12)
+c.text(4.7, 67, 'Bの記録を\n自動更新', color=RED, ha='right', va='center', size=12)
 c.text(11.2, 40, '二人とも\n覚えている', color=BLUE, va='center', size=12)
-c.text(16.4, 4.5, '記憶が書き換わる人', color=GREY, ha='right', size=12)
-c.set_title('世界線が変わったと分かった割合')
+c.set_title('全回答に合う固定回路がなくなった割合')
 for ax in (a, c):
     ax.set(ylabel='%', xlabel='たった秒数(1秒ごとに動く)', xticks=range(0, 17, 4), yticks=range(0, 101, 25), ylim=(-3, 106), xlim=(-.6, 16.6))
 for ax in (a, b, c):

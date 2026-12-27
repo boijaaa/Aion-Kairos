@@ -1,7 +1,10 @@
 """Replay results/runs.csv in plain Python, looking at every circuit one by one.
 Does not use gcc, engine.c, run.py or the tables of v0.6. Python 3.10+."""
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 import csv
-from itertools import combinations, groupby
+from itertools import combinations, groupby, permutations
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -216,7 +219,37 @@ def settings(r):
                 count=SONG if r['solos'] == 'song' else EVEN, order=[int(x) for x in r['column_order']], start=int(r['start']), right=.7, odd=.1, seed=int(r['seed']))
 
 
+def check_solos():
+    """Check the budgets and count available questions when everyone hears each answer."""
+    with (HERE / 'results' / 'outcomes.csv').open(encoding='utf-8', newline='') as f:
+        outcomes = list(csv.DictReader(f))
+    with (HERE / 'results' / 'column_orders.csv').open(encoding='utf-8', newline='') as f:
+        orders = list(csv.DictReader(f))
+    plans = {'CRR', 'RCR', 'RRC', 'RRR', 'RRD', 'RRT', 'CCC'}
+    settings_seen = {r['setting'] for r in outcomes}
+    assert len(settings_seen) == 26 and {'facts96_all_hear', 'circuits48_all_hear'} <= settings_seen
+    assert len(outcomes) == len(plans) * len(settings_seen)
+    assert {(r['setting'], r['sections']) for r in outcomes} == {(s, p) for s in settings_seen for p in plans}
+    names = ('facts96_all_hear', 'circuits48_unit_hears')
+    assert len(orders) == 12 and {(r['setting'], r['columns']) for r in orders} == {
+        (s, ' '.join(p)) for s in names for p in permutations(('ADGJ', 'BEHK', 'CFIL'))}
+
+    fixed = world(4)[3]
+    available = {'facts96_all_hear': [32] * 3, 'circuits48_all_hear': [sum((k, x) not in fixed for x in range(16)) for k in range(3)]}
+    for r in outcomes + orders:
+        name = r['setting']
+        schedule = EVEN if name.endswith('_equal_solos') else SONG
+        slots = [sum(sum(section[k::3]) for section in schedule) for k in range(3)]
+        idle, asked = float(r['idle_per_run']), float(r['solo_questions_per_run'])
+        assert int(r['solo_slots_per_run']) == sum(slots)
+        assert min(idle, asked) >= 0 and abs(idle + asked - sum(slots)) < 1e-10
+        if name in available:
+            assert asked == sum(min(n, m) for n, m in zip(slots, available[name]))
+    print('solo slots, unused slots and questions verified for', len(outcomes) + len(orders), 'rows')
+
+
 if __name__ == '__main__':
+    check_solos()
     runs = steps = 0
     with (HERE / 'results' / 'runs.csv').open(encoding='utf-8', newline='') as f:
         for _, part in groupby(csv.DictReader(f), key=lambda r: r['run']):
