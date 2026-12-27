@@ -1,0 +1,224 @@
+order,variant,metric,removed,effect,lower,upper
+first_commit,all16,jaccard,12,blocked,3/4,1
+first_commit,all16,jaccard,8,blocked,3/4,5/6
+first_commit,all16,jaccard,none,unreachable,0,3/4
+first_commit,all16,jaccard,none,kept,3/4,1
+first_commit,all16,jaccard,none,kept,1,1
+first_commit,collapse_3 4 5 6 9,jaccard,12,blocked,3/4,5/6
+first_commit,collapse_3 4 5 6 9,jaccard,12,blocked,6/7,1
+first_commit,collapse_3 4 5 6 9,jaccard,8,blocked,3/4,5/6
+first_commit,collapse_3 4 5 6 9,jaccard,none,unreachable,0,3/4
+first_commit,collapse_3 4 5 6 9,jaccard,none,kept,3/4,1
+first_commit,collapse_3 4 5 6 9,jaccard,none,kept,1,1
+first_commit,collapse_8 9,jaccard,12,blocked,5/6,1
+first_commit,collapse_8 9,jaccard,3,rescued,4/5,5/6
+first_commit,collapse_8 9,jaccard,none,unreachable,0,5/6
+first_commit,collapse_8 9,jaccard,none,kept,5/6,1
+first_commit,collapse_8 9,jaccard,none,kept,1,1
+first_commit,main,hamming,12,blocked,2/5,7/15
+first_commit,main,hamming,14,blocked,2/5,7/15
+first_commit,main,hamming,8,rescued,1/3,2/5
+first_commit,main,hamming,none,unreachable,0,2/5
+first_commit,main,hamming,none,kept,2/5,1
+first_commit,main,hamming,none,kept,1,1
+first_commit,main,jaccard,12,blocked,3/4,1
+first_commit,main,jaccard,8,blocked,3/4,5/6
+first_commit,main,jaccard,none,unreachable,0,3/4
+first_commit,main,jaccard,none,kept,3/4,1
+first_commit,main,jaccard,none,kept,1,1
+first_commit,main,scalar,13,rescued,18/35,4/5
+first_commit,main,scalar,14,blocked,4/5,1
+first_commit,main,scalar,none,unreachable,0,4/5
+first_commit,main,scalar,none,kept,4/5,1
+first_commit,main,scalar,none,kept,1,1
+first_commit,without_01,jaccard,12,blocked,6/7,1
+first_commit,without_01,jaccard,8,rescued,4/5,6/7
+first_commit,without_01,jaccard,none,unreachable,0,6/7
+first_commit,without_01,jaccard,none,kept,6/7,1
+first_commit,without_01,jaccard,none,kept,1,1
+first_commit,without_02,jaccard,12,blocked,5/7,1
+first_commit,without_02,jaccard,2,blocked,5/7,3/4
+first_commit,without_02,jaccard,8,blocked,5/7,5/6
+first_commit,without_02,jaccard,none,unreachable,0,5/7
+first_commit,without_02,jaccard,none,kept,5/7,1
+first_commit,without_02,jaccard,none,kept,1,1
+first_commit,without_03,jaccard,12,blocked,3/4,1
+first_commit,without_03,jaccard,8,blocked,3/4,5/6
+first_commit,without_03,jaccard,none,unreachable,0,3/4
+first_commit,without_03,jaccard,none,kept,3/4,1
+first_commit,without_03,jaccard,none,kept,1,1
+first_commit,without_04,jaccard,12,blocked,4/5,7/8
+first_commit,without_04,jaccard,12,blocked,8/9,1
+first_commit,without_04,jaccard,14,blocked,4/5,5/6
+first_commit,without_04,jaccard,none,unreachable,0,4/5
+first_commit,without_04,jaccard,none,kept,4/5,1
+first_commit,without_04,jaccard,none,kept,1,1
+first_commit,without_05,jaccard,12,blocked,3/4,7/8
+first_commit,without_05,jaccard,12,blocked,8/9,1
+first_commit,without_05,jaccard,8,blocked,3/4,5/6
+first_commit,without_05,jaccard,none,unreachable,0,3/4
+first_commit,without_05,jaccard,none,kept,3/4,1
+first_commit,without_05,jaccard,none,kept,1,1
+first_commit,without_07,jaccard,12,blocked,3/4,1
+first_commit,without_07,jaccard,8,blocked,3/4,5/6
+first_commit,without_07,jaccard,none,unreachable,0,3/4
+first_commit,without_07,jaccard,none,kept,3/4,1
+first_commit,without_07,jaccard,none,kept,1,1
+first_commit,without_08,jaccard,12,blocked,6/7,1
+first_commit,without_08,jaccard,8,blocked,6/7,1
+first_commit,without_08,jaccard,none,unreachable,0,6/7
+first_commit,without_08,jaccard,none,kept,6/7,1
+first_commit,without_08,jaccard,none,kept,1,1
+first_commit,without_09,jaccard,12,blocked,5/7,1
+first_commit,without_09,jaccard,8,blocked,5/7,4/5
+first_commit,without_09,jaccard,none,unreachable,0,5/7
+first_commit,without_09,jaccard,none,kept,5/7,1
+first_commit,without_09,jaccard,none,kept,1,1
+first_commit,without_10,jaccard,12,blocked,4/5,1
+first_commit,without_10,jaccard,2,rescued,5/7,4/5
+first_commit,without_10,jaccard,none,unreachable,0,4/5
+first_commit,without_10,jaccard,none,kept,4/5,1
+first_commit,without_10,jaccard,none,kept,1,1
+first_commit,without_11,jaccard,12,blocked,3/4,1
+first_commit,without_11,jaccard,8,blocked,3/4,5/6
+first_commit,without_11,jaccard,none,unreachable,0,3/4
+first_commit,without_11,jaccard,none,kept,3/4,1
+first_commit,without_11,jaccard,none,kept,1,1
+first_commit,without_12,jaccard,12,blocked,5/7,1
+first_commit,without_12,jaccard,3,blocked,5/7,3/4
+first_commit,without_12,jaccard,8,blocked,5/7,5/6
+first_commit,without_12,jaccard,none,unreachable,0,5/7
+first_commit,without_12,jaccard,none,kept,5/7,1
+first_commit,without_12,jaccard,none,kept,1,1
+first_commit,without_13,jaccard,12,blocked,3/4,1
+first_commit,without_13,jaccard,8,blocked,3/4,5/6
+first_commit,without_13,jaccard,none,unreachable,0,3/4
+first_commit,without_13,jaccard,none,kept,3/4,1
+first_commit,without_13,jaccard,none,kept,1,1
+first_commit,without_14,jaccard,12,blocked,3/4,1
+first_commit,without_14,jaccard,8,blocked,3/4,5/6
+first_commit,without_14,jaccard,none,unreachable,0,3/4
+first_commit,without_14,jaccard,none,kept,3/4,1
+first_commit,without_14,jaccard,none,kept,1,1
+first_commit,without_15,jaccard,12,blocked,3/4,1
+first_commit,without_15,jaccard,8,blocked,3/4,5/6
+first_commit,without_15,jaccard,none,unreachable,0,3/4
+first_commit,without_15,jaccard,none,kept,3/4,1
+first_commit,without_15,jaccard,none,kept,1,1
+first_commit,without_16,jaccard,12,blocked,5/7,1
+first_commit,without_16,jaccard,8,blocked,5/7,4/5
+first_commit,without_16,jaccard,none,unreachable,0,5/7
+first_commit,without_16,jaccard,none,kept,5/7,1
+first_commit,without_16,jaccard,none,kept,1,1
+original,all16,jaccard,12,blocked,3/4,1
+original,all16,jaccard,8,blocked,3/4,4/5
+original,all16,jaccard,none,unreachable,0,3/4
+original,all16,jaccard,none,kept,3/4,1
+original,all16,jaccard,none,kept,1,1
+original,collapse_3 4 5 6 9,jaccard,12,blocked,3/4,5/6
+original,collapse_3 4 5 6 9,jaccard,12,blocked,6/7,1
+original,collapse_3 4 5 6 9,jaccard,8,blocked,3/4,5/6
+original,collapse_3 4 5 6 9,jaccard,none,unreachable,0,3/4
+original,collapse_3 4 5 6 9,jaccard,none,kept,3/4,1
+original,collapse_3 4 5 6 9,jaccard,none,kept,1,1
+original,collapse_8 9,jaccard,12,blocked,4/5,1
+original,collapse_8 9,jaccard,5,rescued,5/7,4/5
+original,collapse_8 9,jaccard,6,blocked,4/5,6/7
+original,collapse_8 9,jaccard,none,unreachable,0,4/5
+original,collapse_8 9,jaccard,none,kept,4/5,1
+original,collapse_8 9,jaccard,none,kept,1,1
+original,main,hamming,14,blocked,2/5,7/15
+original,main,hamming,8,rescued,4/15,2/5
+original,main,hamming,none,unreachable,0,2/5
+original,main,hamming,none,kept,2/5,1
+original,main,hamming,none,kept,1,1
+original,main,jaccard,12,blocked,3/4,1
+original,main,jaccard,8,blocked,3/4,4/5
+original,main,jaccard,none,unreachable,0,3/4
+original,main,jaccard,none,kept,3/4,1
+original,main,jaccard,none,kept,1,1
+original,main,scalar,13,rescued,18/35,4/5
+original,main,scalar,14,blocked,4/5,1
+original,main,scalar,none,unreachable,0,4/5
+original,main,scalar,none,kept,4/5,1
+original,main,scalar,none,kept,1,1
+original,without_01,jaccard,12,blocked,6/7,1
+original,without_01,jaccard,8,rescued,4/5,6/7
+original,without_01,jaccard,none,unreachable,0,6/7
+original,without_01,jaccard,none,kept,6/7,1
+original,without_01,jaccard,none,kept,1,1
+original,without_02,jaccard,12,blocked,5/7,1
+original,without_02,jaccard,2,blocked,5/7,3/4
+original,without_02,jaccard,8,blocked,5/7,4/5
+original,without_02,jaccard,none,unreachable,0,5/7
+original,without_02,jaccard,none,kept,5/7,1
+original,without_02,jaccard,none,kept,1,1
+original,without_03,jaccard,12,blocked,3/4,1
+original,without_03,jaccard,8,blocked,3/4,4/5
+original,without_03,jaccard,none,unreachable,0,3/4
+original,without_03,jaccard,none,kept,3/4,1
+original,without_03,jaccard,none,kept,1,1
+original,without_04,jaccard,12,blocked,4/5,7/8
+original,without_04,jaccard,12,blocked,8/9,1
+original,without_04,jaccard,14,blocked,4/5,5/6
+original,without_04,jaccard,none,unreachable,0,4/5
+original,without_04,jaccard,none,kept,4/5,1
+original,without_04,jaccard,none,kept,1,1
+original,without_05,jaccard,12,blocked,3/4,7/8
+original,without_05,jaccard,12,blocked,8/9,1
+original,without_05,jaccard,8,blocked,3/4,4/5
+original,without_05,jaccard,none,unreachable,0,3/4
+original,without_05,jaccard,none,kept,3/4,1
+original,without_05,jaccard,none,kept,1,1
+original,without_07,jaccard,12,blocked,3/4,1
+original,without_07,jaccard,8,blocked,3/4,4/5
+original,without_07,jaccard,none,unreachable,0,3/4
+original,without_07,jaccard,none,kept,3/4,1
+original,without_07,jaccard,none,kept,1,1
+original,without_08,jaccard,12,blocked,6/7,1
+original,without_08,jaccard,8,blocked,6/7,1
+original,without_08,jaccard,none,unreachable,0,6/7
+original,without_08,jaccard,none,kept,6/7,1
+original,without_08,jaccard,none,kept,1,1
+original,without_09,jaccard,12,blocked,5/7,1
+original,without_09,jaccard,8,blocked,5/7,4/5
+original,without_09,jaccard,none,unreachable,0,5/7
+original,without_09,jaccard,none,kept,5/7,1
+original,without_09,jaccard,none,kept,1,1
+original,without_10,jaccard,12,blocked,4/5,1
+original,without_10,jaccard,2,rescued,5/7,4/5
+original,without_10,jaccard,none,unreachable,0,4/5
+original,without_10,jaccard,none,kept,4/5,1
+original,without_10,jaccard,none,kept,1,1
+original,without_11,jaccard,12,blocked,3/4,1
+original,without_11,jaccard,8,blocked,3/4,4/5
+original,without_11,jaccard,none,unreachable,0,3/4
+original,without_11,jaccard,none,kept,3/4,1
+original,without_11,jaccard,none,kept,1,1
+original,without_12,jaccard,12,blocked,3/4,1
+original,without_12,jaccard,4,rescued,5/7,3/4
+original,without_12,jaccard,5,rescued,5/7,3/4
+original,without_12,jaccard,6,rescued,5/7,3/4
+original,without_12,jaccard,none,unreachable,0,3/4
+original,without_12,jaccard,none,kept,3/4,1
+original,without_12,jaccard,none,kept,1,1
+original,without_13,jaccard,12,blocked,3/4,1
+original,without_13,jaccard,8,blocked,3/4,4/5
+original,without_13,jaccard,none,unreachable,0,3/4
+original,without_13,jaccard,none,kept,3/4,1
+original,without_13,jaccard,none,kept,1,1
+original,without_14,jaccard,12,blocked,3/4,1
+original,without_14,jaccard,8,blocked,3/4,4/5
+original,without_14,jaccard,none,unreachable,0,3/4
+original,without_14,jaccard,none,kept,3/4,1
+original,without_14,jaccard,none,kept,1,1
+original,without_15,jaccard,12,blocked,3/4,1
+original,without_15,jaccard,8,blocked,3/4,4/5
+original,without_15,jaccard,none,unreachable,0,3/4
+original,without_15,jaccard,none,kept,3/4,1
+original,without_15,jaccard,none,kept,1,1
+original,without_16,jaccard,12,blocked,5/7,1
+original,without_16,jaccard,8,blocked,5/7,3/4
+original,without_16,jaccard,none,unreachable,0,5/7
+original,without_16,jaccard,none,kept,5/7,1
+original,without_16,jaccard,none,kept,1,1
