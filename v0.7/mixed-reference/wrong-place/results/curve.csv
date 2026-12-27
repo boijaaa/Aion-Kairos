@@ -1,0 +1,1801 @@
+version,way,proposals,target,looks,reached_pct,gap_of_those_who_did_not
+main,2 search from the start,,all,1,0.6123,11.9557
+main,2 search from the start,,all,2,2.0111,8.4791
+main,2 search from the start,,all,3,5.2853,6.7393
+main,2 search from the start,,all,4,12.6553,5.6086
+main,2 search from the start,,all,5,26.8167,4.8575
+main,2 search from the start,,all,6,47.5348,4.4158
+main,2 search from the start,,all,7,69.2048,4.1918
+main,2 search from the start,,all,8,85.4043,4.0882
+main,2 search from the start,,all,9,94.3932,4.0419
+main,2 search from the start,,all,10,98.2364,4.0209
+main,2 search from the start,,all,11,99.5468,4.0105
+main,2 search from the start,,all,12,99.903,4.0054
+main,2 search from the start,,all,13,99.983,4.0029
+main,2 search from the start,,all,14,99.9975,4.0122
+main,2 search from the start,,all,15,99.9997,4.0
+main,2 search from the start,,all,16,100.0,4.0
+main,2 search from the start,,all,17,100.0,4.0
+main,2 search from the start,,all,18,100.0,
+main,2 search from the start,,all,19,100.0,
+main,2 search from the start,,all,20,100.0,
+main,2 search from the start,,inside,1,0.7323,11.2775
+main,2 search from the start,,inside,2,2.3134,8.09
+main,2 search from the start,,inside,3,5.883,6.5311
+main,2 search from the start,,inside,4,13.5204,5.5071
+main,2 search from the start,,inside,5,27.4498,4.8167
+main,2 search from the start,,inside,6,47.3927,4.4029
+main,2 search from the start,,inside,7,68.4282,4.1887
+main,2 search from the start,,inside,8,84.6081,4.088
+main,2 search from the start,,inside,9,93.919,4.0424
+main,2 search from the start,,inside,10,98.0368,4.0219
+main,2 search from the start,,inside,11,99.4804,4.0111
+main,2 search from the start,,inside,12,99.8852,4.0057
+main,2 search from the start,,inside,13,99.9797,4.0028
+main,2 search from the start,,inside,14,99.9969,4.0061
+main,2 search from the start,,inside,15,99.9997,4.0
+main,2 search from the start,,inside,16,99.9999,4.0
+main,2 search from the start,,inside,17,100.0,4.0
+main,2 search from the start,,inside,18,100.0,
+main,2 search from the start,,inside,19,100.0,
+main,2 search from the start,,inside,20,100.0,
+main,2 search from the start,,outside,1,0.4737,12.7373
+main,2 search from the start,,outside,2,1.6617,8.9257
+main,2 search from the start,,outside,3,4.5946,6.9765
+main,2 search from the start,,outside,4,11.6557,5.7234
+main,2 search from the start,,outside,5,26.0851,4.9039
+main,2 search from the start,,outside,6,47.6991,4.4308
+main,2 search from the start,,outside,7,70.1022,4.1955
+main,2 search from the start,,outside,8,86.3243,4.0885
+main,2 search from the start,,outside,9,94.9411,4.0411
+main,2 search from the start,,outside,10,98.4671,4.0193
+main,2 search from the start,,outside,11,99.6234,4.0094
+main,2 search from the start,,outside,12,99.9237,4.0048
+main,2 search from the start,,outside,13,99.9868,4.0033
+main,2 search from the start,,outside,14,99.9982,4.0242
+main,2 search from the start,,outside,15,99.9997,4.0
+main,2 search from the start,,outside,16,100.0,4.0
+main,2 search from the start,,outside,17,100.0,
+main,2 search from the start,,outside,18,100.0,
+main,2 search from the start,,outside,19,100.0,
+main,2 search from the start,,outside,20,100.0,
+main,"3 reject, then search",alike,all,1,0.7175,11.2451
+main,"3 reject, then search",alike,all,2,1.4344,10.253
+main,"3 reject, then search",alike,all,3,2.1516,9.7634
+main,"3 reject, then search",alike,all,4,2.8662,9.4489
+main,"3 reject, then search",alike,all,5,3.5824,9.2232
+main,"3 reject, then search",alike,all,6,15.5967,5.9967
+main,"3 reject, then search",alike,all,7,34.8053,4.9804
+main,"3 reject, then search",alike,all,8,57.3421,4.4669
+main,"3 reject, then search",alike,all,9,76.9368,4.2154
+main,"3 reject, then search",alike,all,10,89.815,4.0981
+main,"3 reject, then search",alike,all,11,96.3388,4.0458
+main,"3 reject, then search",alike,all,12,98.9291,4.0217
+main,"3 reject, then search",alike,all,13,99.7442,4.0113
+main,"3 reject, then search",alike,all,14,99.9502,4.005
+main,"3 reject, then search",alike,all,15,99.992,4.0012
+main,"3 reject, then search",alike,all,16,99.999,4.0
+main,"3 reject, then search",alike,all,17,99.9999,4.0
+main,"3 reject, then search",alike,all,18,100.0,4.0
+main,"3 reject, then search",alike,all,19,100.0,
+main,"3 reject, then search",alike,all,20,100.0,
+main,"3 reject, then search",alike,inside,1,1.3384,8.9055
+main,"3 reject, then search",alike,inside,2,2.6758,7.9536
+main,"3 reject, then search",alike,inside,3,4.0138,7.4827
+main,"3 reject, then search",alike,inside,4,5.3468,7.182
+main,"3 reject, then search",alike,inside,5,6.6828,6.9693
+main,"3 reject, then search",alike,inside,6,19.9651,5.5262
+main,"3 reject, then search",alike,inside,7,39.9139,4.799
+main,"3 reject, then search",alike,inside,8,62.0205,4.4008
+main,"3 reject, then search",alike,inside,9,80.232,4.1955
+main,"3 reject, then search",alike,inside,10,91.5725,4.0949
+main,"3 reject, then search",alike,inside,11,97.0526,4.0477
+main,"3 reject, then search",alike,inside,12,99.1496,4.0243
+main,"3 reject, then search",alike,inside,13,99.7983,4.014
+main,"3 reject, then search",alike,inside,14,99.9602,4.0042
+main,"3 reject, then search",alike,inside,15,99.9935,4.0
+main,"3 reject, then search",alike,inside,16,99.9992,4.0
+main,"3 reject, then search",alike,inside,17,99.9999,4.0
+main,"3 reject, then search",alike,inside,18,100.0,
+main,"3 reject, then search",alike,inside,19,100.0,
+main,"3 reject, then search",alike,inside,20,100.0,
+main,"3 reject, then search",alike,outside,1,0.0,13.9123
+main,"3 reject, then search",alike,outside,2,0.0,12.8387
+main,"3 reject, then search",alike,outside,3,0.0,12.2928
+main,"3 reject, then search",alike,outside,4,0.0,11.9282
+main,"3 reject, then search",alike,outside,5,0.0,11.6534
+main,"3 reject, then search",alike,outside,6,10.5492,6.4831
+main,"3 reject, then search",alike,outside,7,28.9026,5.1576
+main,"3 reject, then search",alike,outside,8,51.9365,4.5272
+main,"3 reject, then search",alike,outside,9,73.1294,4.2323
+main,"3 reject, then search",alike,outside,10,87.7842,4.1007
+main,"3 reject, then search",alike,outside,11,95.514,4.0443
+main,"3 reject, then search",alike,outside,12,98.6743,4.0198
+main,"3 reject, then search",alike,outside,13,99.6817,4.0093
+main,"3 reject, then search",alike,outside,14,99.9386,4.0056
+main,"3 reject, then search",alike,outside,15,99.9902,4.0022
+main,"3 reject, then search",alike,outside,16,99.9988,4.0
+main,"3 reject, then search",alike,outside,17,99.9999,4.0
+main,"3 reject, then search",alike,outside,18,100.0,4.0
+main,"3 reject, then search",alike,outside,19,100.0,
+main,"3 reject, then search",alike,outside,20,100.0,
+main,"3 reject, then search",scattered,all,1,0.406,12.3079
+main,"3 reject, then search",scattered,all,2,0.8122,9.9673
+main,"3 reject, then search",scattered,all,3,1.2211,8.7909
+main,"3 reject, then search",scattered,all,4,1.629,8.0336
+main,"3 reject, then search",scattered,all,5,2.0384,7.4827
+main,"3 reject, then search",scattered,all,6,15.6756,5.5001
+main,"3 reject, then search",scattered,all,7,36.952,4.6926
+main,"3 reject, then search",scattered,all,8,60.7287,4.3086
+main,"3 reject, then search",scattered,all,9,80.0912,4.1353
+main,"3 reject, then search",scattered,all,10,91.8599,4.0603
+main,"3 reject, then search",scattered,all,11,97.3231,4.0274
+main,"3 reject, then search",scattered,all,12,99.2899,4.013
+main,"3 reject, then search",scattered,all,13,99.8481,4.0061
+main,"3 reject, then search",scattered,all,14,99.9731,4.0022
+main,"3 reject, then search",scattered,all,15,99.9964,4.0055
+main,"3 reject, then search",scattered,all,16,99.9995,4.0
+main,"3 reject, then search",scattered,all,17,99.9999,4.0
+main,"3 reject, then search",scattered,all,18,100.0,4.0
+main,"3 reject, then search",scattered,all,19,100.0,4.0
+main,"3 reject, then search",scattered,all,20,100.0,
+main,"3 reject, then search",scattered,inside,1,0.7573,10.6182
+main,"3 reject, then search",scattered,inside,2,1.515,8.5255
+main,"3 reject, then search",scattered,inside,3,2.2779,7.4276
+main,"3 reject, then search",scattered,inside,4,3.0389,6.6895
+main,"3 reject, then search",scattered,inside,5,3.8025,6.1294
+main,"3 reject, then search",scattered,inside,6,19.0304,5.0579
+main,"3 reject, then search",scattered,inside,7,41.3487,4.4933
+main,"3 reject, then search",scattered,inside,8,64.8993,4.2212
+main,"3 reject, then search",scattered,inside,9,83.0204,4.0997
+main,"3 reject, then search",scattered,inside,10,93.4001,4.0475
+main,"3 reject, then search",scattered,inside,11,97.9336,4.0235
+main,"3 reject, then search",scattered,inside,12,99.4744,4.0113
+main,"3 reject, then search",scattered,inside,13,99.8908,4.0053
+main,"3 reject, then search",scattered,inside,14,99.981,4.002
+main,"3 reject, then search",scattered,inside,15,99.9973,4.007
+main,"3 reject, then search",scattered,inside,16,99.9996,4.0
+main,"3 reject, then search",scattered,inside,17,99.9999,4.0
+main,"3 reject, then search",scattered,inside,18,100.0,
+main,"3 reject, then search",scattered,inside,19,100.0,
+main,"3 reject, then search",scattered,inside,20,100.0,
+main,"3 reject, then search",scattered,outside,1,0.0,14.2454
+main,"3 reject, then search",scattered,outside,2,0.0,11.6081
+main,"3 reject, then search",scattered,outside,3,0.0,10.3303
+main,"3 reject, then search",scattered,outside,4,0.0,9.5394
+main,"3 reject, then search",scattered,outside,5,0.0,8.9869
+main,"3 reject, then search",scattered,outside,6,11.7993,5.9692
+main,"3 reject, then search",scattered,outside,7,31.8718,4.8908
+main,"3 reject, then search",scattered,outside,8,55.9098,4.389
+main,"3 reject, then search",scattered,outside,9,76.7066,4.1653
+main,"3 reject, then search",scattered,outside,10,90.0802,4.0702
+main,"3 reject, then search",scattered,outside,11,96.6177,4.0302
+main,"3 reject, then search",scattered,outside,12,99.0768,4.0142
+main,"3 reject, then search",scattered,outside,13,99.7987,4.0065
+main,"3 reject, then search",scattered,outside,14,99.9639,4.0024
+main,"3 reject, then search",scattered,outside,15,99.9952,4.0045
+main,"3 reject, then search",scattered,outside,16,99.9995,4.0
+main,"3 reject, then search",scattered,outside,17,99.9999,4.0
+main,"3 reject, then search",scattered,outside,18,100.0,4.0
+main,"3 reject, then search",scattered,outside,19,100.0,4.0
+main,"3 reject, then search",scattered,outside,20,100.0,
+main,"3 reject, then search",any,all,1,0.6985,11.3402
+main,"3 reject, then search",any,all,2,1.3951,9.5265
+main,"3 reject, then search",any,all,3,2.096,8.6559
+main,"3 reject, then search",any,all,4,2.7935,8.1165
+main,"3 reject, then search",any,all,5,3.4878,7.7381
+main,"3 reject, then search",any,all,6,17.4883,5.5447
+main,"3 reject, then search",any,all,7,38.6807,4.7441
+main,"3 reject, then search",any,all,8,61.8742,4.346
+main,"3 reject, then search",any,all,9,80.5874,4.1567
+main,"3 reject, then search",any,all,10,91.9677,4.0701
+main,"3 reject, then search",any,all,11,97.3063,4.0319
+main,"3 reject, then search",any,all,12,99.2723,4.0151
+main,"3 reject, then search",any,all,13,99.8404,4.0066
+main,"3 reject, then search",any,all,14,99.9711,4.0031
+main,"3 reject, then search",any,all,15,99.9957,4.0
+main,"3 reject, then search",any,all,16,99.9995,4.0
+main,"3 reject, then search",any,all,17,99.9999,4.0
+main,"3 reject, then search",any,all,18,100.0,4.0
+main,"3 reject, then search",any,all,19,100.0,
+main,"3 reject, then search",any,all,20,100.0,
+main,"3 reject, then search",any,inside,1,1.3031,9.0513
+main,"3 reject, then search",any,inside,2,2.6026,7.4272
+main,"3 reject, then search",any,inside,3,3.91,6.6423
+main,"3 reject, then search",any,inside,4,5.2111,6.1491
+main,"3 reject, then search",any,inside,5,6.5064,5.7976
+main,"3 reject, then search",any,inside,6,22.7811,4.9335
+main,"3 reject, then search",any,inside,7,45.4869,4.4648
+main,"3 reject, then search",any,inside,8,68.3447,4.2237
+main,"3 reject, then search",any,inside,9,85.1252,4.1085
+main,"3 reject, then search",any,inside,10,94.3547,4.0535
+main,"3 reject, then search",any,inside,11,98.2532,4.0272
+main,"3 reject, then search",any,inside,12,99.5597,4.0154
+main,"3 reject, then search",any,inside,13,99.9076,4.0081
+main,"3 reject, then search",any,inside,14,99.9842,4.0024
+main,"3 reject, then search",any,inside,15,99.9976,4.0
+main,"3 reject, then search",any,inside,16,99.9997,4.0
+main,"3 reject, then search",any,inside,17,100.0,4.0
+main,"3 reject, then search",any,inside,18,100.0,4.0
+main,"3 reject, then search",any,inside,19,100.0,
+main,"3 reject, then search",any,inside,20,100.0,
+main,"3 reject, then search",any,outside,1,0.0,13.9505
+main,"3 reject, then search",any,outside,2,0.0,11.889
+main,"3 reject, then search",any,outside,3,0.0,10.8915
+main,"3 reject, then search",any,outside,4,0.0,10.2712
+main,"3 reject, then search",any,outside,5,0.0,9.8343
+main,"3 reject, then search",any,outside,6,11.3727,6.16
+main,"3 reject, then search",any,outside,7,30.8164,4.9985
+main,"3 reject, then search",any,outside,8,54.3978,4.4441
+main,"3 reject, then search",any,outside,9,75.3442,4.1903
+main,"3 reject, then search",any,outside,10,89.2096,4.0802
+main,"3 reject, then search",any,outside,11,96.2122,4.0344
+main,"3 reject, then search",any,outside,12,98.9402,4.015
+main,"3 reject, then search",any,outside,13,99.7626,4.0059
+main,"3 reject, then search",any,outside,14,99.956,4.0034
+main,"3 reject, then search",any,outside,15,99.9934,4.0
+main,"3 reject, then search",any,outside,16,99.9993,4.0
+main,"3 reject, then search",any,outside,17,99.9999,4.0
+main,"3 reject, then search",any,outside,18,100.0,
+main,"3 reject, then search",any,outside,19,100.0,
+main,"3 reject, then search",any,outside,20,100.0,
+main,4 reject without reasons,alike,all,1,0.7175,11.2451
+main,4 reject without reasons,alike,all,2,1.4344,10.253
+main,4 reject without reasons,alike,all,3,2.1516,9.7634
+main,4 reject without reasons,alike,all,4,2.8662,9.4489
+main,4 reject without reasons,alike,all,5,3.5824,9.2232
+main,4 reject without reasons,alike,all,6,4.174,8.0087
+main,4 reject without reasons,alike,all,7,4.7642,7.3112
+main,4 reject without reasons,alike,all,8,5.3515,6.8404
+main,4 reject without reasons,alike,all,9,5.9335,6.4932
+main,4 reject without reasons,alike,all,10,6.5139,6.2222
+main,4 reject without reasons,alike,all,11,7.093,6.0017
+main,4 reject without reasons,alike,all,12,7.6696,5.8172
+main,4 reject without reasons,alike,all,13,8.2441,5.6595
+main,4 reject without reasons,alike,all,14,8.8147,5.5224
+main,4 reject without reasons,alike,all,15,9.3827,5.4021
+main,4 reject without reasons,alike,all,16,9.9488,5.2952
+main,4 reject without reasons,alike,all,17,10.5092,5.2
+main,4 reject without reasons,alike,all,18,11.0698,5.1143
+main,4 reject without reasons,alike,all,19,11.6249,5.0368
+main,4 reject without reasons,alike,all,20,12.1803,4.9664
+main,4 reject without reasons,alike,inside,1,1.3384,8.9055
+main,4 reject without reasons,alike,inside,2,2.6758,7.9536
+main,4 reject without reasons,alike,inside,3,4.0138,7.4827
+main,4 reject without reasons,alike,inside,4,5.3468,7.182
+main,4 reject without reasons,alike,inside,5,6.6828,6.9693
+main,4 reject without reasons,alike,inside,6,7.3633,6.4771
+main,4 reject without reasons,alike,inside,7,8.0422,6.1443
+main,4 reject without reasons,alike,inside,8,8.714,5.8913
+main,4 reject without reasons,alike,inside,9,9.3787,5.6873
+main,4 reject without reasons,alike,inside,10,10.0413,5.5175
+main,4 reject without reasons,alike,inside,11,10.7015,5.3726
+main,4 reject without reasons,alike,inside,12,11.3613,5.2474
+main,4 reject without reasons,alike,inside,13,12.0151,5.1376
+main,4 reject without reasons,alike,inside,14,12.6625,5.0409
+main,4 reject without reasons,alike,inside,15,13.3072,4.9547
+main,4 reject without reasons,alike,inside,16,13.9467,4.8777
+main,4 reject without reasons,alike,inside,17,14.579,4.8089
+main,4 reject without reasons,alike,inside,18,15.2093,4.7467
+main,4 reject without reasons,alike,inside,19,15.8334,4.6908
+main,4 reject without reasons,alike,inside,20,16.4554,4.64
+main,4 reject without reasons,alike,outside,1,0.0,13.9123
+main,4 reject without reasons,alike,outside,2,0.0,12.8387
+main,4 reject without reasons,alike,outside,3,0.0,12.2928
+main,4 reject without reasons,alike,outside,4,0.0,11.9282
+main,4 reject without reasons,alike,outside,5,0.0,11.6534
+main,4 reject without reasons,alike,outside,6,0.4891,9.656
+main,4 reject without reasons,alike,outside,7,0.9768,8.5633
+main,4 reject without reasons,alike,outside,8,1.4663,7.8564
+main,4 reject without reasons,alike,outside,9,1.9527,7.3538
+main,4 reject without reasons,alike,outside,10,2.4381,6.9731
+main,4 reject without reasons,alike,outside,11,2.9236,6.6704
+main,4 reject without reasons,alike,outside,12,3.4041,6.4214
+main,4 reject without reasons,alike,outside,13,3.8868,6.2116
+main,4 reject without reasons,alike,outside,14,4.3687,6.0306
+main,4 reject without reasons,alike,outside,15,4.848,5.873
+main,4 reject without reasons,alike,outside,16,5.3294,5.7337
+main,4 reject without reasons,alike,outside,17,5.8068,5.6098
+main,4 reject without reasons,alike,outside,18,6.2868,5.4986
+main,4 reject without reasons,alike,outside,19,6.7622,5.3977
+main,4 reject without reasons,alike,outside,20,7.2406,5.3061
+main,4 reject without reasons,scattered,all,1,0.406,12.3079
+main,4 reject without reasons,scattered,all,2,0.8122,9.9673
+main,4 reject without reasons,scattered,all,3,1.2211,8.7909
+main,4 reject without reasons,scattered,all,4,1.629,8.0336
+main,4 reject without reasons,scattered,all,5,2.0384,7.4827
+main,4 reject without reasons,scattered,all,6,2.6494,7.0206
+main,4 reject without reasons,scattered,all,7,3.2576,6.6614
+main,4 reject without reasons,scattered,all,8,3.8645,6.3727
+main,4 reject without reasons,scattered,all,9,4.4657,6.1341
+main,4 reject without reasons,scattered,all,10,5.0639,5.9336
+main,4 reject without reasons,scattered,all,11,5.6605,5.7618
+main,4 reject without reasons,scattered,all,12,6.2543,5.6127
+main,4 reject without reasons,scattered,all,13,6.8435,5.482
+main,4 reject without reasons,scattered,all,14,7.4296,5.3661
+main,4 reject without reasons,scattered,all,15,8.0161,5.2626
+main,4 reject without reasons,scattered,all,16,8.5954,5.1697
+main,4 reject without reasons,scattered,all,17,9.1761,5.0857
+main,4 reject without reasons,scattered,all,18,9.7509,5.0096
+main,4 reject without reasons,scattered,all,19,10.324,4.9406
+main,4 reject without reasons,scattered,all,20,10.8949,4.8774
+main,4 reject without reasons,scattered,inside,1,0.7573,10.6182
+main,4 reject without reasons,scattered,inside,2,1.515,8.5255
+main,4 reject without reasons,scattered,inside,3,2.2779,7.4276
+main,4 reject without reasons,scattered,inside,4,3.0389,6.6895
+main,4 reject without reasons,scattered,inside,5,3.8025,6.1294
+main,4 reject without reasons,scattered,inside,6,4.5225,5.9045
+main,4 reject without reasons,scattered,inside,7,5.2379,5.7109
+main,4 reject without reasons,scattered,inside,8,5.9512,5.5426
+main,4 reject without reasons,scattered,inside,9,6.6567,5.3952
+main,4 reject without reasons,scattered,inside,10,7.3586,5.2661
+main,4 reject without reasons,scattered,inside,11,8.0555,5.1518
+main,4 reject without reasons,scattered,inside,12,8.7497,5.0504
+main,4 reject without reasons,scattered,inside,13,9.4371,4.9602
+main,4 reject without reasons,scattered,inside,14,10.1187,4.8795
+main,4 reject without reasons,scattered,inside,15,10.8038,4.8071
+main,4 reject without reasons,scattered,inside,16,11.4756,4.7421
+main,4 reject without reasons,scattered,inside,17,12.1479,4.6831
+main,4 reject without reasons,scattered,inside,18,12.8146,4.6297
+main,4 reject without reasons,scattered,inside,19,13.4769,4.5815
+main,4 reject without reasons,scattered,inside,20,14.135,4.5378
+main,4 reject without reasons,scattered,outside,1,0.0,14.2454
+main,4 reject without reasons,scattered,outside,2,0.0,11.6081
+main,4 reject without reasons,scattered,outside,3,0.0,10.3303
+main,4 reject without reasons,scattered,outside,4,0.0,9.5394
+main,4 reject without reasons,scattered,outside,5,0.0,8.9869
+main,4 reject without reasons,scattered,outside,6,0.4851,8.2578
+main,4 reject without reasons,scattered,outside,7,0.9695,7.7124
+main,4 reject without reasons,scattered,outside,8,1.4534,7.2881
+main,4 reject without reasons,scattered,outside,9,1.9342,6.9468
+main,4 reject without reasons,scattered,outside,10,2.4124,6.6657
+main,4 reject without reasons,scattered,outside,11,2.8933,6.4293
+main,4 reject without reasons,scattered,outside,12,3.371,6.2262
+main,4 reject without reasons,scattered,outside,13,3.8466,6.0499
+main,4 reject without reasons,scattered,outside,14,4.3224,5.8943
+main,4 reject without reasons,scattered,outside,15,4.795,5.7557
+main,4 reject without reasons,scattered,outside,16,5.2675,5.6313
+main,4 reject without reasons,scattered,outside,17,5.7422,5.5192
+main,4 reject without reasons,scattered,outside,18,6.2108,5.4176
+main,4 reject without reasons,scattered,outside,19,6.6811,5.3252
+main,4 reject without reasons,scattered,outside,20,7.1511,5.2403
+main,4 reject without reasons,any,all,1,0.6985,11.3402
+main,4 reject without reasons,any,all,2,1.3951,9.5265
+main,4 reject without reasons,any,all,3,2.096,8.6559
+main,4 reject without reasons,any,all,4,2.7935,8.1165
+main,4 reject without reasons,any,all,5,3.4878,7.7381
+main,4 reject without reasons,any,all,6,4.082,7.1343
+main,4 reject without reasons,any,all,7,4.6703,6.7085
+main,4 reject without reasons,any,all,8,5.2593,6.3884
+main,4 reject without reasons,any,all,9,5.8451,6.1362
+main,4 reject without reasons,any,all,10,6.4282,5.9295
+main,4 reject without reasons,any,all,11,7.0095,5.7557
+main,4 reject without reasons,any,all,12,7.5854,5.6069
+main,4 reject without reasons,any,all,13,8.1613,5.4775
+main,4 reject without reasons,any,all,14,8.7311,5.3635
+main,4 reject without reasons,any,all,15,9.2992,5.2621
+main,4 reject without reasons,any,all,16,9.8643,5.1713
+main,4 reject without reasons,any,all,17,10.4241,5.0893
+main,4 reject without reasons,any,all,18,10.9857,5.015
+main,4 reject without reasons,any,all,19,11.5437,4.9475
+main,4 reject without reasons,any,all,20,12.0998,4.8855
+main,4 reject without reasons,any,inside,1,1.3031,9.0513
+main,4 reject without reasons,any,inside,2,2.6026,7.4272
+main,4 reject without reasons,any,inside,3,3.91,6.6423
+main,4 reject without reasons,any,inside,4,5.2111,6.1491
+main,4 reject without reasons,any,inside,5,6.5064,5.7976
+main,4 reject without reasons,any,inside,6,7.1932,5.6183
+main,4 reject without reasons,any,inside,7,7.8683,5.4661
+main,4 reject without reasons,any,inside,8,8.5442,5.3341
+main,4 reject without reasons,any,inside,9,9.2159,5.2187
+main,4 reject without reasons,any,inside,10,9.8815,5.1166
+main,4 reject without reasons,any,inside,11,10.5463,5.0255
+main,4 reject without reasons,any,inside,12,11.2009,4.9439
+main,4 reject without reasons,any,inside,13,11.8566,4.8706
+main,4 reject without reasons,any,inside,14,12.5042,4.8045
+main,4 reject without reasons,any,inside,15,13.1487,4.7444
+main,4 reject without reasons,any,inside,16,13.7892,4.6902
+main,4 reject without reasons,any,inside,17,14.4251,4.6406
+main,4 reject without reasons,any,inside,18,15.0568,4.5953
+main,4 reject without reasons,any,inside,19,15.6839,4.554
+main,4 reject without reasons,any,inside,20,16.3078,4.516
+main,4 reject without reasons,any,outside,1,0.0,13.9505
+main,4 reject without reasons,any,outside,2,0.0,11.889
+main,4 reject without reasons,any,outside,3,0.0,10.8915
+main,4 reject without reasons,any,outside,4,0.0,10.2712
+main,4 reject without reasons,any,outside,5,0.0,9.8343
+main,4 reject without reasons,any,outside,6,0.4871,8.768
+main,4 reject without reasons,any,outside,7,0.9751,8.0442
+main,4 reject without reasons,any,outside,8,1.4637,7.519
+main,4 reject without reasons,any,outside,9,1.9503,7.1177
+main,4 reject without reasons,any,outside,10,2.4382,6.797
+main,4 reject without reasons,any,outside,11,2.9228,6.5332
+main,4 reject without reasons,any,outside,12,3.4078,6.3111
+main,4 reject without reasons,any,outside,13,3.8916,6.1206
+main,4 reject without reasons,any,outside,14,4.3714,5.9544
+main,4 reject without reasons,any,outside,15,4.8512,5.808
+main,4 reject without reasons,any,outside,16,5.3293,5.6775
+main,4 reject without reasons,any,outside,17,5.8011,5.5602
+main,4 reject without reasons,any,outside,18,6.2817,5.4546
+main,4 reject without reasons,any,outside,19,6.7599,5.3587
+main,4 reject without reasons,any,outside,20,7.2378,5.2707
+main,"5 reject, forget, then search",alike,all,1,0.7175,11.2451
+main,"5 reject, forget, then search",alike,all,2,1.4344,10.253
+main,"5 reject, forget, then search",alike,all,3,2.1516,9.7634
+main,"5 reject, forget, then search",alike,all,4,2.8662,9.4489
+main,"5 reject, forget, then search",alike,all,5,3.5824,9.2232
+main,"5 reject, forget, then search",alike,all,6,4.1731,8.0077
+main,"5 reject, forget, then search",alike,all,7,5.5181,6.8856
+main,"5 reject, forget, then search",alike,all,8,8.676,5.9519
+main,"5 reject, forget, then search",alike,all,9,15.7919,5.1965
+main,"5 reject, forget, then search",alike,all,10,29.5166,4.6464
+main,"5 reject, forget, then search",alike,all,11,49.6106,4.3121
+main,"5 reject, forget, then search",alike,all,12,70.5073,4.1421
+main,"5 reject, forget, then search",alike,all,13,86.0814,4.0642
+main,"5 reject, forget, then search",alike,all,14,94.674,4.0295
+main,"5 reject, forget, then search",alike,all,15,98.335,4.0144
+main,"5 reject, forget, then search",alike,all,16,99.5721,4.0073
+main,"5 reject, forget, then search",alike,all,17,99.9082,4.0037
+main,"5 reject, forget, then search",alike,all,18,99.9839,4.0019
+main,"5 reject, forget, then search",alike,all,19,99.9977,4.0
+main,"5 reject, forget, then search",alike,all,20,99.9998,4.0
+main,"5 reject, forget, then search",alike,inside,1,1.3384,8.9055
+main,"5 reject, forget, then search",alike,inside,2,2.6758,7.9536
+main,"5 reject, forget, then search",alike,inside,3,4.0138,7.4827
+main,"5 reject, forget, then search",alike,inside,4,5.3468,7.182
+main,"5 reject, forget, then search",alike,inside,5,6.6828,6.9693
+main,"5 reject, forget, then search",alike,inside,6,7.3569,6.476
+main,"5 reject, forget, then search",alike,inside,7,8.8189,5.9592
+main,"5 reject, forget, then search",alike,inside,8,12.137,5.4157
+main,"5 reject, forget, then search",alike,inside,9,19.2438,4.9056
+main,"5 reject, forget, then search",alike,inside,10,32.2968,4.5052
+main,"5 reject, forget, then search",alike,inside,11,50.9934,4.2511
+main,"5 reject, forget, then search",alike,inside,12,70.6449,4.1175
+main,"5 reject, forget, then search",alike,inside,13,85.7464,4.0548
+main,"5 reject, forget, then search",alike,inside,14,94.3822,4.026
+main,"5 reject, forget, then search",alike,inside,15,98.1894,4.0126
+main,"5 reject, forget, then search",alike,inside,16,99.5209,4.0067
+main,"5 reject, forget, then search",alike,inside,17,99.8944,4.0037
+main,"5 reject, forget, then search",alike,inside,18,99.981,4.001
+main,"5 reject, forget, then search",alike,inside,19,99.9972,4.0
+main,"5 reject, forget, then search",alike,inside,20,99.9997,4.0
+main,"5 reject, forget, then search",alike,outside,1,0.0,13.9123
+main,"5 reject, forget, then search",alike,outside,2,0.0,12.8387
+main,"5 reject, forget, then search",alike,outside,3,0.0,12.2928
+main,"5 reject, forget, then search",alike,outside,4,0.0,11.9282
+main,"5 reject, forget, then search",alike,outside,5,0.0,11.6534
+main,"5 reject, forget, then search",alike,outside,6,0.4944,9.6554
+main,"5 reject, forget, then search",alike,outside,7,1.7042,7.8784
+main,"5 reject, forget, then search",alike,outside,8,4.677,6.5231
+main,"5 reject, forget, then search",alike,outside,9,11.8034,5.5042
+main,"5 reject, forget, then search",alike,outside,10,26.3043,4.7963
+main,"5 reject, forget, then search",alike,outside,11,48.0129,4.3784
+main,"5 reject, forget, then search",alike,outside,12,70.3483,4.1702
+main,"5 reject, forget, then search",alike,outside,13,86.4686,4.0757
+main,"5 reject, forget, then search",alike,outside,14,95.0112,4.0341
+main,"5 reject, forget, then search",alike,outside,15,98.5032,4.0169
+main,"5 reject, forget, then search",alike,outside,16,99.6313,4.0082
+main,"5 reject, forget, then search",alike,outside,17,99.9241,4.0037
+main,"5 reject, forget, then search",alike,outside,18,99.9872,4.0034
+main,"5 reject, forget, then search",alike,outside,19,99.9983,4.0
+main,"5 reject, forget, then search",alike,outside,20,99.9998,4.0
+main,"5 reject, forget, then search",scattered,all,1,0.406,12.3079
+main,"5 reject, forget, then search",scattered,all,2,0.8122,9.9673
+main,"5 reject, forget, then search",scattered,all,3,1.2211,8.7909
+main,"5 reject, forget, then search",scattered,all,4,1.629,8.0336
+main,"5 reject, forget, then search",scattered,all,5,2.0384,7.4827
+main,"5 reject, forget, then search",scattered,all,6,2.6481,7.0201
+main,"5 reject, forget, then search",scattered,all,7,4.0326,6.3888
+main,"5 reject, forget, then search",scattered,all,8,7.2862,5.7054
+main,"5 reject, forget, then search",scattered,all,9,14.6207,5.0752
+main,"5 reject, forget, then search",scattered,all,10,28.6863,4.5899
+main,"5 reject, forget, then search",scattered,all,11,49.1206,4.2887
+main,"5 reject, forget, then search",scattered,all,12,70.2797,4.1332
+main,"5 reject, forget, then search",scattered,all,13,85.9933,4.0615
+main,"5 reject, forget, then search",scattered,all,14,94.653,4.0287
+main,"5 reject, forget, then search",scattered,all,15,98.3323,4.0142
+main,"5 reject, forget, then search",scattered,all,16,99.5727,4.0077
+main,"5 reject, forget, then search",scattered,all,17,99.9101,4.0051
+main,"5 reject, forget, then search",scattered,all,18,99.9839,4.0025
+main,"5 reject, forget, then search",scattered,all,19,99.9975,4.0
+main,"5 reject, forget, then search",scattered,all,20,99.9997,4.0
+main,"5 reject, forget, then search",scattered,inside,1,0.7573,10.6182
+main,"5 reject, forget, then search",scattered,inside,2,1.515,8.5255
+main,"5 reject, forget, then search",scattered,inside,3,2.2779,7.4276
+main,"5 reject, forget, then search",scattered,inside,4,3.0389,6.6895
+main,"5 reject, forget, then search",scattered,inside,5,3.8025,6.1294
+main,"5 reject, forget, then search",scattered,inside,6,4.5207,5.9043
+main,"5 reject, forget, then search",scattered,inside,7,6.063,5.593
+main,"5 reject, forget, then search",scattered,inside,8,9.5562,5.1987
+main,"5 reject, forget, then search",scattered,inside,9,17.035,4.7873
+main,"5 reject, forget, then search",scattered,inside,10,30.6463,4.448
+main,"5 reject, forget, then search",scattered,inside,11,49.9504,4.2268
+main,"5 reject, forget, then search",scattered,inside,12,70.1073,4.1084
+main,"5 reject, forget, then search",scattered,inside,13,85.5092,4.0519
+main,"5 reject, forget, then search",scattered,inside,14,94.3053,4.0255
+main,"5 reject, forget, then search",scattered,inside,15,98.1722,4.0134
+main,"5 reject, forget, then search",scattered,inside,16,99.5187,4.0076
+main,"5 reject, forget, then search",scattered,inside,17,99.8951,4.006
+main,"5 reject, forget, then search",scattered,inside,18,99.9809,4.0039
+main,"5 reject, forget, then search",scattered,inside,19,99.9969,4.0
+main,"5 reject, forget, then search",scattered,inside,20,99.9997,4.0
+main,"5 reject, forget, then search",scattered,outside,1,0.0,14.2454
+main,"5 reject, forget, then search",scattered,outside,2,0.0,11.6081
+main,"5 reject, forget, then search",scattered,outside,3,0.0,10.3303
+main,"5 reject, forget, then search",scattered,outside,4,0.0,9.5394
+main,"5 reject, forget, then search",scattered,outside,5,0.0,8.9869
+main,"5 reject, forget, then search",scattered,outside,6,0.4844,8.2571
+main,"5 reject, forget, then search",scattered,outside,7,1.6865,7.2673
+main,"5 reject, forget, then search",scattered,outside,8,4.6632,6.2608
+main,"5 reject, forget, then search",scattered,outside,9,11.8311,5.3883
+main,"5 reject, forget, then search",scattered,outside,10,26.4217,4.7445
+main,"5 reject, forget, then search",scattered,outside,11,48.1617,4.3577
+main,"5 reject, forget, then search",scattered,outside,12,70.4788,4.1622
+main,"5 reject, forget, then search",scattered,outside,13,86.5527,4.0733
+main,"5 reject, forget, then search",scattered,outside,14,95.0548,4.033
+main,"5 reject, forget, then search",scattered,outside,15,98.5173,4.0154
+main,"5 reject, forget, then search",scattered,outside,16,99.635,4.0078
+main,"5 reject, forget, then search",scattered,outside,17,99.9276,4.0036
+main,"5 reject, forget, then search",scattered,outside,18,99.9874,4.0
+main,"5 reject, forget, then search",scattered,outside,19,99.9983,4.0
+main,"5 reject, forget, then search",scattered,outside,20,99.9998,4.0
+main,"5 reject, forget, then search",any,all,1,0.6985,11.3402
+main,"5 reject, forget, then search",any,all,2,1.3951,9.5265
+main,"5 reject, forget, then search",any,all,3,2.096,8.6559
+main,"5 reject, forget, then search",any,all,4,2.7935,8.1165
+main,"5 reject, forget, then search",any,all,5,3.4878,7.7381
+main,"5 reject, forget, then search",any,all,6,4.0823,7.1348
+main,"5 reject, forget, then search",any,all,7,5.4319,6.3985
+main,"5 reject, forget, then search",any,all,8,8.6066,5.6797
+main,"5 reject, forget, then search",any,all,9,15.742,5.0501
+main,"5 reject, forget, then search",any,all,10,29.491,4.5729
+main,"5 reject, forget, then search",any,all,11,49.6014,4.2781
+main,"5 reject, forget, then search",any,all,12,70.5271,4.1262
+main,"5 reject, forget, then search",any,all,13,86.099,4.0566
+main,"5 reject, forget, then search",any,all,14,94.6799,4.0264
+main,"5 reject, forget, then search",any,all,15,98.3395,4.0131
+main,"5 reject, forget, then search",any,all,16,99.57,4.0068
+main,"5 reject, forget, then search",any,all,17,99.9076,4.0029
+main,"5 reject, forget, then search",any,all,18,99.9839,4.0025
+main,"5 reject, forget, then search",any,all,19,99.9975,4.0
+main,"5 reject, forget, then search",any,all,20,99.9997,4.0
+main,"5 reject, forget, then search",any,inside,1,1.3031,9.0513
+main,"5 reject, forget, then search",any,inside,2,2.6026,7.4272
+main,"5 reject, forget, then search",any,inside,3,3.91,6.6423
+main,"5 reject, forget, then search",any,inside,4,5.2111,6.1491
+main,"5 reject, forget, then search",any,inside,5,6.5064,5.7976
+main,"5 reject, forget, then search",any,inside,6,7.1903,5.6183
+main,"5 reject, forget, then search",any,inside,7,8.6616,5.365
+main,"5 reject, forget, then search",any,inside,8,12.0062,5.0377
+main,"5 reject, forget, then search",any,inside,9,19.1501,4.6887
+main,"5 reject, forget, then search",any,inside,10,32.2405,4.3938
+main,"5 reject, forget, then search",any,inside,11,50.9853,4.1988
+main,"5 reject, forget, then search",any,inside,12,70.681,4.0935
+main,"5 reject, forget, then search",any,inside,13,85.7591,4.0434
+main,"5 reject, forget, then search",any,inside,14,94.3874,4.021
+main,"5 reject, forget, then search",any,inside,15,98.1964,4.0109
+main,"5 reject, forget, then search",any,inside,16,99.5186,4.0061
+main,"5 reject, forget, then search",any,inside,17,99.8932,4.0028
+main,"5 reject, forget, then search",any,inside,18,99.9807,4.0019
+main,"5 reject, forget, then search",any,inside,19,99.9968,4.0
+main,"5 reject, forget, then search",any,inside,20,99.9995,4.0
+main,"5 reject, forget, then search",any,outside,1,0.0,13.9505
+main,"5 reject, forget, then search",any,outside,2,0.0,11.889
+main,"5 reject, forget, then search",any,outside,3,0.0,10.8915
+main,"5 reject, forget, then search",any,outside,4,0.0,10.2712
+main,"5 reject, forget, then search",any,outside,5,0.0,9.8343
+main,"5 reject, forget, then search",any,outside,6,0.4913,8.7691
+main,"5 reject, forget, then search",any,outside,7,1.7002,7.5081
+main,"5 reject, forget, then search",any,outside,8,4.6785,6.3645
+main,"5 reject, forget, then search",any,outside,9,11.8041,5.433
+main,"5 reject, forget, then search",any,outside,10,26.3142,4.7633
+main,"5 reject, forget, then search",any,outside,11,48.0024,4.3646
+main,"5 reject, forget, then search",any,outside,12,70.3492,4.1636
+main,"5 reject, forget, then search",any,outside,13,86.4918,4.0728
+main,"5 reject, forget, then search",any,outside,14,95.0177,4.0335
+main,"5 reject, forget, then search",any,outside,15,98.5049,4.0163
+main,"5 reject, forget, then search",any,outside,16,99.6294,4.0077
+main,"5 reject, forget, then search",any,outside,17,99.9241,4.0031
+main,"5 reject, forget, then search",any,outside,18,99.9875,4.0035
+main,"5 reject, forget, then search",any,outside,19,99.9982,4.0
+main,"5 reject, forget, then search",any,outside,20,99.9998,4.0
+near by wiring,2 search from the start,,all,1,0.6195,11.9508
+near by wiring,2 search from the start,,all,2,2.009,8.4779
+near by wiring,2 search from the start,,all,3,5.2917,6.7382
+near by wiring,2 search from the start,,all,4,12.659,5.6078
+near by wiring,2 search from the start,,all,5,26.7896,4.8561
+near by wiring,2 search from the start,,all,6,47.528,4.4149
+near by wiring,2 search from the start,,all,7,69.238,4.1913
+near by wiring,2 search from the start,,all,8,85.4185,4.0885
+near by wiring,2 search from the start,,all,9,94.4031,4.0415
+near by wiring,2 search from the start,,all,10,98.2579,4.0197
+near by wiring,2 search from the start,,all,11,99.547,4.0099
+near by wiring,2 search from the start,,all,12,99.9045,4.0047
+near by wiring,2 search from the start,,all,13,99.9827,4.0
+near by wiring,2 search from the start,,all,14,99.9973,4.0
+near by wiring,2 search from the start,,all,15,99.9997,4.0
+near by wiring,2 search from the start,,all,16,100.0,
+near by wiring,2 search from the start,,all,17,100.0,
+near by wiring,2 search from the start,,all,18,100.0,
+near by wiring,2 search from the start,,all,19,100.0,
+near by wiring,2 search from the start,,all,20,100.0,
+near by wiring,2 search from the start,,inside,1,0.7049,11.775
+near by wiring,2 search from the start,,inside,2,2.2539,8.3297
+near by wiring,2 search from the start,,inside,3,5.8269,6.6357
+near by wiring,2 search from the start,,inside,4,13.5956,5.5451
+near by wiring,2 search from the start,,inside,5,27.9549,4.8249
+near by wiring,2 search from the start,,inside,6,48.5934,4.4029
+near by wiring,2 search from the start,,inside,7,69.9727,4.1875
+near by wiring,2 search from the start,,inside,8,85.8408,4.0882
+near by wiring,2 search from the start,,inside,9,94.6076,4.041
+near by wiring,2 search from the start,,inside,10,98.3425,4.0201
+near by wiring,2 search from the start,,inside,11,99.5711,4.0101
+near by wiring,2 search from the start,,inside,12,99.9108,4.0064
+near by wiring,2 search from the start,,inside,13,99.9846,4.0
+near by wiring,2 search from the start,,inside,14,99.9977,4.0
+near by wiring,2 search from the start,,inside,15,99.9998,4.0
+near by wiring,2 search from the start,,inside,16,100.0,
+near by wiring,2 search from the start,,inside,17,100.0,
+near by wiring,2 search from the start,,inside,18,100.0,
+near by wiring,2 search from the start,,inside,19,100.0,
+near by wiring,2 search from the start,,inside,20,100.0,
+near by wiring,2 search from the start,,outside,1,0.4169,12.367
+near by wiring,2 search from the start,,outside,2,1.4281,8.8266
+near by wiring,2 search from the start,,outside,3,4.022,6.9766
+near by wiring,2 search from the start,,outside,4,10.4367,5.7511
+near by wiring,2 search from the start,,outside,5,24.0247,4.9264
+near by wiring,2 search from the start,,outside,6,45.0,4.4415
+near by wiring,2 search from the start,,outside,7,67.4946,4.1998
+near by wiring,2 search from the start,,outside,8,84.4166,4.0891
+near by wiring,2 search from the start,,outside,9,93.9179,4.0425
+near by wiring,2 search from the start,,outside,10,98.057,4.0187
+near by wiring,2 search from the start,,outside,11,99.4899,4.0096
+near by wiring,2 search from the start,,outside,12,99.8895,4.0015
+near by wiring,2 search from the start,,outside,13,99.9782,4.0
+near by wiring,2 search from the start,,outside,14,99.9963,4.0
+near by wiring,2 search from the start,,outside,15,99.9994,4.0
+near by wiring,2 search from the start,,outside,16,100.0,
+near by wiring,2 search from the start,,outside,17,100.0,
+near by wiring,2 search from the start,,outside,18,100.0,
+near by wiring,2 search from the start,,outside,19,100.0,
+near by wiring,2 search from the start,,outside,20,100.0,
+near by wiring,"3 reject, then search",alike,all,1,0.586,11.9932
+near by wiring,"3 reject, then search",alike,all,2,1.1652,10.5315
+near by wiring,"3 reject, then search",alike,all,3,1.7441,9.8155
+near by wiring,"3 reject, then search",alike,all,4,2.3263,9.3083
+near by wiring,"3 reject, then search",alike,all,5,2.9028,8.9086
+near by wiring,"3 reject, then search",alike,all,6,14.7337,5.9455
+near by wiring,"3 reject, then search",alike,all,7,33.8948,4.9604
+near by wiring,"3 reject, then search",alike,all,8,56.6008,4.4622
+near by wiring,"3 reject, then search",alike,all,9,76.4561,4.2162
+near by wiring,"3 reject, then search",alike,all,10,89.5434,4.0995
+near by wiring,"3 reject, then search",alike,all,11,96.2227,4.0471
+near by wiring,"3 reject, then search",alike,all,12,98.8892,4.0211
+near by wiring,"3 reject, then search",alike,all,13,99.7339,4.013
+near by wiring,"3 reject, then search",alike,all,14,99.9459,4.0055
+near by wiring,"3 reject, then search",alike,all,15,99.9913,4.0116
+near by wiring,"3 reject, then search",alike,all,16,99.9987,4.0
+near by wiring,"3 reject, then search",alike,all,17,99.9998,4.0
+near by wiring,"3 reject, then search",alike,all,18,99.9999,4.0
+near by wiring,"3 reject, then search",alike,all,19,100.0,
+near by wiring,"3 reject, then search",alike,all,20,100.0,
+near by wiring,"3 reject, then search",alike,inside,1,0.833,11.4896
+near by wiring,"3 reject, then search",alike,inside,2,1.6563,10.025
+near by wiring,"3 reject, then search",alike,inside,3,2.4791,9.3066
+near by wiring,"3 reject, then search",alike,inside,4,3.3068,8.7982
+near by wiring,"3 reject, then search",alike,inside,5,4.1262,8.3963
+near by wiring,"3 reject, then search",alike,inside,6,16.4147,5.8183
+near by wiring,"3 reject, then search",alike,inside,7,35.8285,4.9094
+near by wiring,"3 reject, then search",alike,inside,8,58.3898,4.4415
+near by wiring,"3 reject, then search",alike,inside,9,77.7396,4.2094
+near by wiring,"3 reject, then search",alike,inside,10,90.273,4.0982
+near by wiring,"3 reject, then search",alike,inside,11,96.5408,4.0474
+near by wiring,"3 reject, then search",alike,inside,12,98.9995,4.0218
+near by wiring,"3 reject, then search",alike,inside,13,99.762,4.0146
+near by wiring,"3 reject, then search",alike,inside,14,99.9519,4.0044
+near by wiring,"3 reject, then search",alike,inside,15,99.9923,4.0092
+near by wiring,"3 reject, then search",alike,inside,16,99.9988,4.0
+near by wiring,"3 reject, then search",alike,inside,17,99.9998,4.0
+near by wiring,"3 reject, then search",alike,inside,18,100.0,4.0
+near by wiring,"3 reject, then search",alike,inside,19,100.0,
+near by wiring,"3 reject, then search",alike,inside,20,100.0,
+near by wiring,"3 reject, then search",alike,outside,1,0.0,13.1781
+near by wiring,"3 reject, then search",alike,outside,2,0.0,11.7135
+near by wiring,"3 reject, then search",alike,outside,3,0.0,10.993
+near by wiring,"3 reject, then search",alike,outside,4,0.0,10.4787
+near by wiring,"3 reject, then search",alike,outside,5,0.0,10.0742
+near by wiring,"3 reject, then search",alike,outside,6,10.745,6.2281
+near by wiring,"3 reject, then search",alike,outside,7,29.3066,5.07
+near by wiring,"3 reject, then search",alike,outside,8,52.356,4.5049
+near by wiring,"3 reject, then search",alike,outside,9,73.4104,4.2297
+near by wiring,"3 reject, then search",alike,outside,10,87.8123,4.102
+near by wiring,"3 reject, then search",alike,outside,11,95.468,4.0464
+near by wiring,"3 reject, then search",alike,outside,12,98.6274,4.0199
+near by wiring,"3 reject, then search",alike,outside,13,99.6674,4.0101
+near by wiring,"3 reject, then search",alike,outside,14,99.9316,4.0074
+near by wiring,"3 reject, then search",alike,outside,15,99.9892,4.0156
+near by wiring,"3 reject, then search",alike,outside,16,99.9985,4.0
+near by wiring,"3 reject, then search",alike,outside,17,99.9998,4.0
+near by wiring,"3 reject, then search",alike,outside,18,99.9999,4.0
+near by wiring,"3 reject, then search",alike,outside,19,100.0,
+near by wiring,"3 reject, then search",alike,outside,20,100.0,
+near by wiring,"3 reject, then search",scattered,all,1,0.6115,11.9532
+near by wiring,"3 reject, then search",scattered,all,2,1.2303,9.2117
+near by wiring,"3 reject, then search",scattered,all,3,1.8439,7.9976
+near by wiring,"3 reject, then search",scattered,all,4,2.4592,7.2655
+near by wiring,"3 reject, then search",scattered,all,5,3.0749,6.7612
+near by wiring,"3 reject, then search",scattered,all,6,18.1203,5.2422
+near by wiring,"3 reject, then search",scattered,all,7,40.5485,4.5514
+near by wiring,"3 reject, then search",scattered,all,8,64.4607,4.2331
+near by wiring,"3 reject, then search",scattered,all,9,82.9473,4.0969
+near by wiring,"3 reject, then search",scattered,all,10,93.469,4.0413
+near by wiring,"3 reject, then search",scattered,all,11,98.0092,4.0195
+near by wiring,"3 reject, then search",scattered,all,12,99.5124,4.0106
+near by wiring,"3 reject, then search",scattered,all,13,99.9003,4.008
+near by wiring,"3 reject, then search",scattered,all,14,99.9835,4.0
+near by wiring,"3 reject, then search",scattered,all,15,99.9978,4.0
+near by wiring,"3 reject, then search",scattered,all,16,99.9998,4.0
+near by wiring,"3 reject, then search",scattered,all,17,100.0,
+near by wiring,"3 reject, then search",scattered,all,18,100.0,
+near by wiring,"3 reject, then search",scattered,all,19,100.0,
+near by wiring,"3 reject, then search",scattered,all,20,100.0,
+near by wiring,"3 reject, then search",scattered,inside,1,0.8692,11.6383
+near by wiring,"3 reject, then search",scattered,inside,2,1.7488,8.8813
+near by wiring,"3 reject, then search",scattered,inside,3,2.621,7.6841
+near by wiring,"3 reject, then search",scattered,inside,4,3.4957,6.9684
+near by wiring,"3 reject, then search",scattered,inside,5,4.3709,6.477
+near by wiring,"3 reject, then search",scattered,inside,6,19.9497,5.1404
+near by wiring,"3 reject, then search",scattered,inside,7,42.5028,4.5101
+near by wiring,"3 reject, then search",scattered,inside,8,66.0811,4.2184
+near by wiring,"3 reject, then search",scattered,inside,9,83.9962,4.0917
+near by wiring,"3 reject, then search",scattered,inside,10,93.9861,4.0397
+near by wiring,"3 reject, then search",scattered,inside,11,98.1935,4.0185
+near by wiring,"3 reject, then search",scattered,inside,12,99.5681,4.01
+near by wiring,"3 reject, then search",scattered,inside,13,99.9131,4.0065
+near by wiring,"3 reject, then search",scattered,inside,14,99.9857,4.0
+near by wiring,"3 reject, then search",scattered,inside,15,99.9983,4.0
+near by wiring,"3 reject, then search",scattered,inside,16,99.9999,4.0
+near by wiring,"3 reject, then search",scattered,inside,17,100.0,
+near by wiring,"3 reject, then search",scattered,inside,18,100.0,
+near by wiring,"3 reject, then search",scattered,inside,19,100.0,
+near by wiring,"3 reject, then search",scattered,inside,20,100.0,
+near by wiring,"3 reject, then search",scattered,outside,1,0.0,12.6937
+near by wiring,"3 reject, then search",scattered,outside,2,0.0,9.9818
+near by wiring,"3 reject, then search",scattered,outside,3,0.0,8.7218
+near by wiring,"3 reject, then search",scattered,outside,4,0.0,7.9458
+near by wiring,"3 reject, then search",scattered,outside,5,0.0,7.4062
+near by wiring,"3 reject, then search",scattered,outside,6,13.7799,5.4665
+near by wiring,"3 reject, then search",scattered,outside,7,35.9114,4.6393
+near by wiring,"3 reject, then search",scattered,outside,8,60.616,4.2633
+near by wiring,"3 reject, then search",scattered,outside,9,80.4586,4.107
+near by wiring,"3 reject, then search",scattered,outside,10,92.2419,4.0443
+near by wiring,"3 reject, then search",scattered,outside,11,97.5719,4.0212
+near by wiring,"3 reject, then search",scattered,outside,12,99.3801,4.0114
+near by wiring,"3 reject, then search",scattered,outside,13,99.8698,4.0104
+near by wiring,"3 reject, then search",scattered,outside,14,99.9784,4.0
+near by wiring,"3 reject, then search",scattered,outside,15,99.9967,4.0
+near by wiring,"3 reject, then search",scattered,outside,16,99.9994,4.0
+near by wiring,"3 reject, then search",scattered,outside,17,100.0,
+near by wiring,"3 reject, then search",scattered,outside,18,100.0,
+near by wiring,"3 reject, then search",scattered,outside,19,100.0,
+near by wiring,"3 reject, then search",scattered,outside,20,100.0,
+near by wiring,"3 reject, then search",any,all,1,0.6119,11.962
+near by wiring,"3 reject, then search",any,all,2,1.2229,9.5047
+near by wiring,"3 reject, then search",any,all,3,1.827,8.3664
+near by wiring,"3 reject, then search",any,all,4,2.4379,7.6775
+near by wiring,"3 reject, then search",any,all,5,3.0427,7.1996
+near by wiring,"3 reject, then search",any,all,6,17.2601,5.4058
+near by wiring,"3 reject, then search",any,all,7,38.889,4.6514
+near by wiring,"3 reject, then search",any,all,8,62.5517,4.2907
+near by wiring,"3 reject, then search",any,all,9,81.3675,4.1284
+near by wiring,"3 reject, then search",any,all,10,92.5438,4.057
+near by wiring,"3 reject, then search",any,all,11,97.5966,4.0257
+near by wiring,"3 reject, then search",any,all,12,99.3703,4.0132
+near by wiring,"3 reject, then search",any,all,13,99.8655,4.0074
+near by wiring,"3 reject, then search",any,all,14,99.9759,4.0021
+near by wiring,"3 reject, then search",any,all,15,99.9963,4.0
+near by wiring,"3 reject, then search",any,all,16,99.9994,4.0
+near by wiring,"3 reject, then search",any,all,17,100.0,4.0
+near by wiring,"3 reject, then search",any,all,18,100.0,
+near by wiring,"3 reject, then search",any,all,19,100.0,
+near by wiring,"3 reject, then search",any,all,20,100.0,
+near by wiring,"3 reject, then search",any,inside,1,0.8697,11.4853
+near by wiring,"3 reject, then search",any,inside,2,1.7383,9.0049
+near by wiring,"3 reject, then search",any,inside,3,2.597,7.8775
+near by wiring,"3 reject, then search",any,inside,4,3.4653,7.2004
+near by wiring,"3 reject, then search",any,inside,5,4.325,6.7327
+near by wiring,"3 reject, then search",any,inside,6,19.2517,5.2539
+near by wiring,"3 reject, then search",any,inside,7,41.2357,4.5874
+near by wiring,"3 reject, then search",any,inside,8,64.6429,4.2648
+near by wiring,"3 reject, then search",any,inside,9,82.7688,4.1184
+near by wiring,"3 reject, then search",any,inside,10,93.2653,4.0548
+near by wiring,"3 reject, then search",any,inside,11,97.8765,4.0245
+near by wiring,"3 reject, then search",any,inside,12,99.4572,4.0114
+near by wiring,"3 reject, then search",any,inside,13,99.8877,4.0076
+near by wiring,"3 reject, then search",any,inside,14,99.9801,4.0036
+near by wiring,"3 reject, then search",any,inside,15,99.997,4.0
+near by wiring,"3 reject, then search",any,inside,16,99.9995,4.0
+near by wiring,"3 reject, then search",any,inside,17,100.0,4.0
+near by wiring,"3 reject, then search",any,inside,18,100.0,
+near by wiring,"3 reject, then search",any,inside,19,100.0,
+near by wiring,"3 reject, then search",any,inside,20,100.0,
+near by wiring,"3 reject, then search",any,outside,1,0.0,13.0834
+near by wiring,"3 reject, then search",any,outside,2,0.0,10.6698
+near by wiring,"3 reject, then search",any,outside,3,0.0,9.4963
+near by wiring,"3 reject, then search",any,outside,4,0.0,8.7702
+near by wiring,"3 reject, then search",any,outside,5,0.0,8.2596
+near by wiring,"3 reject, then search",any,outside,6,12.5345,5.7384
+near by wiring,"3 reject, then search",any,outside,7,33.3208,4.7854
+near by wiring,"3 reject, then search",any,outside,8,57.5898,4.3418
+near by wiring,"3 reject, then search",any,outside,9,78.0425,4.1469
+near by wiring,"3 reject, then search",any,outside,10,90.8318,4.0607
+near by wiring,"3 reject, then search",any,outside,11,96.9324,4.0276
+near by wiring,"3 reject, then search",any,outside,12,99.1641,4.0159
+near by wiring,"3 reject, then search",any,outside,13,99.8127,4.0072
+near by wiring,"3 reject, then search",any,outside,14,99.9659,4.0
+near by wiring,"3 reject, then search",any,outside,15,99.9946,4.0
+near by wiring,"3 reject, then search",any,outside,16,99.9992,4.0
+near by wiring,"3 reject, then search",any,outside,17,100.0,
+near by wiring,"3 reject, then search",any,outside,18,100.0,
+near by wiring,"3 reject, then search",any,outside,19,100.0,
+near by wiring,"3 reject, then search",any,outside,20,100.0,
+near by wiring,4 reject without reasons,alike,all,1,0.586,11.9932
+near by wiring,4 reject without reasons,alike,all,2,1.1652,10.5315
+near by wiring,4 reject without reasons,alike,all,3,1.7441,9.8155
+near by wiring,4 reject without reasons,alike,all,4,2.3263,9.3083
+near by wiring,4 reject without reasons,alike,all,5,2.9028,8.9086
+near by wiring,4 reject without reasons,alike,all,6,3.5106,7.7934
+near by wiring,4 reject without reasons,alike,all,7,4.1049,7.1544
+near by wiring,4 reject without reasons,alike,all,8,4.7012,6.7199
+near by wiring,4 reject without reasons,alike,all,9,5.2922,6.3973
+near by wiring,4 reject without reasons,alike,all,10,5.8796,6.143
+near by wiring,4 reject without reasons,alike,all,11,6.4642,5.9346
+near by wiring,4 reject without reasons,alike,all,12,7.0522,5.7589
+near by wiring,4 reject without reasons,alike,all,13,7.6356,5.6091
+near by wiring,4 reject without reasons,alike,all,14,8.2179,5.4782
+near by wiring,4 reject without reasons,alike,all,15,8.7923,5.3621
+near by wiring,4 reject without reasons,alike,all,16,9.3668,5.2587
+near by wiring,4 reject without reasons,alike,all,17,9.9405,5.1667
+near by wiring,4 reject without reasons,alike,all,18,10.5129,5.0831
+near by wiring,4 reject without reasons,alike,all,19,11.0735,5.0073
+near by wiring,4 reject without reasons,alike,all,20,11.6284,4.9387
+near by wiring,4 reject without reasons,alike,inside,1,0.833,11.4896
+near by wiring,4 reject without reasons,alike,inside,2,1.6563,10.025
+near by wiring,4 reject without reasons,alike,inside,3,2.4791,9.3066
+near by wiring,4 reject without reasons,alike,inside,4,3.3068,8.7982
+near by wiring,4 reject without reasons,alike,inside,5,4.1262,8.3963
+near by wiring,4 reject without reasons,alike,inside,6,4.8107,7.4033
+near by wiring,4 reject without reasons,alike,inside,7,5.48,6.8343
+near by wiring,4 reject without reasons,alike,inside,8,6.1475,6.4441
+near by wiring,4 reject without reasons,alike,inside,9,6.8089,6.1528
+near by wiring,4 reject without reasons,alike,inside,10,7.4682,5.9207
+near by wiring,4 reject without reasons,alike,inside,11,8.1241,5.7306
+near by wiring,4 reject without reasons,alike,inside,12,8.7833,5.5691
+near by wiring,4 reject without reasons,alike,inside,13,9.4345,5.4308
+near by wiring,4 reject without reasons,alike,inside,14,10.0833,5.31
+near by wiring,4 reject without reasons,alike,inside,15,10.7198,5.2032
+near by wiring,4 reject without reasons,alike,inside,16,11.3572,5.108
+near by wiring,4 reject without reasons,alike,inside,17,11.9935,5.0233
+near by wiring,4 reject without reasons,alike,inside,18,12.6298,4.9467
+near by wiring,4 reject without reasons,alike,inside,19,13.2545,4.8769
+near by wiring,4 reject without reasons,alike,inside,20,13.8715,4.8142
+near by wiring,4 reject without reasons,alike,outside,1,0.0,13.1781
+near by wiring,4 reject without reasons,alike,outside,2,0.0,11.7135
+near by wiring,4 reject without reasons,alike,outside,3,0.0,10.993
+near by wiring,4 reject without reasons,alike,outside,4,0.0,10.4787
+near by wiring,4 reject without reasons,alike,outside,5,0.0,10.0742
+near by wiring,4 reject without reasons,alike,outside,6,0.4258,8.6784
+near by wiring,4 reject without reasons,alike,outside,7,0.8423,7.8783
+near by wiring,4 reject without reasons,alike,outside,8,1.2696,7.3421
+near by wiring,4 reject without reasons,alike,outside,9,1.6934,6.9473
+near by wiring,4 reject without reasons,alike,outside,10,2.1103,6.6416
+near by wiring,4 reject without reasons,alike,outside,11,2.5257,6.3908
+near by wiring,4 reject without reasons,alike,outside,12,2.9449,6.1823
+near by wiring,4 reject without reasons,alike,outside,13,3.3673,6.0056
+near by wiring,4 reject without reasons,alike,outside,14,3.7918,5.8514
+near by wiring,4 reject without reasons,alike,outside,15,4.2188,5.7135
+near by wiring,4 reject without reasons,alike,outside,16,4.644,5.5913
+near by wiring,4 reject without reasons,alike,outside,17,5.0692,5.4821
+near by wiring,4 reject without reasons,alike,outside,18,5.4901,5.3825
+near by wiring,4 reject without reasons,alike,outside,19,5.8985,5.2924
+near by wiring,4 reject without reasons,alike,outside,20,6.3059,5.2104
+near by wiring,4 reject without reasons,scattered,all,1,0.6115,11.9532
+near by wiring,4 reject without reasons,scattered,all,2,1.2303,9.2117
+near by wiring,4 reject without reasons,scattered,all,3,1.8439,7.9976
+near by wiring,4 reject without reasons,scattered,all,4,2.4592,7.2655
+near by wiring,4 reject without reasons,scattered,all,5,3.0749,6.7612
+near by wiring,4 reject without reasons,scattered,all,6,3.6774,6.4785
+near by wiring,4 reject without reasons,scattered,all,7,4.2713,6.2411
+near by wiring,4 reject without reasons,scattered,all,8,4.8681,6.0389
+near by wiring,4 reject without reasons,scattered,all,9,5.4614,5.8639
+near by wiring,4 reject without reasons,scattered,all,10,6.0448,5.7104
+near by wiring,4 reject without reasons,scattered,all,11,6.6306,5.5755
+near by wiring,4 reject without reasons,scattered,all,12,7.2133,5.4555
+near by wiring,4 reject without reasons,scattered,all,13,7.797,5.3481
+near by wiring,4 reject without reasons,scattered,all,14,8.3765,5.2511
+near by wiring,4 reject without reasons,scattered,all,15,8.9473,5.1629
+near by wiring,4 reject without reasons,scattered,all,16,9.5196,5.0832
+near by wiring,4 reject without reasons,scattered,all,17,10.0935,5.0108
+near by wiring,4 reject without reasons,scattered,all,18,10.6587,4.9442
+near by wiring,4 reject without reasons,scattered,all,19,11.2146,4.8828
+near by wiring,4 reject without reasons,scattered,all,20,11.7661,4.8264
+near by wiring,4 reject without reasons,scattered,inside,1,0.8692,11.6383
+near by wiring,4 reject without reasons,scattered,inside,2,1.7488,8.8813
+near by wiring,4 reject without reasons,scattered,inside,3,2.621,7.6841
+near by wiring,4 reject without reasons,scattered,inside,4,3.4957,6.9684
+near by wiring,4 reject without reasons,scattered,inside,5,4.3709,6.477
+near by wiring,4 reject without reasons,scattered,inside,6,5.0483,6.2225
+near by wiring,4 reject without reasons,scattered,inside,7,5.711,6.0078
+near by wiring,4 reject without reasons,scattered,inside,8,6.384,5.8234
+near by wiring,4 reject without reasons,scattered,inside,9,7.0496,5.6635
+near by wiring,4 reject without reasons,scattered,inside,10,7.7048,5.5229
+near by wiring,4 reject without reasons,scattered,inside,11,8.3607,5.3989
+near by wiring,4 reject without reasons,scattered,inside,12,9.0135,5.2884
+near by wiring,4 reject without reasons,scattered,inside,13,9.6643,5.1894
+near by wiring,4 reject without reasons,scattered,inside,14,10.314,5.1002
+near by wiring,4 reject without reasons,scattered,inside,15,10.9487,5.0191
+near by wiring,4 reject without reasons,scattered,inside,16,11.5843,4.9459
+near by wiring,4 reject without reasons,scattered,inside,17,12.2236,4.8797
+near by wiring,4 reject without reasons,scattered,inside,18,12.8512,4.8188
+near by wiring,4 reject without reasons,scattered,inside,19,13.4639,4.7627
+near by wiring,4 reject without reasons,scattered,inside,20,14.0723,4.7115
+near by wiring,4 reject without reasons,scattered,outside,1,0.0,12.6937
+near by wiring,4 reject without reasons,scattered,outside,2,0.0,9.9818
+near by wiring,4 reject without reasons,scattered,outside,3,0.0,8.7218
+near by wiring,4 reject without reasons,scattered,outside,4,0.0,7.9458
+near by wiring,4 reject without reasons,scattered,outside,5,0.0,7.4062
+near by wiring,4 reject without reasons,scattered,outside,6,0.4246,7.0578
+near by wiring,4 reject without reasons,scattered,outside,7,0.8552,6.7678
+near by wiring,4 reject without reasons,scattered,outside,8,1.2713,6.5238
+near by wiring,4 reject without reasons,scattered,outside,9,1.693,6.3137
+near by wiring,4 reject without reasons,scattered,outside,10,2.1062,6.1298
+near by wiring,4 reject without reasons,scattered,outside,11,2.5255,5.9694
+near by wiring,4 reject without reasons,scattered,outside,12,2.9419,5.8274
+near by wiring,4 reject without reasons,scattered,outside,13,3.3665,5.7002
+near by wiring,4 reject without reasons,scattered,outside,14,3.7793,5.5847
+near by wiring,4 reject without reasons,scattered,outside,15,4.1986,5.4802
+near by wiring,4 reject without reasons,scattered,outside,16,4.6206,5.3852
+near by wiring,4 reject without reasons,scattered,outside,17,5.0392,5.2984
+near by wiring,4 reject without reasons,scattered,outside,18,5.4565,5.2183
+near by wiring,4 reject without reasons,scattered,outside,19,5.8774,5.1447
+near by wiring,4 reject without reasons,scattered,outside,20,6.2943,5.0765
+near by wiring,4 reject without reasons,any,all,1,0.6119,11.962
+near by wiring,4 reject without reasons,any,all,2,1.2229,9.5047
+near by wiring,4 reject without reasons,any,all,3,1.827,8.3664
+near by wiring,4 reject without reasons,any,all,4,2.4379,7.6775
+near by wiring,4 reject without reasons,any,all,5,3.0427,7.1996
+near by wiring,4 reject without reasons,any,all,6,3.6386,6.7832
+near by wiring,4 reject without reasons,any,all,7,4.2345,6.4652
+near by wiring,4 reject without reasons,any,all,8,4.8319,6.2112
+near by wiring,4 reject without reasons,any,all,9,5.4225,6.0006
+near by wiring,4 reject without reasons,any,all,10,6.0142,5.8224
+near by wiring,4 reject without reasons,any,all,11,6.5984,5.6679
+near by wiring,4 reject without reasons,any,all,12,7.1832,5.5336
+near by wiring,4 reject without reasons,any,all,13,7.7663,5.4139
+near by wiring,4 reject without reasons,any,all,14,8.3434,5.3073
+near by wiring,4 reject without reasons,any,all,15,8.9196,5.2116
+near by wiring,4 reject without reasons,any,all,16,9.4899,5.1263
+near by wiring,4 reject without reasons,any,all,17,10.0613,5.0488
+near by wiring,4 reject without reasons,any,all,18,10.6291,4.9778
+near by wiring,4 reject without reasons,any,all,19,11.1903,4.9128
+near by wiring,4 reject without reasons,any,all,20,11.7485,4.8536
+near by wiring,4 reject without reasons,any,inside,1,0.8697,11.4853
+near by wiring,4 reject without reasons,any,inside,2,1.7383,9.0049
+near by wiring,4 reject without reasons,any,inside,3,2.597,7.8775
+near by wiring,4 reject without reasons,any,inside,4,3.4653,7.2004
+near by wiring,4 reject without reasons,any,inside,5,4.325,6.7327
+near by wiring,4 reject without reasons,any,inside,6,4.9966,6.393
+near by wiring,4 reject without reasons,any,inside,7,5.6682,6.127
+near by wiring,4 reject without reasons,any,inside,8,6.3406,5.9105
+near by wiring,4 reject without reasons,any,inside,9,7.0017,5.7287
+near by wiring,4 reject without reasons,any,inside,10,7.6639,5.5733
+near by wiring,4 reject without reasons,any,inside,11,8.3145,5.4376
+near by wiring,4 reject without reasons,any,inside,12,8.9652,5.3194
+near by wiring,4 reject without reasons,any,inside,13,9.6163,5.2135
+near by wiring,4 reject without reasons,any,inside,14,10.2589,5.119
+near by wiring,4 reject without reasons,any,inside,15,10.9035,5.0339
+near by wiring,4 reject without reasons,any,inside,16,11.5395,4.9586
+near by wiring,4 reject without reasons,any,inside,17,12.1722,4.8899
+near by wiring,4 reject without reasons,any,inside,18,12.805,4.8272
+near by wiring,4 reject without reasons,any,inside,19,13.4235,4.7699
+near by wiring,4 reject without reasons,any,inside,20,14.0398,4.7176
+near by wiring,4 reject without reasons,any,outside,1,0.0,13.0834
+near by wiring,4 reject without reasons,any,outside,2,0.0,10.6698
+near by wiring,4 reject without reasons,any,outside,3,0.0,9.4963
+near by wiring,4 reject without reasons,any,outside,4,0.0,8.7702
+near by wiring,4 reject without reasons,any,outside,5,0.0,8.2596
+near by wiring,4 reject without reasons,any,outside,6,0.4165,7.6663
+near by wiring,4 reject without reasons,any,outside,7,0.8327,7.2287
+near by wiring,4 reject without reasons,any,outside,8,1.2521,6.8879
+near by wiring,4 reject without reasons,any,outside,9,1.6753,6.6106
+near by wiring,4 reject without reasons,any,outside,10,2.0999,6.3796
+near by wiring,4 reject without reasons,any,outside,11,2.5265,6.1818
+near by wiring,4 reject without reasons,any,outside,12,2.9549,6.0103
+near by wiring,4 reject without reasons,any,outside,13,3.3766,5.8587
+near by wiring,4 reject without reasons,any,outside,14,3.7984,5.7241
+near by wiring,4 reject without reasons,any,outside,15,4.2123,5.604
+near by wiring,4 reject without reasons,any,outside,16,4.6267,5.4955
+near by wiring,4 reject without reasons,any,outside,17,5.0526,5.3975
+near by wiring,4 reject without reasons,any,outside,18,5.4663,5.3075
+near by wiring,4 reject without reasons,any,outside,19,5.8913,5.2248
+near by wiring,4 reject without reasons,any,outside,20,6.3119,5.1495
+near by wiring,"5 reject, forget, then search",alike,all,1,0.586,11.9932
+near by wiring,"5 reject, forget, then search",alike,all,2,1.1652,10.5315
+near by wiring,"5 reject, forget, then search",alike,all,3,1.7441,9.8155
+near by wiring,"5 reject, forget, then search",alike,all,4,2.3263,9.3083
+near by wiring,"5 reject, forget, then search",alike,all,5,2.9028,8.9086
+near by wiring,"5 reject, forget, then search",alike,all,6,3.4991,7.7936
+near by wiring,"5 reject, forget, then search",alike,all,7,4.8631,6.7746
+near by wiring,"5 reject, forget, then search",alike,all,8,8.0569,5.9038
+near by wiring,"5 reject, forget, then search",alike,all,9,15.2795,5.1785
+near by wiring,"5 reject, forget, then search",alike,all,10,29.1492,4.6433
+near by wiring,"5 reject, forget, then search",alike,all,11,49.4013,4.3138
+near by wiring,"5 reject, forget, then search",alike,all,12,70.431,4.1441
+near by wiring,"5 reject, forget, then search",alike,all,13,86.0616,4.0655
+near by wiring,"5 reject, forget, then search",alike,all,14,94.6779,4.0312
+near by wiring,"5 reject, forget, then search",alike,all,15,98.3387,4.0158
+near by wiring,"5 reject, forget, then search",alike,all,16,99.5718,4.0072
+near by wiring,"5 reject, forget, then search",alike,all,17,99.9077,4.0022
+near by wiring,"5 reject, forget, then search",alike,all,18,99.9838,4.0
+near by wiring,"5 reject, forget, then search",alike,all,19,99.9975,4.0
+near by wiring,"5 reject, forget, then search",alike,all,20,99.9997,4.0
+near by wiring,"5 reject, forget, then search",alike,inside,1,0.833,11.4896
+near by wiring,"5 reject, forget, then search",alike,inside,2,1.6563,10.025
+near by wiring,"5 reject, forget, then search",alike,inside,3,2.4791,9.3066
+near by wiring,"5 reject, forget, then search",alike,inside,4,3.3068,8.7982
+near by wiring,"5 reject, forget, then search",alike,inside,5,4.1262,8.3963
+near by wiring,"5 reject, forget, then search",alike,inside,6,4.7982,7.4049
+near by wiring,"5 reject, forget, then search",alike,inside,7,6.2971,6.5058
+near by wiring,"5 reject, forget, then search",alike,inside,8,9.7301,5.7272
+near by wiring,"5 reject, forget, then search",alike,inside,9,17.2585,5.0717
+near by wiring,"5 reject, forget, then search",alike,inside,10,31.2029,4.588
+near by wiring,"5 reject, forget, then search",alike,inside,11,51.1058,4.2887
+near by wiring,"5 reject, forget, then search",alike,inside,12,71.569,4.1353
+near by wiring,"5 reject, forget, then search",alike,inside,13,86.6746,4.0625
+near by wiring,"5 reject, forget, then search",alike,inside,14,94.9455,4.0297
+near by wiring,"5 reject, forget, then search",alike,inside,15,98.4265,4.0156
+near by wiring,"5 reject, forget, then search",alike,inside,16,99.5986,4.0064
+near by wiring,"5 reject, forget, then search",alike,inside,17,99.9151,4.0008
+near by wiring,"5 reject, forget, then search",alike,inside,18,99.9852,4.0
+near by wiring,"5 reject, forget, then search",alike,inside,19,99.9977,4.0
+near by wiring,"5 reject, forget, then search",alike,inside,20,99.9998,4.0
+near by wiring,"5 reject, forget, then search",alike,outside,1,0.0,13.1781
+near by wiring,"5 reject, forget, then search",alike,outside,2,0.0,11.7135
+near by wiring,"5 reject, forget, then search",alike,outside,3,0.0,10.993
+near by wiring,"5 reject, forget, then search",alike,outside,4,0.0,10.4787
+near by wiring,"5 reject, forget, then search",alike,outside,5,0.0,10.0742
+near by wiring,"5 reject, forget, then search",alike,outside,6,0.4167,8.6754
+near by wiring,"5 reject, forget, then search",alike,outside,7,1.4605,7.3812
+near by wiring,"5 reject, forget, then search",alike,outside,8,4.0868,6.2981
+near by wiring,"5 reject, forget, then search",alike,outside,9,10.5837,5.4131
+near by wiring,"5 reject, forget, then search",alike,outside,10,24.2764,4.7624
+near by wiring,"5 reject, forget, then search",alike,outside,11,45.3569,4.3671
+near by wiring,"5 reject, forget, then search",alike,outside,12,67.7311,4.1625
+near by wiring,"5 reject, forget, then search",alike,outside,13,84.607,4.0716
+near by wiring,"5 reject, forget, then search",alike,outside,14,94.0428,4.0343
+near by wiring,"5 reject, forget, then search",alike,outside,15,98.1303,4.0163
+near by wiring,"5 reject, forget, then search",alike,outside,16,99.5082,4.0089
+near by wiring,"5 reject, forget, then search",alike,outside,17,99.8902,4.0046
+near by wiring,"5 reject, forget, then search",alike,outside,18,99.9803,4.0
+near by wiring,"5 reject, forget, then search",alike,outside,19,99.997,4.0
+near by wiring,"5 reject, forget, then search",alike,outside,20,99.9994,4.0
+near by wiring,"5 reject, forget, then search",scattered,all,1,0.6115,11.9532
+near by wiring,"5 reject, forget, then search",scattered,all,2,1.2303,9.2117
+near by wiring,"5 reject, forget, then search",scattered,all,3,1.8439,7.9976
+near by wiring,"5 reject, forget, then search",scattered,all,4,2.4592,7.2655
+near by wiring,"5 reject, forget, then search",scattered,all,5,3.0749,6.7612
+near by wiring,"5 reject, forget, then search",scattered,all,6,3.6746,6.4783
+near by wiring,"5 reject, forget, then search",scattered,all,7,5.0296,6.0576
+near by wiring,"5 reject, forget, then search",scattered,all,8,8.232,5.5307
+near by wiring,"5 reject, forget, then search",scattered,all,9,15.4214,4.9895
+near by wiring,"5 reject, forget, then search",scattered,all,10,29.2365,4.5505
+near by wiring,"5 reject, forget, then search",scattered,all,11,49.4253,4.2705
+near by wiring,"5 reject, forget, then search",scattered,all,12,70.4322,4.1243
+near by wiring,"5 reject, forget, then search",scattered,all,13,86.0713,4.0565
+near by wiring,"5 reject, forget, then search",scattered,all,14,94.6854,4.026
+near by wiring,"5 reject, forget, then search",scattered,all,15,98.339,4.0117
+near by wiring,"5 reject, forget, then search",scattered,all,16,99.5724,4.0047
+near by wiring,"5 reject, forget, then search",scattered,all,17,99.9084,4.0044
+near by wiring,"5 reject, forget, then search",scattered,all,18,99.9835,4.003
+near by wiring,"5 reject, forget, then search",scattered,all,19,99.9977,4.022
+near by wiring,"5 reject, forget, then search",scattered,all,20,99.9997,4.0
+near by wiring,"5 reject, forget, then search",scattered,inside,1,0.8692,11.6383
+near by wiring,"5 reject, forget, then search",scattered,inside,2,1.7488,8.8813
+near by wiring,"5 reject, forget, then search",scattered,inside,3,2.621,7.6841
+near by wiring,"5 reject, forget, then search",scattered,inside,4,3.4957,6.9684
+near by wiring,"5 reject, forget, then search",scattered,inside,5,4.3709,6.477
+near by wiring,"5 reject, forget, then search",scattered,inside,6,5.043,6.2225
+near by wiring,"5 reject, forget, then search",scattered,inside,7,6.5285,5.8486
+near by wiring,"5 reject, forget, then search",scattered,inside,8,9.9566,5.378
+near by wiring,"5 reject, forget, then search",scattered,inside,9,17.4437,4.8925
+near by wiring,"5 reject, forget, then search",scattered,inside,10,31.3134,4.4988
+near by wiring,"5 reject, forget, then search",scattered,inside,11,51.1425,4.2473
+near by wiring,"5 reject, forget, then search",scattered,inside,12,71.5553,4.1148
+near by wiring,"5 reject, forget, then search",scattered,inside,13,86.6738,4.0531
+near by wiring,"5 reject, forget, then search",scattered,inside,14,94.9523,4.0252
+near by wiring,"5 reject, forget, then search",scattered,inside,15,98.4351,4.0111
+near by wiring,"5 reject, forget, then search",scattered,inside,16,99.6014,4.0046
+near by wiring,"5 reject, forget, then search",scattered,inside,17,99.9167,4.0043
+near by wiring,"5 reject, forget, then search",scattered,inside,18,99.9863,4.0
+near by wiring,"5 reject, forget, then search",scattered,inside,19,99.998,4.0
+near by wiring,"5 reject, forget, then search",scattered,inside,20,99.9998,4.0
+near by wiring,"5 reject, forget, then search",scattered,outside,1,0.0,12.6937
+near by wiring,"5 reject, forget, then search",scattered,outside,2,0.0,9.9818
+near by wiring,"5 reject, forget, then search",scattered,outside,3,0.0,8.7218
+near by wiring,"5 reject, forget, then search",scattered,outside,4,0.0,7.9458
+near by wiring,"5 reject, forget, then search",scattered,outside,5,0.0,7.4062
+near by wiring,"5 reject, forget, then search",scattered,outside,6,0.4277,7.0569
+near by wiring,"5 reject, forget, then search",scattered,outside,7,1.473,6.5281
+near by wiring,"5 reject, forget, then search",scattered,outside,8,4.1398,5.8709
+near by wiring,"5 reject, forget, then search",scattered,outside,9,10.6227,5.2022
+near by wiring,"5 reject, forget, then search",scattered,outside,10,24.3085,4.6617
+near by wiring,"5 reject, forget, then search",scattered,outside,11,45.3508,4.3199
+near by wiring,"5 reject, forget, then search",scattered,outside,12,67.7673,4.1442
+near by wiring,"5 reject, forget, then search",scattered,outside,13,84.6416,4.0635
+near by wiring,"5 reject, forget, then search",scattered,outside,14,94.052,4.0276
+near by wiring,"5 reject, forget, then search",scattered,outside,15,98.1108,4.0129
+near by wiring,"5 reject, forget, then search",scattered,outside,16,99.5035,4.0048
+near by wiring,"5 reject, forget, then search",scattered,outside,17,99.8887,4.0045
+near by wiring,"5 reject, forget, then search",scattered,outside,18,99.9771,4.0074
+near by wiring,"5 reject, forget, then search",scattered,outside,19,99.997,4.0556
+near by wiring,"5 reject, forget, then search",scattered,outside,20,99.9995,4.0
+near by wiring,"5 reject, forget, then search",any,all,1,0.6119,11.962
+near by wiring,"5 reject, forget, then search",any,all,2,1.2229,9.5047
+near by wiring,"5 reject, forget, then search",any,all,3,1.827,8.3664
+near by wiring,"5 reject, forget, then search",any,all,4,2.4379,7.6775
+near by wiring,"5 reject, forget, then search",any,all,5,3.0427,7.1996
+near by wiring,"5 reject, forget, then search",any,all,6,3.6391,6.7841
+near by wiring,"5 reject, forget, then search",any,all,7,5.0087,6.2333
+near by wiring,"5 reject, forget, then search",any,all,8,8.2117,5.6193
+near by wiring,"5 reject, forget, then search",any,all,9,15.4039,5.0337
+near by wiring,"5 reject, forget, then search",any,all,10,29.2282,4.5712
+near by wiring,"5 reject, forget, then search",any,all,11,49.4566,4.2803
+near by wiring,"5 reject, forget, then search",any,all,12,70.4416,4.1287
+near by wiring,"5 reject, forget, then search",any,all,13,86.0827,4.06
+near by wiring,"5 reject, forget, then search",any,all,14,94.6921,4.0281
+near by wiring,"5 reject, forget, then search",any,all,15,98.3391,4.0135
+near by wiring,"5 reject, forget, then search",any,all,16,99.5699,4.0067
+near by wiring,"5 reject, forget, then search",any,all,17,99.9099,4.0033
+near by wiring,"5 reject, forget, then search",any,all,18,99.9842,4.0126
+near by wiring,"5 reject, forget, then search",any,all,19,99.9978,4.0
+near by wiring,"5 reject, forget, then search",any,all,20,99.9998,4.0
+near by wiring,"5 reject, forget, then search",any,inside,1,0.8697,11.4853
+near by wiring,"5 reject, forget, then search",any,inside,2,1.7383,9.0049
+near by wiring,"5 reject, forget, then search",any,inside,3,2.597,7.8775
+near by wiring,"5 reject, forget, then search",any,inside,4,3.4653,7.2004
+near by wiring,"5 reject, forget, then search",any,inside,5,4.325,6.7327
+near by wiring,"5 reject, forget, then search",any,inside,6,4.9963,6.3931
+near by wiring,"5 reject, forget, then search",any,inside,7,6.5044,5.9388
+near by wiring,"5 reject, forget, then search",any,inside,8,9.9314,5.4155
+near by wiring,"5 reject, forget, then search",any,inside,9,17.4262,4.9075
+near by wiring,"5 reject, forget, then search",any,inside,10,31.3065,4.5048
+near by wiring,"5 reject, forget, then search",any,inside,11,51.1765,4.2494
+near by wiring,"5 reject, forget, then search",any,inside,12,71.5788,4.1156
+near by wiring,"5 reject, forget, then search",any,inside,13,86.6988,4.0549
+near by wiring,"5 reject, forget, then search",any,inside,14,94.9725,4.026
+near by wiring,"5 reject, forget, then search",any,inside,15,98.4473,4.0133
+near by wiring,"5 reject, forget, then search",any,inside,16,99.6032,4.0064
+near by wiring,"5 reject, forget, then search",any,inside,17,99.9187,4.0026
+near by wiring,"5 reject, forget, then search",any,inside,18,99.9859,4.0101
+near by wiring,"5 reject, forget, then search",any,inside,19,99.998,4.0
+near by wiring,"5 reject, forget, then search",any,inside,20,99.9998,4.0
+near by wiring,"5 reject, forget, then search",any,outside,1,0.0,13.0834
+near by wiring,"5 reject, forget, then search",any,outside,2,0.0,10.6698
+near by wiring,"5 reject, forget, then search",any,outside,3,0.0,9.4963
+near by wiring,"5 reject, forget, then search",any,outside,4,0.0,8.7702
+near by wiring,"5 reject, forget, then search",any,outside,5,0.0,8.2596
+near by wiring,"5 reject, forget, then search",any,outside,6,0.4187,7.6691
+near by wiring,"5 reject, forget, then search",any,outside,7,1.4598,6.896
+near by wiring,"5 reject, forget, then search",any,outside,8,4.1312,6.0735
+near by wiring,"5 reject, forget, then search",any,outside,9,10.6056,5.3103
+near by wiring,"5 reject, forget, then search",any,outside,10,24.2971,4.7142
+near by wiring,"5 reject, forget, then search",any,outside,11,45.3755,4.3458
+near by wiring,"5 reject, forget, then search",any,outside,12,67.7431,4.156
+near by wiring,"5 reject, forget, then search",any,outside,13,84.6207,4.0705
+near by wiring,"5 reject, forget, then search",any,outside,14,94.0267,4.0324
+near by wiring,"5 reject, forget, then search",any,outside,15,98.0823,4.0138
+near by wiring,"5 reject, forget, then search",any,outside,16,99.4908,4.0073
+near by wiring,"5 reject, forget, then search",any,outside,17,99.889,4.0046
+near by wiring,"5 reject, forget, then search",any,outside,18,99.9801,4.0169
+near by wiring,"5 reject, forget, then search",any,outside,19,99.9973,4.0
+near by wiring,"5 reject, forget, then search",any,outside,20,99.9997,4.0
+a place not said yet,2 search from the start,,all,1,0.6051,11.9581
+a place not said yet,2 search from the start,,all,2,2.0056,8.4811
+a place not said yet,2 search from the start,,all,3,5.2866,6.741
+a place not said yet,2 search from the start,,all,4,12.6637,5.6095
+a place not said yet,2 search from the start,,all,5,26.8183,4.8574
+a place not said yet,2 search from the start,,all,6,47.5219,4.4158
+a place not said yet,2 search from the start,,all,7,69.2003,4.1911
+a place not said yet,2 search from the start,,all,8,85.3808,4.0876
+a place not said yet,2 search from the start,,all,9,94.3927,4.0418
+a place not said yet,2 search from the start,,all,10,98.2378,4.0203
+a place not said yet,2 search from the start,,all,11,99.5444,4.0117
+a place not said yet,2 search from the start,,all,12,99.9039,4.0062
+a place not said yet,2 search from the start,,all,13,99.9834,4.009
+a place not said yet,2 search from the start,,all,14,99.9977,4.0217
+a place not said yet,2 search from the start,,all,15,99.9997,4.0
+a place not said yet,2 search from the start,,all,16,100.0,
+a place not said yet,2 search from the start,,all,17,100.0,
+a place not said yet,2 search from the start,,all,18,100.0,
+a place not said yet,2 search from the start,,all,19,100.0,
+a place not said yet,2 search from the start,,all,20,100.0,
+a place not said yet,2 search from the start,,inside,1,0.7231,11.2805
+a place not said yet,2 search from the start,,inside,2,2.3063,8.0923
+a place not said yet,2 search from the start,,inside,3,5.8874,6.532
+a place not said yet,2 search from the start,,inside,4,13.5299,5.5085
+a place not said yet,2 search from the start,,inside,5,27.4477,4.8176
+a place not said yet,2 search from the start,,inside,6,47.3836,4.4029
+a place not said yet,2 search from the start,,inside,7,68.4361,4.1878
+a place not said yet,2 search from the start,,inside,8,84.5722,4.0871
+a place not said yet,2 search from the start,,inside,9,93.9139,4.0416
+a place not said yet,2 search from the start,,inside,10,98.0409,4.0203
+a place not said yet,2 search from the start,,inside,11,99.4784,4.0116
+a place not said yet,2 search from the start,,inside,12,99.8869,4.0074
+a place not said yet,2 search from the start,,inside,13,99.9803,4.0095
+a place not said yet,2 search from the start,,inside,14,99.9974,4.0
+a place not said yet,2 search from the start,,inside,15,99.9998,4.0
+a place not said yet,2 search from the start,,inside,16,100.0,
+a place not said yet,2 search from the start,,inside,17,100.0,
+a place not said yet,2 search from the start,,inside,18,100.0,
+a place not said yet,2 search from the start,,inside,19,100.0,
+a place not said yet,2 search from the start,,inside,20,100.0,
+a place not said yet,2 search from the start,,outside,1,0.4689,12.7389
+a place not said yet,2 search from the start,,outside,2,1.6581,8.9273
+a place not said yet,2 search from the start,,outside,3,4.5925,6.9791
+a place not said yet,2 search from the start,,outside,4,11.6629,5.7236
+a place not said yet,2 search from the start,,outside,5,26.0912,4.9025
+a place not said yet,2 search from the start,,outside,6,47.6815,4.4307
+a place not said yet,2 search from the start,,outside,7,70.0833,4.195
+a place not said yet,2 search from the start,,outside,8,86.315,4.0884
+a place not said yet,2 search from the start,,outside,9,94.9457,4.042
+a place not said yet,2 search from the start,,outside,10,98.4653,4.0204
+a place not said yet,2 search from the start,,outside,11,99.6208,4.0119
+a place not said yet,2 search from the start,,outside,12,99.9236,4.0042
+a place not said yet,2 search from the start,,outside,13,99.987,4.0083
+a place not said yet,2 search from the start,,outside,14,99.998,4.0541
+a place not said yet,2 search from the start,,outside,15,99.9996,4.0
+a place not said yet,2 search from the start,,outside,16,100.0,
+a place not said yet,2 search from the start,,outside,17,100.0,
+a place not said yet,2 search from the start,,outside,18,100.0,
+a place not said yet,2 search from the start,,outside,19,100.0,
+a place not said yet,2 search from the start,,outside,20,100.0,
+a place not said yet,"3 reject, then search",alike,all,1,0.714,11.249
+a place not said yet,"3 reject, then search",alike,all,2,1.4301,10.2551
+a place not said yet,"3 reject, then search",alike,all,3,2.1429,9.7649
+a place not said yet,"3 reject, then search",alike,all,4,2.8557,9.4501
+a place not said yet,"3 reject, then search",alike,all,5,3.57,9.2249
+a place not said yet,"3 reject, then search",alike,all,6,19.2401,5.8731
+a place not said yet,"3 reject, then search",alike,all,7,41.6379,4.9024
+a place not said yet,"3 reject, then search",alike,all,8,64.7808,4.423
+a place not said yet,"3 reject, then search",alike,all,9,82.5715,4.1915
+a place not said yet,"3 reject, then search",alike,all,10,92.959,4.0872
+a place not said yet,"3 reject, then search",alike,all,11,97.7035,4.0408
+a place not said yet,"3 reject, then search",alike,all,12,99.3983,4.0187
+a place not said yet,"3 reject, then search",alike,all,13,99.8723,4.0074
+a place not said yet,"3 reject, then search",alike,all,14,99.9781,4.0023
+a place not said yet,"3 reject, then search",alike,all,15,99.9967,4.0
+a place not said yet,"3 reject, then search",alike,all,16,99.9997,4.0
+a place not said yet,"3 reject, then search",alike,all,17,100.0,4.0
+a place not said yet,"3 reject, then search",alike,all,18,100.0,
+a place not said yet,"3 reject, then search",alike,all,19,100.0,
+a place not said yet,"3 reject, then search",alike,all,20,100.0,
+a place not said yet,"3 reject, then search",alike,inside,1,1.332,8.9098
+a place not said yet,"3 reject, then search",alike,inside,2,2.668,7.9559
+a place not said yet,"3 reject, then search",alike,inside,3,3.9978,7.4841
+a place not said yet,"3 reject, then search",alike,inside,4,5.3275,7.1828
+a place not said yet,"3 reject, then search",alike,inside,5,6.6601,6.9702
+a place not said yet,"3 reject, then search",alike,inside,6,24.423,5.4293
+a place not said yet,"3 reject, then search",alike,inside,7,48.0268,4.7406
+a place not said yet,"3 reject, then search",alike,inside,8,70.5559,4.3755
+a place not said yet,"3 reject, then search",alike,inside,9,86.3954,4.1871
+a place not said yet,"3 reject, then search",alike,inside,10,94.8477,4.0933
+a place not said yet,"3 reject, then search",alike,inside,11,98.4067,4.0466
+a place not said yet,"3 reject, then search",alike,inside,12,99.6004,4.0212
+a place not said yet,"3 reject, then search",alike,inside,13,99.9163,4.01
+a place not said yet,"3 reject, then search",alike,inside,14,99.9866,4.0069
+a place not said yet,"3 reject, then search",alike,inside,15,99.998,4.0
+a place not said yet,"3 reject, then search",alike,inside,16,99.9997,4.0
+a place not said yet,"3 reject, then search",alike,inside,17,100.0,4.0
+a place not said yet,"3 reject, then search",alike,inside,18,100.0,
+a place not said yet,"3 reject, then search",alike,inside,19,100.0,
+a place not said yet,"3 reject, then search",alike,inside,20,100.0,
+a place not said yet,"3 reject, then search",alike,outside,1,0.0,13.9156
+a place not said yet,"3 reject, then search",alike,outside,2,0.0,12.8404
+a place not said yet,"3 reject, then search",alike,outside,3,0.0,12.2946
+a place not said yet,"3 reject, then search",alike,outside,4,0.0,11.9301
+a place not said yet,"3 reject, then search",alike,outside,5,0.0,11.6563
+a place not said yet,"3 reject, then search",alike,outside,6,13.2523,6.3199
+a place not said yet,"3 reject, then search",alike,outside,7,34.2567,5.0502
+a place not said yet,"3 reject, then search",alike,outside,8,58.1089,4.4616
+a place not said yet,"3 reject, then search",alike,outside,9,78.1537,4.1946
+a place not said yet,"3 reject, then search",alike,outside,10,90.777,4.0833
+a place not said yet,"3 reject, then search",alike,outside,11,96.8911,4.0374
+a place not said yet,"3 reject, then search",alike,outside,12,99.1649,4.0173
+a place not said yet,"3 reject, then search",alike,outside,13,99.8214,4.006
+a place not said yet,"3 reject, then search",alike,outside,14,99.9683,4.0
+a place not said yet,"3 reject, then search",alike,outside,15,99.9953,4.0
+a place not said yet,"3 reject, then search",alike,outside,16,99.9996,4.0
+a place not said yet,"3 reject, then search",alike,outside,17,100.0,
+a place not said yet,"3 reject, then search",alike,outside,18,100.0,
+a place not said yet,"3 reject, then search",alike,outside,19,100.0,
+a place not said yet,"3 reject, then search",alike,outside,20,100.0,
+a place not said yet,"3 reject, then search",scattered,all,1,0.4113,12.304
+a place not said yet,"3 reject, then search",scattered,all,2,0.8179,9.9658
+a place not said yet,"3 reject, then search",scattered,all,3,1.2263,8.7904
+a place not said yet,"3 reject, then search",scattered,all,4,1.6294,8.0335
+a place not said yet,"3 reject, then search",scattered,all,5,2.039,7.4825
+a place not said yet,"3 reject, then search",scattered,all,6,17.6377,5.4085
+a place not said yet,"3 reject, then search",scattered,all,7,40.6415,4.6267
+a place not said yet,"3 reject, then search",scattered,all,8,64.6499,4.2712
+a place not said yet,"3 reject, then search",scattered,all,9,82.9575,4.1161
+a place not said yet,"3 reject, then search",scattered,all,10,93.397,4.0514
+a place not said yet,"3 reject, then search",scattered,all,11,97.9577,4.0227
+a place not said yet,"3 reject, then search",scattered,all,12,99.4915,4.01
+a place not said yet,"3 reject, then search",scattered,all,13,99.8993,4.0045
+a place not said yet,"3 reject, then search",scattered,all,14,99.9838,4.0
+a place not said yet,"3 reject, then search",scattered,all,15,99.9977,4.0
+a place not said yet,"3 reject, then search",scattered,all,16,99.9996,4.0
+a place not said yet,"3 reject, then search",scattered,all,17,99.9999,4.0
+a place not said yet,"3 reject, then search",scattered,all,18,100.0,
+a place not said yet,"3 reject, then search",scattered,all,19,100.0,
+a place not said yet,"3 reject, then search",scattered,all,20,100.0,
+a place not said yet,"3 reject, then search",scattered,inside,1,0.7674,10.6165
+a place not said yet,"3 reject, then search",scattered,inside,2,1.5259,8.5232
+a place not said yet,"3 reject, then search",scattered,inside,3,2.2877,7.427
+a place not said yet,"3 reject, then search",scattered,inside,4,3.0398,6.6897
+a place not said yet,"3 reject, then search",scattered,inside,5,3.8039,6.1285
+a place not said yet,"3 reject, then search",scattered,inside,6,21.1455,4.9942
+a place not said yet,"3 reject, then search",scattered,inside,7,45.121,4.4463
+a place not said yet,"3 reject, then search",scattered,inside,8,68.6894,4.1958
+a place not said yet,"3 reject, then search",scattered,inside,9,85.6247,4.0869
+a place not said yet,"3 reject, then search",scattered,inside,10,94.7034,4.0414
+a place not said yet,"3 reject, then search",scattered,inside,11,98.4307,4.0212
+a place not said yet,"3 reject, then search",scattered,inside,12,99.6193,4.0105
+a place not said yet,"3 reject, then search",scattered,inside,13,99.9255,4.0063
+a place not said yet,"3 reject, then search",scattered,inside,14,99.9881,4.0
+a place not said yet,"3 reject, then search",scattered,inside,15,99.9981,4.0
+a place not said yet,"3 reject, then search",scattered,inside,16,99.9995,4.0
+a place not said yet,"3 reject, then search",scattered,inside,17,99.9998,4.0
+a place not said yet,"3 reject, then search",scattered,inside,18,100.0,
+a place not said yet,"3 reject, then search",scattered,inside,19,100.0,
+a place not said yet,"3 reject, then search",scattered,inside,20,100.0,
+a place not said yet,"3 reject, then search",scattered,outside,1,0.0,14.2387
+a place not said yet,"3 reject, then search",scattered,outside,2,0.0,11.607
+a place not said yet,"3 reject, then search",scattered,outside,3,0.0,10.3295
+a place not said yet,"3 reject, then search",scattered,outside,4,0.0,9.5388
+a place not said yet,"3 reject, then search",scattered,outside,5,0.0,8.9874
+a place not said yet,"3 reject, then search",scattered,outside,6,13.5851,5.8452
+a place not said yet,"3 reject, then search",scattered,outside,7,35.4663,4.804
+a place not said yet,"3 reject, then search",scattered,outside,8,59.9831,4.3393
+a place not said yet,"3 reject, then search",scattered,outside,9,79.876,4.1402
+a place not said yet,"3 reject, then search",scattered,outside,10,91.8878,4.0589
+a place not said yet,"3 reject, then search",scattered,outside,11,97.4113,4.0237
+a place not said yet,"3 reject, then search",scattered,outside,12,99.3438,4.0097
+a place not said yet,"3 reject, then search",scattered,outside,13,99.8692,4.0033
+a place not said yet,"3 reject, then search",scattered,outside,14,99.9788,4.0
+a place not said yet,"3 reject, then search",scattered,outside,15,99.9973,4.0
+a place not said yet,"3 reject, then search",scattered,outside,16,99.9998,4.0
+a place not said yet,"3 reject, then search",scattered,outside,17,100.0,
+a place not said yet,"3 reject, then search",scattered,outside,18,100.0,
+a place not said yet,"3 reject, then search",scattered,outside,19,100.0,
+a place not said yet,"3 reject, then search",scattered,outside,20,100.0,
+a place not said yet,"3 reject, then search",any,all,1,0.6982,11.3396
+a place not said yet,"3 reject, then search",any,all,2,1.3867,9.5263
+a place not said yet,"3 reject, then search",any,all,3,2.0842,8.6557
+a place not said yet,"3 reject, then search",any,all,4,2.77,8.1154
+a place not said yet,"3 reject, then search",any,all,5,3.4555,7.7376
+a place not said yet,"3 reject, then search",any,all,6,20.5328,5.445
+a place not said yet,"3 reject, then search",any,all,7,44.2089,4.6754
+a place not said yet,"3 reject, then search",any,all,8,67.6168,4.3065
+a place not said yet,"3 reject, then search",any,all,9,84.7013,4.1353
+a place not said yet,"3 reject, then search",any,all,10,94.1663,4.0594
+a place not said yet,"3 reject, then search",any,all,11,98.2046,4.0256
+a place not said yet,"3 reject, then search",any,all,12,99.5533,4.0114
+a place not said yet,"3 reject, then search",any,all,13,99.9115,4.0057
+a place not said yet,"3 reject, then search",any,all,14,99.9863,4.0
+a place not said yet,"3 reject, then search",any,all,15,99.9979,4.0
+a place not said yet,"3 reject, then search",any,all,16,99.9997,4.0
+a place not said yet,"3 reject, then search",any,all,17,100.0,
+a place not said yet,"3 reject, then search",any,all,18,100.0,
+a place not said yet,"3 reject, then search",any,all,19,100.0,
+a place not said yet,"3 reject, then search",any,all,20,100.0,
+a place not said yet,"3 reject, then search",any,inside,1,1.3025,9.0491
+a place not said yet,"3 reject, then search",any,inside,2,2.587,7.4258
+a place not said yet,"3 reject, then search",any,inside,3,3.8882,6.6413
+a place not said yet,"3 reject, then search",any,inside,4,5.1677,6.1476
+a place not said yet,"3 reject, then search",any,inside,5,6.4465,5.7962
+a place not said yet,"3 reject, then search",any,inside,6,26.4746,4.8552
+a place not said yet,"3 reject, then search",any,inside,7,51.8628,4.4067
+a place not said yet,"3 reject, then search",any,inside,8,74.563,4.1923
+a place not said yet,"3 reject, then search",any,inside,9,89.2311,4.093
+a place not said yet,"3 reject, then search",any,inside,10,96.3411,4.0452
+a place not said yet,"3 reject, then search",any,inside,11,98.9955,4.021
+a place not said yet,"3 reject, then search",any,inside,12,99.7709,4.0085
+a place not said yet,"3 reject, then search",any,inside,13,99.9566,4.0043
+a place not said yet,"3 reject, then search",any,inside,14,99.9936,4.0
+a place not said yet,"3 reject, then search",any,inside,15,99.9988,4.0
+a place not said yet,"3 reject, then search",any,inside,16,99.9999,4.0
+a place not said yet,"3 reject, then search",any,inside,17,100.0,
+a place not said yet,"3 reject, then search",any,inside,18,100.0,
+a place not said yet,"3 reject, then search",any,inside,19,100.0,
+a place not said yet,"3 reject, then search",any,inside,20,100.0,
+a place not said yet,"3 reject, then search",any,outside,1,0.0,13.9512
+a place not said yet,"3 reject, then search",any,outside,2,0.0,11.8903
+a place not said yet,"3 reject, then search",any,outside,3,0.0,10.8924
+a place not said yet,"3 reject, then search",any,outside,4,0.0,10.2713
+a place not said yet,"3 reject, then search",any,outside,5,0.0,9.8358
+a place not said yet,"3 reject, then search",any,outside,6,13.6684,6.0254
+a place not said yet,"3 reject, then search",any,outside,7,35.3665,4.9066
+a place not said yet,"3 reject, then search",any,outside,8,59.5919,4.3896
+a place not said yet,"3 reject, then search",any,outside,9,79.4681,4.1609
+a place not said yet,"3 reject, then search",any,outside,10,91.6537,4.0665
+a place not said yet,"3 reject, then search",any,outside,11,97.2908,4.0276
+a place not said yet,"3 reject, then search",any,outside,12,99.302,4.0125
+a place not said yet,"3 reject, then search",any,outside,13,99.8595,4.0061
+a place not said yet,"3 reject, then search",any,outside,14,99.9779,4.0
+a place not said yet,"3 reject, then search",any,outside,15,99.9969,4.0
+a place not said yet,"3 reject, then search",any,outside,16,99.9995,4.0
+a place not said yet,"3 reject, then search",any,outside,17,100.0,
+a place not said yet,"3 reject, then search",any,outside,18,100.0,
+a place not said yet,"3 reject, then search",any,outside,19,100.0,
+a place not said yet,"3 reject, then search",any,outside,20,100.0,
+a place not said yet,4 reject without reasons,alike,all,1,0.714,11.249
+a place not said yet,4 reject without reasons,alike,all,2,1.4301,10.2551
+a place not said yet,4 reject without reasons,alike,all,3,2.1429,9.7649
+a place not said yet,4 reject without reasons,alike,all,4,2.8557,9.4501
+a place not said yet,4 reject without reasons,alike,all,5,3.57,9.2249
+a place not said yet,4 reject without reasons,alike,all,6,4.161,8.0111
+a place not said yet,4 reject without reasons,alike,all,7,4.7533,7.3133
+a place not said yet,4 reject without reasons,alike,all,8,5.3412,6.8416
+a place not said yet,4 reject without reasons,alike,all,9,5.9222,6.4952
+a place not said yet,4 reject without reasons,alike,all,10,6.5059,6.2237
+a place not said yet,4 reject without reasons,alike,all,11,7.0819,6.0024
+a place not said yet,4 reject without reasons,alike,all,12,7.6504,5.8178
+a place not said yet,4 reject without reasons,alike,all,13,8.2289,5.6603
+a place not said yet,4 reject without reasons,alike,all,14,8.7995,5.5228
+a place not said yet,4 reject without reasons,alike,all,15,9.3685,5.402
+a place not said yet,4 reject without reasons,alike,all,16,9.9367,5.2953
+a place not said yet,4 reject without reasons,alike,all,17,10.4975,5.1999
+a place not said yet,4 reject without reasons,alike,all,18,11.0557,5.1146
+a place not said yet,4 reject without reasons,alike,all,19,11.6038,5.0371
+a place not said yet,4 reject without reasons,alike,all,20,12.1639,4.9667
+a place not said yet,4 reject without reasons,alike,inside,1,1.332,8.9098
+a place not said yet,4 reject without reasons,alike,inside,2,2.668,7.9559
+a place not said yet,4 reject without reasons,alike,inside,3,3.9978,7.4841
+a place not said yet,4 reject without reasons,alike,inside,4,5.3275,7.1828
+a place not said yet,4 reject without reasons,alike,inside,5,6.6601,6.9702
+a place not said yet,4 reject without reasons,alike,inside,6,7.3375,6.479
+a place not said yet,4 reject without reasons,alike,inside,7,8.0141,6.1462
+a place not said yet,4 reject without reasons,alike,inside,8,8.6798,5.8922
+a place not said yet,4 reject without reasons,alike,inside,9,9.341,5.6889
+a place not said yet,4 reject without reasons,alike,inside,10,10.0052,5.5192
+a place not said yet,4 reject without reasons,alike,inside,11,10.6629,5.3744
+a place not said yet,4 reject without reasons,alike,inside,12,11.3123,5.2496
+a place not said yet,4 reject without reasons,alike,inside,13,11.9667,5.1391
+a place not said yet,4 reject without reasons,alike,inside,14,12.6131,5.0421
+a place not said yet,4 reject without reasons,alike,inside,15,13.2597,4.9558
+a place not said yet,4 reject without reasons,alike,inside,16,13.8994,4.8788
+a place not said yet,4 reject without reasons,alike,inside,17,14.5398,4.8095
+a place not said yet,4 reject without reasons,alike,inside,18,15.174,4.7473
+a place not said yet,4 reject without reasons,alike,inside,19,15.7885,4.6909
+a place not said yet,4 reject without reasons,alike,inside,20,16.416,4.6403
+a place not said yet,4 reject without reasons,alike,outside,1,0.0,13.9156
+a place not said yet,4 reject without reasons,alike,outside,2,0.0,12.8404
+a place not said yet,4 reject without reasons,alike,outside,3,0.0,12.2946
+a place not said yet,4 reject without reasons,alike,outside,4,0.0,11.9301
+a place not said yet,4 reject without reasons,alike,outside,5,0.0,11.6563
+a place not said yet,4 reject without reasons,alike,outside,6,0.4911,9.6593
+a place not said yet,4 reject without reasons,alike,outside,7,0.986,8.5661
+a place not said yet,4 reject without reasons,alike,outside,8,1.4841,7.8583
+a place not said yet,4 reject without reasons,alike,outside,9,1.9724,7.3567
+a place not said yet,4 reject without reasons,alike,outside,10,2.4632,6.9746
+a place not said yet,4 reject without reasons,alike,outside,11,2.9447,6.6701
+a place not said yet,4 reject without reasons,alike,outside,12,3.4198,6.4206
+a place not said yet,4 reject without reasons,alike,outside,13,3.9106,6.212
+a place not said yet,4 reject without reasons,alike,outside,14,4.3937,6.0304
+a place not said yet,4 reject without reasons,alike,outside,15,4.8731,5.8721
+a place not said yet,4 reject without reasons,alike,outside,16,5.3587,5.733
+a place not said yet,4 reject without reasons,alike,outside,17,5.8274,5.6093
+a place not said yet,4 reject without reasons,alike,outside,18,6.2979,5.4987
+a place not said yet,4 reject without reasons,alike,outside,19,6.7693,5.3983
+a place not said yet,4 reject without reasons,alike,outside,20,7.2514,5.3066
+a place not said yet,4 reject without reasons,scattered,all,1,0.4113,12.304
+a place not said yet,4 reject without reasons,scattered,all,2,0.8179,9.9658
+a place not said yet,4 reject without reasons,scattered,all,3,1.2263,8.7904
+a place not said yet,4 reject without reasons,scattered,all,4,1.6294,8.0335
+a place not said yet,4 reject without reasons,scattered,all,5,2.039,7.4825
+a place not said yet,4 reject without reasons,scattered,all,6,2.6516,7.021
+a place not said yet,4 reject without reasons,scattered,all,7,3.2618,6.6608
+a place not said yet,4 reject without reasons,scattered,all,8,3.8655,6.3725
+a place not said yet,4 reject without reasons,scattered,all,9,4.4625,6.1337
+a place not said yet,4 reject without reasons,scattered,all,10,5.0587,5.9325
+a place not said yet,4 reject without reasons,scattered,all,11,5.6488,5.7608
+a place not said yet,4 reject without reasons,scattered,all,12,6.249,5.6115
+a place not said yet,4 reject without reasons,scattered,all,13,6.843,5.48
+a place not said yet,4 reject without reasons,scattered,all,14,7.425,5.3638
+a place not said yet,4 reject without reasons,scattered,all,15,8.0068,5.2604
+a place not said yet,4 reject without reasons,scattered,all,16,8.5861,5.1673
+a place not said yet,4 reject without reasons,scattered,all,17,9.1606,5.0842
+a place not said yet,4 reject without reasons,scattered,all,18,9.7341,5.0087
+a place not said yet,4 reject without reasons,scattered,all,19,10.3149,4.9397
+a place not said yet,4 reject without reasons,scattered,all,20,10.8817,4.8768
+a place not said yet,4 reject without reasons,scattered,inside,1,0.7674,10.6165
+a place not said yet,4 reject without reasons,scattered,inside,2,1.5259,8.5232
+a place not said yet,4 reject without reasons,scattered,inside,3,2.2877,7.427
+a place not said yet,4 reject without reasons,scattered,inside,4,3.0398,6.6897
+a place not said yet,4 reject without reasons,scattered,inside,5,3.8039,6.1285
+a place not said yet,4 reject without reasons,scattered,inside,6,4.5213,5.9045
+a place not said yet,4 reject without reasons,scattered,inside,7,5.2342,5.7095
+a place not said yet,4 reject without reasons,scattered,inside,8,5.9475,5.5416
+a place not said yet,4 reject without reasons,scattered,inside,9,6.6457,5.3948
+a place not said yet,4 reject without reasons,scattered,inside,10,7.3472,5.2653
+a place not said yet,4 reject without reasons,scattered,inside,11,8.0386,5.1512
+a place not said yet,4 reject without reasons,scattered,inside,12,8.7378,5.0491
+a place not said yet,4 reject without reasons,scattered,inside,13,9.4272,4.9583
+a place not said yet,4 reject without reasons,scattered,inside,14,10.1028,4.8775
+a place not said yet,4 reject without reasons,scattered,inside,15,10.7874,4.8054
+a place not said yet,4 reject without reasons,scattered,inside,16,11.4585,4.7404
+a place not said yet,4 reject without reasons,scattered,inside,17,12.1233,4.6818
+a place not said yet,4 reject without reasons,scattered,inside,18,12.7889,4.6294
+a place not said yet,4 reject without reasons,scattered,inside,19,13.4597,4.5808
+a place not said yet,4 reject without reasons,scattered,inside,20,14.1119,4.5375
+a place not said yet,4 reject without reasons,scattered,outside,1,0.0,14.2387
+a place not said yet,4 reject without reasons,scattered,outside,2,0.0,11.607
+a place not said yet,4 reject without reasons,scattered,outside,3,0.0,10.3295
+a place not said yet,4 reject without reasons,scattered,outside,4,0.0,9.5388
+a place not said yet,4 reject without reasons,scattered,outside,5,0.0,8.9874
+a place not said yet,4 reject without reasons,scattered,outside,6,0.4916,8.2586
+a place not said yet,4 reject without reasons,scattered,outside,7,0.9831,7.7127
+a place not said yet,4 reject without reasons,scattered,outside,8,1.4603,7.2887
+a place not said yet,4 reject without reasons,scattered,outside,9,1.9401,6.9464
+a place not said yet,4 reject without reasons,scattered,outside,10,2.4146,6.6642
+a place not said yet,4 reject without reasons,scattered,outside,11,2.8879,6.4278
+a place not said yet,4 reject without reasons,scattered,outside,12,3.3736,6.2251
+a place not said yet,4 reject without reasons,scattered,outside,13,3.8574,6.0478
+a place not said yet,4 reject without reasons,scattered,outside,14,4.3313,5.8917
+a place not said yet,4 reject without reasons,scattered,outside,15,4.7944,5.7529
+a place not said yet,4 reject without reasons,scattered,outside,16,5.2677,5.6284
+a place not said yet,4 reject without reasons,scattered,outside,17,5.7378,5.5177
+a place not said yet,4 reject without reasons,scattered,outside,18,6.2049,5.4162
+a place not said yet,4 reject without reasons,scattered,outside,19,6.6819,5.3242
+a place not said yet,4 reject without reasons,scattered,outside,20,7.1499,5.2394
+a place not said yet,4 reject without reasons,any,all,1,0.6982,11.3396
+a place not said yet,4 reject without reasons,any,all,2,1.3867,9.5263
+a place not said yet,4 reject without reasons,any,all,3,2.0842,8.6557
+a place not said yet,4 reject without reasons,any,all,4,2.77,8.1154
+a place not said yet,4 reject without reasons,any,all,5,3.4555,7.7376
+a place not said yet,4 reject without reasons,any,all,6,4.0542,7.1336
+a place not said yet,4 reject without reasons,any,all,7,4.6438,6.708
+a place not said yet,4 reject without reasons,any,all,8,5.2271,6.3874
+a place not said yet,4 reject without reasons,any,all,9,5.8129,6.1352
+a place not said yet,4 reject without reasons,any,all,10,6.3982,5.9289
+a place not said yet,4 reject without reasons,any,all,11,6.9832,5.7555
+a place not said yet,4 reject without reasons,any,all,12,7.5603,5.6071
+a place not said yet,4 reject without reasons,any,all,13,8.1357,5.4775
+a place not said yet,4 reject without reasons,any,all,14,8.706,5.3635
+a place not said yet,4 reject without reasons,any,all,15,9.2777,5.2619
+a place not said yet,4 reject without reasons,any,all,16,9.8433,5.1711
+a place not said yet,4 reject without reasons,any,all,17,10.4035,5.0896
+a place not said yet,4 reject without reasons,any,all,18,10.9691,5.0155
+a place not said yet,4 reject without reasons,any,all,19,11.5292,4.9478
+a place not said yet,4 reject without reasons,any,all,20,12.0909,4.886
+a place not said yet,4 reject without reasons,any,inside,1,1.3025,9.0491
+a place not said yet,4 reject without reasons,any,inside,2,2.587,7.4258
+a place not said yet,4 reject without reasons,any,inside,3,3.8882,6.6413
+a place not said yet,4 reject without reasons,any,inside,4,5.1677,6.1476
+a place not said yet,4 reject without reasons,any,inside,5,6.4465,5.7962
+a place not said yet,4 reject without reasons,any,inside,6,7.1316,5.6163
+a place not said yet,4 reject without reasons,any,inside,7,7.8125,5.4638
+a place not said yet,4 reject without reasons,any,inside,8,8.4837,5.3324
+a place not said yet,4 reject without reasons,any,inside,9,9.1587,5.2168
+a place not said yet,4 reject without reasons,any,inside,10,9.8301,5.1153
+a place not said yet,4 reject without reasons,any,inside,11,10.4954,5.0243
+a place not said yet,4 reject without reasons,any,inside,12,11.1541,4.9435
+a place not said yet,4 reject without reasons,any,inside,13,11.8077,4.8698
+a place not said yet,4 reject without reasons,any,inside,14,12.4515,4.8037
+a place not said yet,4 reject without reasons,any,inside,15,13.0989,4.7437
+a place not said yet,4 reject without reasons,any,inside,16,13.7458,4.6894
+a place not said yet,4 reject without reasons,any,inside,17,14.3799,4.6402
+a place not said yet,4 reject without reasons,any,inside,18,15.0151,4.5953
+a place not said yet,4 reject without reasons,any,inside,19,15.6457,4.5543
+a place not said yet,4 reject without reasons,any,inside,20,16.2782,4.5165
+a place not said yet,4 reject without reasons,any,outside,1,0.0,13.9512
+a place not said yet,4 reject without reasons,any,outside,2,0.0,11.8903
+a place not said yet,4 reject without reasons,any,outside,3,0.0,10.8924
+a place not said yet,4 reject without reasons,any,outside,4,0.0,10.2713
+a place not said yet,4 reject without reasons,any,outside,5,0.0,9.8358
+a place not said yet,4 reject without reasons,any,outside,6,0.4988,8.7696
+a place not said yet,4 reject without reasons,any,outside,7,0.983,8.0462
+a place not said yet,4 reject without reasons,any,outside,8,1.4648,7.5195
+a place not said yet,4 reject without reasons,any,outside,9,1.9475,7.1183
+a place not said yet,4 reject without reasons,any,outside,10,2.4334,6.7975
+a place not said yet,4 reject without reasons,any,outside,11,2.9255,6.5344
+a place not said yet,4 reject without reasons,any,outside,12,3.4084,6.3124
+a place not said yet,4 reject without reasons,any,outside,13,3.8935,6.1219
+a place not said yet,4 reject without reasons,any,outside,14,4.3789,5.9557
+a place not said yet,4 reject without reasons,any,outside,15,4.8632,5.8088
+a place not said yet,4 reject without reasons,any,outside,16,5.3347,5.6782
+a place not said yet,4 reject without reasons,any,outside,17,5.8095,5.5615
+a place not said yet,4 reject without reasons,any,outside,18,6.2948,5.4557
+a place not said yet,4 reject without reasons,any,outside,19,6.7735,5.3592
+a place not said yet,4 reject without reasons,any,outside,20,7.2534,5.2714
+a place not said yet,"5 reject, forget, then search",alike,all,1,0.714,11.249
+a place not said yet,"5 reject, forget, then search",alike,all,2,1.4301,10.2551
+a place not said yet,"5 reject, forget, then search",alike,all,3,2.1429,9.7649
+a place not said yet,"5 reject, forget, then search",alike,all,4,2.8557,9.4501
+a place not said yet,"5 reject, forget, then search",alike,all,5,3.57,9.2249
+a place not said yet,"5 reject, forget, then search",alike,all,6,4.153,8.0092
+a place not said yet,"5 reject, forget, then search",alike,all,7,5.4982,6.8845
+a place not said yet,"5 reject, forget, then search",alike,all,8,8.6471,5.9517
+a place not said yet,"5 reject, forget, then search",alike,all,9,15.7655,5.1971
+a place not said yet,"5 reject, forget, then search",alike,all,10,29.4991,4.6461
+a place not said yet,"5 reject, forget, then search",alike,all,11,49.5971,4.3118
+a place not said yet,"5 reject, forget, then search",alike,all,12,70.4954,4.1415
+a place not said yet,"5 reject, forget, then search",alike,all,13,86.0705,4.0636
+a place not said yet,"5 reject, forget, then search",alike,all,14,94.6779,4.0287
+a place not said yet,"5 reject, forget, then search",alike,all,15,98.3368,4.0142
+a place not said yet,"5 reject, forget, then search",alike,all,16,99.5725,4.0082
+a place not said yet,"5 reject, forget, then search",alike,all,17,99.9091,4.0055
+a place not said yet,"5 reject, forget, then search",alike,all,18,99.9838,4.0124
+a place not said yet,"5 reject, forget, then search",alike,all,19,99.9977,4.0
+a place not said yet,"5 reject, forget, then search",alike,all,20,99.9997,4.0
+a place not said yet,"5 reject, forget, then search",alike,inside,1,1.332,8.9098
+a place not said yet,"5 reject, forget, then search",alike,inside,2,2.668,7.9559
+a place not said yet,"5 reject, forget, then search",alike,inside,3,3.9978,7.4841
+a place not said yet,"5 reject, forget, then search",alike,inside,4,5.3275,7.1828
+a place not said yet,"5 reject, forget, then search",alike,inside,5,6.6601,6.9702
+a place not said yet,"5 reject, forget, then search",alike,inside,6,7.3269,6.4756
+a place not said yet,"5 reject, forget, then search",alike,inside,7,8.7884,5.9576
+a place not said yet,"5 reject, forget, then search",alike,inside,8,12.1062,5.4152
+a place not said yet,"5 reject, forget, then search",alike,inside,9,19.2299,4.905
+a place not said yet,"5 reject, forget, then search",alike,inside,10,32.284,4.5033
+a place not said yet,"5 reject, forget, then search",alike,inside,11,50.9979,4.2495
+a place not said yet,"5 reject, forget, then search",alike,inside,12,70.6582,4.117
+a place not said yet,"5 reject, forget, then search",alike,inside,13,85.74,4.0544
+a place not said yet,"5 reject, forget, then search",alike,inside,14,94.3915,4.025
+a place not said yet,"5 reject, forget, then search",alike,inside,15,98.2002,4.0122
+a place not said yet,"5 reject, forget, then search",alike,inside,16,99.5215,4.0057
+a place not said yet,"5 reject, forget, then search",alike,inside,17,99.8959,4.0036
+a place not said yet,"5 reject, forget, then search",alike,inside,18,99.9806,4.0096
+a place not said yet,"5 reject, forget, then search",alike,inside,19,99.9974,4.0
+a place not said yet,"5 reject, forget, then search",alike,inside,20,99.9997,4.0
+a place not said yet,"5 reject, forget, then search",alike,outside,1,0.0,13.9156
+a place not said yet,"5 reject, forget, then search",alike,outside,2,0.0,12.8404
+a place not said yet,"5 reject, forget, then search",alike,outside,3,0.0,12.2946
+a place not said yet,"5 reject, forget, then search",alike,outside,4,0.0,11.9301
+a place not said yet,"5 reject, forget, then search",alike,outside,5,0.0,11.6563
+a place not said yet,"5 reject, forget, then search",alike,outside,6,0.4861,9.6591
+a place not said yet,"5 reject, forget, then search",alike,outside,7,1.697,7.8782
+a place not said yet,"5 reject, forget, then search",alike,outside,8,4.6508,6.523
+a place not said yet,"5 reject, forget, then search",alike,outside,9,11.763,5.5059
+a place not said yet,"5 reject, forget, then search",alike,outside,10,26.2816,4.7977
+a place not said yet,"5 reject, forget, then search",alike,outside,11,47.9788,4.3796
+a place not said yet,"5 reject, forget, then search",alike,outside,12,70.3072,4.1695
+a place not said yet,"5 reject, forget, then search",alike,outside,13,86.4523,4.0748
+a place not said yet,"5 reject, forget, then search",alike,outside,14,95.0088,4.0335
+a place not said yet,"5 reject, forget, then search",alike,outside,15,98.4946,4.017
+a place not said yet,"5 reject, forget, then search",alike,outside,16,99.6315,4.012
+a place not said yet,"5 reject, forget, then search",alike,outside,17,99.9245,4.0086
+a place not said yet,"5 reject, forget, then search",alike,outside,18,99.9875,4.0172
+a place not said yet,"5 reject, forget, then search",alike,outside,19,99.9981,4.0
+a place not said yet,"5 reject, forget, then search",alike,outside,20,99.9997,4.0
+a place not said yet,"5 reject, forget, then search",scattered,all,1,0.4113,12.304
+a place not said yet,"5 reject, forget, then search",scattered,all,2,0.8179,9.9658
+a place not said yet,"5 reject, forget, then search",scattered,all,3,1.2263,8.7904
+a place not said yet,"5 reject, forget, then search",scattered,all,4,1.6294,8.0335
+a place not said yet,"5 reject, forget, then search",scattered,all,5,2.039,7.4825
+a place not said yet,"5 reject, forget, then search",scattered,all,6,2.6499,7.0202
+a place not said yet,"5 reject, forget, then search",scattered,all,7,4.0419,6.3896
+a place not said yet,"5 reject, forget, then search",scattered,all,8,7.2899,5.7062
+a place not said yet,"5 reject, forget, then search",scattered,all,9,14.6278,5.0759
+a place not said yet,"5 reject, forget, then search",scattered,all,10,28.6624,4.5903
+a place not said yet,"5 reject, forget, then search",scattered,all,11,49.0817,4.2892
+a place not said yet,"5 reject, forget, then search",scattered,all,12,70.2646,4.1329
+a place not said yet,"5 reject, forget, then search",scattered,all,13,85.9593,4.0609
+a place not said yet,"5 reject, forget, then search",scattered,all,14,94.6509,4.0281
+a place not said yet,"5 reject, forget, then search",scattered,all,15,98.3299,4.014
+a place not said yet,"5 reject, forget, then search",scattered,all,16,99.5685,4.0082
+a place not said yet,"5 reject, forget, then search",scattered,all,17,99.9085,4.0055
+a place not said yet,"5 reject, forget, then search",scattered,all,18,99.983,4.0
+a place not said yet,"5 reject, forget, then search",scattered,all,19,99.9977,4.0
+a place not said yet,"5 reject, forget, then search",scattered,all,20,99.9997,4.0
+a place not said yet,"5 reject, forget, then search",scattered,inside,1,0.7674,10.6165
+a place not said yet,"5 reject, forget, then search",scattered,inside,2,1.5259,8.5232
+a place not said yet,"5 reject, forget, then search",scattered,inside,3,2.2877,7.427
+a place not said yet,"5 reject, forget, then search",scattered,inside,4,3.0398,6.6897
+a place not said yet,"5 reject, forget, then search",scattered,inside,5,3.8039,6.1285
+a place not said yet,"5 reject, forget, then search",scattered,inside,6,4.523,5.9036
+a place not said yet,"5 reject, forget, then search",scattered,inside,7,6.0829,5.5922
+a place not said yet,"5 reject, forget, then search",scattered,inside,8,9.5572,5.1981
+a place not said yet,"5 reject, forget, then search",scattered,inside,9,17.0445,4.7871
+a place not said yet,"5 reject, forget, then search",scattered,inside,10,30.6166,4.4483
+a place not said yet,"5 reject, forget, then search",scattered,inside,11,49.9241,4.227
+a place not said yet,"5 reject, forget, then search",scattered,inside,12,70.1086,4.1076
+a place not said yet,"5 reject, forget, then search",scattered,inside,13,85.4888,4.0518
+a place not said yet,"5 reject, forget, then search",scattered,inside,14,94.3074,4.0245
+a place not said yet,"5 reject, forget, then search",scattered,inside,15,98.1732,4.0123
+a place not said yet,"5 reject, forget, then search",scattered,inside,16,99.517,4.0077
+a place not said yet,"5 reject, forget, then search",scattered,inside,17,99.895,4.0053
+a place not said yet,"5 reject, forget, then search",scattered,inside,18,99.9799,4.0
+a place not said yet,"5 reject, forget, then search",scattered,inside,19,99.9971,4.0
+a place not said yet,"5 reject, forget, then search",scattered,inside,20,99.9997,4.0
+a place not said yet,"5 reject, forget, then search",scattered,outside,1,0.0,14.2387
+a place not said yet,"5 reject, forget, then search",scattered,outside,2,0.0,11.607
+a place not said yet,"5 reject, forget, then search",scattered,outside,3,0.0,10.3295
+a place not said yet,"5 reject, forget, then search",scattered,outside,4,0.0,9.5388
+a place not said yet,"5 reject, forget, then search",scattered,outside,5,0.0,8.9874
+a place not said yet,"5 reject, forget, then search",scattered,outside,6,0.4859,8.2578
+a place not said yet,"5 reject, forget, then search",scattered,outside,7,1.6839,7.2697
+a place not said yet,"5 reject, forget, then search",scattered,outside,8,4.6705,6.2632
+a place not said yet,"5 reject, forget, then search",scattered,outside,9,11.8359,5.3899
+a place not said yet,"5 reject, forget, then search",scattered,outside,10,26.4047,4.7451
+a place not said yet,"5 reject, forget, then search",scattered,outside,11,48.1085,4.3585
+a place not said yet,"5 reject, forget, then search",scattered,outside,12,70.4448,4.1625
+a place not said yet,"5 reject, forget, then search",scattered,outside,13,86.5029,4.0723
+a place not said yet,"5 reject, forget, then search",scattered,outside,14,95.0479,4.033
+a place not said yet,"5 reject, forget, then search",scattered,outside,15,98.5109,4.0165
+a place not said yet,"5 reject, forget, then search",scattered,outside,16,99.6279,4.009
+a place not said yet,"5 reject, forget, then search",scattered,outside,17,99.9241,4.0057
+a place not said yet,"5 reject, forget, then search",scattered,outside,18,99.9866,4.0
+a place not said yet,"5 reject, forget, then search",scattered,outside,19,99.9983,4.0
+a place not said yet,"5 reject, forget, then search",scattered,outside,20,99.9997,4.0
+a place not said yet,"5 reject, forget, then search",any,all,1,0.6982,11.3396
+a place not said yet,"5 reject, forget, then search",any,all,2,1.3867,9.5263
+a place not said yet,"5 reject, forget, then search",any,all,3,2.0842,8.6557
+a place not said yet,"5 reject, forget, then search",any,all,4,2.77,8.1154
+a place not said yet,"5 reject, forget, then search",any,all,5,3.4555,7.7376
+a place not said yet,"5 reject, forget, then search",any,all,6,4.0533,7.1344
+a place not said yet,"5 reject, forget, then search",any,all,7,5.4013,6.3969
+a place not said yet,"5 reject, forget, then search",any,all,8,8.5872,5.6789
+a place not said yet,"5 reject, forget, then search",any,all,9,15.7206,5.0501
+a place not said yet,"5 reject, forget, then search",any,all,10,29.4825,4.5734
+a place not said yet,"5 reject, forget, then search",any,all,11,49.6107,4.2777
+a place not said yet,"5 reject, forget, then search",any,all,12,70.5494,4.1261
+a place not said yet,"5 reject, forget, then search",any,all,13,86.1077,4.0565
+a place not said yet,"5 reject, forget, then search",any,all,14,94.6742,4.026
+a place not said yet,"5 reject, forget, then search",any,all,15,98.3332,4.0125
+a place not said yet,"5 reject, forget, then search",any,all,16,99.5718,4.007
+a place not said yet,"5 reject, forget, then search",any,all,17,99.9078,4.0011
+a place not said yet,"5 reject, forget, then search",any,all,18,99.9836,4.0
+a place not said yet,"5 reject, forget, then search",any,all,19,99.9977,4.0
+a place not said yet,"5 reject, forget, then search",any,all,20,99.9998,4.0
+a place not said yet,"5 reject, forget, then search",any,inside,1,1.3025,9.0491
+a place not said yet,"5 reject, forget, then search",any,inside,2,2.587,7.4258
+a place not said yet,"5 reject, forget, then search",any,inside,3,3.8882,6.6413
+a place not said yet,"5 reject, forget, then search",any,inside,4,5.1677,6.1476
+a place not said yet,"5 reject, forget, then search",any,inside,5,6.4465,5.7962
+a place not said yet,"5 reject, forget, then search",any,inside,6,7.1342,5.6169
+a place not said yet,"5 reject, forget, then search",any,inside,7,8.6061,5.3628
+a place not said yet,"5 reject, forget, then search",any,inside,8,11.9646,5.036
+a place not said yet,"5 reject, forget, then search",any,inside,9,19.1284,4.6877
+a place not said yet,"5 reject, forget, then search",any,inside,10,32.2624,4.3935
+a place not said yet,"5 reject, forget, then search",any,inside,11,50.9961,4.198
+a place not said yet,"5 reject, forget, then search",any,inside,12,70.6945,4.0936
+a place not said yet,"5 reject, forget, then search",any,inside,13,85.7681,4.0432
+a place not said yet,"5 reject, forget, then search",any,inside,14,94.3787,4.0202
+a place not said yet,"5 reject, forget, then search",any,inside,15,98.1868,4.01
+a place not said yet,"5 reject, forget, then search",any,inside,16,99.5184,4.0066
+a place not said yet,"5 reject, forget, then search",any,inside,17,99.8945,4.0
+a place not said yet,"5 reject, forget, then search",any,inside,18,99.9801,4.0
+a place not said yet,"5 reject, forget, then search",any,inside,19,99.9972,4.0
+a place not said yet,"5 reject, forget, then search",any,inside,20,99.9996,4.0
+a place not said yet,"5 reject, forget, then search",any,outside,1,0.0,13.9512
+a place not said yet,"5 reject, forget, then search",any,outside,2,0.0,11.8903
+a place not said yet,"5 reject, forget, then search",any,outside,3,0.0,10.8924
+a place not said yet,"5 reject, forget, then search",any,outside,4,0.0,10.2713
+a place not said yet,"5 reject, forget, then search",any,outside,5,0.0,9.8358
+a place not said yet,"5 reject, forget, then search",any,outside,6,0.494,8.7706
+a place not said yet,"5 reject, forget, then search",any,outside,7,1.6988,7.5077
+a place not said yet,"5 reject, forget, then search",any,outside,8,4.6854,6.365
+a place not said yet,"5 reject, forget, then search",any,outside,9,11.7837,5.4341
+a place not said yet,"5 reject, forget, then search",any,outside,10,26.2709,4.7643
+a place not said yet,"5 reject, forget, then search",any,outside,11,48.0102,4.3645
+a place not said yet,"5 reject, forget, then search",any,outside,12,70.3818,4.1632
+a place not said yet,"5 reject, forget, then search",any,outside,13,86.5001,4.0728
+a place not said yet,"5 reject, forget, then search",any,outside,14,95.0155,4.0336
+a place not said yet,"5 reject, forget, then search",any,outside,15,98.5022,4.0159
+a place not said yet,"5 reject, forget, then search",any,outside,16,99.6337,4.0076
+a place not said yet,"5 reject, forget, then search",any,outside,17,99.9232,4.0028
+a place not said yet,"5 reject, forget, then search",any,outside,18,99.9877,4.0
+a place not said yet,"5 reject, forget, then search",any,outside,19,99.9984,4.0
+a place not said yet,"5 reject, forget, then search",any,outside,20,99.9999,4.0

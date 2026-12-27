@@ -1,0 +1,11 @@
+proposals,next,searches,still_possible_pct,standard_error
+alike,any,2414,38.26,0.63
+alike,making least like,2414,57.58,0.94
+alike,making most like,2414,25.67,0.85
+alike,answers least like,2414,43.82,1.0
+alike,answers most like,2414,31.05,0.93
+scattered,any,2443,40.75,0.59
+scattered,making least like,2443,49.71,0.92
+scattered,making most like,2443,43.6,0.92
+scattered,answers least like,2443,22.47,0.82
+scattered,answers most like,2443,57.67,0.96
