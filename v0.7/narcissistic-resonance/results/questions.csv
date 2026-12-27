@@ -1,0 +1,2386 @@
+part,group,people,silent,when_not_split,questions,trials
+A same wish,right,2,no,blind,3,1
+A same wish,right,2,no,blind,4,79
+A same wish,right,2,no,blind,5,482
+A same wish,right,2,no,blind,6,1228
+A same wish,right,2,no,blind,7,2315
+A same wish,right,2,no,blind,8,3499
+A same wish,right,2,no,blind,9,4777
+A same wish,right,2,no,blind,10,5959
+A same wish,right,2,no,blind,11,7215
+A same wish,right,2,no,blind,12,8384
+A same wish,right,2,no,blind,13,9055
+A same wish,right,2,no,blind,14,9348
+A same wish,right,2,no,blind,15,9765
+A same wish,right,2,no,blind,16,9569
+A same wish,right,2,no,blind,17,9226
+A same wish,right,2,no,blind,18,8241
+A same wish,right,2,no,blind,19,7390
+A same wish,right,2,no,blind,20,6255
+A same wish,right,2,no,blind,21,5197
+A same wish,right,2,no,blind,22,4153
+A same wish,right,2,no,blind,23,3015
+A same wish,right,2,no,blind,24,2116
+A same wish,right,2,no,blind,25,1324
+A same wish,right,2,no,blind,26,787
+A same wish,right,2,no,blind,27,417
+A same wish,right,2,no,blind,28,158
+A same wish,right,2,no,blind,29,45
+A same wish,right,2,no,open,3,1
+A same wish,right,2,no,open,4,166
+A same wish,right,2,no,open,5,1644
+A same wish,right,2,no,open,6,5959
+A same wish,right,2,no,open,7,12975
+A same wish,right,2,no,open,8,19669
+A same wish,right,2,no,open,9,22787
+A same wish,right,2,no,open,10,21111
+A same wish,right,2,no,open,11,15719
+A same wish,right,2,no,open,12,10077
+A same wish,right,2,no,open,13,5525
+A same wish,right,2,no,open,14,2713
+A same wish,right,2,no,open,15,1101
+A same wish,right,2,no,open,16,387
+A same wish,right,2,no,open,17,130
+A same wish,right,2,no,open,18,29
+A same wish,right,2,no,open,19,7
+A same wish,right,2,no,careful,5,5750
+A same wish,right,2,no,careful,6,7916
+A same wish,right,2,no,careful,7,21651
+A same wish,right,2,no,careful,8,35541
+A same wish,right,2,no,careful,9,30109
+A same wish,right,2,no,careful,10,13184
+A same wish,right,2,no,careful,11,4433
+A same wish,right,2,no,careful,12,1289
+A same wish,right,2,no,careful,13,127
+A same wish,above,2,no,blind,4,26
+A same wish,above,2,no,blind,5,1275
+A same wish,above,2,no,blind,6,7066
+A same wish,above,2,no,blind,7,20254
+A same wish,above,2,no,blind,8,33375
+A same wish,above,2,no,blind,9,31229
+A same wish,above,2,no,blind,10,17739
+A same wish,above,2,no,blind,11,6805
+A same wish,above,2,no,blind,12,1813
+A same wish,above,2,no,blind,13,359
+A same wish,above,2,no,blind,14,51
+A same wish,above,2,no,blind,15,8
+A same wish,above,2,no,open,4,26
+A same wish,above,2,no,open,5,1275
+A same wish,above,2,no,open,6,7066
+A same wish,above,2,no,open,7,20254
+A same wish,above,2,no,open,8,33375
+A same wish,above,2,no,open,9,31229
+A same wish,above,2,no,open,10,17739
+A same wish,above,2,no,open,11,6805
+A same wish,above,2,no,open,12,1813
+A same wish,above,2,no,open,13,359
+A same wish,above,2,no,open,14,51
+A same wish,above,2,no,open,15,8
+A same wish,above,2,no,careful,4,26
+A same wish,above,2,no,careful,5,1275
+A same wish,above,2,no,careful,6,7066
+A same wish,above,2,no,careful,7,20254
+A same wish,above,2,no,careful,8,33375
+A same wish,above,2,no,careful,9,31229
+A same wish,above,2,no,careful,10,17739
+A same wish,above,2,no,careful,11,6805
+A same wish,above,2,no,careful,12,1813
+A same wish,above,2,no,careful,13,359
+A same wish,above,2,no,careful,14,51
+A same wish,above,2,no,careful,15,8
+A same wish,unbeaten,2,no,blind,3,5
+A same wish,unbeaten,2,no,blind,4,79
+A same wish,unbeaten,2,no,blind,5,331
+A same wish,unbeaten,2,no,blind,6,782
+A same wish,unbeaten,2,no,blind,7,1506
+A same wish,unbeaten,2,no,blind,8,2509
+A same wish,unbeaten,2,no,blind,9,3441
+A same wish,unbeaten,2,no,blind,10,4462
+A same wish,unbeaten,2,no,blind,11,5773
+A same wish,unbeaten,2,no,blind,12,7000
+A same wish,unbeaten,2,no,blind,13,8090
+A same wish,unbeaten,2,no,blind,14,9136
+A same wish,unbeaten,2,no,blind,15,9764
+A same wish,unbeaten,2,no,blind,16,9991
+A same wish,unbeaten,2,no,blind,17,9927
+A same wish,unbeaten,2,no,blind,18,9404
+A same wish,unbeaten,2,no,blind,19,8711
+A same wish,unbeaten,2,no,blind,20,7497
+A same wish,unbeaten,2,no,blind,21,6537
+A same wish,unbeaten,2,no,blind,22,4993
+A same wish,unbeaten,2,no,blind,23,3801
+A same wish,unbeaten,2,no,blind,24,2717
+A same wish,unbeaten,2,no,blind,25,1713
+A same wish,unbeaten,2,no,blind,26,1027
+A same wish,unbeaten,2,no,blind,27,544
+A same wish,unbeaten,2,no,blind,28,220
+A same wish,unbeaten,2,no,blind,29,40
+A same wish,unbeaten,2,no,open,3,11
+A same wish,unbeaten,2,no,open,4,317
+A same wish,unbeaten,2,no,open,5,1859
+A same wish,unbeaten,2,no,open,6,5745
+A same wish,unbeaten,2,no,open,7,11162
+A same wish,unbeaten,2,no,open,8,16528
+A same wish,unbeaten,2,no,open,9,19808
+A same wish,unbeaten,2,no,open,10,19755
+A same wish,unbeaten,2,no,open,11,16436
+A same wish,unbeaten,2,no,open,12,12330
+A same wish,unbeaten,2,no,open,13,7821
+A same wish,unbeaten,2,no,open,14,4473
+A same wish,unbeaten,2,no,open,15,2237
+A same wish,unbeaten,2,no,open,16,975
+A same wish,unbeaten,2,no,open,17,388
+A same wish,unbeaten,2,no,open,18,119
+A same wish,unbeaten,2,no,open,19,33
+A same wish,unbeaten,2,no,open,20,3
+A same wish,unbeaten,2,no,careful,3,13
+A same wish,unbeaten,2,no,careful,4,734
+A same wish,unbeaten,2,no,careful,5,2950
+A same wish,unbeaten,2,no,careful,6,7379
+A same wish,unbeaten,2,no,careful,7,11599
+A same wish,unbeaten,2,no,careful,8,14507
+A same wish,unbeaten,2,no,careful,9,15341
+A same wish,unbeaten,2,no,careful,10,14717
+A same wish,unbeaten,2,no,careful,11,13215
+A same wish,unbeaten,2,no,careful,12,11034
+A same wish,unbeaten,2,no,careful,13,8692
+A same wish,unbeaten,2,no,careful,14,6631
+A same wish,unbeaten,2,no,careful,15,4761
+A same wish,unbeaten,2,no,careful,16,3386
+A same wish,unbeaten,2,no,careful,17,2267
+A same wish,unbeaten,2,no,careful,18,1358
+A same wish,unbeaten,2,no,careful,19,778
+A same wish,unbeaten,2,no,careful,20,393
+A same wish,unbeaten,2,no,careful,21,184
+A same wish,unbeaten,2,no,careful,22,50
+A same wish,unbeaten,2,no,careful,23,10
+A same wish,unbeaten,2,no,careful,24,1
+A same wish,different,2,no,blind,3,3
+A same wish,different,2,no,blind,4,230
+A same wish,different,2,no,blind,5,1590
+A same wish,different,2,no,blind,6,5423
+A same wish,different,2,no,blind,7,11704
+A same wish,different,2,no,blind,8,18271
+A same wish,different,2,no,blind,9,22700
+A same wish,different,2,no,blind,10,21776
+A same wish,different,2,no,blind,11,16894
+A same wish,different,2,no,blind,12,11121
+A same wish,different,2,no,blind,13,6108
+A same wish,different,2,no,blind,14,2693
+A same wish,different,2,no,blind,15,1041
+A same wish,different,2,no,blind,16,320
+A same wish,different,2,no,blind,17,108
+A same wish,different,2,no,blind,18,15
+A same wish,different,2,no,blind,19,3
+A same wish,different,2,no,open,3,3
+A same wish,different,2,no,open,4,230
+A same wish,different,2,no,open,5,1590
+A same wish,different,2,no,open,6,5423
+A same wish,different,2,no,open,7,11704
+A same wish,different,2,no,open,8,18271
+A same wish,different,2,no,open,9,22700
+A same wish,different,2,no,open,10,21776
+A same wish,different,2,no,open,11,16894
+A same wish,different,2,no,open,12,11121
+A same wish,different,2,no,open,13,6108
+A same wish,different,2,no,open,14,2693
+A same wish,different,2,no,open,15,1041
+A same wish,different,2,no,open,16,320
+A same wish,different,2,no,open,17,108
+A same wish,different,2,no,open,18,15
+A same wish,different,2,no,open,19,3
+A same wish,different,2,no,careful,3,3
+A same wish,different,2,no,careful,4,230
+A same wish,different,2,no,careful,5,1590
+A same wish,different,2,no,careful,6,5423
+A same wish,different,2,no,careful,7,11704
+A same wish,different,2,no,careful,8,18271
+A same wish,different,2,no,careful,9,22700
+A same wish,different,2,no,careful,10,21776
+A same wish,different,2,no,careful,11,16894
+A same wish,different,2,no,careful,12,11121
+A same wish,different,2,no,careful,13,6108
+A same wish,different,2,no,careful,14,2693
+A same wish,different,2,no,careful,15,1041
+A same wish,different,2,no,careful,16,320
+A same wish,different,2,no,careful,17,108
+A same wish,different,2,no,careful,18,15
+A same wish,different,2,no,careful,19,3
+A same wish,together,2,no,blind,4,112
+A same wish,together,2,no,blind,5,1342
+A same wish,together,2,no,blind,6,6590
+A same wish,together,2,no,blind,7,18008
+A same wish,together,2,no,blind,8,29700
+A same wish,together,2,no,blind,9,30432
+A same wish,together,2,no,blind,10,20303
+A same wish,together,2,no,blind,11,9474
+A same wish,together,2,no,blind,12,3147
+A same wish,together,2,no,blind,13,743
+A same wish,together,2,no,blind,14,126
+A same wish,together,2,no,blind,15,21
+A same wish,together,2,no,blind,16,1
+A same wish,together,2,no,blind,17,1
+A same wish,together,2,no,open,4,112
+A same wish,together,2,no,open,5,1342
+A same wish,together,2,no,open,6,6590
+A same wish,together,2,no,open,7,18008
+A same wish,together,2,no,open,8,29700
+A same wish,together,2,no,open,9,30432
+A same wish,together,2,no,open,10,20303
+A same wish,together,2,no,open,11,9474
+A same wish,together,2,no,open,12,3147
+A same wish,together,2,no,open,13,743
+A same wish,together,2,no,open,14,126
+A same wish,together,2,no,open,15,21
+A same wish,together,2,no,open,16,1
+A same wish,together,2,no,open,17,1
+A same wish,together,2,no,careful,4,112
+A same wish,together,2,no,careful,5,1342
+A same wish,together,2,no,careful,6,6590
+A same wish,together,2,no,careful,7,18008
+A same wish,together,2,no,careful,8,29700
+A same wish,together,2,no,careful,9,30432
+A same wish,together,2,no,careful,10,20303
+A same wish,together,2,no,careful,11,9474
+A same wish,together,2,no,careful,12,3147
+A same wish,together,2,no,careful,13,743
+A same wish,together,2,no,careful,14,126
+A same wish,together,2,no,careful,15,21
+A same wish,together,2,no,careful,16,1
+A same wish,together,2,no,careful,17,1
+A same wish,right,3,no,blind,4,71
+A same wish,right,3,no,blind,5,522
+A same wish,right,3,no,blind,6,1452
+A same wish,right,3,no,blind,7,2742
+A same wish,right,3,no,blind,8,4129
+A same wish,right,3,no,blind,9,5378
+A same wish,right,3,no,blind,10,6778
+A same wish,right,3,no,blind,11,7645
+A same wish,right,3,no,blind,12,8745
+A same wish,right,3,no,blind,13,9292
+A same wish,right,3,no,blind,14,9547
+A same wish,right,3,no,blind,15,9523
+A same wish,right,3,no,blind,16,9391
+A same wish,right,3,no,blind,17,8812
+A same wish,right,3,no,blind,18,7852
+A same wish,right,3,no,blind,19,6829
+A same wish,right,3,no,blind,20,5870
+A same wish,right,3,no,blind,21,4712
+A same wish,right,3,no,blind,22,3779
+A same wish,right,3,no,blind,23,2633
+A same wish,right,3,no,blind,24,1871
+A same wish,right,3,no,blind,25,1172
+A same wish,right,3,no,blind,26,700
+A same wish,right,3,no,blind,27,361
+A same wish,right,3,no,blind,28,160
+A same wish,right,3,no,blind,29,34
+A same wish,right,3,no,open,4,155
+A same wish,right,3,no,open,5,1429
+A same wish,right,3,no,open,6,5999
+A same wish,right,3,no,open,7,13601
+A same wish,right,3,no,open,8,20891
+A same wish,right,3,no,open,9,23737
+A same wish,right,3,no,open,10,21044
+A same wish,right,3,no,open,11,15081
+A same wish,right,3,no,open,12,9320
+A same wish,right,3,no,open,13,4992
+A same wish,right,3,no,open,14,2362
+A same wish,right,3,no,open,15,936
+A same wish,right,3,no,open,16,335
+A same wish,right,3,no,open,17,95
+A same wish,right,3,no,open,18,19
+A same wish,right,3,no,open,19,4
+A same wish,right,3,no,careful,5,6211
+A same wish,right,3,no,careful,6,6604
+A same wish,right,3,no,careful,7,22196
+A same wish,right,3,no,careful,8,36308
+A same wish,right,3,no,careful,9,30350
+A same wish,right,3,no,careful,10,13044
+A same wish,right,3,no,careful,11,4109
+A same wish,right,3,no,careful,12,1070
+A same wish,right,3,no,careful,13,108
+A same wish,above,3,no,blind,4,77
+A same wish,above,3,no,blind,5,1239
+A same wish,above,3,no,blind,6,6612
+A same wish,above,3,no,blind,7,17858
+A same wish,above,3,no,blind,8,29620
+A same wish,above,3,no,blind,9,30073
+A same wish,above,3,no,blind,10,20347
+A same wish,above,3,no,blind,11,9875
+A same wish,above,3,no,blind,12,3277
+A same wish,above,3,no,blind,13,822
+A same wish,above,3,no,blind,14,175
+A same wish,above,3,no,blind,15,24
+A same wish,above,3,no,blind,16,1
+A same wish,above,3,no,open,4,77
+A same wish,above,3,no,open,5,1239
+A same wish,above,3,no,open,6,6612
+A same wish,above,3,no,open,7,17858
+A same wish,above,3,no,open,8,29620
+A same wish,above,3,no,open,9,30073
+A same wish,above,3,no,open,10,20347
+A same wish,above,3,no,open,11,9875
+A same wish,above,3,no,open,12,3277
+A same wish,above,3,no,open,13,822
+A same wish,above,3,no,open,14,175
+A same wish,above,3,no,open,15,24
+A same wish,above,3,no,open,16,1
+A same wish,above,3,no,careful,4,77
+A same wish,above,3,no,careful,5,1239
+A same wish,above,3,no,careful,6,6612
+A same wish,above,3,no,careful,7,17858
+A same wish,above,3,no,careful,8,29620
+A same wish,above,3,no,careful,9,30073
+A same wish,above,3,no,careful,10,20347
+A same wish,above,3,no,careful,11,9875
+A same wish,above,3,no,careful,12,3277
+A same wish,above,3,no,careful,13,822
+A same wish,above,3,no,careful,14,175
+A same wish,above,3,no,careful,15,24
+A same wish,above,3,no,careful,16,1
+A same wish,unbeaten,3,no,blind,3,4
+A same wish,unbeaten,3,no,blind,4,74
+A same wish,unbeaten,3,no,blind,5,353
+A same wish,unbeaten,3,no,blind,6,782
+A same wish,unbeaten,3,no,blind,7,1481
+A same wish,unbeaten,3,no,blind,8,2391
+A same wish,unbeaten,3,no,blind,9,3351
+A same wish,unbeaten,3,no,blind,10,4522
+A same wish,unbeaten,3,no,blind,11,5850
+A same wish,unbeaten,3,no,blind,12,7134
+A same wish,unbeaten,3,no,blind,13,8363
+A same wish,unbeaten,3,no,blind,14,9051
+A same wish,unbeaten,3,no,blind,15,9842
+A same wish,unbeaten,3,no,blind,16,9858
+A same wish,unbeaten,3,no,blind,17,9813
+A same wish,unbeaten,3,no,blind,18,9406
+A same wish,unbeaten,3,no,blind,19,8593
+A same wish,unbeaten,3,no,blind,20,7557
+A same wish,unbeaten,3,no,blind,21,6408
+A same wish,unbeaten,3,no,blind,22,5151
+A same wish,unbeaten,3,no,blind,23,3795
+A same wish,unbeaten,3,no,blind,24,2692
+A same wish,unbeaten,3,no,blind,25,1714
+A same wish,unbeaten,3,no,blind,26,1061
+A same wish,unbeaten,3,no,blind,27,495
+A same wish,unbeaten,3,no,blind,28,219
+A same wish,unbeaten,3,no,blind,29,40
+A same wish,unbeaten,3,no,open,3,6
+A same wish,unbeaten,3,no,open,4,298
+A same wish,unbeaten,3,no,open,5,1816
+A same wish,unbeaten,3,no,open,6,5672
+A same wish,unbeaten,3,no,open,7,11205
+A same wish,unbeaten,3,no,open,8,16157
+A same wish,unbeaten,3,no,open,9,19826
+A same wish,unbeaten,3,no,open,10,19821
+A same wish,unbeaten,3,no,open,11,16609
+A same wish,unbeaten,3,no,open,12,12402
+A same wish,unbeaten,3,no,open,13,7887
+A same wish,unbeaten,3,no,open,14,4541
+A same wish,unbeaten,3,no,open,15,2310
+A same wish,unbeaten,3,no,open,16,940
+A same wish,unbeaten,3,no,open,17,376
+A same wish,unbeaten,3,no,open,18,104
+A same wish,unbeaten,3,no,open,19,21
+A same wish,unbeaten,3,no,open,20,5
+A same wish,unbeaten,3,no,open,21,4
+A same wish,unbeaten,3,no,careful,3,3
+A same wish,unbeaten,3,no,careful,4,952
+A same wish,unbeaten,3,no,careful,5,3051
+A same wish,unbeaten,3,no,careful,6,8780
+A same wish,unbeaten,3,no,careful,7,15778
+A same wish,unbeaten,3,no,careful,8,20943
+A same wish,unbeaten,3,no,careful,9,22070
+A same wish,unbeaten,3,no,careful,10,18751
+A same wish,unbeaten,3,no,careful,11,13565
+A same wish,unbeaten,3,no,careful,12,8320
+A same wish,unbeaten,3,no,careful,13,4487
+A same wish,unbeaten,3,no,careful,14,2013
+A same wish,unbeaten,3,no,careful,15,865
+A same wish,unbeaten,3,no,careful,16,290
+A same wish,unbeaten,3,no,careful,17,114
+A same wish,unbeaten,3,no,careful,18,17
+A same wish,unbeaten,3,no,careful,19,1
+A same wish,different,3,no,blind,3,6
+A same wish,different,3,no,blind,4,273
+A same wish,different,3,no,blind,5,1651
+A same wish,different,3,no,blind,6,5503
+A same wish,different,3,no,blind,7,11838
+A same wish,different,3,no,blind,8,18054
+A same wish,different,3,no,blind,9,21932
+A same wish,different,3,no,blind,10,20941
+A same wish,different,3,no,blind,11,17032
+A same wish,different,3,no,blind,12,11272
+A same wish,different,3,no,blind,13,6504
+A same wish,different,3,no,blind,14,3155
+A same wish,different,3,no,blind,15,1239
+A same wish,different,3,no,blind,16,463
+A same wish,different,3,no,blind,17,117
+A same wish,different,3,no,blind,18,14
+A same wish,different,3,no,blind,19,6
+A same wish,different,3,no,open,3,6
+A same wish,different,3,no,open,4,273
+A same wish,different,3,no,open,5,1651
+A same wish,different,3,no,open,6,5503
+A same wish,different,3,no,open,7,11838
+A same wish,different,3,no,open,8,18054
+A same wish,different,3,no,open,9,21932
+A same wish,different,3,no,open,10,20941
+A same wish,different,3,no,open,11,17032
+A same wish,different,3,no,open,12,11272
+A same wish,different,3,no,open,13,6504
+A same wish,different,3,no,open,14,3155
+A same wish,different,3,no,open,15,1239
+A same wish,different,3,no,open,16,463
+A same wish,different,3,no,open,17,117
+A same wish,different,3,no,open,18,14
+A same wish,different,3,no,open,19,6
+A same wish,different,3,no,careful,3,6
+A same wish,different,3,no,careful,4,273
+A same wish,different,3,no,careful,5,1651
+A same wish,different,3,no,careful,6,5503
+A same wish,different,3,no,careful,7,11838
+A same wish,different,3,no,careful,8,18054
+A same wish,different,3,no,careful,9,21932
+A same wish,different,3,no,careful,10,20941
+A same wish,different,3,no,careful,11,17032
+A same wish,different,3,no,careful,12,11272
+A same wish,different,3,no,careful,13,6504
+A same wish,different,3,no,careful,14,3155
+A same wish,different,3,no,careful,15,1239
+A same wish,different,3,no,careful,16,463
+A same wish,different,3,no,careful,17,117
+A same wish,different,3,no,careful,18,14
+A same wish,different,3,no,careful,19,6
+A same wish,together,3,no,blind,4,138
+A same wish,together,3,no,blind,5,1479
+A same wish,together,3,no,blind,6,6337
+A same wish,together,3,no,blind,7,16227
+A same wish,together,3,no,blind,8,26357
+A same wish,together,3,no,blind,9,28447
+A same wish,together,3,no,blind,10,21598
+A same wish,together,3,no,blind,11,12170
+A same wish,together,3,no,blind,12,5127
+A same wish,together,3,no,blind,13,1561
+A same wish,together,3,no,blind,14,458
+A same wish,together,3,no,blind,15,91
+A same wish,together,3,no,blind,16,8
+A same wish,together,3,no,blind,17,2
+A same wish,together,3,no,open,4,138
+A same wish,together,3,no,open,5,1479
+A same wish,together,3,no,open,6,6337
+A same wish,together,3,no,open,7,16227
+A same wish,together,3,no,open,8,26357
+A same wish,together,3,no,open,9,28447
+A same wish,together,3,no,open,10,21598
+A same wish,together,3,no,open,11,12170
+A same wish,together,3,no,open,12,5127
+A same wish,together,3,no,open,13,1561
+A same wish,together,3,no,open,14,458
+A same wish,together,3,no,open,15,91
+A same wish,together,3,no,open,16,8
+A same wish,together,3,no,open,17,2
+A same wish,together,3,no,careful,4,138
+A same wish,together,3,no,careful,5,1479
+A same wish,together,3,no,careful,6,6337
+A same wish,together,3,no,careful,7,16227
+A same wish,together,3,no,careful,8,26357
+A same wish,together,3,no,careful,9,28447
+A same wish,together,3,no,careful,10,21598
+A same wish,together,3,no,careful,11,12170
+A same wish,together,3,no,careful,12,5127
+A same wish,together,3,no,careful,13,1561
+A same wish,together,3,no,careful,14,458
+A same wish,together,3,no,careful,15,91
+A same wish,together,3,no,careful,16,8
+A same wish,together,3,no,careful,17,2
+A same wish,right,5,no,blind,4,63
+A same wish,right,5,no,blind,5,508
+A same wish,right,5,no,blind,6,1584
+A same wish,right,5,no,blind,7,3069
+A same wish,right,5,no,blind,8,4538
+A same wish,right,5,no,blind,9,5894
+A same wish,right,5,no,blind,10,7294
+A same wish,right,5,no,blind,11,8420
+A same wish,right,5,no,blind,12,9051
+A same wish,right,5,no,blind,13,9490
+A same wish,right,5,no,blind,14,9667
+A same wish,right,5,no,blind,15,9391
+A same wish,right,5,no,blind,16,8946
+A same wish,right,5,no,blind,17,8195
+A same wish,right,5,no,blind,18,7477
+A same wish,right,5,no,blind,19,6550
+A same wish,right,5,no,blind,20,5575
+A same wish,right,5,no,blind,21,4378
+A same wish,right,5,no,blind,22,3442
+A same wish,right,5,no,blind,23,2488
+A same wish,right,5,no,blind,24,1713
+A same wish,right,5,no,blind,25,1125
+A same wish,right,5,no,blind,26,648
+A same wish,right,5,no,blind,27,339
+A same wish,right,5,no,blind,28,128
+A same wish,right,5,no,blind,29,27
+A same wish,right,5,no,open,4,124
+A same wish,right,5,no,open,5,1444
+A same wish,right,5,no,open,6,6000
+A same wish,right,5,no,open,7,14051
+A same wish,right,5,no,open,8,21581
+A same wish,right,5,no,open,9,23989
+A same wish,right,5,no,open,10,20951
+A same wish,right,5,no,open,11,14756
+A same wish,right,5,no,open,12,8924
+A same wish,right,5,no,open,13,4754
+A same wish,right,5,no,open,14,2167
+A same wish,right,5,no,open,15,868
+A same wish,right,5,no,open,16,283
+A same wish,right,5,no,open,17,85
+A same wish,right,5,no,open,18,20
+A same wish,right,5,no,open,19,2
+A same wish,right,5,no,open,20,1
+A same wish,right,5,no,careful,5,6529
+A same wish,right,5,no,careful,6,5954
+A same wish,right,5,no,careful,7,22570
+A same wish,right,5,no,careful,8,36468
+A same wish,right,5,no,careful,9,30815
+A same wish,right,5,no,careful,10,12766
+A same wish,right,5,no,careful,11,3881
+A same wish,right,5,no,careful,12,940
+A same wish,right,5,no,careful,13,77
+A same wish,above,5,no,blind,3,1
+A same wish,above,5,no,blind,4,130
+A same wish,above,5,no,blind,5,1425
+A same wish,above,5,no,blind,6,6098
+A same wish,above,5,no,blind,7,14999
+A same wish,above,5,no,blind,8,23803
+A same wish,above,5,no,blind,9,26201
+A same wish,above,5,no,blind,10,21861
+A same wish,above,5,no,blind,11,14173
+A same wish,above,5,no,blind,12,7091
+A same wish,above,5,no,blind,13,2891
+A same wish,above,5,no,blind,14,981
+A same wish,above,5,no,blind,15,285
+A same wish,above,5,no,blind,16,51
+A same wish,above,5,no,blind,17,9
+A same wish,above,5,no,blind,18,1
+A same wish,above,5,no,open,3,1
+A same wish,above,5,no,open,4,130
+A same wish,above,5,no,open,5,1425
+A same wish,above,5,no,open,6,6098
+A same wish,above,5,no,open,7,14999
+A same wish,above,5,no,open,8,23803
+A same wish,above,5,no,open,9,26201
+A same wish,above,5,no,open,10,21861
+A same wish,above,5,no,open,11,14173
+A same wish,above,5,no,open,12,7091
+A same wish,above,5,no,open,13,2891
+A same wish,above,5,no,open,14,981
+A same wish,above,5,no,open,15,285
+A same wish,above,5,no,open,16,51
+A same wish,above,5,no,open,17,9
+A same wish,above,5,no,open,18,1
+A same wish,above,5,no,careful,3,1
+A same wish,above,5,no,careful,4,130
+A same wish,above,5,no,careful,5,1425
+A same wish,above,5,no,careful,6,6098
+A same wish,above,5,no,careful,7,14999
+A same wish,above,5,no,careful,8,23803
+A same wish,above,5,no,careful,9,26201
+A same wish,above,5,no,careful,10,21861
+A same wish,above,5,no,careful,11,14173
+A same wish,above,5,no,careful,12,7091
+A same wish,above,5,no,careful,13,2891
+A same wish,above,5,no,careful,14,981
+A same wish,above,5,no,careful,15,285
+A same wish,above,5,no,careful,16,51
+A same wish,above,5,no,careful,17,9
+A same wish,above,5,no,careful,18,1
+A same wish,unbeaten,5,no,blind,3,1
+A same wish,unbeaten,5,no,blind,4,119
+A same wish,unbeaten,5,no,blind,5,445
+A same wish,unbeaten,5,no,blind,6,1180
+A same wish,unbeaten,5,no,blind,7,2180
+A same wish,unbeaten,5,no,blind,8,3277
+A same wish,unbeaten,5,no,blind,9,4414
+A same wish,unbeaten,5,no,blind,10,5643
+A same wish,unbeaten,5,no,blind,11,6821
+A same wish,unbeaten,5,no,blind,12,7810
+A same wish,unbeaten,5,no,blind,13,8882
+A same wish,unbeaten,5,no,blind,14,9478
+A same wish,unbeaten,5,no,blind,15,9827
+A same wish,unbeaten,5,no,blind,16,9768
+A same wish,unbeaten,5,no,blind,17,9192
+A same wish,unbeaten,5,no,blind,18,8690
+A same wish,unbeaten,5,no,blind,19,7693
+A same wish,unbeaten,5,no,blind,20,6648
+A same wish,unbeaten,5,no,blind,21,5432
+A same wish,unbeaten,5,no,blind,22,4353
+A same wish,unbeaten,5,no,blind,23,3098
+A same wish,unbeaten,5,no,blind,24,2198
+A same wish,unbeaten,5,no,blind,25,1398
+A same wish,unbeaten,5,no,blind,26,825
+A same wish,unbeaten,5,no,blind,27,421
+A same wish,unbeaten,5,no,blind,28,161
+A same wish,unbeaten,5,no,blind,29,46
+A same wish,unbeaten,5,no,open,3,7
+A same wish,unbeaten,5,no,open,4,301
+A same wish,unbeaten,5,no,open,5,1759
+A same wish,unbeaten,5,no,open,6,5941
+A same wish,unbeaten,5,no,open,7,11818
+A same wish,unbeaten,5,no,open,8,17203
+A same wish,unbeaten,5,no,open,9,20211
+A same wish,unbeaten,5,no,open,10,19817
+A same wish,unbeaten,5,no,open,11,16437
+A same wish,unbeaten,5,no,open,12,11833
+A same wish,unbeaten,5,no,open,13,7423
+A same wish,unbeaten,5,no,open,14,4063
+A same wish,unbeaten,5,no,open,15,1898
+A same wish,unbeaten,5,no,open,16,854
+A same wish,unbeaten,5,no,open,17,307
+A same wish,unbeaten,5,no,open,18,91
+A same wish,unbeaten,5,no,open,19,31
+A same wish,unbeaten,5,no,open,20,5
+A same wish,unbeaten,5,no,open,21,1
+A same wish,unbeaten,5,no,careful,4,1085
+A same wish,unbeaten,5,no,careful,5,3495
+A same wish,unbeaten,5,no,careful,6,10297
+A same wish,unbeaten,5,no,careful,7,18927
+A same wish,unbeaten,5,no,careful,8,22942
+A same wish,unbeaten,5,no,careful,9,24902
+A same wish,unbeaten,5,no,careful,10,19912
+A same wish,unbeaten,5,no,careful,11,11161
+A same wish,unbeaten,5,no,careful,12,4814
+A same wish,unbeaten,5,no,careful,13,1771
+A same wish,unbeaten,5,no,careful,14,538
+A same wish,unbeaten,5,no,careful,15,127
+A same wish,unbeaten,5,no,careful,16,26
+A same wish,unbeaten,5,no,careful,17,3
+A same wish,different,5,no,blind,3,6
+A same wish,different,5,no,blind,4,293
+A same wish,different,5,no,blind,5,1745
+A same wish,different,5,no,blind,6,5506
+A same wish,different,5,no,blind,7,11625
+A same wish,different,5,no,blind,8,17569
+A same wish,different,5,no,blind,9,20774
+A same wish,different,5,no,blind,10,20304
+A same wish,different,5,no,blind,11,16684
+A same wish,different,5,no,blind,12,11903
+A same wish,different,5,no,blind,13,7227
+A same wish,different,5,no,blind,14,3731
+A same wish,different,5,no,blind,15,1679
+A same wish,different,5,no,blind,16,646
+A same wish,different,5,no,blind,17,231
+A same wish,different,5,no,blind,18,51
+A same wish,different,5,no,blind,19,22
+A same wish,different,5,no,blind,20,4
+A same wish,different,5,no,open,3,6
+A same wish,different,5,no,open,4,293
+A same wish,different,5,no,open,5,1745
+A same wish,different,5,no,open,6,5506
+A same wish,different,5,no,open,7,11625
+A same wish,different,5,no,open,8,17569
+A same wish,different,5,no,open,9,20774
+A same wish,different,5,no,open,10,20304
+A same wish,different,5,no,open,11,16684
+A same wish,different,5,no,open,12,11903
+A same wish,different,5,no,open,13,7227
+A same wish,different,5,no,open,14,3731
+A same wish,different,5,no,open,15,1679
+A same wish,different,5,no,open,16,646
+A same wish,different,5,no,open,17,231
+A same wish,different,5,no,open,18,51
+A same wish,different,5,no,open,19,22
+A same wish,different,5,no,open,20,4
+A same wish,different,5,no,careful,3,6
+A same wish,different,5,no,careful,4,293
+A same wish,different,5,no,careful,5,1745
+A same wish,different,5,no,careful,6,5506
+A same wish,different,5,no,careful,7,11625
+A same wish,different,5,no,careful,8,17569
+A same wish,different,5,no,careful,9,20774
+A same wish,different,5,no,careful,10,20304
+A same wish,different,5,no,careful,11,16684
+A same wish,different,5,no,careful,12,11903
+A same wish,different,5,no,careful,13,7227
+A same wish,different,5,no,careful,14,3731
+A same wish,different,5,no,careful,15,1679
+A same wish,different,5,no,careful,16,646
+A same wish,different,5,no,careful,17,231
+A same wish,different,5,no,careful,18,51
+A same wish,different,5,no,careful,19,22
+A same wish,different,5,no,careful,20,4
+A same wish,together,5,no,blind,3,1
+A same wish,together,5,no,blind,4,175
+A same wish,together,5,no,blind,5,1508
+A same wish,together,5,no,blind,6,6056
+A same wish,together,5,no,blind,7,13882
+A same wish,together,5,no,blind,8,21579
+A same wish,together,5,no,blind,9,24694
+A same wish,together,5,no,blind,10,21888
+A same wish,together,5,no,blind,11,15350
+A same wish,together,5,no,blind,12,8724
+A same wish,together,5,no,blind,13,3959
+A same wish,together,5,no,blind,14,1533
+A same wish,together,5,no,blind,15,497
+A same wish,together,5,no,blind,16,127
+A same wish,together,5,no,blind,17,22
+A same wish,together,5,no,blind,18,3
+A same wish,together,5,no,blind,19,2
+A same wish,together,5,no,open,3,1
+A same wish,together,5,no,open,4,175
+A same wish,together,5,no,open,5,1508
+A same wish,together,5,no,open,6,6056
+A same wish,together,5,no,open,7,13882
+A same wish,together,5,no,open,8,21579
+A same wish,together,5,no,open,9,24694
+A same wish,together,5,no,open,10,21888
+A same wish,together,5,no,open,11,15350
+A same wish,together,5,no,open,12,8724
+A same wish,together,5,no,open,13,3959
+A same wish,together,5,no,open,14,1533
+A same wish,together,5,no,open,15,497
+A same wish,together,5,no,open,16,127
+A same wish,together,5,no,open,17,22
+A same wish,together,5,no,open,18,3
+A same wish,together,5,no,open,19,2
+A same wish,together,5,no,careful,3,1
+A same wish,together,5,no,careful,4,175
+A same wish,together,5,no,careful,5,1508
+A same wish,together,5,no,careful,6,6056
+A same wish,together,5,no,careful,7,13882
+A same wish,together,5,no,careful,8,21579
+A same wish,together,5,no,careful,9,24694
+A same wish,together,5,no,careful,10,21888
+A same wish,together,5,no,careful,11,15350
+A same wish,together,5,no,careful,12,8724
+A same wish,together,5,no,careful,13,3959
+A same wish,together,5,no,careful,14,1533
+A same wish,together,5,no,careful,15,497
+A same wish,together,5,no,careful,16,127
+A same wish,together,5,no,careful,17,22
+A same wish,together,5,no,careful,18,3
+A same wish,together,5,no,careful,19,2
+A same wish,right,9,no,blind,4,71
+A same wish,right,9,no,blind,5,531
+A same wish,right,9,no,blind,6,1674
+A same wish,right,9,no,blind,7,3296
+A same wish,right,9,no,blind,8,4748
+A same wish,right,9,no,blind,9,6264
+A same wish,right,9,no,blind,10,7392
+A same wish,right,9,no,blind,11,8227
+A same wish,right,9,no,blind,12,9107
+A same wish,right,9,no,blind,13,9410
+A same wish,right,9,no,blind,14,9520
+A same wish,right,9,no,blind,15,9447
+A same wish,right,9,no,blind,16,8856
+A same wish,right,9,no,blind,17,8163
+A same wish,right,9,no,blind,18,7477
+A same wish,right,9,no,blind,19,6432
+A same wish,right,9,no,blind,20,5414
+A same wish,right,9,no,blind,21,4265
+A same wish,right,9,no,blind,22,3367
+A same wish,right,9,no,blind,23,2472
+A same wish,right,9,no,blind,24,1619
+A same wish,right,9,no,blind,25,1130
+A same wish,right,9,no,blind,26,630
+A same wish,right,9,no,blind,27,332
+A same wish,right,9,no,blind,28,131
+A same wish,right,9,no,blind,29,25
+A same wish,right,9,no,open,4,119
+A same wish,right,9,no,open,5,1357
+A same wish,right,9,no,open,6,5900
+A same wish,right,9,no,open,7,13902
+A same wish,right,9,no,open,8,21977
+A same wish,right,9,no,open,9,24269
+A same wish,right,9,no,open,10,20890
+A same wish,right,9,no,open,11,14642
+A same wish,right,9,no,open,12,8679
+A same wish,right,9,no,open,13,4746
+A same wish,right,9,no,open,14,2268
+A same wish,right,9,no,open,15,850
+A same wish,right,9,no,open,16,295
+A same wish,right,9,no,open,17,82
+A same wish,right,9,no,open,18,21
+A same wish,right,9,no,open,19,1
+A same wish,right,9,no,open,20,2
+A same wish,right,9,no,careful,5,6407
+A same wish,right,9,no,careful,6,5793
+A same wish,right,9,no,careful,7,23014
+A same wish,right,9,no,careful,8,37027
+A same wish,right,9,no,careful,9,30383
+A same wish,right,9,no,careful,10,12664
+A same wish,right,9,no,careful,11,3805
+A same wish,right,9,no,careful,12,852
+A same wish,right,9,no,careful,13,55
+A same wish,above,9,no,blind,3,5
+A same wish,above,9,no,blind,4,235
+A same wish,above,9,no,blind,5,1715
+A same wish,above,9,no,blind,6,5837
+A same wish,above,9,no,blind,7,12533
+A same wish,above,9,no,blind,8,19111
+A same wish,above,9,no,blind,9,22132
+A same wish,above,9,no,blind,10,21266
+A same wish,above,9,no,blind,11,16622
+A same wish,above,9,no,blind,12,10631
+A same wish,above,9,no,blind,13,5698
+A same wish,above,9,no,blind,14,2675
+A same wish,above,9,no,blind,15,1058
+A same wish,above,9,no,blind,16,367
+A same wish,above,9,no,blind,17,92
+A same wish,above,9,no,blind,18,20
+A same wish,above,9,no,blind,19,3
+A same wish,above,9,no,open,3,5
+A same wish,above,9,no,open,4,235
+A same wish,above,9,no,open,5,1715
+A same wish,above,9,no,open,6,5837
+A same wish,above,9,no,open,7,12533
+A same wish,above,9,no,open,8,19111
+A same wish,above,9,no,open,9,22132
+A same wish,above,9,no,open,10,21266
+A same wish,above,9,no,open,11,16622
+A same wish,above,9,no,open,12,10631
+A same wish,above,9,no,open,13,5698
+A same wish,above,9,no,open,14,2675
+A same wish,above,9,no,open,15,1058
+A same wish,above,9,no,open,16,367
+A same wish,above,9,no,open,17,92
+A same wish,above,9,no,open,18,20
+A same wish,above,9,no,open,19,3
+A same wish,above,9,no,careful,3,5
+A same wish,above,9,no,careful,4,235
+A same wish,above,9,no,careful,5,1715
+A same wish,above,9,no,careful,6,5837
+A same wish,above,9,no,careful,7,12533
+A same wish,above,9,no,careful,8,19111
+A same wish,above,9,no,careful,9,22132
+A same wish,above,9,no,careful,10,21266
+A same wish,above,9,no,careful,11,16622
+A same wish,above,9,no,careful,12,10631
+A same wish,above,9,no,careful,13,5698
+A same wish,above,9,no,careful,14,2675
+A same wish,above,9,no,careful,15,1058
+A same wish,above,9,no,careful,16,367
+A same wish,above,9,no,careful,17,92
+A same wish,above,9,no,careful,18,20
+A same wish,above,9,no,careful,19,3
+A same wish,unbeaten,9,no,blind,3,1
+A same wish,unbeaten,9,no,blind,4,106
+A same wish,unbeaten,9,no,blind,5,631
+A same wish,unbeaten,9,no,blind,6,1661
+A same wish,unbeaten,9,no,blind,7,3115
+A same wish,unbeaten,9,no,blind,8,4579
+A same wish,unbeaten,9,no,blind,9,5927
+A same wish,unbeaten,9,no,blind,10,7120
+A same wish,unbeaten,9,no,blind,11,8166
+A same wish,unbeaten,9,no,blind,12,8882
+A same wish,unbeaten,9,no,blind,13,9362
+A same wish,unbeaten,9,no,blind,14,9661
+A same wish,unbeaten,9,no,blind,15,9476
+A same wish,unbeaten,9,no,blind,16,9095
+A same wish,unbeaten,9,no,blind,17,8377
+A same wish,unbeaten,9,no,blind,18,7436
+A same wish,unbeaten,9,no,blind,19,6406
+A same wish,unbeaten,9,no,blind,20,5663
+A same wish,unbeaten,9,no,blind,21,4322
+A same wish,unbeaten,9,no,blind,22,3460
+A same wish,unbeaten,9,no,blind,23,2514
+A same wish,unbeaten,9,no,blind,24,1767
+A same wish,unbeaten,9,no,blind,25,1132
+A same wish,unbeaten,9,no,blind,26,616
+A same wish,unbeaten,9,no,blind,27,356
+A same wish,unbeaten,9,no,blind,28,130
+A same wish,unbeaten,9,no,blind,29,39
+A same wish,unbeaten,9,no,open,3,1
+A same wish,unbeaten,9,no,open,4,245
+A same wish,unbeaten,9,no,open,5,1787
+A same wish,unbeaten,9,no,open,6,6057
+A same wish,unbeaten,9,no,open,7,12786
+A same wish,unbeaten,9,no,open,8,18672
+A same wish,unbeaten,9,no,open,9,21231
+A same wish,unbeaten,9,no,open,10,19735
+A same wish,unbeaten,9,no,open,11,15817
+A same wish,unbeaten,9,no,open,12,10820
+A same wish,unbeaten,9,no,open,13,6578
+A same wish,unbeaten,9,no,open,14,3601
+A same wish,unbeaten,9,no,open,15,1670
+A same wish,unbeaten,9,no,open,16,701
+A same wish,unbeaten,9,no,open,17,217
+A same wish,unbeaten,9,no,open,18,72
+A same wish,unbeaten,9,no,open,19,9
+A same wish,unbeaten,9,no,open,20,1
+A same wish,unbeaten,9,no,careful,4,830
+A same wish,unbeaten,9,no,careful,5,4379
+A same wish,unbeaten,9,no,careful,6,10421
+A same wish,unbeaten,9,no,careful,7,18857
+A same wish,unbeaten,9,no,careful,8,24628
+A same wish,unbeaten,9,no,careful,9,26669
+A same wish,unbeaten,9,no,careful,10,19452
+A same wish,unbeaten,9,no,careful,11,9833
+A same wish,unbeaten,9,no,careful,12,3547
+A same wish,unbeaten,9,no,careful,13,1065
+A same wish,unbeaten,9,no,careful,14,260
+A same wish,unbeaten,9,no,careful,15,53
+A same wish,unbeaten,9,no,careful,16,5
+A same wish,unbeaten,9,no,careful,17,1
+A same wish,different,9,no,blind,3,14
+A same wish,different,9,no,blind,4,335
+A same wish,different,9,no,blind,5,1899
+A same wish,different,9,no,blind,6,5539
+A same wish,different,9,no,blind,7,11364
+A same wish,different,9,no,blind,8,16721
+A same wish,different,9,no,blind,9,20122
+A same wish,different,9,no,blind,10,19886
+A same wish,different,9,no,blind,11,16861
+A same wish,different,9,no,blind,12,12033
+A same wish,different,9,no,blind,13,7713
+A same wish,different,9,no,blind,14,4213
+A same wish,different,9,no,blind,15,2041
+A same wish,different,9,no,blind,16,848
+A same wish,different,9,no,blind,17,305
+A same wish,different,9,no,blind,18,73
+A same wish,different,9,no,blind,19,25
+A same wish,different,9,no,blind,20,8
+A same wish,different,9,no,open,3,14
+A same wish,different,9,no,open,4,335
+A same wish,different,9,no,open,5,1899
+A same wish,different,9,no,open,6,5539
+A same wish,different,9,no,open,7,11364
+A same wish,different,9,no,open,8,16721
+A same wish,different,9,no,open,9,20122
+A same wish,different,9,no,open,10,19886
+A same wish,different,9,no,open,11,16861
+A same wish,different,9,no,open,12,12033
+A same wish,different,9,no,open,13,7713
+A same wish,different,9,no,open,14,4213
+A same wish,different,9,no,open,15,2041
+A same wish,different,9,no,open,16,848
+A same wish,different,9,no,open,17,305
+A same wish,different,9,no,open,18,73
+A same wish,different,9,no,open,19,25
+A same wish,different,9,no,open,20,8
+A same wish,different,9,no,careful,3,14
+A same wish,different,9,no,careful,4,335
+A same wish,different,9,no,careful,5,1899
+A same wish,different,9,no,careful,6,5539
+A same wish,different,9,no,careful,7,11364
+A same wish,different,9,no,careful,8,16721
+A same wish,different,9,no,careful,9,20122
+A same wish,different,9,no,careful,10,19886
+A same wish,different,9,no,careful,11,16861
+A same wish,different,9,no,careful,12,12033
+A same wish,different,9,no,careful,13,7713
+A same wish,different,9,no,careful,14,4213
+A same wish,different,9,no,careful,15,2041
+A same wish,different,9,no,careful,16,848
+A same wish,different,9,no,careful,17,305
+A same wish,different,9,no,careful,18,73
+A same wish,different,9,no,careful,19,25
+A same wish,different,9,no,careful,20,8
+A same wish,together,9,no,blind,3,3
+A same wish,together,9,no,blind,4,233
+A same wish,together,9,no,blind,5,1756
+A same wish,together,9,no,blind,6,5774
+A same wish,together,9,no,blind,7,12211
+A same wish,together,9,no,blind,8,18480
+A same wish,together,9,no,blind,9,21631
+A same wish,together,9,no,blind,10,20922
+A same wish,together,9,no,blind,11,16766
+A same wish,together,9,no,blind,12,10938
+A same wish,together,9,no,blind,13,6400
+A same wish,together,9,no,blind,14,2985
+A same wish,together,9,no,blind,15,1290
+A same wish,together,9,no,blind,16,439
+A same wish,together,9,no,blind,17,135
+A same wish,together,9,no,blind,18,27
+A same wish,together,9,no,blind,19,9
+A same wish,together,9,no,blind,20,1
+A same wish,together,9,no,open,3,3
+A same wish,together,9,no,open,4,233
+A same wish,together,9,no,open,5,1756
+A same wish,together,9,no,open,6,5774
+A same wish,together,9,no,open,7,12211
+A same wish,together,9,no,open,8,18480
+A same wish,together,9,no,open,9,21631
+A same wish,together,9,no,open,10,20922
+A same wish,together,9,no,open,11,16766
+A same wish,together,9,no,open,12,10938
+A same wish,together,9,no,open,13,6400
+A same wish,together,9,no,open,14,2985
+A same wish,together,9,no,open,15,1290
+A same wish,together,9,no,open,16,439
+A same wish,together,9,no,open,17,135
+A same wish,together,9,no,open,18,27
+A same wish,together,9,no,open,19,9
+A same wish,together,9,no,open,20,1
+A same wish,together,9,no,careful,3,3
+A same wish,together,9,no,careful,4,233
+A same wish,together,9,no,careful,5,1756
+A same wish,together,9,no,careful,6,5774
+A same wish,together,9,no,careful,7,12211
+A same wish,together,9,no,careful,8,18480
+A same wish,together,9,no,careful,9,21631
+A same wish,together,9,no,careful,10,20922
+A same wish,together,9,no,careful,11,16766
+A same wish,together,9,no,careful,12,10938
+A same wish,together,9,no,careful,13,6400
+A same wish,together,9,no,careful,14,2985
+A same wish,together,9,no,careful,15,1290
+A same wish,together,9,no,careful,16,439
+A same wish,together,9,no,careful,17,135
+A same wish,together,9,no,careful,18,27
+A same wish,together,9,no,careful,19,9
+A same wish,together,9,no,careful,20,1
+B one above,above + right,2,no,blind,4,32
+B one above,above + right,2,no,blind,5,1168
+B one above,above + right,2,no,blind,6,5797
+B one above,above + right,2,no,blind,7,16375
+B one above,above + right,2,no,blind,8,29039
+B one above,above + right,2,no,blind,9,31137
+B one above,above + right,2,no,blind,10,21290
+B one above,above + right,2,no,blind,11,10262
+B one above,above + right,2,no,blind,12,3578
+B one above,above + right,2,no,blind,13,1041
+B one above,above + right,2,no,blind,14,223
+B one above,above + right,2,no,blind,15,47
+B one above,above + right,2,no,blind,16,11
+B one above,above + right,2,no,open,4,47
+B one above,above + right,2,no,open,5,1387
+B one above,above + right,2,no,open,6,6813
+B one above,above + right,2,no,open,7,19089
+B one above,above + right,2,no,open,8,32644
+B one above,above + right,2,no,open,9,31611
+B one above,above + right,2,no,open,10,18417
+B one above,above + right,2,no,open,11,7444
+B one above,above + right,2,no,open,12,2046
+B one above,above + right,2,no,open,13,412
+B one above,above + right,2,no,open,14,84
+B one above,above + right,2,no,open,15,5
+B one above,above + right,2,no,open,16,1
+B one above,above + right,2,no,careful,4,14
+B one above,above + right,2,no,careful,5,1526
+B one above,above + right,2,no,careful,6,7056
+B one above,above + right,2,no,careful,7,20710
+B one above,above + right,2,no,careful,8,35872
+B one above,above + right,2,no,careful,9,32041
+B one above,above + right,2,no,careful,10,16063
+B one above,above + right,2,no,careful,11,5286
+B one above,above + right,2,no,careful,12,1173
+B one above,above + right,2,no,careful,13,237
+B one above,above + right,2,no,careful,14,20
+B one above,above + right,2,no,careful,15,2
+B one above,above + right,2,yes,blind,3,7
+B one above,above + right,2,yes,blind,4,75
+B one above,above + right,2,yes,blind,5,332
+B one above,above + right,2,yes,blind,6,782
+B one above,above + right,2,yes,blind,7,1488
+B one above,above + right,2,yes,blind,8,2360
+B one above,above + right,2,yes,blind,9,3361
+B one above,above + right,2,yes,blind,10,4630
+B one above,above + right,2,yes,blind,11,5873
+B one above,above + right,2,yes,blind,12,7091
+B one above,above + right,2,yes,blind,13,8140
+B one above,above + right,2,yes,blind,14,9241
+B one above,above + right,2,yes,blind,15,9867
+B one above,above + right,2,yes,blind,16,9936
+B one above,above + right,2,yes,blind,17,9948
+B one above,above + right,2,yes,blind,18,9317
+B one above,above + right,2,yes,blind,19,8452
+B one above,above + right,2,yes,blind,20,7508
+B one above,above + right,2,yes,blind,21,6383
+B one above,above + right,2,yes,blind,22,5146
+B one above,above + right,2,yes,blind,23,3807
+B one above,above + right,2,yes,blind,24,2699
+B one above,above + right,2,yes,blind,25,1738
+B one above,above + right,2,yes,blind,26,1031
+B one above,above + right,2,yes,blind,27,547
+B one above,above + right,2,yes,blind,28,196
+B one above,above + right,2,yes,blind,29,45
+B one above,above + right,2,yes,open,3,11
+B one above,above + right,2,yes,open,4,352
+B one above,above + right,2,yes,open,5,1889
+B one above,above + right,2,yes,open,6,5632
+B one above,above + right,2,yes,open,7,10915
+B one above,above + right,2,yes,open,8,16596
+B one above,above + right,2,yes,open,9,19802
+B one above,above + right,2,yes,open,10,19587
+B one above,above + right,2,yes,open,11,16613
+B one above,above + right,2,yes,open,12,12558
+B one above,above + right,2,yes,open,13,7774
+B one above,above + right,2,yes,open,14,4608
+B one above,above + right,2,yes,open,15,2186
+B one above,above + right,2,yes,open,16,956
+B one above,above + right,2,yes,open,17,363
+B one above,above + right,2,yes,open,18,117
+B one above,above + right,2,yes,open,19,35
+B one above,above + right,2,yes,open,20,5
+B one above,above + right,2,yes,open,21,1
+B one above,above + right,2,yes,careful,5,2602
+B one above,above + right,2,yes,careful,6,13113
+B one above,above + right,2,yes,careful,7,18227
+B one above,above + right,2,yes,careful,8,38122
+B one above,above + right,2,yes,careful,9,29215
+B one above,above + right,2,yes,careful,10,11258
+B one above,above + right,2,yes,careful,11,4972
+B one above,above + right,2,yes,careful,12,1375
+B one above,above + right,2,yes,careful,13,1116
+B one above,above + unbeaten,2,no,blind,4,93
+B one above,above + unbeaten,2,no,blind,5,737
+B one above,above + unbeaten,2,no,blind,6,2535
+B one above,above + unbeaten,2,no,blind,7,5769
+B one above,above + unbeaten,2,no,blind,8,10179
+B one above,above + unbeaten,2,no,blind,9,14440
+B one above,above + unbeaten,2,no,blind,10,17161
+B one above,above + unbeaten,2,no,blind,11,17635
+B one above,above + unbeaten,2,no,blind,12,15696
+B one above,above + unbeaten,2,no,blind,13,12476
+B one above,above + unbeaten,2,no,blind,14,9227
+B one above,above + unbeaten,2,no,blind,15,6096
+B one above,above + unbeaten,2,no,blind,16,3733
+B one above,above + unbeaten,2,no,blind,17,2174
+B one above,above + unbeaten,2,no,blind,18,1112
+B one above,above + unbeaten,2,no,blind,19,539
+B one above,above + unbeaten,2,no,blind,20,231
+B one above,above + unbeaten,2,no,blind,21,96
+B one above,above + unbeaten,2,no,blind,22,50
+B one above,above + unbeaten,2,no,blind,23,16
+B one above,above + unbeaten,2,no,blind,24,4
+B one above,above + unbeaten,2,no,blind,26,1
+B one above,above + unbeaten,2,no,open,3,5
+B one above,above + unbeaten,2,no,open,4,218
+B one above,above + unbeaten,2,no,open,5,1649
+B one above,above + unbeaten,2,no,open,6,6129
+B one above,above + unbeaten,2,no,open,7,14053
+B one above,above + unbeaten,2,no,open,8,21698
+B one above,above + unbeaten,2,no,open,9,24772
+B one above,above + unbeaten,2,no,open,10,21670
+B one above,above + unbeaten,2,no,open,11,15156
+B one above,above + unbeaten,2,no,open,12,8566
+B one above,above + unbeaten,2,no,open,13,4039
+B one above,above + unbeaten,2,no,open,14,1450
+B one above,above + unbeaten,2,no,open,15,434
+B one above,above + unbeaten,2,no,open,16,132
+B one above,above + unbeaten,2,no,open,17,23
+B one above,above + unbeaten,2,no,open,18,5
+B one above,above + unbeaten,2,no,open,19,1
+B one above,above + unbeaten,2,no,careful,3,1
+B one above,above + unbeaten,2,no,careful,4,129
+B one above,above + unbeaten,2,no,careful,5,1697
+B one above,above + unbeaten,2,no,careful,6,7297
+B one above,above + unbeaten,2,no,careful,7,18229
+B one above,above + unbeaten,2,no,careful,8,28655
+B one above,above + unbeaten,2,no,careful,9,29302
+B one above,above + unbeaten,2,no,careful,10,19793
+B one above,above + unbeaten,2,no,careful,11,9761
+B one above,above + unbeaten,2,no,careful,12,3736
+B one above,above + unbeaten,2,no,careful,13,1063
+B one above,above + unbeaten,2,no,careful,14,264
+B one above,above + unbeaten,2,no,careful,15,63
+B one above,above + unbeaten,2,no,careful,16,9
+B one above,above + unbeaten,2,no,careful,17,1
+B one above,above + unbeaten,2,yes,blind,3,5
+B one above,above + unbeaten,2,yes,blind,4,69
+B one above,above + unbeaten,2,yes,blind,5,340
+B one above,above + unbeaten,2,yes,blind,6,815
+B one above,above + unbeaten,2,yes,blind,7,1519
+B one above,above + unbeaten,2,yes,blind,8,2336
+B one above,above + unbeaten,2,yes,blind,9,3398
+B one above,above + unbeaten,2,yes,blind,10,4537
+B one above,above + unbeaten,2,yes,blind,11,5740
+B one above,above + unbeaten,2,yes,blind,12,7036
+B one above,above + unbeaten,2,yes,blind,13,8196
+B one above,above + unbeaten,2,yes,blind,14,9024
+B one above,above + unbeaten,2,yes,blind,15,9878
+B one above,above + unbeaten,2,yes,blind,16,9939
+B one above,above + unbeaten,2,yes,blind,17,9927
+B one above,above + unbeaten,2,yes,blind,18,9622
+B one above,above + unbeaten,2,yes,blind,19,8652
+B one above,above + unbeaten,2,yes,blind,20,7594
+B one above,above + unbeaten,2,yes,blind,21,6202
+B one above,above + unbeaten,2,yes,blind,22,5108
+B one above,above + unbeaten,2,yes,blind,23,3777
+B one above,above + unbeaten,2,yes,blind,24,2710
+B one above,above + unbeaten,2,yes,blind,25,1791
+B one above,above + unbeaten,2,yes,blind,26,1009
+B one above,above + unbeaten,2,yes,blind,27,524
+B one above,above + unbeaten,2,yes,blind,28,204
+B one above,above + unbeaten,2,yes,blind,29,48
+B one above,above + unbeaten,2,yes,open,3,12
+B one above,above + unbeaten,2,yes,open,4,305
+B one above,above + unbeaten,2,yes,open,5,1904
+B one above,above + unbeaten,2,yes,open,6,5694
+B one above,above + unbeaten,2,yes,open,7,11066
+B one above,above + unbeaten,2,yes,open,8,16392
+B one above,above + unbeaten,2,yes,open,9,19723
+B one above,above + unbeaten,2,yes,open,10,19590
+B one above,above + unbeaten,2,yes,open,11,16679
+B one above,above + unbeaten,2,yes,open,12,12439
+B one above,above + unbeaten,2,yes,open,13,8087
+B one above,above + unbeaten,2,yes,open,14,4488
+B one above,above + unbeaten,2,yes,open,15,2146
+B one above,above + unbeaten,2,yes,open,16,954
+B one above,above + unbeaten,2,yes,open,17,361
+B one above,above + unbeaten,2,yes,open,18,113
+B one above,above + unbeaten,2,yes,open,19,33
+B one above,above + unbeaten,2,yes,open,20,9
+B one above,above + unbeaten,2,yes,open,21,5
+B one above,above + unbeaten,2,yes,careful,3,14
+B one above,above + unbeaten,2,yes,careful,4,733
+B one above,above + unbeaten,2,yes,careful,5,3022
+B one above,above + unbeaten,2,yes,careful,6,7235
+B one above,above + unbeaten,2,yes,careful,7,11533
+B one above,above + unbeaten,2,yes,careful,8,14592
+B one above,above + unbeaten,2,yes,careful,9,15619
+B one above,above + unbeaten,2,yes,careful,10,14890
+B one above,above + unbeaten,2,yes,careful,11,12982
+B one above,above + unbeaten,2,yes,careful,12,10785
+B one above,above + unbeaten,2,yes,careful,13,8746
+B one above,above + unbeaten,2,yes,careful,14,6758
+B one above,above + unbeaten,2,yes,careful,15,4796
+B one above,above + unbeaten,2,yes,careful,16,3380
+B one above,above + unbeaten,2,yes,careful,17,2084
+B one above,above + unbeaten,2,yes,careful,18,1347
+B one above,above + unbeaten,2,yes,careful,19,807
+B one above,above + unbeaten,2,yes,careful,20,420
+B one above,above + unbeaten,2,yes,careful,21,174
+B one above,above + unbeaten,2,yes,careful,22,60
+B one above,above + unbeaten,2,yes,careful,23,20
+B one above,above + unbeaten,2,yes,careful,24,3
+B one above,above + right,3,no,blind,4,35
+B one above,above + right,3,no,blind,5,1035
+B one above,above + right,3,no,blind,6,6096
+B one above,above + right,3,no,blind,7,18616
+B one above,above + right,3,no,blind,8,32166
+B one above,above + right,3,no,blind,9,31720
+B one above,above + right,3,no,blind,10,19487
+B one above,above + right,3,no,blind,11,7911
+B one above,above + right,3,no,blind,12,2330
+B one above,above + right,3,no,blind,13,502
+B one above,above + right,3,no,blind,14,95
+B one above,above + right,3,no,blind,15,6
+B one above,above + right,3,no,blind,16,1
+B one above,above + right,3,no,open,4,41
+B one above,above + right,3,no,open,5,1127
+B one above,above + right,3,no,open,6,6563
+B one above,above + right,3,no,open,7,20223
+B one above,above + right,3,no,open,8,34383
+B one above,above + right,3,no,open,9,32094
+B one above,above + right,3,no,open,10,17430
+B one above,above + right,3,no,open,11,6276
+B one above,above + right,3,no,open,12,1536
+B one above,above + right,3,no,open,13,284
+B one above,above + right,3,no,open,14,40
+B one above,above + right,3,no,open,15,3
+B one above,above + right,3,no,careful,4,40
+B one above,above + right,3,no,careful,5,1201
+B one above,above + right,3,no,careful,6,6723
+B one above,above + right,3,no,careful,7,20903
+B one above,above + right,3,no,careful,8,35583
+B one above,above + right,3,no,careful,9,32019
+B one above,above + right,3,no,careful,10,16526
+B one above,above + right,3,no,careful,11,5561
+B one above,above + right,3,no,careful,12,1216
+B one above,above + right,3,no,careful,13,203
+B one above,above + right,3,no,careful,14,24
+B one above,above + right,3,no,careful,15,1
+B one above,above + right,3,yes,blind,4,59
+B one above,above + right,3,yes,blind,5,508
+B one above,above + right,3,yes,blind,6,1260
+B one above,above + right,3,yes,blind,7,2321
+B one above,above + right,3,yes,blind,8,3403
+B one above,above + right,3,yes,blind,9,4758
+B one above,above + right,3,yes,blind,10,5895
+B one above,above + right,3,yes,blind,11,7235
+B one above,above + right,3,yes,blind,12,8226
+B one above,above + right,3,yes,blind,13,8999
+B one above,above + right,3,yes,blind,14,9642
+B one above,above + right,3,yes,blind,15,9647
+B one above,above + right,3,yes,blind,16,9721
+B one above,above + right,3,yes,blind,17,9205
+B one above,above + right,3,yes,blind,18,8343
+B one above,above + right,3,yes,blind,19,7460
+B one above,above + right,3,yes,blind,20,6357
+B one above,above + right,3,yes,blind,21,5202
+B one above,above + right,3,yes,blind,22,4033
+B one above,above + right,3,yes,blind,23,2950
+B one above,above + right,3,yes,blind,24,2068
+B one above,above + right,3,yes,blind,25,1295
+B one above,above + right,3,yes,blind,26,779
+B one above,above + right,3,yes,blind,27,416
+B one above,above + right,3,yes,blind,28,178
+B one above,above + right,3,yes,blind,29,40
+B one above,above + right,3,yes,open,4,191
+B one above,above + right,3,yes,open,5,1589
+B one above,above + right,3,yes,open,6,6015
+B one above,above + right,3,yes,open,7,13076
+B one above,above + right,3,yes,open,8,19655
+B one above,above + right,3,yes,open,9,22580
+B one above,above + right,3,yes,open,10,20848
+B one above,above + right,3,yes,open,11,15788
+B one above,above + right,3,yes,open,12,9999
+B one above,above + right,3,yes,open,13,5882
+B one above,above + right,3,yes,open,14,2677
+B one above,above + right,3,yes,open,15,1117
+B one above,above + right,3,yes,open,16,414
+B one above,above + right,3,yes,open,17,134
+B one above,above + right,3,yes,open,18,29
+B one above,above + right,3,yes,open,19,5
+B one above,above + right,3,yes,open,20,1
+B one above,above + right,3,yes,careful,5,5757
+B one above,above + right,3,yes,careful,6,7773
+B one above,above + right,3,yes,careful,7,21858
+B one above,above + right,3,yes,careful,8,35697
+B one above,above + right,3,yes,careful,9,29920
+B one above,above + right,3,yes,careful,10,13078
+B one above,above + right,3,yes,careful,11,4453
+B one above,above + right,3,yes,careful,12,1303
+B one above,above + right,3,yes,careful,13,161
+B one above,above + unbeaten,3,no,blind,3,1
+B one above,above + unbeaten,3,no,blind,4,115
+B one above,above + unbeaten,3,no,blind,5,1259
+B one above,above + unbeaten,3,no,blind,6,5318
+B one above,above + unbeaten,3,no,blind,7,13961
+B one above,above + unbeaten,3,no,blind,8,23822
+B one above,above + unbeaten,3,no,blind,9,27644
+B one above,above + unbeaten,3,no,blind,10,23140
+B one above,above + unbeaten,3,no,blind,11,14242
+B one above,above + unbeaten,3,no,blind,12,6888
+B one above,above + unbeaten,3,no,blind,13,2545
+B one above,above + unbeaten,3,no,blind,14,821
+B one above,above + unbeaten,3,no,blind,15,192
+B one above,above + unbeaten,3,no,blind,16,42
+B one above,above + unbeaten,3,no,blind,17,9
+B one above,above + unbeaten,3,no,blind,18,1
+B one above,above + unbeaten,3,no,open,3,2
+B one above,above + unbeaten,3,no,open,4,161
+B one above,above + unbeaten,3,no,open,5,1603
+B one above,above + unbeaten,3,no,open,6,6830
+B one above,above + unbeaten,3,no,open,7,17437
+B one above,above + unbeaten,3,no,open,8,27921
+B one above,above + unbeaten,3,no,open,9,29423
+B one above,above + unbeaten,3,no,open,10,21112
+B one above,above + unbeaten,3,no,open,11,10526
+B one above,above + unbeaten,3,no,open,12,3743
+B one above,above + unbeaten,3,no,open,13,986
+B one above,above + unbeaten,3,no,open,14,219
+B one above,above + unbeaten,3,no,open,15,32
+B one above,above + unbeaten,3,no,open,16,5
+B one above,above + unbeaten,3,no,careful,4,104
+B one above,above + unbeaten,3,no,careful,5,1648
+B one above,above + unbeaten,3,no,careful,6,7452
+B one above,above + unbeaten,3,no,careful,7,19707
+B one above,above + unbeaten,3,no,careful,8,31967
+B one above,above + unbeaten,3,no,careful,9,30721
+B one above,above + unbeaten,3,no,careful,10,18494
+B one above,above + unbeaten,3,no,careful,11,7273
+B one above,above + unbeaten,3,no,careful,12,2084
+B one above,above + unbeaten,3,no,careful,13,459
+B one above,above + unbeaten,3,no,careful,14,75
+B one above,above + unbeaten,3,no,careful,15,15
+B one above,above + unbeaten,3,no,careful,16,1
+B one above,above + unbeaten,3,yes,blind,3,5
+B one above,above + unbeaten,3,yes,blind,4,91
+B one above,above + unbeaten,3,yes,blind,5,346
+B one above,above + unbeaten,3,yes,blind,6,787
+B one above,above + unbeaten,3,yes,blind,7,1461
+B one above,above + unbeaten,3,yes,blind,8,2412
+B one above,above + unbeaten,3,yes,blind,9,3395
+B one above,above + unbeaten,3,yes,blind,10,4448
+B one above,above + unbeaten,3,yes,blind,11,5858
+B one above,above + unbeaten,3,yes,blind,12,6996
+B one above,above + unbeaten,3,yes,blind,13,8125
+B one above,above + unbeaten,3,yes,blind,14,9148
+B one above,above + unbeaten,3,yes,blind,15,9861
+B one above,above + unbeaten,3,yes,blind,16,10011
+B one above,above + unbeaten,3,yes,blind,17,9902
+B one above,above + unbeaten,3,yes,blind,18,9504
+B one above,above + unbeaten,3,yes,blind,19,8759
+B one above,above + unbeaten,3,yes,blind,20,7641
+B one above,above + unbeaten,3,yes,blind,21,6208
+B one above,above + unbeaten,3,yes,blind,22,5120
+B one above,above + unbeaten,3,yes,blind,23,3808
+B one above,above + unbeaten,3,yes,blind,24,2620
+B one above,above + unbeaten,3,yes,blind,25,1736
+B one above,above + unbeaten,3,yes,blind,26,1018
+B one above,above + unbeaten,3,yes,blind,27,477
+B one above,above + unbeaten,3,yes,blind,28,207
+B one above,above + unbeaten,3,yes,blind,29,56
+B one above,above + unbeaten,3,yes,open,3,15
+B one above,above + unbeaten,3,yes,open,4,318
+B one above,above + unbeaten,3,yes,open,5,1840
+B one above,above + unbeaten,3,yes,open,6,5490
+B one above,above + unbeaten,3,yes,open,7,11209
+B one above,above + unbeaten,3,yes,open,8,16507
+B one above,above + unbeaten,3,yes,open,9,19641
+B one above,above + unbeaten,3,yes,open,10,19752
+B one above,above + unbeaten,3,yes,open,11,16842
+B one above,above + unbeaten,3,yes,open,12,12324
+B one above,above + unbeaten,3,yes,open,13,7950
+B one above,above + unbeaten,3,yes,open,14,4432
+B one above,above + unbeaten,3,yes,open,15,2254
+B one above,above + unbeaten,3,yes,open,16,918
+B one above,above + unbeaten,3,yes,open,17,354
+B one above,above + unbeaten,3,yes,open,18,119
+B one above,above + unbeaten,3,yes,open,19,27
+B one above,above + unbeaten,3,yes,open,20,6
+B one above,above + unbeaten,3,yes,open,21,1
+B one above,above + unbeaten,3,yes,open,22,1
+B one above,above + unbeaten,3,yes,careful,3,8
+B one above,above + unbeaten,3,yes,careful,4,727
+B one above,above + unbeaten,3,yes,careful,5,2976
+B one above,above + unbeaten,3,yes,careful,6,7302
+B one above,above + unbeaten,3,yes,careful,7,11606
+B one above,above + unbeaten,3,yes,careful,8,14476
+B one above,above + unbeaten,3,yes,careful,9,15390
+B one above,above + unbeaten,3,yes,careful,10,14760
+B one above,above + unbeaten,3,yes,careful,11,13124
+B one above,above + unbeaten,3,yes,careful,12,10946
+B one above,above + unbeaten,3,yes,careful,13,8718
+B one above,above + unbeaten,3,yes,careful,14,6694
+B one above,above + unbeaten,3,yes,careful,15,4922
+B one above,above + unbeaten,3,yes,careful,16,3307
+B one above,above + unbeaten,3,yes,careful,17,2208
+B one above,above + unbeaten,3,yes,careful,18,1413
+B one above,above + unbeaten,3,yes,careful,19,788
+B one above,above + unbeaten,3,yes,careful,20,371
+B one above,above + unbeaten,3,yes,careful,21,178
+B one above,above + unbeaten,3,yes,careful,22,68
+B one above,above + unbeaten,3,yes,careful,23,18
+B one above,above + right,5,no,blind,4,45
+B one above,above + right,5,no,blind,5,1006
+B one above,above + right,5,no,blind,6,6206
+B one above,above + right,5,no,blind,7,18919
+B one above,above + right,5,no,blind,8,32458
+B one above,above + right,5,no,blind,9,31692
+B one above,above + right,5,no,blind,10,19298
+B one above,above + right,5,no,blind,11,7759
+B one above,above + right,5,no,blind,12,2087
+B one above,above + right,5,no,blind,13,443
+B one above,above + right,5,no,blind,14,76
+B one above,above + right,5,no,blind,15,9
+B one above,above + right,5,no,blind,16,2
+B one above,above + right,5,no,open,4,48
+B one above,above + right,5,no,open,5,1061
+B one above,above + right,5,no,open,6,6551
+B one above,above + right,5,no,open,7,20284
+B one above,above + right,5,no,open,8,34242
+B one above,above + right,5,no,open,9,31783
+B one above,above + right,5,no,open,10,17784
+B one above,above + right,5,no,open,11,6411
+B one above,above + right,5,no,open,12,1513
+B one above,above + right,5,no,open,13,270
+B one above,above + right,5,no,open,14,47
+B one above,above + right,5,no,open,15,4
+B one above,above + right,5,no,open,16,2
+B one above,above + right,5,no,careful,4,48
+B one above,above + right,5,no,careful,5,1112
+B one above,above + right,5,no,careful,6,6601
+B one above,above + right,5,no,careful,7,20495
+B one above,above + right,5,no,careful,8,34623
+B one above,above + right,5,no,careful,9,31807
+B one above,above + right,5,no,careful,10,17514
+B one above,above + right,5,no,careful,11,6132
+B one above,above + right,5,no,careful,12,1369
+B one above,above + right,5,no,careful,13,250
+B one above,above + right,5,no,careful,14,43
+B one above,above + right,5,no,careful,15,5
+B one above,above + right,5,no,careful,16,1
+B one above,above + right,5,yes,blind,4,62
+B one above,above + right,5,yes,blind,5,517
+B one above,above + right,5,yes,blind,6,1577
+B one above,above + right,5,yes,blind,7,2991
+B one above,above + right,5,yes,blind,8,4515
+B one above,above + right,5,yes,blind,9,5778
+B one above,above + right,5,yes,blind,10,6948
+B one above,above + right,5,yes,blind,11,8097
+B one above,above + right,5,yes,blind,12,8939
+B one above,above + right,5,yes,blind,13,9255
+B one above,above + right,5,yes,blind,14,9630
+B one above,above + right,5,yes,blind,15,9531
+B one above,above + right,5,yes,blind,16,9237
+B one above,above + right,5,yes,blind,17,8431
+B one above,above + right,5,yes,blind,18,7680
+B one above,above + right,5,yes,blind,19,6606
+B one above,above + right,5,yes,blind,20,5622
+B one above,above + right,5,yes,blind,21,4445
+B one above,above + right,5,yes,blind,22,3406
+B one above,above + right,5,yes,blind,23,2655
+B one above,above + right,5,yes,blind,24,1824
+B one above,above + right,5,yes,blind,25,1126
+B one above,above + right,5,yes,blind,26,660
+B one above,above + right,5,yes,blind,27,302
+B one above,above + right,5,yes,blind,28,135
+B one above,above + right,5,yes,blind,29,31
+B one above,above + right,5,yes,open,4,126
+B one above,above + right,5,yes,open,5,1449
+B one above,above + right,5,yes,open,6,5887
+B one above,above + right,5,yes,open,7,13790
+B one above,above + right,5,yes,open,8,21288
+B one above,above + right,5,yes,open,9,23860
+B one above,above + right,5,yes,open,10,20997
+B one above,above + right,5,yes,open,11,15085
+B one above,above + right,5,yes,open,12,9095
+B one above,above + right,5,yes,open,13,4875
+B one above,above + right,5,yes,open,14,2237
+B one above,above + right,5,yes,open,15,915
+B one above,above + right,5,yes,open,16,284
+B one above,above + right,5,yes,open,17,84
+B one above,above + right,5,yes,open,18,22
+B one above,above + right,5,yes,open,19,6
+B one above,above + right,5,yes,careful,5,6453
+B one above,above + right,5,yes,careful,6,5980
+B one above,above + right,5,yes,careful,7,22766
+B one above,above + right,5,yes,careful,8,36328
+B one above,above + right,5,yes,careful,9,30552
+B one above,above + right,5,yes,careful,10,12841
+B one above,above + right,5,yes,careful,11,4049
+B one above,above + right,5,yes,careful,12,955
+B one above,above + right,5,yes,careful,13,76
+B one above,above + unbeaten,5,no,blind,4,125
+B one above,above + unbeaten,5,no,blind,5,1417
+B one above,above + unbeaten,5,no,blind,6,6467
+B one above,above + unbeaten,5,no,blind,7,16841
+B one above,above + unbeaten,5,no,blind,8,27912
+B one above,above + unbeaten,5,no,blind,9,29892
+B one above,above + unbeaten,5,no,blind,10,21168
+B one above,above + unbeaten,5,no,blind,11,10843
+B one above,above + unbeaten,5,no,blind,12,4025
+B one above,above + unbeaten,5,no,blind,13,1028
+B one above,above + unbeaten,5,no,blind,14,231
+B one above,above + unbeaten,5,no,blind,15,43
+B one above,above + unbeaten,5,no,blind,16,7
+B one above,above + unbeaten,5,no,blind,18,1
+B one above,above + unbeaten,5,no,open,4,132
+B one above,above + unbeaten,5,no,open,5,1551
+B one above,above + unbeaten,5,no,open,6,7177
+B one above,above + unbeaten,5,no,open,7,18722
+B one above,above + unbeaten,5,no,open,8,30190
+B one above,above + unbeaten,5,no,open,9,30416
+B one above,above + unbeaten,5,no,open,10,19734
+B one above,above + unbeaten,5,no,open,11,8697
+B one above,above + unbeaten,5,no,open,12,2673
+B one above,above + unbeaten,5,no,open,13,576
+B one above,above + unbeaten,5,no,open,14,114
+B one above,above + unbeaten,5,no,open,15,15
+B one above,above + unbeaten,5,no,open,16,3
+B one above,above + unbeaten,5,no,careful,4,104
+B one above,above + unbeaten,5,no,careful,5,1598
+B one above,above + unbeaten,5,no,careful,6,7415
+B one above,above + unbeaten,5,no,careful,7,19688
+B one above,above + unbeaten,5,no,careful,8,31626
+B one above,above + unbeaten,5,no,careful,9,30856
+B one above,above + unbeaten,5,no,careful,10,18657
+B one above,above + unbeaten,5,no,careful,11,7537
+B one above,above + unbeaten,5,no,careful,12,2045
+B one above,above + unbeaten,5,no,careful,13,394
+B one above,above + unbeaten,5,no,careful,14,69
+B one above,above + unbeaten,5,no,careful,15,10
+B one above,above + unbeaten,5,no,careful,16,1
+B one above,above + unbeaten,5,yes,blind,3,2
+B one above,above + unbeaten,5,yes,blind,4,91
+B one above,above + unbeaten,5,yes,blind,5,373
+B one above,above + unbeaten,5,yes,blind,6,1072
+B one above,above + unbeaten,5,yes,blind,7,1754
+B one above,above + unbeaten,5,yes,blind,8,2817
+B one above,above + unbeaten,5,yes,blind,9,4026
+B one above,above + unbeaten,5,yes,blind,10,5039
+B one above,above + unbeaten,5,yes,blind,11,6353
+B one above,above + unbeaten,5,yes,blind,12,7494
+B one above,above + unbeaten,5,yes,blind,13,8515
+B one above,above + unbeaten,5,yes,blind,14,9482
+B one above,above + unbeaten,5,yes,blind,15,9818
+B one above,above + unbeaten,5,yes,blind,16,9815
+B one above,above + unbeaten,5,yes,blind,17,9636
+B one above,above + unbeaten,5,yes,blind,18,9112
+B one above,above + unbeaten,5,yes,blind,19,8027
+B one above,above + unbeaten,5,yes,blind,20,7021
+B one above,above + unbeaten,5,yes,blind,21,5866
+B one above,above + unbeaten,5,yes,blind,22,4671
+B one above,above + unbeaten,5,yes,blind,23,3442
+B one above,above + unbeaten,5,yes,blind,24,2383
+B one above,above + unbeaten,5,yes,blind,25,1604
+B one above,above + unbeaten,5,yes,blind,26,895
+B one above,above + unbeaten,5,yes,blind,27,467
+B one above,above + unbeaten,5,yes,blind,28,172
+B one above,above + unbeaten,5,yes,blind,29,53
+B one above,above + unbeaten,5,yes,open,3,7
+B one above,above + unbeaten,5,yes,open,4,295
+B one above,above + unbeaten,5,yes,open,5,1834
+B one above,above + unbeaten,5,yes,open,6,5731
+B one above,above + unbeaten,5,yes,open,7,11443
+B one above,above + unbeaten,5,yes,open,8,17040
+B one above,above + unbeaten,5,yes,open,9,19826
+B one above,above + unbeaten,5,yes,open,10,19907
+B one above,above + unbeaten,5,yes,open,11,16552
+B one above,above + unbeaten,5,yes,open,12,11994
+B one above,above + unbeaten,5,yes,open,13,7572
+B one above,above + unbeaten,5,yes,open,14,4321
+B one above,above + unbeaten,5,yes,open,15,2082
+B one above,above + unbeaten,5,yes,open,16,920
+B one above,above + unbeaten,5,yes,open,17,328
+B one above,above + unbeaten,5,yes,open,18,114
+B one above,above + unbeaten,5,yes,open,19,28
+B one above,above + unbeaten,5,yes,open,20,6
+B one above,above + unbeaten,5,yes,careful,4,1087
+B one above,above + unbeaten,5,yes,careful,5,3243
+B one above,above + unbeaten,5,yes,careful,6,9614
+B one above,above + unbeaten,5,yes,careful,7,18168
+B one above,above + unbeaten,5,yes,careful,8,22471
+B one above,above + unbeaten,5,yes,careful,9,24158
+B one above,above + unbeaten,5,yes,careful,10,19424
+B one above,above + unbeaten,5,yes,careful,11,12019
+B one above,above + unbeaten,5,yes,careful,12,6008
+B one above,above + unbeaten,5,yes,careful,13,2543
+B one above,above + unbeaten,5,yes,careful,14,880
+B one above,above + unbeaten,5,yes,careful,15,296
+B one above,above + unbeaten,5,yes,careful,16,71
+B one above,above + unbeaten,5,yes,careful,17,17
+B one above,above + unbeaten,5,yes,careful,18,1
+B one above,above + right,9,no,blind,4,45
+B one above,above + right,9,no,blind,5,952
+B one above,above + right,9,no,blind,6,5949
+B one above,above + right,9,no,blind,7,18357
+B one above,above + right,9,no,blind,8,31521
+B one above,above + right,9,no,blind,9,31728
+B one above,above + right,9,no,blind,10,20040
+B one above,above + right,9,no,blind,11,8325
+B one above,above + right,9,no,blind,12,2491
+B one above,above + right,9,no,blind,13,504
+B one above,above + right,9,no,blind,14,74
+B one above,above + right,9,no,blind,15,12
+B one above,above + right,9,no,blind,16,2
+B one above,above + right,9,no,open,4,51
+B one above,above + right,9,no,open,5,1001
+B one above,above + right,9,no,open,6,6434
+B one above,above + right,9,no,open,7,20015
+B one above,above + right,9,no,open,8,33405
+B one above,above + right,9,no,open,9,31830
+B one above,above + right,9,no,open,10,18277
+B one above,above + right,9,no,open,11,6834
+B one above,above + right,9,no,open,12,1780
+B one above,above + right,9,no,open,13,326
+B one above,above + right,9,no,open,14,39
+B one above,above + right,9,no,open,15,7
+B one above,above + right,9,no,open,16,1
+B one above,above + right,9,no,careful,4,48
+B one above,above + right,9,no,careful,5,1014
+B one above,above + right,9,no,careful,6,6470
+B one above,above + right,9,no,careful,7,20184
+B one above,above + right,9,no,careful,8,33618
+B one above,above + right,9,no,careful,9,31832
+B one above,above + right,9,no,careful,10,18137
+B one above,above + right,9,no,careful,11,6641
+B one above,above + right,9,no,careful,12,1708
+B one above,above + right,9,no,careful,13,302
+B one above,above + right,9,no,careful,14,38
+B one above,above + right,9,no,careful,15,7
+B one above,above + right,9,no,careful,16,1
+B one above,above + right,9,yes,blind,4,75
+B one above,above + right,9,yes,blind,5,577
+B one above,above + right,9,yes,blind,6,1677
+B one above,above + right,9,yes,blind,7,3328
+B one above,above + right,9,yes,blind,8,4869
+B one above,above + right,9,yes,blind,9,6163
+B one above,above + right,9,yes,blind,10,7489
+B one above,above + right,9,yes,blind,11,8318
+B one above,above + right,9,yes,blind,12,8866
+B one above,above + right,9,yes,blind,13,9323
+B one above,above + right,9,yes,blind,14,9663
+B one above,above + right,9,yes,blind,15,9265
+B one above,above + right,9,yes,blind,16,8914
+B one above,above + right,9,yes,blind,17,8393
+B one above,above + right,9,yes,blind,18,7329
+B one above,above + right,9,yes,blind,19,6317
+B one above,above + right,9,yes,blind,20,5371
+B one above,above + right,9,yes,blind,21,4512
+B one above,above + right,9,yes,blind,22,3374
+B one above,above + right,9,yes,blind,23,2402
+B one above,above + right,9,yes,blind,24,1676
+B one above,above + right,9,yes,blind,25,1054
+B one above,above + right,9,yes,blind,26,616
+B one above,above + right,9,yes,blind,27,304
+B one above,above + right,9,yes,blind,28,92
+B one above,above + right,9,yes,blind,29,33
+B one above,above + right,9,yes,open,4,116
+B one above,above + right,9,yes,open,5,1436
+B one above,above + right,9,yes,open,6,6101
+B one above,above + right,9,yes,open,7,13980
+B one above,above + right,9,yes,open,8,21677
+B one above,above + right,9,yes,open,9,24272
+B one above,above + right,9,yes,open,10,20859
+B one above,above + right,9,yes,open,11,14768
+B one above,above + right,9,yes,open,12,8807
+B one above,above + right,9,yes,open,13,4532
+B one above,above + right,9,yes,open,14,2196
+B one above,above + right,9,yes,open,15,875
+B one above,above + right,9,yes,open,16,273
+B one above,above + right,9,yes,open,17,81
+B one above,above + right,9,yes,open,18,21
+B one above,above + right,9,yes,open,19,6
+B one above,above + right,9,yes,careful,5,6386
+B one above,above + right,9,yes,careful,6,5744
+B one above,above + right,9,yes,careful,7,22966
+B one above,above + right,9,yes,careful,8,37141
+B one above,above + right,9,yes,careful,9,30288
+B one above,above + right,9,yes,careful,10,12760
+B one above,above + right,9,yes,careful,11,3839
+B one above,above + right,9,yes,careful,12,816
+B one above,above + right,9,yes,careful,13,60
+B one above,above + unbeaten,9,no,blind,4,101
+B one above,above + unbeaten,9,no,blind,5,1403
+B one above,above + unbeaten,9,no,blind,6,6543
+B one above,above + unbeaten,9,no,blind,7,17126
+B one above,above + unbeaten,9,no,blind,8,28910
+B one above,above + unbeaten,9,no,blind,9,30456
+B one above,above + unbeaten,9,no,blind,10,21023
+B one above,above + unbeaten,9,no,blind,11,10040
+B one above,above + unbeaten,9,no,blind,12,3372
+B one above,above + unbeaten,9,no,blind,13,822
+B one above,above + unbeaten,9,no,blind,14,179
+B one above,above + unbeaten,9,no,blind,15,23
+B one above,above + unbeaten,9,no,blind,16,1
+B one above,above + unbeaten,9,no,blind,17,1
+B one above,above + unbeaten,9,no,open,4,113
+B one above,above + unbeaten,9,no,open,5,1487
+B one above,above + unbeaten,9,no,open,6,7036
+B one above,above + unbeaten,9,no,open,7,18582
+B one above,above + unbeaten,9,no,open,8,30640
+B one above,above + unbeaten,9,no,open,9,30602
+B one above,above + unbeaten,9,no,open,10,19610
+B one above,above + unbeaten,9,no,open,11,8631
+B one above,above + unbeaten,9,no,open,12,2601
+B one above,above + unbeaten,9,no,open,13,562
+B one above,above + unbeaten,9,no,open,14,122
+B one above,above + unbeaten,9,no,open,15,14
+B one above,above + unbeaten,9,no,careful,4,110
+B one above,above + unbeaten,9,no,careful,5,1468
+B one above,above + unbeaten,9,no,careful,6,7045
+B one above,above + unbeaten,9,no,careful,7,18908
+B one above,above + unbeaten,9,no,careful,8,31096
+B one above,above + unbeaten,9,no,careful,9,30605
+B one above,above + unbeaten,9,no,careful,10,19403
+B one above,above + unbeaten,9,no,careful,11,8307
+B one above,above + unbeaten,9,no,careful,12,2423
+B one above,above + unbeaten,9,no,careful,13,512
+B one above,above + unbeaten,9,no,careful,14,112
+B one above,above + unbeaten,9,no,careful,15,11
+B one above,above + unbeaten,9,yes,blind,3,4
+B one above,above + unbeaten,9,yes,blind,4,120
+B one above,above + unbeaten,9,yes,blind,5,568
+B one above,above + unbeaten,9,yes,blind,6,1571
+B one above,above + unbeaten,9,yes,blind,7,2873
+B one above,above + unbeaten,9,yes,blind,8,4316
+B one above,above + unbeaten,9,yes,blind,9,5663
+B one above,above + unbeaten,9,yes,blind,10,6842
+B one above,above + unbeaten,9,yes,blind,11,7848
+B one above,above + unbeaten,9,yes,blind,12,8726
+B one above,above + unbeaten,9,yes,blind,13,9166
+B one above,above + unbeaten,9,yes,blind,14,9617
+B one above,above + unbeaten,9,yes,blind,15,9691
+B one above,above + unbeaten,9,yes,blind,16,9215
+B one above,above + unbeaten,9,yes,blind,17,8645
+B one above,above + unbeaten,9,yes,blind,18,7685
+B one above,above + unbeaten,9,yes,blind,19,6767
+B one above,above + unbeaten,9,yes,blind,20,5752
+B one above,above + unbeaten,9,yes,blind,21,4618
+B one above,above + unbeaten,9,yes,blind,22,3595
+B one above,above + unbeaten,9,yes,blind,23,2567
+B one above,above + unbeaten,9,yes,blind,24,1835
+B one above,above + unbeaten,9,yes,blind,25,1128
+B one above,above + unbeaten,9,yes,blind,26,672
+B one above,above + unbeaten,9,yes,blind,27,341
+B one above,above + unbeaten,9,yes,blind,28,145
+B one above,above + unbeaten,9,yes,blind,29,30
+B one above,above + unbeaten,9,yes,open,3,4
+B one above,above + unbeaten,9,yes,open,4,220
+B one above,above + unbeaten,9,yes,open,5,1796
+B one above,above + unbeaten,9,yes,open,6,6002
+B one above,above + unbeaten,9,yes,open,7,12609
+B one above,above + unbeaten,9,yes,open,8,18289
+B one above,above + unbeaten,9,yes,open,9,21068
+B one above,above + unbeaten,9,yes,open,10,19746
+B one above,above + unbeaten,9,yes,open,11,15928
+B one above,above + unbeaten,9,yes,open,12,10955
+B one above,above + unbeaten,9,yes,open,13,6808
+B one above,above + unbeaten,9,yes,open,14,3804
+B one above,above + unbeaten,9,yes,open,15,1720
+B one above,above + unbeaten,9,yes,open,16,701
+B one above,above + unbeaten,9,yes,open,17,243
+B one above,above + unbeaten,9,yes,open,18,79
+B one above,above + unbeaten,9,yes,open,19,27
+B one above,above + unbeaten,9,yes,open,20,1
+B one above,above + unbeaten,9,yes,careful,4,861
+B one above,above + unbeaten,9,yes,careful,5,4298
+B one above,above + unbeaten,9,yes,careful,6,10477
+B one above,above + unbeaten,9,yes,careful,7,18739
+B one above,above + unbeaten,9,yes,careful,8,24326
+B one above,above + unbeaten,9,yes,careful,9,26477
+B one above,above + unbeaten,9,yes,careful,10,19632
+B one above,above + unbeaten,9,yes,careful,11,9952
+B one above,above + unbeaten,9,yes,careful,12,3760
+B one above,above + unbeaten,9,yes,careful,13,1124
+B one above,above + unbeaten,9,yes,careful,14,289
+B one above,above + unbeaten,9,yes,careful,15,57
+B one above,above + unbeaten,9,yes,careful,16,8
+C some above,0 above + right,5,no,open,4,124
+C some above,0 above + right,5,no,open,5,1444
+C some above,0 above + right,5,no,open,6,6000
+C some above,0 above + right,5,no,open,7,14051
+C some above,0 above + right,5,no,open,8,21581
+C some above,0 above + right,5,no,open,9,23989
+C some above,0 above + right,5,no,open,10,20951
+C some above,0 above + right,5,no,open,11,14756
+C some above,0 above + right,5,no,open,12,8924
+C some above,0 above + right,5,no,open,13,4754
+C some above,0 above + right,5,no,open,14,2167
+C some above,0 above + right,5,no,open,15,868
+C some above,0 above + right,5,no,open,16,283
+C some above,0 above + right,5,no,open,17,85
+C some above,0 above + right,5,no,open,18,20
+C some above,0 above + right,5,no,open,19,2
+C some above,0 above + right,5,no,open,20,1
+C some above,0 above + unbeaten,5,no,open,3,7
+C some above,0 above + unbeaten,5,no,open,4,301
+C some above,0 above + unbeaten,5,no,open,5,1759
+C some above,0 above + unbeaten,5,no,open,6,5941
+C some above,0 above + unbeaten,5,no,open,7,11818
+C some above,0 above + unbeaten,5,no,open,8,17203
+C some above,0 above + unbeaten,5,no,open,9,20211
+C some above,0 above + unbeaten,5,no,open,10,19817
+C some above,0 above + unbeaten,5,no,open,11,16437
+C some above,0 above + unbeaten,5,no,open,12,11833
+C some above,0 above + unbeaten,5,no,open,13,7423
+C some above,0 above + unbeaten,5,no,open,14,4063
+C some above,0 above + unbeaten,5,no,open,15,1898
+C some above,0 above + unbeaten,5,no,open,16,854
+C some above,0 above + unbeaten,5,no,open,17,307
+C some above,0 above + unbeaten,5,no,open,18,91
+C some above,0 above + unbeaten,5,no,open,19,31
+C some above,0 above + unbeaten,5,no,open,20,5
+C some above,0 above + unbeaten,5,no,open,21,1
+C some above,1 above + right,5,no,open,4,48
+C some above,1 above + right,5,no,open,5,1061
+C some above,1 above + right,5,no,open,6,6551
+C some above,1 above + right,5,no,open,7,20284
+C some above,1 above + right,5,no,open,8,34242
+C some above,1 above + right,5,no,open,9,31783
+C some above,1 above + right,5,no,open,10,17784
+C some above,1 above + right,5,no,open,11,6411
+C some above,1 above + right,5,no,open,12,1513
+C some above,1 above + right,5,no,open,13,270
+C some above,1 above + right,5,no,open,14,47
+C some above,1 above + right,5,no,open,15,4
+C some above,1 above + right,5,no,open,16,2
+C some above,1 above + unbeaten,5,no,open,4,132
+C some above,1 above + unbeaten,5,no,open,5,1551
+C some above,1 above + unbeaten,5,no,open,6,7177
+C some above,1 above + unbeaten,5,no,open,7,18722
+C some above,1 above + unbeaten,5,no,open,8,30190
+C some above,1 above + unbeaten,5,no,open,9,30416
+C some above,1 above + unbeaten,5,no,open,10,19734
+C some above,1 above + unbeaten,5,no,open,11,8697
+C some above,1 above + unbeaten,5,no,open,12,2673
+C some above,1 above + unbeaten,5,no,open,13,576
+C some above,1 above + unbeaten,5,no,open,14,114
+C some above,1 above + unbeaten,5,no,open,15,15
+C some above,1 above + unbeaten,5,no,open,16,3
+C some above,2 above + right,5,no,open,4,84
+C some above,2 above + right,5,no,open,5,1113
+C some above,2 above + right,5,no,open,6,6159
+C some above,2 above + right,5,no,open,7,18084
+C some above,2 above + right,5,no,open,8,30059
+C some above,2 above + right,5,no,open,9,30377
+C some above,2 above + right,5,no,open,10,20318
+C some above,2 above + right,5,no,open,11,9610
+C some above,2 above + right,5,no,open,12,3220
+C some above,2 above + right,5,no,open,13,795
+C some above,2 above + right,5,no,open,14,153
+C some above,2 above + right,5,no,open,15,24
+C some above,2 above + right,5,no,open,16,3
+C some above,2 above + right,5,no,open,17,1
+C some above,2 above + unbeaten,5,no,open,4,78
+C some above,2 above + unbeaten,5,no,open,5,1228
+C some above,2 above + unbeaten,5,no,open,6,6457
+C some above,2 above + unbeaten,5,no,open,7,18105
+C some above,2 above + unbeaten,5,no,open,8,29170
+C some above,2 above + unbeaten,5,no,open,9,29769
+C some above,2 above + unbeaten,5,no,open,10,20729
+C some above,2 above + unbeaten,5,no,open,11,9867
+C some above,2 above + unbeaten,5,no,open,12,3468
+C some above,2 above + unbeaten,5,no,open,13,944
+C some above,2 above + unbeaten,5,no,open,14,165
+C some above,2 above + unbeaten,5,no,open,15,20
+C some above,3 above + right,5,no,open,4,104
+C some above,3 above + right,5,no,open,5,1213
+C some above,3 above + right,5,no,open,6,6372
+C some above,3 above + right,5,no,open,7,16513
+C some above,3 above + right,5,no,open,8,26365
+C some above,3 above + right,5,no,open,9,28512
+C some above,3 above + right,5,no,open,10,21496
+C some above,3 above + right,5,no,open,11,12102
+C some above,3 above + right,5,no,open,12,5059
+C some above,3 above + right,5,no,open,13,1667
+C some above,3 above + right,5,no,open,14,459
+C some above,3 above + right,5,no,open,15,121
+C some above,3 above + right,5,no,open,16,14
+C some above,3 above + right,5,no,open,17,2
+C some above,3 above + right,5,no,open,21,1
+C some above,3 above + unbeaten,5,no,open,4,105
+C some above,3 above + unbeaten,5,no,open,5,1209
+C some above,3 above + unbeaten,5,no,open,6,6253
+C some above,3 above + unbeaten,5,no,open,7,16511
+C some above,3 above + unbeaten,5,no,open,8,26378
+C some above,3 above + unbeaten,5,no,open,9,28146
+C some above,3 above + unbeaten,5,no,open,10,21728
+C some above,3 above + unbeaten,5,no,open,11,12047
+C some above,3 above + unbeaten,5,no,open,12,5311
+C some above,3 above + unbeaten,5,no,open,13,1705
+C some above,3 above + unbeaten,5,no,open,14,495
+C some above,3 above + unbeaten,5,no,open,15,96
+C some above,3 above + unbeaten,5,no,open,16,12
+C some above,3 above + unbeaten,5,no,open,17,4
+C some above,4 above + right,5,no,open,3,1
+C some above,4 above + right,5,no,open,4,133
+C some above,4 above + right,5,no,open,5,1372
+C some above,4 above + right,5,no,open,6,6223
+C some above,4 above + right,5,no,open,7,15530
+C some above,4 above + right,5,no,open,8,24349
+C some above,4 above + right,5,no,open,9,26769
+C some above,4 above + right,5,no,open,10,21885
+C some above,4 above + right,5,no,open,11,13565
+C some above,4 above + right,5,no,open,12,6600
+C some above,4 above + right,5,no,open,13,2521
+C some above,4 above + right,5,no,open,14,802
+C some above,4 above + right,5,no,open,15,197
+C some above,4 above + right,5,no,open,16,45
+C some above,4 above + right,5,no,open,17,5
+C some above,4 above + right,5,no,open,18,3
+C some above,4 above + unbeaten,5,no,open,4,114
+C some above,4 above + unbeaten,5,no,open,5,1390
+C some above,4 above + unbeaten,5,no,open,6,5979
+C some above,4 above + unbeaten,5,no,open,7,15639
+C some above,4 above + unbeaten,5,no,open,8,24392
+C some above,4 above + unbeaten,5,no,open,9,26955
+C some above,4 above + unbeaten,5,no,open,10,21987
+C some above,4 above + unbeaten,5,no,open,11,13513
+C some above,4 above + unbeaten,5,no,open,12,6473
+C some above,4 above + unbeaten,5,no,open,13,2525
+C some above,4 above + unbeaten,5,no,open,14,805
+C some above,4 above + unbeaten,5,no,open,15,185
+C some above,4 above + unbeaten,5,no,open,16,39
+C some above,4 above + unbeaten,5,no,open,17,3
+C some above,4 above + unbeaten,5,no,open,18,1
+C some above,5 above + right,5,no,open,3,1
+C some above,5 above + right,5,no,open,4,130
+C some above,5 above + right,5,no,open,5,1425
+C some above,5 above + right,5,no,open,6,6098
+C some above,5 above + right,5,no,open,7,14999
+C some above,5 above + right,5,no,open,8,23803
+C some above,5 above + right,5,no,open,9,26201
+C some above,5 above + right,5,no,open,10,21861
+C some above,5 above + right,5,no,open,11,14173
+C some above,5 above + right,5,no,open,12,7091
+C some above,5 above + right,5,no,open,13,2891
+C some above,5 above + right,5,no,open,14,981
+C some above,5 above + right,5,no,open,15,285
+C some above,5 above + right,5,no,open,16,51
+C some above,5 above + right,5,no,open,17,9
+C some above,5 above + right,5,no,open,18,1
+C some above,5 above + unbeaten,5,no,open,3,1
+C some above,5 above + unbeaten,5,no,open,4,130
+C some above,5 above + unbeaten,5,no,open,5,1425
+C some above,5 above + unbeaten,5,no,open,6,6098
+C some above,5 above + unbeaten,5,no,open,7,14999
+C some above,5 above + unbeaten,5,no,open,8,23803
+C some above,5 above + unbeaten,5,no,open,9,26201
+C some above,5 above + unbeaten,5,no,open,10,21861
+C some above,5 above + unbeaten,5,no,open,11,14173
+C some above,5 above + unbeaten,5,no,open,12,7091
+C some above,5 above + unbeaten,5,no,open,13,2891
+C some above,5 above + unbeaten,5,no,open,14,981
+C some above,5 above + unbeaten,5,no,open,15,285
+C some above,5 above + unbeaten,5,no,open,16,51
+C some above,5 above + unbeaten,5,no,open,17,9
+C some above,5 above + unbeaten,5,no,open,18,1
+D worth of a tie,0/4,2,no,open,4,26
+D worth of a tie,0/4,2,no,open,5,1275
+D worth of a tie,0/4,2,no,open,6,7066
+D worth of a tie,0/4,2,no,open,7,20254
+D worth of a tie,0/4,2,no,open,8,33375
+D worth of a tie,0/4,2,no,open,9,31229
+D worth of a tie,0/4,2,no,open,10,17739
+D worth of a tie,0/4,2,no,open,11,6805
+D worth of a tie,0/4,2,no,open,12,1813
+D worth of a tie,0/4,2,no,open,13,359
+D worth of a tie,0/4,2,no,open,14,51
+D worth of a tie,0/4,2,no,open,15,8
+D worth of a tie,1/4,2,no,open,4,7
+D worth of a tie,1/4,2,no,open,5,1014
+D worth of a tie,1/4,2,no,open,6,6033
+D worth of a tie,1/4,2,no,open,7,20772
+D worth of a tie,1/4,2,no,open,8,36918
+D worth of a tie,1/4,2,no,open,9,32420
+D worth of a tie,1/4,2,no,open,10,15947
+D worth of a tie,1/4,2,no,open,11,5148
+D worth of a tie,1/4,2,no,open,12,1285
+D worth of a tie,1/4,2,no,open,13,340
+D worth of a tie,1/4,2,no,open,14,88
+D worth of a tie,1/4,2,no,open,15,23
+D worth of a tie,1/4,2,no,open,16,3
+D worth of a tie,1/4,2,no,open,17,2
+D worth of a tie,2/4,2,no,open,3,1
+D worth of a tie,2/4,2,no,open,4,134
+D worth of a tie,2/4,2,no,open,5,1419
+D worth of a tie,2/4,2,no,open,6,5937
+D worth of a tie,2/4,2,no,open,7,14545
+D worth of a tie,2/4,2,no,open,8,22497
+D worth of a tie,2/4,2,no,open,9,25205
+D worth of a tie,2/4,2,no,open,10,21140
+D worth of a tie,2/4,2,no,open,11,14302
+D worth of a tie,2/4,2,no,open,12,8081
+D worth of a tie,2/4,2,no,open,13,4023
+D worth of a tie,2/4,2,no,open,14,1744
+D worth of a tie,2/4,2,no,open,15,665
+D worth of a tie,2/4,2,no,open,16,226
+D worth of a tie,2/4,2,no,open,17,62
+D worth of a tie,2/4,2,no,open,18,14
+D worth of a tie,2/4,2,no,open,19,3
+D worth of a tie,2/4,2,no,open,20,2
+D worth of a tie,3/4,2,no,open,3,12
+D worth of a tie,3/4,2,no,open,4,338
+D worth of a tie,3/4,2,no,open,5,1820
+D worth of a tie,3/4,2,no,open,6,5719
+D worth of a tie,3/4,2,no,open,7,11065
+D worth of a tie,3/4,2,no,open,8,16644
+D worth of a tie,3/4,2,no,open,9,20015
+D worth of a tie,3/4,2,no,open,10,19553
+D worth of a tie,3/4,2,no,open,11,16652
+D worth of a tie,3/4,2,no,open,12,12251
+D worth of a tie,3/4,2,no,open,13,7801
+D worth of a tie,3/4,2,no,open,14,4497
+D worth of a tie,3/4,2,no,open,15,2178
+D worth of a tie,3/4,2,no,open,16,956
+D worth of a tie,3/4,2,no,open,17,354
+D worth of a tie,3/4,2,no,open,18,113
+D worth of a tie,3/4,2,no,open,19,27
+D worth of a tie,3/4,2,no,open,20,3
+D worth of a tie,3/4,2,no,open,21,2
+D worth of a tie,4/4,2,no,open,3,11
+D worth of a tie,4/4,2,no,open,4,317
+D worth of a tie,4/4,2,no,open,5,1859
+D worth of a tie,4/4,2,no,open,6,5745
+D worth of a tie,4/4,2,no,open,7,11162
+D worth of a tie,4/4,2,no,open,8,16528
+D worth of a tie,4/4,2,no,open,9,19808
+D worth of a tie,4/4,2,no,open,10,19755
+D worth of a tie,4/4,2,no,open,11,16436
+D worth of a tie,4/4,2,no,open,12,12330
+D worth of a tie,4/4,2,no,open,13,7821
+D worth of a tie,4/4,2,no,open,14,4473
+D worth of a tie,4/4,2,no,open,15,2237
+D worth of a tie,4/4,2,no,open,16,975
+D worth of a tie,4/4,2,no,open,17,388
+D worth of a tie,4/4,2,no,open,18,119
+D worth of a tie,4/4,2,no,open,19,33
+D worth of a tie,4/4,2,no,open,20,3
+D worth of a tie,0/4,3,no,open,4,77
+D worth of a tie,0/4,3,no,open,5,1239
+D worth of a tie,0/4,3,no,open,6,6612
+D worth of a tie,0/4,3,no,open,7,17858
+D worth of a tie,0/4,3,no,open,8,29620
+D worth of a tie,0/4,3,no,open,9,30073
+D worth of a tie,0/4,3,no,open,10,20347
+D worth of a tie,0/4,3,no,open,11,9875
+D worth of a tie,0/4,3,no,open,12,3277
+D worth of a tie,0/4,3,no,open,13,822
+D worth of a tie,0/4,3,no,open,14,175
+D worth of a tie,0/4,3,no,open,15,24
+D worth of a tie,0/4,3,no,open,16,1
+D worth of a tie,1/4,3,no,open,4,87
+D worth of a tie,1/4,3,no,open,5,1217
+D worth of a tie,1/4,3,no,open,6,6561
+D worth of a tie,1/4,3,no,open,7,18279
+D worth of a tie,1/4,3,no,open,8,30959
+D worth of a tie,1/4,3,no,open,9,30696
+D worth of a tie,1/4,3,no,open,10,19463
+D worth of a tie,1/4,3,no,open,11,8647
+D worth of a tie,1/4,3,no,open,12,2965
+D worth of a tie,1/4,3,no,open,13,842
+D worth of a tie,1/4,3,no,open,14,216
+D worth of a tie,1/4,3,no,open,15,52
+D worth of a tie,1/4,3,no,open,16,15
+D worth of a tie,1/4,3,no,open,18,1
+D worth of a tie,2/4,3,no,open,3,2
+D worth of a tie,2/4,3,no,open,4,93
+D worth of a tie,2/4,3,no,open,5,1329
+D worth of a tie,2/4,3,no,open,6,5989
+D worth of a tie,2/4,3,no,open,7,15828
+D worth of a tie,2/4,3,no,open,8,26147
+D worth of a tie,2/4,3,no,open,9,27308
+D worth of a tie,2/4,3,no,open,10,20587
+D worth of a tie,2/4,3,no,open,11,12257
+D worth of a tie,2/4,3,no,open,12,6077
+D worth of a tie,2/4,3,no,open,13,2734
+D worth of a tie,2/4,3,no,open,14,1100
+D worth of a tie,2/4,3,no,open,15,396
+D worth of a tie,2/4,3,no,open,16,116
+D worth of a tie,2/4,3,no,open,17,26
+D worth of a tie,2/4,3,no,open,18,8
+D worth of a tie,2/4,3,no,open,19,3
+D worth of a tie,3/4,3,no,open,3,7
+D worth of a tie,3/4,3,no,open,4,322
+D worth of a tie,3/4,3,no,open,5,1862
+D worth of a tie,3/4,3,no,open,6,5621
+D worth of a tie,3/4,3,no,open,7,11223
+D worth of a tie,3/4,3,no,open,8,16536
+D worth of a tie,3/4,3,no,open,9,19836
+D worth of a tie,3/4,3,no,open,10,20006
+D worth of a tie,3/4,3,no,open,11,16682
+D worth of a tie,3/4,3,no,open,12,12142
+D worth of a tie,3/4,3,no,open,13,7833
+D worth of a tie,3/4,3,no,open,14,4380
+D worth of a tie,3/4,3,no,open,15,2117
+D worth of a tie,3/4,3,no,open,16,950
+D worth of a tie,3/4,3,no,open,17,344
+D worth of a tie,3/4,3,no,open,18,109
+D worth of a tie,3/4,3,no,open,19,22
+D worth of a tie,3/4,3,no,open,20,6
+D worth of a tie,3/4,3,no,open,21,2
+D worth of a tie,4/4,3,no,open,3,6
+D worth of a tie,4/4,3,no,open,4,298
+D worth of a tie,4/4,3,no,open,5,1816
+D worth of a tie,4/4,3,no,open,6,5672
+D worth of a tie,4/4,3,no,open,7,11205
+D worth of a tie,4/4,3,no,open,8,16157
+D worth of a tie,4/4,3,no,open,9,19826
+D worth of a tie,4/4,3,no,open,10,19821
+D worth of a tie,4/4,3,no,open,11,16609
+D worth of a tie,4/4,3,no,open,12,12402
+D worth of a tie,4/4,3,no,open,13,7887
+D worth of a tie,4/4,3,no,open,14,4541
+D worth of a tie,4/4,3,no,open,15,2310
+D worth of a tie,4/4,3,no,open,16,940
+D worth of a tie,4/4,3,no,open,17,376
+D worth of a tie,4/4,3,no,open,18,104
+D worth of a tie,4/4,3,no,open,19,21
+D worth of a tie,4/4,3,no,open,20,5
+D worth of a tie,4/4,3,no,open,21,4
+D worth of a tie,0/4,5,no,open,3,1
+D worth of a tie,0/4,5,no,open,4,130
+D worth of a tie,0/4,5,no,open,5,1425
+D worth of a tie,0/4,5,no,open,6,6098
+D worth of a tie,0/4,5,no,open,7,14999
+D worth of a tie,0/4,5,no,open,8,23803
+D worth of a tie,0/4,5,no,open,9,26201
+D worth of a tie,0/4,5,no,open,10,21861
+D worth of a tie,0/4,5,no,open,11,14173
+D worth of a tie,0/4,5,no,open,12,7091
+D worth of a tie,0/4,5,no,open,13,2891
+D worth of a tie,0/4,5,no,open,14,981
+D worth of a tie,0/4,5,no,open,15,285
+D worth of a tie,0/4,5,no,open,16,51
+D worth of a tie,0/4,5,no,open,17,9
+D worth of a tie,0/4,5,no,open,18,1
+D worth of a tie,1/4,5,no,open,4,110
+D worth of a tie,1/4,5,no,open,5,1322
+D worth of a tie,1/4,5,no,open,6,6374
+D worth of a tie,1/4,5,no,open,7,16388
+D worth of a tie,1/4,5,no,open,8,25887
+D worth of a tie,1/4,5,no,open,9,27802
+D worth of a tie,1/4,5,no,open,10,21446
+D worth of a tie,1/4,5,no,open,11,12269
+D worth of a tie,1/4,5,no,open,12,5562
+D worth of a tie,1/4,5,no,open,13,2018
+D worth of a tie,1/4,5,no,open,14,633
+D worth of a tie,1/4,5,no,open,15,146
+D worth of a tie,1/4,5,no,open,16,36
+D worth of a tie,1/4,5,no,open,17,7
+D worth of a tie,2/4,5,no,open,4,93
+D worth of a tie,2/4,5,no,open,5,1228
+D worth of a tie,2/4,5,no,open,6,6133
+D worth of a tie,2/4,5,no,open,7,15898
+D worth of a tie,2/4,5,no,open,8,25254
+D worth of a tie,2/4,5,no,open,9,26771
+D worth of a tie,2/4,5,no,open,10,20449
+D worth of a tie,2/4,5,no,open,11,12575
+D worth of a tie,2/4,5,no,open,12,6600
+D worth of a tie,2/4,5,no,open,13,2988
+D worth of a tie,2/4,5,no,open,14,1328
+D worth of a tie,2/4,5,no,open,15,491
+D worth of a tie,2/4,5,no,open,16,151
+D worth of a tie,2/4,5,no,open,17,35
+D worth of a tie,2/4,5,no,open,18,5
+D worth of a tie,2/4,5,no,open,19,1
+D worth of a tie,3/4,5,no,open,3,9
+D worth of a tie,3/4,5,no,open,4,277
+D worth of a tie,3/4,5,no,open,5,1736
+D worth of a tie,3/4,5,no,open,6,5922
+D worth of a tie,3/4,5,no,open,7,11841
+D worth of a tie,3/4,5,no,open,8,17710
+D worth of a tie,3/4,5,no,open,9,20438
+D worth of a tie,3/4,5,no,open,10,19638
+D worth of a tie,3/4,5,no,open,11,16231
+D worth of a tie,3/4,5,no,open,12,11631
+D worth of a tie,3/4,5,no,open,13,7449
+D worth of a tie,3/4,5,no,open,14,3910
+D worth of a tie,3/4,5,no,open,15,1935
+D worth of a tie,3/4,5,no,open,16,845
+D worth of a tie,3/4,5,no,open,17,300
+D worth of a tie,3/4,5,no,open,18,95
+D worth of a tie,3/4,5,no,open,19,27
+D worth of a tie,3/4,5,no,open,20,5
+D worth of a tie,3/4,5,no,open,22,1
+D worth of a tie,4/4,5,no,open,3,7
+D worth of a tie,4/4,5,no,open,4,301
+D worth of a tie,4/4,5,no,open,5,1759
+D worth of a tie,4/4,5,no,open,6,5941
+D worth of a tie,4/4,5,no,open,7,11818
+D worth of a tie,4/4,5,no,open,8,17203
+D worth of a tie,4/4,5,no,open,9,20211
+D worth of a tie,4/4,5,no,open,10,19817
+D worth of a tie,4/4,5,no,open,11,16437
+D worth of a tie,4/4,5,no,open,12,11833
+D worth of a tie,4/4,5,no,open,13,7423
+D worth of a tie,4/4,5,no,open,14,4063
+D worth of a tie,4/4,5,no,open,15,1898
+D worth of a tie,4/4,5,no,open,16,854
+D worth of a tie,4/4,5,no,open,17,307
+D worth of a tie,4/4,5,no,open,18,91
+D worth of a tie,4/4,5,no,open,19,31
+D worth of a tie,4/4,5,no,open,20,5
+D worth of a tie,4/4,5,no,open,21,1
+D worth of a tie,0/4,9,no,open,3,5
+D worth of a tie,0/4,9,no,open,4,235
+D worth of a tie,0/4,9,no,open,5,1715
+D worth of a tie,0/4,9,no,open,6,5837
+D worth of a tie,0/4,9,no,open,7,12533
+D worth of a tie,0/4,9,no,open,8,19111
+D worth of a tie,0/4,9,no,open,9,22132
+D worth of a tie,0/4,9,no,open,10,21266
+D worth of a tie,0/4,9,no,open,11,16622
+D worth of a tie,0/4,9,no,open,12,10631
+D worth of a tie,0/4,9,no,open,13,5698
+D worth of a tie,0/4,9,no,open,14,2675
+D worth of a tie,0/4,9,no,open,15,1058
+D worth of a tie,0/4,9,no,open,16,367
+D worth of a tie,0/4,9,no,open,17,92
+D worth of a tie,0/4,9,no,open,18,20
+D worth of a tie,0/4,9,no,open,19,3
+D worth of a tie,1/4,9,no,open,3,1
+D worth of a tie,1/4,9,no,open,4,150
+D worth of a tie,1/4,9,no,open,5,1627
+D worth of a tie,1/4,9,no,open,6,6277
+D worth of a tie,1/4,9,no,open,7,14433
+D worth of a tie,1/4,9,no,open,8,22505
+D worth of a tie,1/4,9,no,open,9,25411
+D worth of a tie,1/4,9,no,open,10,22031
+D worth of a tie,1/4,9,no,open,11,14880
+D worth of a tie,1/4,9,no,open,12,7684
+D worth of a tie,1/4,9,no,open,13,3390
+D worth of a tie,1/4,9,no,open,14,1195
+D worth of a tie,1/4,9,no,open,15,330
+D worth of a tie,1/4,9,no,open,16,72
+D worth of a tie,1/4,9,no,open,17,11
+D worth of a tie,1/4,9,no,open,18,3
+D worth of a tie,2/4,9,no,open,4,112
+D worth of a tie,2/4,9,no,open,5,1192
+D worth of a tie,2/4,9,no,open,6,6032
+D worth of a tie,2/4,9,no,open,7,15664
+D worth of a tie,2/4,9,no,open,8,24714
+D worth of a tie,2/4,9,no,open,9,25928
+D worth of a tie,2/4,9,no,open,10,20505
+D worth of a tie,2/4,9,no,open,11,13238
+D worth of a tie,2/4,9,no,open,12,7071
+D worth of a tie,2/4,9,no,open,13,3325
+D worth of a tie,2/4,9,no,open,14,1423
+D worth of a tie,2/4,9,no,open,15,566
+D worth of a tie,2/4,9,no,open,16,166
+D worth of a tie,2/4,9,no,open,17,53
+D worth of a tie,2/4,9,no,open,18,9
+D worth of a tie,2/4,9,no,open,19,2
+D worth of a tie,3/4,9,no,open,3,5
+D worth of a tie,3/4,9,no,open,4,224
+D worth of a tie,3/4,9,no,open,5,1744
+D worth of a tie,3/4,9,no,open,6,6107
+D worth of a tie,3/4,9,no,open,7,13295
+D worth of a tie,3/4,9,no,open,8,19324
+D worth of a tie,3/4,9,no,open,9,21622
+D worth of a tie,3/4,9,no,open,10,19746
+D worth of a tie,3/4,9,no,open,11,15255
+D worth of a tie,3/4,9,no,open,12,10574
+D worth of a tie,3/4,9,no,open,13,6230
+D worth of a tie,3/4,9,no,open,14,3397
+D worth of a tie,3/4,9,no,open,15,1554
+D worth of a tie,3/4,9,no,open,16,614
+D worth of a tie,3/4,9,no,open,17,218
+D worth of a tie,3/4,9,no,open,18,74
+D worth of a tie,3/4,9,no,open,19,14
+D worth of a tie,3/4,9,no,open,20,2
+D worth of a tie,3/4,9,no,open,21,1
+D worth of a tie,4/4,9,no,open,3,1
+D worth of a tie,4/4,9,no,open,4,245
+D worth of a tie,4/4,9,no,open,5,1787
+D worth of a tie,4/4,9,no,open,6,6057
+D worth of a tie,4/4,9,no,open,7,12786
+D worth of a tie,4/4,9,no,open,8,18672
+D worth of a tie,4/4,9,no,open,9,21231
+D worth of a tie,4/4,9,no,open,10,19735
+D worth of a tie,4/4,9,no,open,11,15817
+D worth of a tie,4/4,9,no,open,12,10820
+D worth of a tie,4/4,9,no,open,13,6578
+D worth of a tie,4/4,9,no,open,14,3601
+D worth of a tie,4/4,9,no,open,15,1670
+D worth of a tie,4/4,9,no,open,16,701
+D worth of a tie,4/4,9,no,open,17,217
+D worth of a tie,4/4,9,no,open,18,72
+D worth of a tie,4/4,9,no,open,19,9
+D worth of a tie,4/4,9,no,open,20,1
+reference,question chosen without anyone: planner,,no,planner,6,13892
+reference,question chosen without anyone: planner,,no,planner,7,15088
+reference,question chosen without anyone: planner,,no,planner,8,63225
+reference,question chosen without anyone: planner,,no,planner,9,27193
+reference,question chosen without anyone: planner,,no,planner,10,602
+reference,question chosen without anyone: open,,no,open,3,10
+reference,question chosen without anyone: open,,no,open,4,329
+reference,question chosen without anyone: open,,no,open,5,1906
+reference,question chosen without anyone: open,,no,open,6,5705
+reference,question chosen without anyone: open,,no,open,7,10975
+reference,question chosen without anyone: open,,no,open,8,16469
+reference,question chosen without anyone: open,,no,open,9,19843
+reference,question chosen without anyone: open,,no,open,10,19667
+reference,question chosen without anyone: open,,no,open,11,16770
+reference,question chosen without anyone: open,,no,open,12,12238
+reference,question chosen without anyone: open,,no,open,13,7960
+reference,question chosen without anyone: open,,no,open,14,4521
+reference,question chosen without anyone: open,,no,open,15,2194
+reference,question chosen without anyone: open,,no,open,16,961
+reference,question chosen without anyone: open,,no,open,17,326
+reference,question chosen without anyone: open,,no,open,18,96
+reference,question chosen without anyone: open,,no,open,19,25
+reference,question chosen without anyone: open,,no,open,20,4
+reference,question chosen without anyone: open,,no,open,21,1
+reference,question chosen without anyone: blind,,no,blind,3,5
+reference,question chosen without anyone: blind,,no,blind,4,89
+reference,question chosen without anyone: blind,,no,blind,5,317
+reference,question chosen without anyone: blind,,no,blind,6,822
+reference,question chosen without anyone: blind,,no,blind,7,1442
+reference,question chosen without anyone: blind,,no,blind,8,2357
+reference,question chosen without anyone: blind,,no,blind,9,3469
+reference,question chosen without anyone: blind,,no,blind,10,4510
+reference,question chosen without anyone: blind,,no,blind,11,5808
+reference,question chosen without anyone: blind,,no,blind,12,7112
+reference,question chosen without anyone: blind,,no,blind,13,8253
+reference,question chosen without anyone: blind,,no,blind,14,9113
+reference,question chosen without anyone: blind,,no,blind,15,9808
+reference,question chosen without anyone: blind,,no,blind,16,9965
+reference,question chosen without anyone: blind,,no,blind,17,9990
+reference,question chosen without anyone: blind,,no,blind,18,9376
+reference,question chosen without anyone: blind,,no,blind,19,8706
+reference,question chosen without anyone: blind,,no,blind,20,7631
+reference,question chosen without anyone: blind,,no,blind,21,6287
+reference,question chosen without anyone: blind,,no,blind,22,4960
+reference,question chosen without anyone: blind,,no,blind,23,3660
+reference,question chosen without anyone: blind,,no,blind,24,2687
+reference,question chosen without anyone: blind,,no,blind,25,1830
+reference,question chosen without anyone: blind,,no,blind,26,1067
+reference,question chosen without anyone: blind,,no,blind,27,472
+reference,question chosen without anyone: blind,,no,blind,28,213
+reference,question chosen without anyone: blind,,no,blind,29,51
