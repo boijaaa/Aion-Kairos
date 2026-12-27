@@ -1,0 +1,239 @@
+order,mod,residue,ids
+original,2,0,0 2 4 6 8 10 12 14
+original,2,1,1 3 5 7 9 11 13 15
+original,3,0,0 3 6 9 12 15
+original,3,1,1 4 7 10 13
+original,3,2,2 5 8 11 14
+original,4,0,0 4 8 12
+original,4,1,1 5 9 13
+original,4,2,2 6 10 14
+original,4,3,3 7 11 15
+original,5,0,0 5 10 15
+original,5,1,1 6 11
+original,5,2,2 7 12
+original,5,3,3 8 13
+original,5,4,4 9 14
+original,6,0,0 6 12
+original,6,1,1 7 13
+original,6,2,2 8 14
+original,6,3,3 9 15
+original,6,4,4 10
+original,6,5,5 11
+original,7,0,0 7 14
+original,7,1,1 8 15
+original,7,2,2 9
+original,7,3,3 10
+original,7,4,4 11
+original,7,5,5 12
+original,7,6,6 13
+original,8,0,0 8
+original,8,1,1 9
+original,8,2,2 10
+original,8,3,3 11
+original,8,4,4 12
+original,8,5,5 13
+original,8,6,6 14
+original,8,7,7 15
+original,9,0,0 9
+original,9,1,1 10
+original,9,2,2 11
+original,9,3,3 12
+original,9,4,4 13
+original,9,5,5 14
+original,9,6,6 15
+original,9,7,7
+original,9,8,8
+original,10,0,0 10
+original,10,1,1 11
+original,10,2,2 12
+original,10,3,3 13
+original,10,4,4 14
+original,10,5,5 15
+original,10,6,6
+original,10,7,7
+original,10,8,8
+original,10,9,9
+original,11,0,0 11
+original,11,1,1 12
+original,11,2,2 13
+original,11,3,3 14
+original,11,4,4 15
+original,11,5,5
+original,11,6,6
+original,11,7,7
+original,11,8,8
+original,11,9,9
+original,11,10,10
+original,12,0,0 12
+original,12,1,1 13
+original,12,2,2 14
+original,12,3,3 15
+original,12,4,4
+original,12,5,5
+original,12,6,6
+original,12,7,7
+original,12,8,8
+original,12,9,9
+original,12,10,10
+original,12,11,11
+original,13,0,0 13
+original,13,1,1 14
+original,13,2,2 15
+original,13,3,3
+original,13,4,4
+original,13,5,5
+original,13,6,6
+original,13,7,7
+original,13,8,8
+original,13,9,9
+original,13,10,10
+original,13,11,11
+original,13,12,12
+original,14,0,0 14
+original,14,1,1 15
+original,14,2,2
+original,14,3,3
+original,14,4,4
+original,14,5,5
+original,14,6,6
+original,14,7,7
+original,14,8,8
+original,14,9,9
+original,14,10,10
+original,14,11,11
+original,14,12,12
+original,14,13,13
+original,15,0,0 15
+original,15,1,1
+original,15,2,2
+original,15,3,3
+original,15,4,4
+original,15,5,5
+original,15,6,6
+original,15,7,7
+original,15,8,8
+original,15,9,9
+original,15,10,10
+original,15,11,11
+original,15,12,12
+original,15,13,13
+original,15,14,14
+first_commit,2,0,0 2 5 3 8 10 12 14
+first_commit,2,1,1 4 6 7 9 11 13 15
+first_commit,3,0,0 4 3 9 12 15
+first_commit,3,1,1 5 7 10 13
+first_commit,3,2,2 6 8 11 14
+first_commit,4,0,0 5 8 12
+first_commit,4,1,1 6 9 13
+first_commit,4,2,2 3 10 14
+first_commit,4,3,4 7 11 15
+first_commit,5,0,0 6 10 15
+first_commit,5,1,1 3 11
+first_commit,5,2,2 7 12
+first_commit,5,3,4 8 13
+first_commit,5,4,5 9 14
+first_commit,6,0,0 3 12
+first_commit,6,1,1 7 13
+first_commit,6,2,2 8 14
+first_commit,6,3,4 9 15
+first_commit,6,4,5 10
+first_commit,6,5,6 11
+first_commit,7,0,0 7 14
+first_commit,7,1,1 8 15
+first_commit,7,2,2 9
+first_commit,7,3,4 10
+first_commit,7,4,5 11
+first_commit,7,5,6 12
+first_commit,7,6,3 13
+first_commit,8,0,0 8
+first_commit,8,1,1 9
+first_commit,8,2,2 10
+first_commit,8,3,4 11
+first_commit,8,4,5 12
+first_commit,8,5,6 13
+first_commit,8,6,3 14
+first_commit,8,7,7 15
+first_commit,9,0,0 9
+first_commit,9,1,1 10
+first_commit,9,2,2 11
+first_commit,9,3,4 12
+first_commit,9,4,5 13
+first_commit,9,5,6 14
+first_commit,9,6,3 15
+first_commit,9,7,7
+first_commit,9,8,8
+first_commit,10,0,0 10
+first_commit,10,1,1 11
+first_commit,10,2,2 12
+first_commit,10,3,4 13
+first_commit,10,4,5 14
+first_commit,10,5,6 15
+first_commit,10,6,3
+first_commit,10,7,7
+first_commit,10,8,8
+first_commit,10,9,9
+first_commit,11,0,0 11
+first_commit,11,1,1 12
+first_commit,11,2,2 13
+first_commit,11,3,4 14
+first_commit,11,4,5 15
+first_commit,11,5,6
+first_commit,11,6,3
+first_commit,11,7,7
+first_commit,11,8,8
+first_commit,11,9,9
+first_commit,11,10,10
+first_commit,12,0,0 12
+first_commit,12,1,1 13
+first_commit,12,2,2 14
+first_commit,12,3,4 15
+first_commit,12,4,5
+first_commit,12,5,6
+first_commit,12,6,3
+first_commit,12,7,7
+first_commit,12,8,8
+first_commit,12,9,9
+first_commit,12,10,10
+first_commit,12,11,11
+first_commit,13,0,0 13
+first_commit,13,1,1 14
+first_commit,13,2,2 15
+first_commit,13,3,4
+first_commit,13,4,5
+first_commit,13,5,6
+first_commit,13,6,3
+first_commit,13,7,7
+first_commit,13,8,8
+first_commit,13,9,9
+first_commit,13,10,10
+first_commit,13,11,11
+first_commit,13,12,12
+first_commit,14,0,0 14
+first_commit,14,1,1 15
+first_commit,14,2,2
+first_commit,14,3,4
+first_commit,14,4,5
+first_commit,14,5,6
+first_commit,14,6,3
+first_commit,14,7,7
+first_commit,14,8,8
+first_commit,14,9,9
+first_commit,14,10,10
+first_commit,14,11,11
+first_commit,14,12,12
+first_commit,14,13,13
+first_commit,15,0,0 15
+first_commit,15,1,1
+first_commit,15,2,2
+first_commit,15,3,4
+first_commit,15,4,5
+first_commit,15,5,6
+first_commit,15,6,3
+first_commit,15,7,7
+first_commit,15,8,8
+first_commit,15,9,9
+first_commit,15,10,10
+first_commit,15,11,11
+first_commit,15,12,12
+first_commit,15,13,13
+first_commit,15,14,14

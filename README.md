@@ -56,6 +56,10 @@ Aは規則を言わず、Bの選択に承認か拒否だけを返します。40�
 
 完全5度を12回重ねたときに残る、小さなずれの名前。12人を、3で割った余り(転置)と、7で割った余りで組み替えて比べます。480回路では、組み替えた直後は転置のほうが間違いが少なくなりました。でも、答えが割れている所を全員で7回確かめると、違いを残していた mod 7 のほうが少なくなりました。数字の7に特別な力があるわけではありません。
 
+#### [追加実験　16件の研究を番号の余りで分けると、似た手法が集まるか](experiments/repository-mod/)
+
+16件を50万回並べ替えて、mod 2〜15を調べました。mod 7の手法の類似度は0.1639、無作為な並びの平均は0.1643でした。どの分け方にも偶然を超える集中は確認できませんでした。上の12人の実験とは別の、研究記録を使った探索的な分析です。
+
 ### [Series and Parallel](v0.7/series-and-parallel/)
 
 二人の予測を一つにそろえる直列と、予測は別々のまま同じ所を聞く並列を比べました。質問18回、役割交換なしの400組で、最終誤り率は直列8.6823%、並列6.7734%、普通の質問6.6546%でした。並列が普通の質問より良かったのは188組です。
@@ -141,6 +145,7 @@ python -m venv .venv
 | v0.7 各実験 | 各実験のディレクトリ | `python run.py` の後に `python check.py` |
 | [=DISTILLATION($A1)](v0.7/mixed-reference/distillation/) | v0.7/mixed-reference/distillation | `python run_main.py`、`python run_supplement.py` の後に `python check.py` |
 | [追加対照Q](v0.7/series-and-parallel/natural-agreement/question-only/) | natural-agreement | `python question_only.py` の後に `python check_question_only.py` |
+| [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
 | [v0.9　自己適用](v0.9/) | v0.9 | `python check.py` で集計を検算、`python check.py --full` で回路から再計算 |
 
 図を再生成する場合は `python -m pip install -r requirements-figures.txt` でMatplotlibを入れ、日本語フォント（Noto Sans CJK JPなど）を用意します。各実験の `figure.py` を使います。
