@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aion–Kairos ｜ 後の観測で過去の記憶を選び直す</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f43;background:#f2f5f3;font:16px/1.78 system-ui,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:780px;margin:auto;padding:22px 14px 40px}header,section{padding:clamp(16px,4vw,29px);background:white;border:1px solid #dae3e0;border-radius:16px;margin-bottom:16px}
+header{color:white;background:#102f40;border:0}header em{color:#97e9d4;font-style:normal}header p{color:#e0eff2}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,5vw,36px);line-height:1.45;letter-spacing:.025em;margin-top:8px}
+h2{font-size:clamp(18px,4vw,23px);line-height:1.5;margin:6px 0 12px}h3{font-size:16px;font-weight:550;margin:12px 0}p{margin-top:10px}b{color:#006b59}small,footer{display:block;color:#496372;font-size:13px;line-height:1.7}
+.idx,header em{font-size:13px;font-weight:700;letter-spacing:.09em}.idx{color:#086753}
+.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:13px 0}
+input{position:absolute;width:1px;height:1px;opacity:0}label{width:15%;text-align:center;background:#f2f5f6;border-radius:6px;cursor:pointer;padding:6px 0;font-size:14px}input:checked+label{background:#16526a;color:white;font-weight:bold}input:focus-visible+label{outline:2px solid #d78132}
+.pages{width:100%;margin-top:4px}.page{display:none}#k0:checked~.pages .k0{display:block}#k1:checked~.pages .k1{display:block}#k4:checked~.pages .k4{display:block}#k8:checked~.pages .k8{display:block}#k16:checked~.pages .k16{display:block}#k32:checked~.pages .k32{display:block}
+.sample{margin:12px 0 15px}.sample strong{font-size:14px}.bar{display:flex;overflow:hidden;border-radius:4px;background:#e1e7ec;height:18px;margin:5px 0}
+.bar i:first-child{background:#087e72}.bar i:last-child{background:#c16a23}.numbers{display:flex;justify-content:space-between;font-size:14px;font-weight:650}
+.numbers span:first-child{color:#00756a}.numbers span:nth-child(2){color:#9c4e0a}.numbers span:last-child{color:#536b7e}
+table{border-collapse:collapse;font-size:clamp(13px,2.8vw,16px);width:100%;margin:12px 0}
+td,th{border-bottom:1px solid #dae3e5;padding:8px 4px;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#eff4f5;color:#415c6a;font-weight:600}td:not(:first-child){white-space:nowrap}
+.box{margin-top:12px;padding:14px;background:#ecf6f1;border-radius:9px}details{margin:12px 0 0}summary{color:#006451;font-weight:650;cursor:pointer}footer{padding:4px 12px}
+@media(max-width:480px){body{font-size:15px}main{padding:12px 9px 30px}.numbers{font-size:12px}label{font-size:13px}th,td{padding:7px 3px}h3{font-size:14px}}
+@media print{header{background:white;color:#102f40}header p,header em{color:#102f40}label,.page{display:none!important}.page.k8{display:block!important}section{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><em>AION–KAIROS　｜　記憶の再評価</em>
+<h1>同じ過去を持っていても、<br>後から届く指摘で読み方が変わる</h1>
+<p>以前の指摘規則が戻ると、その時期に作った記録を選び直し、現在の正解をより正確に推定できました。過去の規則の一部だけが変わると、逆に成績が下がりました。</p></header>
+<section><div class="idx">01　同じ144件から分岐</div>
+<h2>過去のどの時期を重視するか</h2>
+<p>最初の64件は規則A、次の64件はB、その後16件はCで指摘を受けます。ここからAに戻る、Bに戻る、初めてのDに変わる、の3通りに分けました。正解と提案は全て共通です。</p>
+<p><b>分岐後に何件観測したか</b>を選ぶと、その次の推定に使う重みが変わります。</p>
+<div class="controls"><input type="radio" name="seen" id="k0" ><label for="k0">0件</label><input type="radio" name="seen" id="k1" ><label for="k1">1件</label><input type="radio" name="seen" id="k4" ><label for="k4">4件</label><input type="radio" name="seen" id="k8" checked><label for="k8">8件</label><input type="radio" name="seen" id="k16" ><label for="k16">16件</label><input type="radio" name="seen" id="k32" ><label for="k32">32件</label><div class="pages"><div class="page k0"><h3>分岐後の観測が0件の時点</h3><div class="sample"><strong>Aが戻った場合</strong><div class="bar"><i style="width:0.390191%"></i><i style="width:1.139957%"></i></div><div class="numbers"><span>A期　0.39%</span><span>B期　1.14%</span><span>他　98.47%</span></div></div><div class="sample"><strong>Bが戻った場合</strong><div class="bar"><i style="width:0.390191%"></i><i style="width:1.139957%"></i></div><div class="numbers"><span>A期　0.39%</span><span>B期　1.14%</span><span>他　98.47%</span></div></div><div class="sample"><strong>初めてのDに変わった場合</strong><div class="bar"><i style="width:0.390191%"></i><i style="width:1.139957%"></i></div><div class="numbers"><span>A期　0.39%</span><span>B期　1.14%</span><span>他　98.47%</span></div></div></div><div class="page k1"><h3>分岐後の観測が1件の時点</h3><div class="sample"><strong>Aが戻った場合</strong><div class="bar"><i style="width:11.918820%"></i><i style="width:2.272876%"></i></div><div class="numbers"><span>A期　11.92%</span><span>B期　2.27%</span><span>他　85.81%</span></div></div><div class="sample"><strong>Bが戻った場合</strong><div class="bar"><i style="width:2.682781%"></i><i style="width:18.079645%"></i></div><div class="numbers"><span>A期　2.68%</span><span>B期　18.08%</span><span>他　79.24%</span></div></div><div class="sample"><strong>初めてのDに変わった場合</strong><div class="bar"><i style="width:5.726416%"></i><i style="width:5.744077%"></i></div><div class="numbers"><span>A期　5.73%</span><span>B期　5.74%</span><span>他　88.53%</span></div></div></div><div class="page k4"><h3>分岐後の観測が4件の時点</h3><div class="sample"><strong>Aが戻った場合</strong><div class="bar"><i style="width:44.366977%"></i><i style="width:0.810629%"></i></div><div class="numbers"><span>A期　44.37%</span><span>B期　0.81%</span><span>他　54.82%</span></div></div><div class="sample"><strong>Bが戻った場合</strong><div class="bar"><i style="width:0.350854%"></i><i style="width:52.243462%"></i></div><div class="numbers"><span>A期　0.35%</span><span>B期　52.24%</span><span>他　47.41%</span></div></div><div class="sample"><strong>初めてのDに変わった場合</strong><div class="bar"><i style="width:3.100248%"></i><i style="width:3.507484%"></i></div><div class="numbers"><span>A期　3.10%</span><span>B期　3.51%</span><span>他　93.39%</span></div></div></div><div class="page k8"><h3>分岐後の観測が8件の時点</h3><div class="sample"><strong>Aが戻った場合</strong><div class="bar"><i style="width:55.723967%"></i><i style="width:0.230173%"></i></div><div class="numbers"><span>A期　55.72%</span><span>B期　0.23%</span><span>他　44.05%</span></div></div><div class="sample"><strong>Bが戻った場合</strong><div class="bar"><i style="width:0.149555%"></i><i style="width:62.548478%"></i></div><div class="numbers"><span>A期　0.15%</span><span>B期　62.55%</span><span>他　37.30%</span></div></div><div class="sample"><strong>初めてのDに変わった場合</strong><div class="bar"><i style="width:1.127111%"></i><i style="width:1.713626%"></i></div><div class="numbers"><span>A期　1.13%</span><span>B期　1.71%</span><span>他　97.16%</span></div></div></div><div class="page k16"><h3>分岐後の観測が16件の時点</h3><div class="sample"><strong>Aが戻った場合</strong><div class="bar"><i style="width:49.267197%"></i><i style="width:0.141908%"></i></div><div class="numbers"><span>A期　49.27%</span><span>B期　0.14%</span><span>他　50.59%</span></div></div><div class="sample"><strong>Bが戻った場合</strong><div class="bar"><i style="width:0.121464%"></i><i style="width:57.822397%"></i></div><div class="numbers"><span>A期　0.12%</span><span>B期　57.82%</span><span>他　42.06%</span></div></div><div class="sample"><strong>初めてのDに変わった場合</strong><div class="bar"><i style="width:0.326153%"></i><i style="width:0.843557%"></i></div><div class="numbers"><span>A期　0.33%</span><span>B期　0.84%</span><span>他　98.83%</span></div></div></div><div class="page k32"><h3>分岐後の観測が32件の時点</h3><div class="sample"><strong>Aが戻った場合</strong><div class="bar"><i style="width:30.131508%"></i><i style="width:0.237723%"></i></div><div class="numbers"><span>A期　30.13%</span><span>B期　0.24%</span><span>他　69.63%</span></div></div><div class="sample"><strong>Bが戻った場合</strong><div class="bar"><i style="width:0.076330%"></i><i style="width:38.849572%"></i></div><div class="numbers"><span>A期　0.08%</span><span>B期　38.85%</span><span>他　61.07%</span></div></div><div class="sample"><strong>初めてのDに変わった場合</strong><div class="bar"><i style="width:0.149002%"></i><i style="width:0.217841%"></i></div><div class="numbers"><span>A期　0.15%</span><span>B期　0.22%</span><span>他　99.63%</span></div></div></div></div></div>
+<small>A期とB期に記録した係数に割り振った重みの合計です。「他」は現在の係数、C期、分岐後の記録です。重みは選択確率や正答率とは異なります。24組・初期値3通りを平均しました。</small>
+<p>ここでは類似度も経過時間も明示しない追加モデルを表示しています。分岐前は3通りとも同じ重みです。8件観測後、AとBのうち戻った側に大きな重みが付いた割合は、Aで68/72、Bで71/72でした。初めてのDではA・Bの合計は2.84%でした。</p></section>
+<section><div class="idx">02　現在の推定への効果</div>
+<h2>実際に正解を復元しやすくなったか</h2>
+<p>各問題で、5つの誤答案に対し正解と一致する位置を1つずつ教えます。5指摘が1件です。現在の問題の32ビットの正解を全て当てた割合と、指摘をどれだけ正確に予測したかを測りました。</p>
+<table><thead><tr><th>以前の規則が戻ったとき</th><th>正答率</th><th>予測損失</th></tr></thead><tbody>
+<tr><td>前回の常時学習</td><td>32.10%</td><td>2.928</td></tr>
+<tr><td>記録時の情報と古さで選ぶ</td><td>32.62%</td><td>2.900</td></tr>
+<tr><td>現在との類似度も与える</td><td>34.03%</td><td><b>2.551</b></td></tr>
+<tr><td>係数だけから選び直す</td><td><b>34.53%</b></td><td>2.634</td></tr>
+</tbody></table>
+<small>分岐後の2〜33件目を集計しました。1件目は新情報をまだ反映できません。予測損失の単位はビット／指摘で、小さいほど良好です。</small>
+<p>係数だけのモデルは、前回の常時学習を平均2.43ポイント上回りました。元の問題列ごとに再標本化した95%区間は+1.00〜+3.99ポイントです。指摘の予測損失は24組すべてで改善し、正答率は14組で改善しました。</p>
+<p class="box"><b>切替の時点をずらした追試</b>でも、正答率は28.86%から31.29%に上がりました。別の24組で区間の長さを変え、切替をすべて記録間隔の8件からずらしています。</p>
+</section>
+<section><div class="idx">03　記録の割り振りだけを操作</div>
+<h2>どの記録を重くするかが効いた</h2>
+<p>現在の係数と、A・B期の記録に使う重みの総量を固定しました。そのうえで16個の記録への配分だけを変えました。</p>
+<table><thead><tr><th>配分の決め方</th><th>正答率</th><th>予測損失</th></tr></thead><tbody>
+<tr><td>観測に応じて選び直す</td><td><b>34.53%</b></td><td>2.634</td></tr>
+<tr><td>分岐直前の比率で固定</td><td>31.38%</td><td>3.288</td></tr>
+<tr><td>16個に均等に配分</td><td>31.03%</td><td>3.085</td></tr>
+<tr><td>逆の分岐で得た比率を使う</td><td>25.09%</td><td>4.527</td></tr></tbody></table>
+<p>逆の分岐では、Aが戻ったときにBが戻った場合の配分を借り、Bでも同様に入れ替えました。過去の記録の量が同じでも、配分を替えると正答率が9.44ポイント下がりました。</p>
+<small>評価後に行った介入です。分岐の情報は通常の推定に与えていません。</small>
+</section>
+<section><div class="idx">04　効果の範囲</div>
+<h2>規則が部分的に変わると、再利用が裏目に出た</h2>
+<table><thead><tr><th>テスト</th><th>常時学習</th><th>係数だけで<br>選び直す</th></tr></thead><tbody>
+<tr><td>新しいDへの分岐</td><td>29.86%</td><td>30.12%</td></tr>
+<tr><td>前回の未経験の順位表</td><td>34.01%</td><td>34.14%</td></tr>
+<tr><td>前回の半分だけ変える条件</td><td>30.78%</td><td>29.73%</td></tr>
+<tr><td>前回の既知の規則の切替</td><td>30.75%</td><td>30.62%</td></tr>
+<tr><td>前回の繰り返し変更</td><td>32.19%</td><td>32.61%</td></tr>
+</tbody></table>
+<small>Dは2〜33件目、前回から引き継いだ試験は変更後64件の成績です。Dは前回の未経験の順位表とは変更前の状況が違います。</small>
+<p>半分だけ変更した条件での正答率の差は−1.05ポイント（95%区間 −1.67〜−0.42）。モデルは時期ごとに1つの重みを付けるため、その時期に属する項目の一部だけを選んで再利用する機能はありません。</p>
+<details><summary>類似度を入力するモデルでの注意点</summary>
+<p>以前の規則が戻ると予測損失が最小になりましたが、前回の未経験の順位表では34.01%から26.84%、半分変更では30.78%から28.43%に下がりました。類似度による選択は常に有効とは言えません。</p></details></section>
+<section><div class="idx">05　何を自力で学んだか</div>
+<h2>保存場所と読み出し方の選択肢は設計者が用意</h2>
+<p>前回の常時学習が作る予測係数を8件ごとに保存し、過去24回分まで参照できるようにしました。係数だけのモデルは現在と過去の同じ項目の係数を入力にして、記録に付ける重みを学びます。正解、規則名、切替時点、再出現の有無、重視すべき時期のラベルを渡していません。</p>
+<p>学習に使った98,304件の中には以前の規則が再出現する例があります。目的は次の指摘の予測です。評価中は、その時点までの記録だけから次に使う係数を組み直しました。保存内容や過去の出力は書き換えず、組み直した係数はその回の予測と正解推定に使います。</p>
+<p>これで確認できたのは、後の観測を使って、過去のどの記録が現在の判断に役立つかを選び直す挙動です。記憶を保存する仕組み自体を発明したことや、将来の情報を先に使えたことは意味しません。</p></section>
+<footer>Aion–Kairos　／　合成回路による探索的な検証。95%区間は問題列を単位に5,000回再標本化。複数の事後比較について補正はしていません。</footer>
+</main></body></html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aion–Kairos ｜ 変化を知らせない学習実験</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f3f5f4;color:#192f3c;font:16px/1.75 system-ui,"Noto Sans CJK JP",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:780px;margin:0 auto;padding:30px 16px 48px}
+header{border-top:5px solid #0e7164;padding:12px 4px 0}
+header small{letter-spacing:.1em;font-weight:700;color:#0e7164}
+h1{font-size:clamp(24px,4.8vw,35px);line-height:1.45;margin:12px 0}
+section{margin:18px 0;padding:clamp(14px,3vw,26px);border:1px solid #dee6e5;border-radius:12px;background:white}
+h2{font-size:20px;line-height:1.45;margin:0 0 10px}
+p{margin:10px 0 0}small,footer{font-size:13px;color:#556b76}
+strong{color:#08695d}
+.row{display:grid;align-items:center;grid-template-columns:6.6em 1fr 4.4em;gap:8px;margin:.75em 0;font-size:15px}
+.row div{height:18px;background:#edf1f2;border-radius:3px}.row i{display:block;height:100%;border-radius:3px;background:#0e7164}.row b{text-align:right}
+.alt i{background:#b55425}.ref i{background:#647791}
+table{width:100%;font-size:clamp(13px,2.1vw,16px);border-collapse:collapse;margin:.8em 0}
+td,th{padding:7px 3px;border-bottom:1px solid #dce5e6;text-align:right}
+td:first-child,th:first-child{text-align:left}th{color:#335867;background:#eff5f4}
+footer{padding:0 6px}.badge{font-size:12px;letter-spacing:.1em;color:#47656d;font-weight:650;margin-bottom:6px}
+@media(max-width:480px){body{font-size:15px}main{padding:18px 11px}h2{font-size:18px}.row{font-size:14px;gap:6px}}
+</style></head>
+<body><main>
+<header><small>AION–KAIROS　/　時系列実験</small>
+<h1>学び直す合図を与えなくても、<br>変化に気づけるか</h1>
+<p>訓練で経験した規則の切替には素早く適応しました。ただし、モデルは毎回予測を更新しており、<strong>独立した監視機能や再学習の開始判断を獲得した証拠はありません。</strong></p></header>
+<section><div class="badge">01　切替直後の変化</div>
+<h2>1件目で外し、5〜8件目で回復</h2>
+<p>5つの誤答に対して、それぞれ「ここは合っている」と1か所ずつ教えます。モデルはその5か所を手がかりに、長さ32の正解を推定します。図は32か所全てが一致した割合です。</p>
+<div class="row ref"><span>直前64件</span><div><i style="width:86.075%"></i></div><b>34.43%</b></div>
+<div class="row alt"><span>変更後1件目</span><div><i style="width:23.15%"></i></div><b>9.26%</b></div>
+<div class="row"><span>2〜4件目</span><div><i style="width:81.025%"></i></div><b>32.41%</b></div>
+<div class="row"><span>5〜8件目</span><div><i style="width:89.4%"></i></div><b>35.76%</b></div>
+<small>棒の右端は40%。144回の切替、3通りの学習初期値の平均。1件は5案に対する一連の指摘です。3規則は、珍しい一致を優先、よくある一致を優先、ランダムに選択の3通りです。</small>
+<p>次の指摘をどれほど正確に予測したかを表す損失も、変更前3.04、1件目7.10、5〜8件目3.04ビットでした。追加の12系列で4回ずつ、計48回切り替えたときも、3.05、7.16、3.04ビットでした。</p></section>
+<section><div class="badge">02　どの経験が効いたか</div>
+<h2>同じ54,000件を、順序だけ変えて学習</h2>
+<table><thead><tr><th>条件</th><th>予測損失</th><th>正答率</th></tr></thead><tbody>
+<tr><td>時間順で学習</td><td><strong>3.112</strong></td><td>34.66%</td></tr>
+<tr><td>学習時に順番を混ぜる</td><td>4.265</td><td>19.87%</td></tr>
+<tr><td>直前の1件だけ使う</td><td>3.259</td><td>34.29%</td></tr>
+<tr><td>一定率で平滑化</td><td>3.186</td><td>34.32%</td></tr>
+</tbody></table>
+<small>変更後64件。損失は1指摘あたりのビット、低いほど良好。平滑化は4方式のうち損失が最も小さかった係数0.5を掲載。</small>
+<p>直前1件だけを使う対照でも、正答率はかなり回復します。長い履歴の効果は、正答率よりも次の指摘に割り振った確率に表れました。</p></section>
+<section><div class="badge">03　常時更新との違い</div>
+<h2>大きな反応と、再学習を始める判断</h2>
+<p>切替直後の係数変化は、直前64件平均の<strong>11.3倍</strong>でした。一方、固定系列で調べた234,792回の更新機会すべてで係数は動いていました。</p>
+<p>各系列で冒頭192件を除いて比較し、切替後1件目の変化が単独で最大だったのは、初期値3通りを含む432件中192件（44.4%）。変化量は検査のために後から測った値です。モデルが警報を発した回数ではありません。</p>
+<p>さらに、同じ問題で旧規則と新規則が出す2通りの指摘を与え、次の予測係数がどれだけ分かれるかを測りました。新規則を1件経験した状態では3.85、規則が安定している状態では平均3.88。切替直後に同じ入力差への感度が強まった形跡は、この比較では見られませんでした。</p></section>
+<section><div class="badge">04　未経験の優先順位</div>
+<h2>新しい規則そのものを学び直せたか</h2>
+<p>追加で、指摘の優先順位を質問間で入れ替えた24種類の指摘者を用意しました。変更後193〜384件目の結果です。</p>
+<table><thead><tr><th>条件</th><th>予測損失</th><th>正答率</th></tr></thead><tbody>
+<tr><td>時間順に学んだモデル</td><td>4.71</td><td>11.82%</td></tr>
+<tr><td>変更前の推定を固定</td><td>5.74</td><td>17.38%</td></tr>
+<tr><td>常に更新（学習率0.125）</td><td>2.55</td><td>35.70%</td></tr>
+<tr><td>常に更新（0.25）</td><td>2.43</td><td><strong>36.68%</strong></td></tr>
+<tr><td>常に更新（0.5）</td><td>2.42</td><td>36.68%</td></tr>
+<tr><td>切替位置を教えて再推定</td><td>2.37</td><td>36.63%</td></tr></tbody></table>
+<p>時間順に学んだモデルは、固定条件より指摘の予測損失が小さい一方で、正答率は低くなりました。新しい規則を十分に学び直したとはいえません。</p>
+<p><strong>毎回同じ手順で学び続けるだけでも、未経験の規則に適応できました。</strong> この比較では、切替位置も判断条件も使わず、毎回の指摘から予測係数を直接修正します。学習率0.25では24系列すべてで時間順に学んだモデルの正答率を上回りました。切替位置を与えた対照は最適化方法も違うため、数値が近いことだけで両者の同等性は主張できません。</p></section>
+<footer>主実験には再帰型ネットワークを使いました。評価中はネットワークの重みを固定し、内部状態とそこから計算する予測係数だけが変わります。ルール名・変更ラベル・変化スコア・再学習スイッチは入力していません。訓練中には規則が変動する系列を経験しています。未経験の規則と常時更新の比較は追加検証です。合成回路を使った実験です。</footer>
+</main></body></html>

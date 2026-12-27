@@ -1,0 +1,12 @@
+group,n,runs_with_alarm,alarm_count,pre_alarm_runs,found,found_64,found_128,median_delay,min_delay,max_delay,extra_after
+rare,24,0,0,,,,,,,,
+fixed,72,0,0,,,,,,,,
+rare-to-common,24,24,24,0,24,24,24,17.0,14,20,0
+switch,144,144,144,0,144,144,144,24.0,14,36,0
+rare-to-random,24,24,24,0,24,24,24,21.0,15,28,0
+common-to-rare,24,24,24,0,24,24,24,18.0,14,22,0
+common,24,0,0,,,,,,,,
+common-to-random,24,24,24,0,24,24,24,26.0,23,31,0
+random-to-rare,24,24,24,0,24,24,24,26.0,22,31,0
+random-to-common,24,24,24,0,24,24,24,32.0,26,36,0
+random,24,0,0,,,,,,,,

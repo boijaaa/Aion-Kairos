@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aion–Kairos ｜ 何を残し、いつ学習を強めるか</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152f44;background:#f5f6f3;font:16px/1.75 system-ui,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:810px;margin:0 auto;padding:24px 15px 48px}header,section{margin-bottom:16px;border:1px solid #dbe3e3;border-radius:14px;padding:clamp(16px,4vw,30px);background:white}
+header{background:#12394a;color:white;border-color:#12394a}header p{color:#e5f5f5}header b{color:#9be6d6}header small{color:#9be6d6;letter-spacing:.1em}
+h1,h2,h3,p{margin:0}h1{line-height:1.35;font-size:clamp(25px,5vw,37px);margin-top:13px}h2{line-height:1.5;font-size:clamp(19px,4vw,24px);margin-top:5px}h3{font-size:16px;margin:18px 0 6px}p{margin-top:11px}
+small,footer{color:#4b6372;font-size:13px;line-height:1.65;display:block}strong,.overline{color:#006e60}.overline{font-size:12px;font-weight:700;letter-spacing:.1em}
+.row{display:grid;grid-template-columns:7.4em 1fr 4.4em;gap:8px;align-items:center;font-size:15px;margin:11px 0}.track{background:#ebefef;height:19px;border-radius:3px;overflow:hidden}.track i{background:#108270;display:block;height:100%}.orange .track i{background:#c26b34}.row b{text-align:right}
+table{width:100%;margin:15px 0 9px;border-collapse:collapse;font-size:clamp(13px,2.6vw,16px)}th,td{border-bottom:1px solid #dce4e3;padding:8px 5px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:.9em;color:#486271;background:#f0f4f5}td:not(:first-child){white-space:nowrap}
+.box{background:#eaf6f2;padding:13px 16px;border-radius:7px;margin-top:14px}summary{cursor:pointer;color:#086858;font-weight:700}details{margin:14px 0 0}footer{padding:4px 10px}
+@media(max-width:490px){main{padding:12px 9px 40px}body{font-size:15px}.row{font-size:13px;gap:5px}td,th{padding:7px 3px}section,header{padding:15px}}
+</style></head>
+<body><main>
+<header><small>AION–KAIROS　／　常時学習の実験</small>
+<h1>いつ記憶を弱めるか。<br>どの記憶を残すか。</h1>
+<p>モデルは、予測が大きく外れたときに<b>古い情報を弱め、新しい指摘を強く反映する</b>ようになりました。変更箇所だけを見分けて、残りを守る力は限定的でした。</p></header>
+<section><div class="overline">01　同じ問題で比較</div>
+<h2>半分だけ規則を変えると、全体を弱めた</h2>
+<p>30項目のうち15項目だけで指摘の優先順位を変えました。最初の指摘を受けた直後に、古い予測係数を何％弱めたかを示します。</p>
+<div class="row"><span>変更なしの対照</span><div class="track"><i style="width:0.01181%"></i></div><b>0.012%</b></div>
+<div class="row orange"><span>変更した15項目</span><div class="track"><i style="width:54.052%"></i></div><b>54.05%</b></div>
+<div class="row"><span>維持した15項目</span><div class="track"><i style="width:52.847%"></i></div><b>52.85%</b></div>
+<small>棒の右端は100%。値は古い係数に掛ける減衰率です。記憶の内容や、失われた情報量の割合は測っていません。</small>
+<p>変更した項目と維持した項目の差は平均<strong>1.20ポイント</strong>です。24組のうち15組で変更した側が大きく、95%区間は0.27〜2.26ポイントでした。小さな差はありますが、変更していない項目にも強い減衰が及びました。</p>
+<details><summary>強めるタイミングをどう検査したか</summary>
+<p>同じ初期状態・同じ問題で、変化があると平均学習率は1.622から1.728へ上がりました。変更後の勾配をそのまま使い、モデルに入れる予測損失だけを固定系列の値に戻すと、平均学習率は1.607、減衰率は53.45%から0.019%に下がりました。</p>
+<p>1回目の減衰だけをこの低い値に置き換えると、2〜9件目の予測損失が3.836から4.287ビットへ悪化しました。学習率だけの置き換えでは3.836ビットのままでした。この場面では、古い情報を弱める操作が有効でした。</p></details>
+</section>
+<section><div class="overline">02　成績への影響</div>
+<h2>切替直後の回復が速くなった</h2>
+<p>5つの誤答案に対し、隠れた正解と一致する位置が1つずつ示されます。5指摘で1件です。表は変更後64件で、32ビットの正解全体を当てた割合です。</p>
+<table><thead><tr><th>試験</th><th>前回の<br>固定更新</th><th>定数を<br>再調整</th><th>今回の<br>自動調整</th></tr></thead><tbody>
+<tr><td>既知の規則</td><td>20.21%</td><td>24.37%</td><td><strong>30.75%</strong></td></tr>
+<tr><td>未経験の順位表</td><td>28.78%</td><td>30.62%</td><td><strong>34.01%</strong></td></tr>
+<tr><td>半分だけ変更</td><td>29.69%</td><td>31.12%</td><td>30.78%</td></tr>
+<tr><td>繰り返し変更</td><td>23.80%</td><td>26.76%</td><td><strong>32.19%</strong></td></tr>
+</tbody></table>
+<small>既知の規則は144回、未経験の順位表は24回、半分だけの変更は48回、独立した反復試験は48回の切替です。異なる試験間で問題を共有するため、行を合算していません。</small>
+<p>未経験の順位表では前回の固定更新を5.23ポイント上回りました（95%区間 2.99〜7.38）。193〜384件目には36.83%と36.68%に近づき、差の95%区間は−0.90〜1.21ポイントでした。半分だけ変わる場合の初期の優位性も明確ではありません。</p>
+<details><summary>学習する経験を変えた場合</summary>
+<p>同じ提案・目標・切替時点で、訓練中の規則を従来の3種類だけにすると、未経験の順位表での最初の64件は30.43%でした。多様な順位表を経験した場合は34.01%です。同じ40,960件を時間順に並べず訓練すると25.74%でした。既知の規則では3種類だけの訓練も30.95%に達しました。</p></details>
+</section>
+<section><div class="overline">03　操作を一つずつ検査</div>
+<h2>項目ごとに変える意味があったのは学習率</h2>
+<p>元のモデルを学習し直さず、評価時だけ各項目の設定をその時点の平均で揃えました。数値は変更後64件の指摘1つあたりの予測損失（ビット）です。小さいほど良好です。</p>
+<table><thead><tr><th>操作</th><th>既知</th><th>未経験</th><th>半分変更</th></tr></thead><tbody>
+<tr><td>元のモデル</td><td>3.688</td><td>2.940</td><td>2.815</td></tr>
+<tr><td>学習率を揃える</td><td>3.823</td><td>3.074</td><td>2.941</td></tr>
+<tr><td>減衰率を揃える</td><td>3.683</td><td>2.866</td><td>2.823</td></tr>
+<tr><td>平均学習率を時間で固定</td><td>3.686</td><td>2.960</td><td>2.811</td></tr>
+</tbody></table>
+<p>学習率を項目間で揃えると3試験すべてで予測が悪化しました。減衰率を揃えると、未経験の順位表ではかえって予測が改善しました。平均学習率を時点ごとに変える利点は条件によって異なりました。</p>
+</section>
+<section><div class="overline">04　何を残すと正答が増えるか</div>
+<h2>残し方の評価は、目的によって変わる</h2>
+<p>事後検査として、半分だけ変わった位置を実験者が使い、最初の更新時に選んだ項目の減衰率をゼロにしました。新しい指摘は通常どおり反映しています。その後32件（2〜33件目）の結果です。</p>
+<table><thead><tr><th>減衰を止めた箇所</th><th>予測損失</th><th>正答率</th></tr></thead><tbody>
+<tr><td>操作なし</td><td><strong>3.050</strong></td><td>29.86%</td></tr>
+<tr><td>変わらなかった項目</td><td>3.090</td><td><strong>31.08%</strong></td></tr>
+<tr><td>変わった項目</td><td>3.235</td><td>28.84%</td></tr>
+</tbody></table>
+<p class="box">変わらなかった項目を守ると、正答率は1.22ポイント上昇しました（95%区間 0.28〜2.24）。一方で、訓練に使った予測損失は0.040ビット悪化しました。正解に役立つ情報を残すことと、指摘を当てることは、この比較では一致しませんでした。</p>
+<small>この操作には実験者だけが知る情報を使っています。モデルが自力で選べた成績には数えていません。順位表が同じ項目でも、他の項目との競合で指摘の頻度は変化します。</small>
+</section>
+<section><div class="overline">05　実験の範囲</div>
+<h2>あらかじめ決めたものと学んだもの</h2>
+<p>設計者は毎回更新する仕組みと、係数ごとに減衰率と学習率を選べる仕組みを用意しました。小さなネットワークは現在の係数、その勾配、直近1件の予測損失を受け取ります。規則名、切替時点、正解、変更箇所、検出の閾値は与えていません。指摘をよりよく予測するように、各操作の強さを決める方法を学びました。</p>
+<p>訓練は320系列、40,960件です。実際の切替は891回あり、61系列は変化しません。訓練に622種類の入れ替えた順位表を使いました。未経験という表現は、評価用の個々の順位表が初見だったという意味です。順位を入れ替える形式は訓練済みです。</p>
+<p>主な比較は元の問題列24組、独立反復は12組です。初期値3通りと同一問題内の変更方向を先に平均しました。95%区間は元の問題列を単位に5,000回再標本化した範囲です。多数の事後検査を含み、多重比較の補正は行っていません。</p></section>
+<footer>Aion–Kairos ｜ 合成回路での検証です。係数の変化から独立した監視器の存在や、人間の記憶の仕組みを推定することはできません。</footer>
+</main></body></html>

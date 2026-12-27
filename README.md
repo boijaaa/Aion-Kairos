@@ -4,6 +4,12 @@
 
 [実験の再現と検査](#verification) · [修正履歴](CHANGES.md)
 
+## [追加実験　指摘の規則が変わったとき、過去のどこを使えるか](experiments/rule-memory/)
+
+[$A1](v0.7/mixed-reference/)から続く8つの実験です。誤りを見つける手がかりから、規則が変わった後の記憶の使い方までを調べました。
+
+[最後の実験](experiments/rule-memory/08-selective-reuse/)では、30項目中15項目の優先順位を変え、変更時期も場所も知らせませんでした。過去の記録に時期ごとに重みを付ける方式から、同じ記録の中で項目ごとに重みを変えられる方式にすると、変更後64件の正答率は **29.73%から31.77%** に上がりました。別の24組でも28.86%から30.88%に上がりました。
+
 ## [v0.9　相手に求めた検証を自分にも行うとどうなるか](v0.9/)
 
 TruthSayingEngineの自己適用という考え方を、二人の予測を選ぶ実験に移しました。検証前の案から選ぶと、相手だけを検証した場合に比べ、毎回両者を検証した場合の全問正解率は **67.30%から67.79%** に上がりました。予測が異なった試行（全体の2.51%）に限ると、52.33%から71.81%に上がりました。訂正済みの案から選ぶ場合は、全体の差が0.017ポイントに縮まりました。
@@ -151,6 +157,7 @@ python -m venv .venv
 | [追加対照Q](v0.7/series-and-parallel/natural-agreement/question-only/) | natural-agreement | `python question_only.py` の後に `python check_question_only.py` |
 | [RSSIの順序付き到達性](experiments/rssi-ordered-reachability/) | experiments/rssi-ordered-reachability | `python check.py` で再計算と独立検算 |
 | [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
+| [指摘規則と記憶の8実験](experiments/rule-memory/) | experiments/rule-memory | `python check.py` でZIPと主要な集計を検査。個別の再現手順は各実験のページに掲載 |
 | [v0.9　自己適用](v0.9/) | v0.9 | `python check.py` で集計を検算、`python check.py --full` で回路から再計算 |
 
 図を再生成する場合は `python -m pip install -r requirements-figures.txt` でMatplotlibを入れ、日本語フォント（Noto Sans CJK JPなど）を用意します。各実験の `figure.py` を使います。
