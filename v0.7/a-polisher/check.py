@@ -161,7 +161,8 @@ def table(name):
 
 def check_windows(outcomes):
     rows = table('first_try_windows')
-    expected = {'polishes': 99.33, 'probes': 99.35, 'polishes_200_steps': 99.98, 'probes_200_steps': 100.0}
+    expected = {'polishes': 99.33, 'probes': 99.35, 'polishes_200_steps': 99.98,
+                'probes_200_steps': 100.0, 'polishes_wiped': 98.62}
     assert len(rows) == len(expected) * 4 * 10
     for name, rate in expected.items():
         r = outcomes[name]
@@ -171,11 +172,47 @@ def check_windows(outcomes):
         times = range(target - 9, target + 1)
         assert sorted((int(x['seed']), int(x['acceptance'])) for x in part) == [
             (seed, t) for seed in range(11, 15) for t in times]
-        assert all(int(x['target']) == target and 4 * int(x['runs']) == int(r['runs'])
-                   and 0 <= int(x['first_try_accepted']) <= int(x['runs']) for x in part)
+        for x in part:
+            finished, tried = int(x['completed_runs']), int(x['attempted'])
+            assert int(x['target']) == target and 4 * int(x['runs']) == int(r['runs'])
+            assert 0 <= finished <= tried <= int(x['runs'])
+            assert 0 <= int(x['completed_first_try_accepted']) <= finished
+            assert 0 <= int(x['first_try_accepted']) - int(x['completed_first_try_accepted']) <= tried - finished
+        for seed in range(11, 15):
+            by_seed = sorted((x for x in part if int(x['seed']) == seed), key=lambda x: int(x['acceptance']))
+            assert len({x['completed_runs'] for x in by_seed}) == 1
+            assert all(int(a['attempted']) >= int(b['attempted']) >= int(a['first_try_accepted'])
+                       for a, b in zip(by_seed, by_seed[1:]))
+        attempted = sum(int(x['attempted']) for x in part)
         hits = sum(int(x['first_try_accepted']) for x in part)
-        assert round(10 * hits / int(r['runs']), 2) == rate == float(r['first_try_accepted_last10_pct'])
+        finished_slots = sum(int(x['completed_runs']) for x in part)
+        finished_hits = sum(int(x['completed_first_try_accepted']) for x in part)
+        assert finished_slots == 10 * int(r['completed_runs'])
+        assert round(100 * hits / attempted, 2) == rate == float(r['first_try_accepted_last10_pct'])
+        assert round(100 * finished_hits / finished_slots, 2) == float(r['first_try_accepted_last10_completed_pct'])
+        if name == 'polishes_wiped':
+            assert (hits, attempted, finished_hits, finished_slots) == (4862, 4930, 4584, 4590)
+            assert float(r['stuck_pct']) == 77.05
+            assert float(r['would_refuse_but_b_says_yes_pct']) == 100
+            assert float(r['rules_possible']) == round(217513 / 459, 2)
+            assert float(r['refusals_completed']) == round(65 / 459, 3)
     print('Checked first choices at acceptances 31-40 and 191-200 for both policies')
+
+
+def check_endpoints(outcomes):
+    for name, r in outcomes.items():
+        runs, finished = int(r['runs']), int(r['completed_runs'])
+        assert 0 <= finished <= runs and round(100 * (runs - finished) / runs, 2) == float(r['stuck_pct'])
+        if name != 'polishes_wiped':
+            assert runs == finished
+            assert r['first_try_accepted_last10_pct'] == r['first_try_accepted_last10_completed_pct']
+            assert r['refusals'] == r['refusals_completed']
+        for field in ('rules_possible', 'contradicted_pct'):
+            assert (r[field] == '') == name.endswith('_soft'), (name, field)
+        for field in ('recovered_pct', 'recovered_se'):
+            assert (r[field] == '') == (r['rule_of_a'] == 'either_of_two'), (name, field)
+    assert [float(outcomes[k]['recovered_pct']) for k in ('polishes', 'probes')] == [1.3, 61.575]
+    print('Checked completed runs, available metrics and recovery rates')
 
 
 def check_outside(outcomes):
@@ -221,6 +258,7 @@ def check_outside(outcomes):
 if __name__ == '__main__':
     outcomes = {r['setting']: r for r in table('outcomes')}
     check_windows(outcomes)
+    check_endpoints(outcomes)
     check_outside(outcomes)
     runs = choices = 0
     with (HERE / 'results' / 'runs.csv').open(encoding='utf-8', newline='') as f:

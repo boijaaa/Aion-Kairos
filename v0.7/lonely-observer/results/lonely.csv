@@ -1,3 +1,3 @@
-pair,a_right_at_16s,b_right_at_16s,a_right_when_they_differed_pct,standard_error,asked_again_of_16,of_these_changed_pct
-only_a_remembers,25.0144,29.7894,22.1859,0.0144,6.3909,95.31
-both_remember,23.4533,23.4533,49.9537,0.0297,0.0003,50.0
+pair,a_right_at_16s,b_right_at_16s,a_right_when_they_differed_pct,a_right_at_16s_se,b_right_at_16s_se,a_right_when_they_differed_se_pp,asked_again_of_16,of_these_changed_pct,asked_again_of_16_se,of_these_changed_se_pp
+only_a_remembers,25.0144,29.7894,22.1859,0.0074,0.0074,0.0144,6.3909,95.31,0.007801,0.0473
+both_remember,23.4533,23.4533,49.9537,0.009,0.009,0.0297,0.0003,50.0,8.7e-05,14.4339

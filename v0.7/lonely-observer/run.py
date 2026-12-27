@@ -6,6 +6,7 @@ import ctypes as ct
 import random
 import subprocess
 import tempfile
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 from statistics import mean, stdev
@@ -176,12 +177,19 @@ def lonely():
     E = build()
     ANS, NEXT, FIXED = world()
     pairs = {'only_a_remembers': (KEPT, REWRITTEN), 'both_remember': (KEPT, KEPT)}
-    curve, rows = {}, []
+    curve, rows, counts = {}, [], []
     for name, mem in pairs.items():
-        curve[name], _ = repeat(lambda a: [100 * a.nofit[i] / a.n for i in HANDS], 100000, speed=1, mem=mem, cycles=1, skip=0)
-        m, s = repeat(lambda a: [a.right[0][17] / a.n, a.right[1][17] / a.n, 100 * sum(a.a_was_right[i] for i in HANDS) / max(1, sum(a.asked_diff[i] for i in HANDS))],
-                      100000, speed=1, mem=mem, cycles=1, skip=0)
-        rows.append([name, *m, max(s)])
+        rates, curves = [], []
+        for i, a in enumerate(samples(100000, speed=1, mem=mem, cycles=1, skip=0)):
+            curves.append([100 * a.nofit[j] / a.n for j in HANDS])
+            ra, rb = (r[HANDS[-1]] for r in a.right)
+            differed = sum(a.asked_diff[j] for j in HANDS)
+            correct = sum(a.a_was_right[j] for j in HANDS)
+            counts.append([name, 100 + i, 500 + i, a.n, ra, rb, differed, correct])
+            rates.append([ra / a.n, rb / a.n, 100 * correct / differed])
+        curve[name], _ = summary(curves)
+        m, se = summary(rates)
+        rows.append([name, *m, *se])
         print(name, 'no fixed circuit fits after 8 s %.1f%%' % curve[name][7], 'right after 16 s', m[:2], flush=True)
     n = 2000000
     buf = (ct.c_long * 64)()
@@ -197,17 +205,32 @@ def lonely():
     save('noticing', 'second only_a_remembers_pct both_remember_pct best_single_place_watched_pct separate_a_pct separate_b_pct separate_put_together_pct only_together_pct',
          [[t + 1, curve['only_a_remembers'][t], curve['both_remember'][t], round(max(v[t] for v in stare), 4),
            *[round(100 - w[t][i], 4) for i in (0, 1, 3)], round(w[t][2] - w[t][3], 4)] for t in range(16)])
-    again = {}
+    save('lonely_counts', 'pair seed looks_seed trials a_right_total_at_16 b_right_total_at_16 differed a_correct_when_differed', counts)
+    again, frequencies = {}, []
     for name, mem in pairs.items():
-        c, g, buf, asked, changed, n = cfg(mem=mem, cycles=1, skip=0), random.Random(3), (ct.c_int * 256)(), 0, 0, 40000
+        c, g, buf, n = cfg(mem=mem, cycles=1, skip=0), random.Random(3), (ct.c_int * 256)(), 40000
+        repeats, changes = [], []
         for _ in range(n):
             k, last = E.trace(ct.addressof(c), g.getrandbits(63), ct.addressof(LOOKS[1]) + 64 * g.randrange(NLOOKS), ct.addressof(buf)), {}
+            asked = changed = 0
             for i in range(k):
                 x, q, v = buf[i * 8 + 2:i * 8 + 5]
                 if x >= 0:
                     asked, changed, last[q] = asked + (q in last), changed + (q in last and last[q] != v), v
-        again[name] = [round(asked / n, 4), round(100 * changed / asked, 2) if asked else '']
-    save('lonely', 'pair a_right_at_16s b_right_at_16s a_right_when_they_differed_pct standard_error asked_again_of_16 of_these_changed_pct', [r + again[r[0]] for r in rows])
+            repeats.append(asked)
+            changes.append(changed)
+        frequencies.extend([name, a, b, freq] for (a, b), freq in sorted(Counter(zip(repeats, changes)).items()))
+        # Ratio of totals. Keep all repeat questions within a trial together.
+        rate = sum(changes) / sum(repeats)
+        residuals = (b - rate * a for a, b in zip(repeats, changes))
+        rate_se = stdev(residuals) / n ** .5 / mean(repeats)
+        again[name] = [round(mean(repeats), 4), round(100 * rate, 2),
+                       round(stdev(repeats) / n ** .5, 6), round(100 * rate_se, 4)]
+    save('repeat_counts', 'pair asked_again changed trials', frequencies)
+    save('lonely', 'pair a_right_at_16s b_right_at_16s a_right_when_they_differed_pct '
+         'a_right_at_16s_se b_right_at_16s_se a_right_when_they_differed_se_pp '
+         'asked_again_of_16 of_these_changed_pct asked_again_of_16_se of_these_changed_se_pp',
+         [r + again[r[0]] for r in rows])
 
 
 def memory_sensitivity():

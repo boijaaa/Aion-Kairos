@@ -198,6 +198,41 @@ def check_endings():
     print('endings and survival: identical')
 
 
+def check_lonely():
+    """Reconstruct each uncertainty from seed totals or trial frequencies."""
+    report, counts, repeats = (rows(k) for k in ('lonely', 'lonely_counts', 'repeat_counts'))
+    pairs = {'only_a_remembers', 'both_remember'}
+    assert len(report) == 2 and len(counts) == 16
+    assert all({r['pair'] for r in table} == pairs for table in (report, counts, repeats))
+    for r in report:
+        group = [c for c in counts if c['pair'] == r['pair']]
+        assert sorted(int(c['seed']) for c in group) == list(range(100, 108))
+        rates = []
+        for c in group:
+            assert int(c['looks_seed']) == int(c['seed']) + 400
+            n, a, b, d, h = (int(c[k]) for k in ('trials', 'a_right_total_at_16', 'b_right_total_at_16', 'differed', 'a_correct_when_differed'))
+            assert n == 100000 and 0 <= min(a, b) <= max(a, b) <= 32 * n
+            assert 0 < d <= 16 * n and 0 <= h <= d
+            rates.append([a / n, b / n, 100 * h / d])
+        for v, key in zip(zip(*rates), ('a_right_at_16s', 'b_right_at_16s', 'a_right_when_they_differed_pct')):
+            se = key[:-4] + '_se_pp' if key.endswith('_pct') else key + '_se'
+            assert float(r[key]) == round(mean(v), 4)
+            assert float(r[se]) == round(stdev(v) / 8 ** .5, 4)
+        hist = [(int(c['asked_again']), int(c['changed']), int(c['trials'])) for c in repeats if c['pair'] == r['pair']]
+        assert all(0 <= b <= a <= 16 and m > 0 for a, b, m in hist)
+        n = sum(m for a, b, m in hist)
+        assert n == 40000
+        total = sum(a * m for a, b, m in hist)
+        ratio = sum(b * m for a, b, m in hist) / total
+        var = sum(m * (a - total / n) ** 2 for a, b, m in hist) / (n - 1)
+        error = sum(m * (b - ratio * a) ** 2 for a, b, m in hist) / (n - 1)
+        assert float(r['asked_again_of_16']) == round(total / n, 4)
+        assert float(r['asked_again_of_16_se']) == round((var / n) ** .5, 6)
+        assert float(r['of_these_changed_pct']) == round(100 * ratio, 2)
+        assert float(r['of_these_changed_se_pp']) == round(100 * (n * error) ** .5 / total, 4)
+    print('lonely: five estimates and standard errors verified for both pairs')
+
+
 def check_sensitivity():
     """Recompute means and standard errors from raw per-seed counts."""
     conditions = {-1, 0, 1, 2, 4, 8}
@@ -227,10 +262,12 @@ def check_sensitivity():
         assert float(r['nofit_at_8_pct']) == float(at8[name + '_pct'])
         for who in 'ab':
             assert float(r[who + '_right_at_16']) == float(original[name][who + '_right_at_16s'])
+            assert float(r[who + '_se']) == float(original[name][who + '_right_at_16s_se'])
     print('memory controls: 6 settings, 48 seed totals and original baselines verified')
 
 
 if __name__ == '__main__':
     check_endings()
+    check_lonely()
     check_sensitivity()
     check_steps()

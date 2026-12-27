@@ -107,13 +107,20 @@ def save(name, columns, rows):
         w.writerows(rows)
 
 
-def measure(name, pairs, step=STEP):
+def measure(name, pairs, step=STEP, *, counts=None):
     """errors left (%) for every pair of looking orders, and the sums of everything the engine counts"""
-    c, left, total = cplan(plan(CONDITIONS[name])[0]), [], None
+    events, labels = plan(CONDITIONS[name])
+    c, left, total = cplan(events), [], None
     for i in pairs:
         set_looks(i)
         a = sweep(c, step)
         left.append(100 * (a['n'] - a['perfect']) / a['n'])
+        if counts is not None:
+            row = [name, i, a['n'], a['n'] - a['perfect'], *a['times']]
+            for hand in ('hand 7', 'hand 13'):
+                j = labels.index(hand)
+                row.extend([a['agree'][j], a['why'][j][1], a['fresh'][j], a['opened'][j], a['found'][j]])
+            counts.append(row)
         total = a if total is None else {k: add(total[k], a[k]) for k in a}
     print(name, f'errors left {mean(left):.3f}%', flush=True)
     return left, total
@@ -188,5 +195,9 @@ if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
     steps()
     totals()
-    done = {k: measure(k, range(len(LOOKS))) for k in CONDITIONS}
+    counts = []
+    done = {k: measure(k, range(len(LOOKS)), counts=counts) for k in CONDITIONS}
+    save('reopening_counts', 'condition pair cases errors never once twice '
+         'agree_7 reopened_7 new_7 both_wrong_7 partner_wrong_7 '
+         'agree_13 reopened_13 new_13 both_wrong_13 partner_wrong_13', counts)
     tables({k: v[0] for k, v in done.items()}, {k: v[1] for k, v in done.items()})

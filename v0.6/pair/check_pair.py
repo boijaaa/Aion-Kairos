@@ -139,21 +139,32 @@ def check_logs():
     partners = table('partners.csv', 'strict partner seed', 602)
     for strict in (0, 1):
         rng = Random(1000)
-        perfect = wrong_first = detected = 0
+        perfect = wrong_first = detected = same_first = 0
         for j in IDS:
             case = cases[str(strict), str(j)]
-            assert tuple(map(int, case['first_questions'].split())) == initial(j, None)[0]
+            first, pool = initial(j, None)
+            assert tuple(map(int, case['first_questions'].split())) == first
+            # Multiple circuits can give exactly the same 32 predictions.
+            assert 2 <= len(pool) <= 14
+            step = records[str(strict), str(j), '1']
+            a, b = int(step['guess_a']), int(step['guess_b'])
+            assert a in pool and b in pool
+            same = ANSWERS[a] == ANSWERS[b]
+            assert same == (len({ANSWERS[h] for h in pool}) == 1), (strict, j)
+            same_first += same
             final, wrong, noticed = replay(j, strict, rng, records=records)
             assert case['final_answers'] == ''.join(map(str, final)), (strict, j)
             perfect += final == ANSWERS[j]
             wrong_first += wrong
             detected += wrong and noticed
+        assert same_first == 34, (strict, same_first)
         assert wrong_first == detected == 281
         summary = partners[str(strict), 'fits_evidence', '0']
         assert int(summary['perfect']) == perfect == (480, 479)[strict]
         assert int(summary['never_noticed']) == 0
     reopened = sum(int(r['reopened']) for r in records.values())
     assert reopened == 2341
+    print('Initial agreement in each mode: 34/480, exactly when no distinct prediction fits.')
     print('Replayed 960 trials / 9,600 steps including', reopened, 'after reopening. All final answers match.')
 
 

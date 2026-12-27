@@ -5,6 +5,7 @@ if not __debug__:
 
 import csv
 import json
+from collections import Counter
 from math import exp, log
 from statistics import mean, stdev
 from itertools import combinations, groupby
@@ -129,15 +130,91 @@ def table(name):
         return list(csv.DictReader(f))
 
 
+def reopening_totals(counts, pairs, course):
+    """Validate the full sweep's integer counts before pooling the 400 orders."""
+    totals = {k: Counter() for k in 'ABCDEF'}
+    fields = ['cases', 'errors', 'never', 'once', 'twice']
+    fields += [f'{key}_{hand}' for hand in (7, 13)
+               for key in ('agree', 'reopened', 'new', 'both_wrong', 'partner_wrong')]
+    expected = [(k, i) for k in totals for i in range(400)]
+    for row, (k, i) in zip(counts, expected, strict=True):
+        assert list(row) == ['condition', 'pair', *fields], 'reopening_counts.csv columns'
+        assert (row['condition'], row['pair']) == (k, str(i)), (k, i)
+        t = {key: int(row[key]) for key in fields}
+        n = t['cases']
+        assert min(t.values()) >= 0 and n == 913994, (k, i)
+        assert round(100 * t['errors'] / n, 5) == float(pairs[i][k]), (k, i)
+        assert t['never'] + t['once'] + t['twice'] == n, (k, i)
+        assert t['once'] + 2 * t['twice'] == t['reopened_7'] + t['reopened_13'], (k, i)
+        for half, hand in enumerate((7, 13), 1):
+            agree, r, new, wrong, found = (t[f'{key}_{hand}'] for key in
+                                            ('agree', 'reopened', 'new', 'both_wrong', 'partner_wrong'))
+            assert t['twice'] <= r <= agree <= n, (k, i, hand)
+            if k in JOIN:
+                assert agree == n, (k, i, hand)
+            if half not in MAY_REOPEN.get(k, ()):
+                assert r == 0, (k, i, hand)
+            # Each reopening contributes at least the chosen question. Previously
+            # answered questions cannot become new disagreements.
+            assert found <= r and found <= wrong <= new and r - found <= new - wrong, (k, i, hand)
+            assert new <= (32 - (hand - 1 + half)) * r, (k, i, hand)
+        totals[k].update(t)
+
+    for k, t in totals.items():
+        for half, hand in enumerate((7, 13), 1):
+            before = f"middle {half} " + ('AB' if k in JOIN else 'question')
+            prior, = [r for r in course if r['condition'] == k and r['what'] == before]
+            differ = 100 * (t['cases'] - t[f'agree_{hand}']) / t['cases']
+            assert round(differ, 4) == float(prior['answers_differ_pct']), (k, before)
+    return totals
+
+
+def check_reopening(totals, times, reopening):
+    """Recompute the 18 timing percentages and 48 reopening metrics from counts."""
+    def compare(row, keys, values, source):
+        assert list(row) == [*keys, *values], f'{source}.csv columns'
+        for key, expected in keys.items():
+            assert row[key] == expected, (source, keys, key, row[key])
+        for key, expected in values.items():
+            assert float(row[key]) == round(expected, 4), (source, keys, key, row[key], round(expected, 4))
+
+    assert len(times) == 6 and len(reopening) == 6
+    j = 0
+    for row, (k, t) in zip(times, totals.items(), strict=True):
+        n = t['cases']
+        compare(row, {'condition': k},
+                {key + '_pct': 100 * t[key] / n for key in ('never', 'once', 'twice')}, 'times')
+        for half in sorted(MAY_REOPEN.get(k, ())):
+            hand = (7, 13)[half - 1]
+            agreed, r = t[f'agree_{hand}'], t[f'reopened_{hand}']
+            new, wrong = t[f'new_{hand}'], t[f'both_wrong_{hand}']
+            assert r > 0, (k, hand)
+            compare(reopening[j], {'condition': k, 'half': str(half), 'hand': f'hand {hand}'}, {
+                'agree_pct': 100 * agreed / n,
+                'another_fits_pct_of_agreeing': 100 * r / agreed,
+                'reopened_pct': 100 * r / n,
+                'new_disagreements_per_reopening': new / r,
+                'of_them_both_had_been_wrong': wrong / r,
+                'of_them_both_had_been_right': (new - wrong) / r,
+                'new_disagreements_per_run': new / n,
+                'partner_was_wrong_pct': 100 * t[f'partner_wrong_{hand}'] / r,
+            }, 'reopening')
+            j += 1
+    assert j == len(reopening)
+
+
 def check_tables():
     sizes = dict(conditions=6, course=124, effects=11, looks=400, pairs=400,
-                 ratios=6, reopening=6, steps=23600, times=6, totals=24)
+                 ratios=6, reopening=6, reopening_counts=2400, steps=23600, times=6, totals=24)
     for name, n in sizes.items():
         assert len(table(name)) == n, name
     ids = [str(i) for i in range(400)]
     pairs = table('pairs')
     assert [r['pair'] for r in pairs] == ids
     assert [r['id'] for r in table('looks')] == ids
+    totals = reopening_totals(table('reopening_counts'), pairs, table('course'))
+    check_reopening(totals, table('times'), table('reopening'))
+    print('Recomputed times.csv and reopening.csv from 2,400 order-level count rows')
 
     def earlier(name):
         with (HERE.parent / 'results' / (name + '.csv')).open(encoding='utf-8', newline='') as f:

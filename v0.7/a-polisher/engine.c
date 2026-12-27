@@ -67,7 +67,13 @@ typedef struct{int k;     // options
   int T,cap;double eps,flip;}Cfg;   // flip: how often A's verdict is the opposite of its rule
 #define CP 12
 static const int CHECK[CP]={0,1,2,3,5,8,12,20,30,40,100,200};
-typedef struct{double n,refused[CP],firsttry[200],known[CP],miss[CP],wrong[CP],near[CP],left[CP],stuck,empty,emptyat,back,redo,bits[2],nbits[2],changed,sizeright[CP],refhist[64],refseen,or_known[4],outside,detected_outside;}Out;
+#define MAX_STEPS 200
+typedef struct{
+  double n,refused[CP],firsttry[MAX_STEPS],known[CP],miss[CP],wrong[CP],near[CP],left[CP];
+  double stuck,empty,emptyat,back,redo,bits[2],nbits[2],changed,sizeright[CP],refhist[64],refseen;
+  double or_known[4],outside,detected_outside;
+  double attempted[MAX_STEPS],completed_firsttry[MAX_STEPS],reached[CP],refused_at_target;
+}Out;
 static const u8 PC[256]={
 #define B2(n) n,n+1,n+1,n+2
 #define B4(n) B2(n),B2(n+1),B2(n+1),B2(n+2)
@@ -101,14 +107,20 @@ static void run(const Cfg*c,u64 r,Out*o,Bel*b,int*log,int*ln){
   int s;for(int g=0;;g++){s=U(&r)*N;if(!OKS(s))continue;int a=0;for(int i=0;i<13;i++)a+=OKS(NB[s][i]);if(a||g>5000)break;}
   int path[512],ways[512],np=1,nw=0;u8 seen[N]={0};path[0]=s;seen[s]=1;start(b,c);learn(b,c,s,255,1);o->n++;
   double ref=0;int cp=0,stuck=0,emptied=0;
+  u8 firsttry[MAX_STEPS]={0};
   for(int t=0;t<=c->T;t++){
     if(cp<CP&&CHECK[cp]==t){int m=c->wide?8:1;double kn=0,mi=0,wr=0,ne=0,na=0,nr=0,sz=0,lf=0;
       if(c->soft){double z=0,y=0,q=0;for(int h=0;h<M;h++)for(int i=0;i<m;i++){double w=b->sw[h*m+i];z+=w;if(h==truth&&(c->wide?i==tm:1))y+=w;if(SIZE[h]==SIZE[truth])q+=w;}kn=c->kind!=3&&(c->wide||!tm)&&y/z>=.95;sz=q/z>=.95;}
       else{double y=0,q=0;for(int i=0;i<b->n;i++){if(b->id[i]==truth&&(b->al[i]>>tm&1))y=b->w[i];if(SIZE[b->id[i]]==SIZE[truth])q+=b->w[i]*PC[b->al[i]];lf+=PC[b->al[i]];}kn=c->kind!=3&&b->tot>0&&y/b->tot>=.95;sz=b->tot>0&&q/b->tot>=.95;}
       for(int j=0;j<N;j++){int a=OKS(j),p=chance(b,c,j,255)>.5;if(a){na++;mi+=!p;}else{nr++;wr+=p;}}
       for(int i=0;i<13;i++){int j=NB[s][i],okm=okmoves(WAY[s][i],seen[j],ways,nw);ne+=(chance(b,c,j,okm)>.5)==(OKS(j)&&(okm>>tm&1));}
+      o->reached[cp]++;
       o->known[cp]+=kn;o->miss[cp]+=mi/na;o->wrong[cp]+=nr?wr/nr:0;o->near[cp]+=ne/13;o->left[cp]+=lf;o->refused[cp]+=ref;o->sizeright[cp]+=sz;cp++;}
-    if(t==c->T)break;
+    if(t==c->T){
+      o->refused_at_target+=ref;
+      for(int j=0;j<t&&j<MAX_STEPS;j++)o->completed_firsttry[j]+=firsttry[j];
+      break;
+    }
     int ok[13],okm[13],na;                                  // which next states would A accept?
     for(;;){na=0;for(int i=0;i<13;i++){int j=NB[s][i];okm[i]=okmoves(WAY[s][i],seen[j],ways,nw);ok[i]=OKS(j)&&(okm[i]>>tm&1);na+=ok[i];}
       if(na||np==1)break;
@@ -131,7 +143,11 @@ static void run(const Cfg*c,u64 r,Out*o,Bel*b,int*log,int*ln){
         else{double best=-1;int ties=0;int sure=1;if(c->pick==2){for(int i=0;i<left;i++)if((p[i]<.5?p[i]:1-p[i])>(c->soft?c->eps+.02:1e-9))sure=0;}
           for(int i=0;i<left;i++){double v=c->pick==2&&!sure?(p[i]<.5?p[i]:1-p[i]):p[i];if(v>best+1e-9){best=v;q=i;ties=1;}else if(v>best-1e-9&&U(&r)*++ties<1)q=i;}}
         int a=opt[q],j=NB[s][a],v=ok[a];if(c->flip>0&&U(&r)<c->flip)v=!v;
-        if(tries==0&&t<200)o->firsttry[t]+=v;
+        if(tries==0&&t<MAX_STEPS){
+          o->attempted[t]++;
+          o->firsttry[t]+=v;
+          firsttry[t]=v;
+        }
         tries++;
         if(log){int*L=log+*ln*8;L[0]=t;L[1]=s;L[2]=j;L[3]=v;L[4]=left;L[5]=truth;L[6]=tm;L[7]=c->soft?0:b->n;++*ln;}
         if(c->pick&&(v||c->keep)&&!c->soft){double pr=chance(b,c,j,okm[a]);pr=v?pr:1-pr;if(pr>0){o->bits[v]-=log2(pr);o->nbits[v]++;}}
