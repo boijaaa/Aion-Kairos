@@ -1,0 +1,15 @@
+condition,questions,pairs_of_looking_orders,cases,errors_left_pct,standard_error_over_pairs,both_wrong_at_the_end
+ab+2/after,18,100,91399400,9.0612,0.3388,0.3725
+ab+2/after/swap,18,100,91399400,9.3702,0.3296,0.3867
+ab_reopen+2/after,18,100,91399400,3.9938,0.1808,0.1655
+ab_reopen+2/after/swap,18,100,91399400,3.9891,0.1748,0.1655
+ab+2/b_first,18,100,91399400,8.4716,0.309,0.3481
+ab+2/b_first/swap,18,100,91399400,8.6833,0.3007,0.3582
+ab_reopen+2/b_first,18,100,91399400,3.1372,0.1502,0.1292
+ab_reopen+2/b_first/swap,18,100,91399400,3.8567,0.1815,0.1577
+question/b_first,18,100,91399400,6.5968,0.24,0.2704
+question/b_first/swap,18,100,91399400,6.7423,0.2358,0.2771
+together/own_range,18,100,91399400,6.6729,0.2448,0.2735
+together/own_range/swap,18,100,91399400,6.7568,0.2372,0.2775
+together/own_range_b_first,18,100,91399400,6.617,0.2424,0.2712
+together/own_range_b_first/swap,18,100,91399400,6.7736,0.2385,0.2783

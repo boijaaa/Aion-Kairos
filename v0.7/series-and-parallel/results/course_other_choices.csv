@@ -1,0 +1,297 @@
+condition,step,what,both_right,one_wrong,both_wrong,answers_differ_pct
+ab+2/after,0,start,14.1802,11.8791,5.9407,99.3891
+ab+2/after,1,hand 1,16.4815,9.8195,5.699,97.6552
+ab+2/after,2,hand 2,18.2969,8.5146,5.1885,94.2762
+ab+2/after,3,hand 3,20.5748,6.55,4.8753,87.0219
+ab+2/after,4,hand 4,22.3931,5.0846,4.5224,75.5626
+ab+2/after,5,hand 5,24.2605,3.6039,4.1356,61.1459
+ab+2/after,6,hand 6,25.7865,2.4731,3.7404,45.1105
+ab+2/after,7,middle 1 AB,27.0388,0.0,4.9612,0.0
+ab+2/after,8,middle 1 question,27.7044,0.0,4.2956,0.0
+ab+2/after,9,hand 7,28.2724,0.0,3.7276,0.0
+ab+2/after,10,hand 8,28.81,0.0,3.19,0.0
+ab+2/after,11,hand 9,29.2823,0.0,2.7177,0.0
+ab+2/after,12,hand 10,29.7084,0.0,2.2916,0.0
+ab+2/after,13,hand 11,30.1044,0.0,1.8956,0.0
+ab+2/after,14,hand 12,30.4455,0.0,1.5545,0.0
+ab+2/after,15,middle 2 AB,30.4455,0.0,1.5545,0.0
+ab+2/after,16,middle 2 question,30.776,0.0,1.224,0.0
+ab+2/after,17,hand 13,31.0348,0.0,0.9652,0.0
+ab+2/after,18,hand 14,31.2778,0.0,0.7222,0.0
+ab+2/after,19,hand 15,31.4429,0.0,0.5571,0.0
+ab+2/after,20,hand 16,31.6275,0.0,0.3725,0.0
+ab+2/after,21,last AB,31.6275,0.0,0.3725,0.0
+ab+2/after/swap,0,start,14.1802,11.8791,5.9407,99.3891
+ab+2/after/swap,1,hand 1,16.4815,9.8195,5.699,97.6552
+ab+2/after/swap,2,hand 2,18.2969,8.5146,5.1885,94.2762
+ab+2/after/swap,3,hand 3,20.5748,6.55,4.8753,87.0219
+ab+2/after/swap,4,hand 4,22.3931,5.0846,4.5224,75.5626
+ab+2/after/swap,5,hand 5,24.2605,3.6039,4.1356,61.1459
+ab+2/after/swap,6,hand 6,25.7865,2.4731,3.7404,45.1105
+ab+2/after/swap,7,middle 1 AB,27.0388,0.0,4.9612,0.0
+ab+2/after/swap,8,middle 1 question,27.7044,0.0,4.2956,0.0
+ab+2/after/swap,9,hand 7,28.269,0.0,3.731,0.0
+ab+2/after/swap,10,hand 8,28.8459,0.0,3.1541,0.0
+ab+2/after/swap,11,hand 9,29.3062,0.0,2.6938,0.0
+ab+2/after/swap,12,hand 10,29.7786,0.0,2.2214,0.0
+ab+2/after/swap,13,hand 11,30.1388,0.0,1.8612,0.0
+ab+2/after/swap,14,hand 12,30.5162,0.0,1.4838,0.0
+ab+2/after/swap,15,middle 2 AB,30.5162,0.0,1.4838,0.0
+ab+2/after/swap,16,middle 2 question,30.8191,0.0,1.1809,0.0
+ab+2/after/swap,17,hand 13,31.0476,0.0,0.9524,0.0
+ab+2/after/swap,18,hand 14,31.2804,0.0,0.7196,0.0
+ab+2/after/swap,19,hand 15,31.4519,0.0,0.5481,0.0
+ab+2/after/swap,20,hand 16,31.6133,0.0,0.3867,0.0
+ab+2/after/swap,21,last AB,31.6133,0.0,0.3867,0.0
+ab_reopen+2/after,0,start,14.1802,11.8791,5.9407,99.3891
+ab_reopen+2/after,1,hand 1,16.4815,9.8195,5.699,97.6552
+ab_reopen+2/after,2,hand 2,18.2969,8.5146,5.1885,94.2762
+ab_reopen+2/after,3,hand 3,20.5748,6.55,4.8753,87.0219
+ab_reopen+2/after,4,hand 4,22.3931,5.0846,4.5224,75.5626
+ab_reopen+2/after,5,hand 5,24.2605,3.6039,4.1356,61.1459
+ab_reopen+2/after,6,hand 6,25.7865,2.4731,3.7404,45.1105
+ab_reopen+2/after,7,middle 1 AB,27.0388,0.0,4.9612,0.0
+ab_reopen+2/after,8,middle 1 question,27.9321,0.5359,3.532,10.5747
+ab_reopen+2/after,9,hand 7,28.7093,0.2347,3.056,4.758
+ab_reopen+2/after,10,hand 8,29.1792,0.1356,2.6851,3.0053
+ab_reopen+2/after,11,hand 9,29.6869,0.0533,2.2598,1.1786
+ab_reopen+2/after,12,hand 10,30.023,0.0336,1.9435,0.7813
+ab_reopen+2/after,13,hand 11,30.4026,0.0129,1.5845,0.298
+ab_reopen+2/after,14,hand 12,30.6568,0.0075,1.3357,0.1778
+ab_reopen+2/after,15,middle 2 AB,30.6609,0.0,1.3391,0.0
+ab_reopen+2/after,16,middle 2 question,31.3432,0.1083,0.5486,2.4333
+ab_reopen+2/after,17,hand 13,31.5546,0.0306,0.4148,0.7303
+ab_reopen+2/after,18,hand 14,31.6733,0.0043,0.3224,0.101
+ab_reopen+2/after,19,hand 15,31.758,0.0015,0.2405,0.036
+ab_reopen+2/after,20,hand 16,31.8343,0.0003,0.1654,0.007
+ab_reopen+2/after,21,last AB,31.8345,0.0,0.1655,0.0
+ab_reopen+2/after/swap,0,start,14.1802,11.8791,5.9407,99.3891
+ab_reopen+2/after/swap,1,hand 1,16.4815,9.8195,5.699,97.6552
+ab_reopen+2/after/swap,2,hand 2,18.2969,8.5146,5.1885,94.2762
+ab_reopen+2/after/swap,3,hand 3,20.5748,6.55,4.8753,87.0219
+ab_reopen+2/after/swap,4,hand 4,22.3931,5.0846,4.5224,75.5626
+ab_reopen+2/after/swap,5,hand 5,24.2605,3.6039,4.1356,61.1459
+ab_reopen+2/after/swap,6,hand 6,25.7865,2.4731,3.7404,45.1105
+ab_reopen+2/after/swap,7,middle 1 AB,27.0388,0.0,4.9612,0.0
+ab_reopen+2/after/swap,8,middle 1 question,27.9321,0.5359,3.532,10.5747
+ab_reopen+2/after/swap,9,hand 7,28.525,0.3593,3.1157,7.7595
+ab_reopen+2/after/swap,10,hand 8,29.2448,0.1343,2.6209,2.9698
+ab_reopen+2/after/swap,11,hand 9,29.6325,0.0998,2.2677,2.3296
+ab_reopen+2/after/swap,12,hand 10,30.123,0.034,1.8429,0.7939
+ab_reopen+2/after/swap,13,hand 11,30.4031,0.0251,1.5718,0.6059
+ab_reopen+2/after/swap,14,hand 12,30.7612,0.0083,1.2305,0.198
+ab_reopen+2/after/swap,15,middle 2 AB,30.7661,0.0,1.2339,0.0
+ab_reopen+2/after/swap,16,middle 2 question,31.4186,0.0989,0.4825,2.2277
+ab_reopen+2/after/swap,17,hand 13,31.5887,0.0279,0.3834,0.6669
+ab_reopen+2/after/swap,18,hand 14,31.6945,0.0041,0.3014,0.097
+ab_reopen+2/after/swap,19,hand 15,31.7751,0.0012,0.2237,0.0304
+ab_reopen+2/after/swap,20,hand 16,31.8343,0.0003,0.1654,0.0074
+ab_reopen+2/after/swap,21,last AB,31.8345,0.0,0.1655,0.0
+ab+2/b_first,0,start,14.1802,11.8791,5.9407,99.3891
+ab+2/b_first,1,hand 1,16.4815,9.8195,5.699,97.6552
+ab+2/b_first,2,hand 2,18.2969,8.5146,5.1885,94.2762
+ab+2/b_first,3,hand 3,20.5748,6.55,4.8753,87.0219
+ab+2/b_first,4,hand 4,22.3931,5.0846,4.5224,75.5626
+ab+2/b_first,5,hand 5,24.2605,3.6039,4.1356,61.1459
+ab+2/b_first,6,hand 6,25.7865,2.4731,3.7404,45.1105
+ab+2/b_first,7,middle 1 question,26.989,1.6931,3.3179,33.1709
+ab+2/b_first,8,middle 1 AB,27.8576,0.0,4.1424,0.0
+ab+2/b_first,9,hand 7,28.3342,0.0,3.6658,0.0
+ab+2/b_first,10,hand 8,28.9324,0.0,3.0676,0.0
+ab+2/b_first,11,hand 9,29.3331,0.0,2.6669,0.0
+ab+2/b_first,12,hand 10,29.8205,0.0,2.1795,0.0
+ab+2/b_first,13,hand 11,30.1568,0.0,1.8432,0.0
+ab+2/b_first,14,hand 12,30.5364,0.0,1.4636,0.0
+ab+2/b_first,15,middle 2 question,30.8506,0.0,1.1494,0.0
+ab+2/b_first,16,middle 2 AB,30.8506,0.0,1.1494,0.0
+ab+2/b_first,17,hand 13,31.1012,0.0,0.8988,0.0
+ab+2/b_first,18,hand 14,31.3248,0.0,0.6752,0.0
+ab+2/b_first,19,hand 15,31.4833,0.0,0.5167,0.0
+ab+2/b_first,20,hand 16,31.6519,0.0,0.3481,0.0
+ab+2/b_first,21,last AB,31.6519,0.0,0.3481,0.0
+ab+2/b_first/swap,0,start,14.1802,11.8791,5.9407,99.3891
+ab+2/b_first/swap,1,hand 1,16.4815,9.8195,5.699,97.6552
+ab+2/b_first/swap,2,hand 2,18.2969,8.5146,5.1885,94.2762
+ab+2/b_first/swap,3,hand 3,20.5748,6.55,4.8753,87.0219
+ab+2/b_first/swap,4,hand 4,22.3931,5.0846,4.5224,75.5626
+ab+2/b_first/swap,5,hand 5,24.2605,3.6039,4.1356,61.1459
+ab+2/b_first/swap,6,hand 6,25.7865,2.4731,3.7404,45.1105
+ab+2/b_first/swap,7,middle 1 question,26.989,1.6931,3.3179,33.1709
+ab+2/b_first/swap,8,middle 1 AB,27.8576,0.0,4.1424,0.0
+ab+2/b_first/swap,9,hand 7,28.4965,0.0,3.5035,0.0
+ab+2/b_first/swap,10,hand 8,28.9935,0.0,3.0065,0.0
+ab+2/b_first/swap,11,hand 9,29.5037,0.0,2.4963,0.0
+ab+2/b_first/swap,12,hand 10,29.9007,0.0,2.0993,0.0
+ab+2/b_first/swap,13,hand 11,30.3105,0.0,1.6895,0.0
+ab+2/b_first/swap,14,hand 12,30.6224,0.0,1.3776,0.0
+ab+2/b_first/swap,15,middle 2 question,30.9025,0.0,1.0975,0.0
+ab+2/b_first/swap,16,middle 2 AB,30.9025,0.0,1.0975,0.0
+ab+2/b_first/swap,17,hand 13,31.1308,0.0,0.8692,0.0
+ab+2/b_first/swap,18,hand 14,31.3374,0.0,0.6626,0.0
+ab+2/b_first/swap,19,hand 15,31.4979,0.0,0.5021,0.0
+ab+2/b_first/swap,20,hand 16,31.6418,0.0,0.3582,0.0
+ab+2/b_first/swap,21,last AB,31.6418,0.0,0.3582,0.0
+ab_reopen+2/b_first,0,start,14.1802,11.8791,5.9407,99.3891
+ab_reopen+2/b_first,1,hand 1,16.4815,9.8195,5.699,97.6552
+ab_reopen+2/b_first,2,hand 2,18.2969,8.5146,5.1885,94.2762
+ab_reopen+2/b_first,3,hand 3,20.5748,6.55,4.8753,87.0219
+ab_reopen+2/b_first,4,hand 4,22.3931,5.0846,4.5224,75.5626
+ab_reopen+2/b_first,5,hand 5,24.2605,3.6039,4.1356,61.1459
+ab_reopen+2/b_first,6,hand 6,25.7865,2.4731,3.7404,45.1105
+ab_reopen+2/b_first,7,middle 1 question,26.989,1.6931,3.3179,33.1709
+ab_reopen+2/b_first,8,middle 1 AB,27.8576,0.0,4.1424,0.0
+ab_reopen+2/b_first,9,hand 7,28.6006,0.5371,2.8623,10.5209
+ab_reopen+2/b_first,10,hand 8,29.3766,0.2463,2.3771,5.0801
+ab_reopen+2/b_first,11,hand 9,29.7517,0.1214,2.127,2.6277
+ab_reopen+2/b_first,12,hand 10,30.2485,0.0465,1.7049,1.0153
+ab_reopen+2/b_first,13,hand 11,30.4926,0.0252,1.4823,0.5668
+ab_reopen+2/b_first,14,hand 12,30.8382,0.0118,1.15,0.2621
+ab_reopen+2/b_first,15,middle 2 question,31.1141,0.0068,0.879,0.16
+ab_reopen+2/b_first,16,middle 2 AB,31.1179,0.0,0.8821,0.0
+ab_reopen+2/b_first,17,hand 13,31.5509,0.1015,0.3476,2.4045
+ab_reopen+2/b_first,18,hand 14,31.7394,0.0152,0.2454,0.3602
+ab_reopen+2/b_first,19,hand 15,31.7867,0.0069,0.2064,0.1711
+ab_reopen+2/b_first,20,hand 16,31.8701,0.0009,0.129,0.0232
+ab_reopen+2/b_first,21,last AB,31.8708,0.0,0.1292,0.0
+ab_reopen+2/b_first/swap,0,start,14.1802,11.8791,5.9407,99.3891
+ab_reopen+2/b_first/swap,1,hand 1,16.4815,9.8195,5.699,97.6552
+ab_reopen+2/b_first/swap,2,hand 2,18.2969,8.5146,5.1885,94.2762
+ab_reopen+2/b_first/swap,3,hand 3,20.5748,6.55,4.8753,87.0219
+ab_reopen+2/b_first/swap,4,hand 4,22.3931,5.0846,4.5224,75.5626
+ab_reopen+2/b_first/swap,5,hand 5,24.2605,3.6039,4.1356,61.1459
+ab_reopen+2/b_first/swap,6,hand 6,25.7865,2.4731,3.7404,45.1105
+ab_reopen+2/b_first/swap,7,middle 1 question,26.989,1.6931,3.3179,33.1709
+ab_reopen+2/b_first/swap,8,middle 1 AB,27.8576,0.0,4.1424,0.0
+ab_reopen+2/b_first/swap,9,hand 7,28.8251,0.39,2.7849,7.8423
+ab_reopen+2/b_first/swap,10,hand 8,29.4619,0.1581,2.38,3.2784
+ab_reopen+2/b_first/swap,11,hand 9,29.8899,0.0792,2.0309,1.7825
+ab_reopen+2/b_first/swap,12,hand 10,30.2875,0.0298,1.6827,0.6721
+ab_reopen+2/b_first/swap,13,hand 11,30.5917,0.016,1.3923,0.3772
+ab_reopen+2/b_first/swap,14,hand 12,30.8769,0.0061,1.1169,0.1428
+ab_reopen+2/b_first/swap,15,middle 2 question,31.0961,0.0031,0.9008,0.0723
+ab_reopen+2/b_first/swap,16,middle 2 AB,31.0978,0.0,0.9022,0.0
+ab_reopen+2/b_first/swap,17,hand 13,31.4682,0.1189,0.4129,2.8419
+ab_reopen+2/b_first/swap,18,hand 14,31.6991,0.0183,0.2826,0.4401
+ab_reopen+2/b_first/swap,19,hand 15,31.7424,0.0094,0.2481,0.234
+ab_reopen+2/b_first/swap,20,hand 16,31.8415,0.0012,0.1573,0.0297
+ab_reopen+2/b_first/swap,21,last AB,31.8423,0.0,0.1577,0.0
+question/b_first,0,start,14.1802,11.8791,5.9407,99.3891
+question/b_first,1,hand 1,16.4815,9.8195,5.699,97.6552
+question/b_first,2,hand 2,18.2969,8.5146,5.1885,94.2762
+question/b_first,3,hand 3,20.5748,6.55,4.8753,87.0219
+question/b_first,4,hand 4,22.3931,5.0846,4.5224,75.5626
+question/b_first,5,hand 5,24.2605,3.6039,4.1356,61.1459
+question/b_first,6,hand 6,25.7865,2.4731,3.7404,45.1105
+question/b_first,7,middle 1 question,26.989,1.6931,3.3179,33.1709
+question/b_first,8,hand 7,27.8496,1.2265,2.9239,25.4768
+question/b_first,9,hand 8,28.8953,0.611,2.4936,12.9859
+question/b_first,10,hand 9,29.4543,0.3956,2.1501,8.7138
+question/b_first,11,hand 10,30.0528,0.1892,1.758,4.2068
+question/b_first,12,hand 11,30.4091,0.1175,1.4734,2.6706
+question/b_first,13,hand 12,30.7776,0.0589,1.1635,1.3406
+question/b_first,14,middle 2 question,31.0537,0.036,0.9103,0.8479
+question/b_first,15,hand 13,31.2646,0.0274,0.708,0.6613
+question/b_first,16,hand 14,31.4602,0.0122,0.5276,0.2862
+question/b_first,17,hand 15,31.59,0.0072,0.4027,0.1727
+question/b_first,18,hand 16,31.7269,0.0046,0.2684,0.1099
+question/b_first,19,last AB,31.7296,0.0,0.2704,0.0
+question/b_first/swap,0,start,14.1802,11.8791,5.9407,99.3891
+question/b_first/swap,1,hand 1,16.4815,9.8195,5.699,97.6552
+question/b_first/swap,2,hand 2,18.2969,8.5146,5.1885,94.2762
+question/b_first/swap,3,hand 3,20.5748,6.55,4.8753,87.0219
+question/b_first/swap,4,hand 4,22.3931,5.0846,4.5224,75.5626
+question/b_first/swap,5,hand 5,24.2605,3.6039,4.1356,61.1459
+question/b_first/swap,6,hand 6,25.7865,2.4731,3.7404,45.1105
+question/b_first/swap,7,middle 1 question,26.989,1.6931,3.3179,33.1709
+question/b_first/swap,8,hand 7,28.1402,0.9862,2.8736,20.3146
+question/b_first/swap,9,hand 8,28.9361,0.617,2.447,13.1857
+question/b_first/swap,10,hand 9,29.6203,0.3447,2.035,7.5864
+question/b_first/swap,11,hand 10,30.1106,0.1999,1.6895,4.4748
+question/b_first/swap,12,hand 11,30.5298,0.1072,1.363,2.4483
+question/b_first/swap,13,hand 12,30.8413,0.0595,1.0992,1.371
+question/b_first/swap,14,middle 2 question,31.0972,0.0309,0.8719,0.7219
+question/b_first/swap,15,hand 13,31.2885,0.0215,0.69,0.5161
+question/b_first/swap,16,hand 14,31.4722,0.0108,0.5169,0.2571
+question/b_first/swap,17,hand 15,31.6012,0.006,0.3928,0.1444
+question/b_first/swap,18,hand 16,31.7205,0.004,0.2755,0.0959
+question/b_first/swap,19,last AB,31.7229,0.0,0.2771,0.0
+together/own_range,0,start,14.1802,11.8791,5.9407,99.3891
+together/own_range,1,hand 1,16.4815,9.8195,5.699,97.6552
+together/own_range,2,hand 2,18.2969,8.5146,5.1885,94.2762
+together/own_range,3,hand 3,20.5748,6.55,4.8753,87.0219
+together/own_range,4,hand 4,22.3931,5.0846,4.5224,75.5626
+together/own_range,5,hand 5,24.2605,3.6039,4.1356,61.1459
+together/own_range,6,hand 6,25.7865,2.4731,3.7404,45.1105
+together/own_range,7,middle 1 question,26.422,2.3942,3.1838,43.9906
+together/own_range,8,hand 7,27.6376,1.5381,2.8242,30.6888
+together/own_range,9,hand 8,28.7078,0.8401,2.4521,17.7408
+together/own_range,10,hand 9,29.436,0.4725,2.0915,10.2911
+together/own_range,11,hand 10,29.9947,0.2547,1.7506,5.7331
+together/own_range,12,hand 11,30.4288,0.1292,1.4421,2.9321
+together/own_range,13,hand 12,30.7564,0.0694,1.1742,1.6101
+together/own_range,14,middle 2 question,30.9969,0.0843,0.9188,1.9585
+together/own_range,15,hand 13,31.2277,0.0525,0.7199,1.2651
+together/own_range,16,hand 14,31.4487,0.0176,0.5337,0.4172
+together/own_range,17,hand 15,31.5808,0.0093,0.4099,0.2237
+together/own_range,18,hand 16,31.7234,0.0052,0.2714,0.1243
+together/own_range,19,last AB,31.7265,0.0,0.2735,0.0
+together/own_range/swap,0,start,14.1802,11.8791,5.9407,99.3891
+together/own_range/swap,1,hand 1,16.4815,9.8195,5.699,97.6552
+together/own_range/swap,2,hand 2,18.2969,8.5146,5.1885,94.2762
+together/own_range/swap,3,hand 3,20.5748,6.55,4.8753,87.0219
+together/own_range/swap,4,hand 4,22.3931,5.0846,4.5224,75.5626
+together/own_range/swap,5,hand 5,24.2605,3.6039,4.1356,61.1459
+together/own_range/swap,6,hand 6,25.7865,2.4731,3.7404,45.1105
+together/own_range/swap,7,middle 1 question,26.422,2.3942,3.1838,43.9906
+together/own_range/swap,8,hand 7,27.6576,1.497,2.8454,30.3235
+together/own_range/swap,9,hand 8,28.7188,0.8474,2.4338,17.8727
+together/own_range/swap,10,hand 9,29.3868,0.5275,2.0857,11.7436
+together/own_range/swap,11,hand 10,30.0267,0.2628,1.7105,5.9075
+together/own_range/swap,12,hand 11,30.4062,0.1594,1.4344,3.7124
+together/own_range/swap,13,hand 12,30.7919,0.0734,1.1347,1.7018
+together/own_range/swap,14,middle 2 question,31.0273,0.0873,0.8855,2.0301
+together/own_range/swap,15,hand 13,31.2481,0.0455,0.7064,1.0904
+together/own_range/swap,16,hand 14,31.4598,0.0165,0.5237,0.3909
+together/own_range/swap,17,hand 15,31.5924,0.0084,0.3992,0.2027
+together/own_range/swap,18,hand 16,31.7197,0.0046,0.2757,0.1099
+together/own_range/swap,19,last AB,31.7225,0.0,0.2775,0.0
+together/own_range_b_first,0,start,14.1802,11.8791,5.9407,99.3891
+together/own_range_b_first,1,hand 1,16.4815,9.8195,5.699,97.6552
+together/own_range_b_first,2,hand 2,18.2969,8.5146,5.1885,94.2762
+together/own_range_b_first,3,hand 3,20.5748,6.55,4.8753,87.0219
+together/own_range_b_first,4,hand 4,22.3931,5.0846,4.5224,75.5626
+together/own_range_b_first,5,hand 5,24.2605,3.6039,4.1356,61.1459
+together/own_range_b_first,6,hand 6,25.7865,2.4731,3.7404,45.1105
+together/own_range_b_first,7,middle 1 question,26.3654,2.4086,3.226,44.2457
+together/own_range_b_first,8,hand 7,27.5482,1.5565,2.8953,31.0493
+together/own_range_b_first,9,hand 8,28.6703,0.8492,2.4805,17.7508
+together/own_range_b_first,10,hand 9,29.3541,0.5068,2.1391,10.9848
+together/own_range_b_first,11,hand 10,29.9916,0.252,1.7564,5.586
+together/own_range_b_first,12,hand 11,30.39,0.1431,1.4669,3.239
+together/own_range_b_first,13,hand 12,30.7672,0.0694,1.1634,1.583
+together/own_range_b_first,14,middle 2 question,31.0103,0.0768,0.9129,1.7547
+together/own_range_b_first,15,hand 13,31.248,0.0383,0.7137,0.9142
+together/own_range_b_first,16,hand 14,31.4551,0.0148,0.5301,0.3492
+together/own_range_b_first,17,hand 15,31.5861,0.008,0.4059,0.1917
+together/own_range_b_first,18,hand 16,31.726,0.0049,0.2692,0.1157
+together/own_range_b_first,19,last AB,31.7288,0.0,0.2712,0.0
+together/own_range_b_first/swap,0,start,14.1802,11.8791,5.9407,99.3891
+together/own_range_b_first/swap,1,hand 1,16.4815,9.8195,5.699,97.6552
+together/own_range_b_first/swap,2,hand 2,18.2969,8.5146,5.1885,94.2762
+together/own_range_b_first/swap,3,hand 3,20.5748,6.55,4.8753,87.0219
+together/own_range_b_first/swap,4,hand 4,22.3931,5.0846,4.5224,75.5626
+together/own_range_b_first/swap,5,hand 5,24.2605,3.6039,4.1356,61.1459
+together/own_range_b_first/swap,6,hand 6,25.7865,2.4731,3.7404,45.1105
+together/own_range_b_first/swap,7,middle 1 question,26.3654,2.4086,3.226,44.2457
+together/own_range_b_first/swap,8,hand 7,27.6441,1.5294,2.8265,30.6969
+together/own_range_b_first/swap,9,hand 8,28.679,0.8788,2.4422,18.3942
+together/own_range_b_first/swap,10,hand 9,29.4354,0.5178,2.0468,11.3603
+together/own_range_b_first/swap,11,hand 10,30.0257,0.2731,1.7011,6.0791
+together/own_range_b_first/swap,12,hand 11,30.4699,0.1463,1.3838,3.3514
+together/own_range_b_first/swap,13,hand 12,30.8121,0.0732,1.1147,1.6853
+together/own_range_b_first/swap,14,middle 2 question,31.0319,0.0792,0.8889,1.8245
+together/own_range_b_first/swap,15,hand 13,31.2569,0.0333,0.7097,0.792
+together/own_range_b_first/swap,16,hand 14,31.463,0.0145,0.5224,0.3451
+together/own_range_b_first/swap,17,hand 15,31.593,0.0071,0.4,0.1708
+together/own_range_b_first/swap,18,hand 16,31.719,0.0045,0.2765,0.1072
+together/own_range_b_first/swap,19,last AB,31.7217,0.0,0.2783,0.0
