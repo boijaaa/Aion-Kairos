@@ -1,0 +1,9 @@
+order,b_picks,situation_kind,situations,outcome_changed_pct,a_j_noticed_pct,each_j_noticed_pct,first_change_at_symbol_pct
+this_order,untried,single,5760,100.0,100.0,73.3333 100.0 100.0 100.0,2:73.3333 6:26.6667
+this_order,untried,double,1920,100.0,0.0,0.0 0.0 0.0 0.0,20:100.0
+this_order,random,single,5760,99.8958,99.1667,73.3333 86.6667 86.6667 99.1667,2:73.3333 6:13.3333 10:6.6667 12:3.3333 14:1.6667 16:0.8333 19:0.4167 22:0.2083 24:0.1042
+this_order,random,double,1920,50.0,0.0,0.0 0.0 0.0 0.0,20:50.0
+aion_kairos,untried,single,5760,100.0,100.0,100.0 100.0 100.0,2:73.3333 4:26.6667
+aion_kairos,untried,double,1920,100.0,100.0,0.0 100.0 100.0,8:100.0
+aion_kairos,random,single,5760,99.5833,99.5833,93.3333 98.3333 99.5833,2:73.3333 4:13.3333 6:6.6667 10:3.3333 12:1.6667 16:0.8333 18:0.4167
+aion_kairos,random,double,1920,50.0,50.0,0.0 50.0 50.0,8:50.0
