@@ -4,6 +4,10 @@
 
 [実験の再現と検査](#verification) · [修正履歴](CHANGES.md)
 
+## [追加実験　後から文脈を渡すと、一度固まった誤解は解けるか](experiments/delayed-context/)
+
+合成回路の予測で、3回続けて誤答し、追加の4件だけで正解が決まる786件を調べました。小型モデルが履歴を引き継いで訂正できたのは **542件（68.96%）**、白紙から同じ4件を読んで正解したのは **704件（89.57%）** でした。誤答で絞る前の12,038件では、正解数は11,750件と11,752件でした。[順番だけ変えた比較と延長試験](experiments/delayed-context/)も収録しています。
+
 ## [追加実験　方針が変わり続けるとき、途中の記録は役に立つか](experiments/revision-continuity/)
 
 [方針転換の入れ子](experiments/revision-continuity/01-nested-revision/)と[報酬条件の比較](experiments/revision-continuity/02-nested-revision-rewards/)に続き、[8主体の追跡](experiments/revision-continuity/03-operator-continuity/)を調べました。512回の更新後に同じ主体を識別する課題で、検査の総数をそろえ、最初と最後だけの観測と、8回おきの観測を比べました。1主体・1情報源あたりの検査が33,280回のとき、識別率は **14.45%から79.25%** に上がりました。2,080回では14.70%から12.35%に下がりました。
@@ -167,6 +171,7 @@ python -m venv .venv
 | [追加対照Q](v0.7/series-and-parallel/natural-agreement/question-only/) | natural-agreement | `python question_only.py` の後に `python check_question_only.py` |
 | [RSSIの順序付き到達性](experiments/rssi-ordered-reachability/) | experiments/rssi-ordered-reachability | `python check.py` で再計算と独立検算 |
 | [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
+| [誤収束後の文脈追加](experiments/delayed-context/) | experiments/delayed-context | `python check.py` でZIPと主要結果を検査。展開後に `python reproduce.py` で再計算 |
 | [方針転換と更新履歴の3実験](experiments/revision-continuity/) | experiments/revision-continuity | `python check.py` でZIPと主要な集計を検査。各ZIPの `python reproduce.py` で全件再計算 |
 | [指摘規則と記憶の8実験](experiments/rule-memory/) | experiments/rule-memory | `python check.py` でZIPと主要な集計を検査。個別の再現手順は各実験のページに掲載 |
 | [v0.9　自己適用](v0.9/) | v0.9 | `python check.py` で集計を検算、`python check.py --full` で回路から再計算 |

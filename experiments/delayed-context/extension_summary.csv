@@ -1,0 +1,11 @@
+scope,arm,targets,paths,ever,correct31,no_recovery_any_path,correct31_all_paths
+all,ABCD,2111,16888,3566,2369,1435,192
+all,A,243,1944,986,807,84,84
+all,B,837,6696,1309,741,584,46
+all,C,223,1784,420,281,136,23
+all,D,808,6464,851,540,631,39
+self_contained,ABCD,194,1552,382,273,131,28
+self_contained,A,38,304,83,52,24,5
+self_contained,B,43,344,79,51,28,6
+self_contained,C,42,336,126,102,24,12
+self_contained,D,71,568,94,68,55,5
