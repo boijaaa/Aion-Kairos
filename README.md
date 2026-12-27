@@ -4,6 +4,10 @@
 
 [実験の再現と検査](#verification) · [修正履歴](CHANGES.md)
 
+## [v0.9　相手に求めた検証を自分にも行うとどうなるか](v0.9/)
+
+TruthSayingEngineの自己適用という考え方を、二人の予測を選ぶ実験に移しました。検証前の案から選ぶと、相手だけを検証した場合に比べ、毎回両者を検証した場合の全問正解率は **67.30%から67.79%** に上がりました。予測が異なった試行（全体の2.51%）に限ると、52.33%から71.81%に上がりました。訂正済みの案から選ぶ場合は、全体の差が0.017ポイントに縮まりました。
+
 ## [v0.8　記憶を制限しても、次の質問を学べるか](v0.8/)
 
 480回路で、16回の質問から残り16問を予測しました。履歴を直接参照できない小型モデルでも、回答に合わせて質問を選ぶと、別の回路の質問列を使う場合より正答率が8.82ポイント上がりました。記憶制約による性能向上は確認できませんでした。
@@ -112,7 +116,7 @@ APIキーや手作業の採点は不要です。依存パッケージの導入�
 
 ## 実験の再現と検査
 
-全体の検査はLinux上のPython 3.12、GCCとOpenMPを想定しています。WindowsではWSL上のLinuxを使えます。NumPy、SciPy、pandasはv0.5用です。各実験の再計算は結果を上書きするので、保存版と比べるときはコピーで実行してください。
+全体の検査はLinux上のPython 3.12、GCCとOpenMPを想定しています。WindowsではWSL上のLinuxを使えます。v0.5ではNumPy、SciPy、pandasを、v0.8とv0.9ではNumPyを使います。各実験の再計算は結果を上書きするので、保存版と比べるときはコピーで実行してください。
 
 ```sh
 python -m venv .venv
@@ -134,6 +138,7 @@ python -m venv .venv
 | [二者](v0.6/pair/) | v0.6/pair | `python pair.py` の後に `python check_pair.py` |
 | v0.7 各実験 | 各実験のディレクトリ | `python run.py` の後に `python check.py` |
 | [追加対照Q](v0.7/series-and-parallel/natural-agreement/question-only/) | natural-agreement | `python question_only.py` の後に `python check_question_only.py` |
+| [v0.9　自己適用](v0.9/) | v0.9 | `python check.py` で集計を検算、`python check.py --full` で回路から再計算 |
 
 図を再生成する場合は `python -m pip install -r requirements-figures.txt` でMatplotlibを入れ、日本語フォント（Noto Sans CJK JPなど）を用意します。各実験の `figure.py` を使います。
 
