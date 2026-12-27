@@ -1,0 +1,13 @@
+setting,columns,wrong_after_3,standard_error
+facts96_all_hear,ADGJ BEHK CFIL,3.0435,0.0037
+facts96_all_hear,ADGJ CFIL BEHK,3.0435,0.0037
+facts96_all_hear,BEHK ADGJ CFIL,3.0435,0.0037
+facts96_all_hear,BEHK CFIL ADGJ,3.0435,0.0037
+facts96_all_hear,CFIL ADGJ BEHK,3.0435,0.0037
+facts96_all_hear,CFIL BEHK ADGJ,3.0435,0.0037
+circuits48_unit_hears,ADGJ BEHK CFIL,1.0021,0.0017
+circuits48_unit_hears,ADGJ CFIL BEHK,1.0021,0.0017
+circuits48_unit_hears,BEHK ADGJ CFIL,1.0021,0.0017
+circuits48_unit_hears,BEHK CFIL ADGJ,1.0021,0.0017
+circuits48_unit_hears,CFIL ADGJ BEHK,1.0021,0.0017
+circuits48_unit_hears,CFIL BEHK ADGJ,1.0021,0.0017
