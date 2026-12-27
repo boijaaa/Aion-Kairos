@@ -1,0 +1,561 @@
+reasons_for_proposals,reasons_for_found,proposals,looks,reached_pct
+no proposals,yes,,1,0.6225
+no proposals,yes,,2,2.0134
+no proposals,yes,,3,5.2833
+no proposals,yes,,4,12.6473
+no proposals,yes,,5,26.8156
+no proposals,yes,,6,47.5555
+no proposals,yes,,7,69.1959
+no proposals,yes,,8,85.3945
+no proposals,yes,,9,94.3947
+no proposals,yes,,10,98.2522
+no proposals,yes,,11,99.5502
+no proposals,yes,,12,99.9065
+no proposals,yes,,13,99.9825
+no proposals,yes,,14,99.9971
+no proposals,yes,,15,99.9995
+no proposals,yes,,16,99.9999
+no proposals,yes,,17,100.0
+no proposals,yes,,18,100.0
+no proposals,yes,,19,100.0
+no proposals,yes,,20,100.0
+no proposals,yes,,21,100.0
+no proposals,yes,,22,100.0
+no proposals,yes,,23,100.0
+no proposals,yes,,24,100.0
+no proposals,yes,,25,100.0
+no proposals,yes,,26,100.0
+no proposals,yes,,27,100.0
+no proposals,yes,,28,100.0
+no proposals,yes,,29,100.0
+no proposals,yes,,30,100.0
+no proposals,yes,,31,100.0
+no proposals,yes,,32,100.0
+no proposals,yes,,33,100.0
+no proposals,yes,,34,100.0
+no proposals,yes,,35,100.0
+no proposals,yes,,36,100.0
+no proposals,yes,,37,100.0
+no proposals,yes,,38,100.0
+no proposals,yes,,39,100.0
+no proposals,yes,,40,100.0
+no proposals,no,,1,0.6162
+no proposals,no,,2,1.2276
+no proposals,no,,3,1.8273
+no proposals,no,,4,2.4288
+no proposals,no,,5,3.0242
+no proposals,no,,6,3.6224
+no proposals,no,,7,4.216
+no proposals,no,,8,4.8048
+no proposals,no,,9,5.3948
+no proposals,no,,10,5.983
+no proposals,no,,11,6.5622
+no proposals,no,,12,7.1374
+no proposals,no,,13,7.7176
+no proposals,no,,14,8.2981
+no proposals,no,,15,8.875
+no proposals,no,,16,9.4526
+no proposals,no,,17,10.026
+no proposals,no,,18,10.5934
+no proposals,no,,19,11.1631
+no proposals,no,,20,11.7187
+no proposals,no,,21,12.2818
+no proposals,no,,22,12.8427
+no proposals,no,,23,13.4047
+no proposals,no,,24,13.9603
+no proposals,no,,25,14.5165
+no proposals,no,,26,15.0662
+no proposals,no,,27,15.6126
+no proposals,no,,28,16.1455
+no proposals,no,,29,16.6852
+no proposals,no,,30,17.2192
+no proposals,no,,31,17.7478
+no proposals,no,,32,18.2746
+no proposals,no,,33,18.7963
+no proposals,no,,34,19.3179
+no proposals,no,,35,19.8283
+no proposals,no,,36,20.3474
+no proposals,no,,37,20.863
+no proposals,no,,38,21.3757
+no proposals,no,,39,21.8812
+no proposals,no,,40,22.3891
+yes,yes,alike,1,0.7155
+yes,yes,alike,2,1.4332
+yes,yes,alike,3,2.1461
+yes,yes,alike,4,2.86
+yes,yes,alike,5,3.5796
+yes,yes,alike,6,15.6068
+yes,yes,alike,7,34.7956
+yes,yes,alike,8,57.3477
+yes,yes,alike,9,76.9456
+yes,yes,alike,10,89.8136
+yes,yes,alike,11,96.3477
+yes,yes,alike,12,98.935
+yes,yes,alike,13,99.749
+yes,yes,alike,14,99.9516
+yes,yes,alike,15,99.9927
+yes,yes,alike,16,99.9989
+yes,yes,alike,17,99.9998
+yes,yes,alike,18,100.0
+yes,yes,alike,19,100.0
+yes,yes,alike,20,100.0
+yes,yes,alike,21,100.0
+yes,yes,alike,22,100.0
+yes,yes,alike,23,100.0
+yes,yes,alike,24,100.0
+yes,yes,alike,25,100.0
+yes,yes,alike,26,100.0
+yes,yes,alike,27,100.0
+yes,yes,alike,28,100.0
+yes,yes,alike,29,100.0
+yes,yes,alike,30,100.0
+yes,yes,alike,31,100.0
+yes,yes,alike,32,100.0
+yes,yes,alike,33,100.0
+yes,yes,alike,34,100.0
+yes,yes,alike,35,100.0
+yes,yes,alike,36,100.0
+yes,yes,alike,37,100.0
+yes,yes,alike,38,100.0
+yes,yes,alike,39,100.0
+yes,yes,alike,40,100.0
+yes,yes,any,1,0.6998
+yes,yes,any,2,1.3998
+yes,yes,any,3,2.0875
+yes,yes,any,4,2.7988
+yes,yes,any,5,3.4987
+yes,yes,any,6,17.5305
+yes,yes,any,7,38.7386
+yes,yes,any,8,61.8942
+yes,yes,any,9,80.5829
+yes,yes,any,10,91.9795
+yes,yes,any,11,97.3115
+yes,yes,any,12,99.2583
+yes,yes,any,13,99.8388
+yes,yes,any,14,99.9699
+yes,yes,any,15,99.9967
+yes,yes,any,16,99.9996
+yes,yes,any,17,100.0
+yes,yes,any,18,100.0
+yes,yes,any,19,100.0
+yes,yes,any,20,100.0
+yes,yes,any,21,100.0
+yes,yes,any,22,100.0
+yes,yes,any,23,100.0
+yes,yes,any,24,100.0
+yes,yes,any,25,100.0
+yes,yes,any,26,100.0
+yes,yes,any,27,100.0
+yes,yes,any,28,100.0
+yes,yes,any,29,100.0
+yes,yes,any,30,100.0
+yes,yes,any,31,100.0
+yes,yes,any,32,100.0
+yes,yes,any,33,100.0
+yes,yes,any,34,100.0
+yes,yes,any,35,100.0
+yes,yes,any,36,100.0
+yes,yes,any,37,100.0
+yes,yes,any,38,100.0
+yes,yes,any,39,100.0
+yes,yes,any,40,100.0
+yes,yes,scattered,1,0.4025
+yes,yes,scattered,2,0.8143
+yes,yes,scattered,3,1.224
+yes,yes,scattered,4,1.6269
+yes,yes,scattered,5,2.0315
+yes,yes,scattered,6,15.6674
+yes,yes,scattered,7,36.9413
+yes,yes,scattered,8,60.7288
+yes,yes,scattered,9,80.1138
+yes,yes,scattered,10,91.901
+yes,yes,scattered,11,97.3488
+yes,yes,scattered,12,99.2951
+yes,yes,scattered,13,99.8486
+yes,yes,scattered,14,99.974
+yes,yes,scattered,15,99.9962
+yes,yes,scattered,16,99.9993
+yes,yes,scattered,17,99.9999
+yes,yes,scattered,18,100.0
+yes,yes,scattered,19,100.0
+yes,yes,scattered,20,100.0
+yes,yes,scattered,21,100.0
+yes,yes,scattered,22,100.0
+yes,yes,scattered,23,100.0
+yes,yes,scattered,24,100.0
+yes,yes,scattered,25,100.0
+yes,yes,scattered,26,100.0
+yes,yes,scattered,27,100.0
+yes,yes,scattered,28,100.0
+yes,yes,scattered,29,100.0
+yes,yes,scattered,30,100.0
+yes,yes,scattered,31,100.0
+yes,yes,scattered,32,100.0
+yes,yes,scattered,33,100.0
+yes,yes,scattered,34,100.0
+yes,yes,scattered,35,100.0
+yes,yes,scattered,36,100.0
+yes,yes,scattered,37,100.0
+yes,yes,scattered,38,100.0
+yes,yes,scattered,39,100.0
+yes,yes,scattered,40,100.0
+no,no,alike,1,0.7155
+no,no,alike,2,1.4332
+no,no,alike,3,2.1461
+no,no,alike,4,2.86
+no,no,alike,5,3.5796
+no,no,alike,6,4.1737
+no,no,alike,7,4.7568
+no,no,alike,8,5.3536
+no,no,alike,9,5.9332
+no,no,alike,10,6.5232
+no,no,alike,11,7.0953
+no,no,alike,12,7.6725
+no,no,alike,13,8.2432
+no,no,alike,14,8.8128
+no,no,alike,15,9.3787
+no,no,alike,16,9.9409
+no,no,alike,17,10.5003
+no,no,alike,18,11.0591
+no,no,alike,19,11.6118
+no,no,alike,20,12.1644
+no,no,alike,21,12.7175
+no,no,alike,22,13.2635
+no,no,alike,23,13.8126
+no,no,alike,24,14.3657
+no,no,alike,25,14.9022
+no,no,alike,26,15.4334
+no,no,alike,27,15.9715
+no,no,alike,28,16.5151
+no,no,alike,29,17.0348
+no,no,alike,30,17.5593
+no,no,alike,31,18.0815
+no,no,alike,32,18.6045
+no,no,alike,33,19.1213
+no,no,alike,34,19.6315
+no,no,alike,35,20.1417
+no,no,alike,36,20.6438
+no,no,alike,37,21.162
+no,no,alike,38,21.6706
+no,no,alike,39,22.1784
+no,no,alike,40,22.6858
+no,no,any,1,0.6998
+no,no,any,2,1.3998
+no,no,any,3,2.0875
+no,no,any,4,2.7988
+no,no,any,5,3.4987
+no,no,any,6,4.0936
+no,no,any,7,4.6833
+no,no,any,8,5.2663
+no,no,any,9,5.8524
+no,no,any,10,6.4365
+no,no,any,11,7.0215
+no,no,any,12,7.6061
+no,no,any,13,8.1782
+no,no,any,14,8.7509
+no,no,any,15,9.3118
+no,no,any,16,9.8781
+no,no,any,17,10.4383
+no,no,any,18,10.9995
+no,no,any,19,11.5601
+no,no,any,20,12.119
+no,no,any,21,12.6728
+no,no,any,22,13.2245
+no,no,any,23,13.7749
+no,no,any,24,14.3224
+no,no,any,25,14.8586
+no,no,any,26,15.3975
+no,no,any,27,15.9294
+no,no,any,28,16.4545
+no,no,any,29,16.9799
+no,no,any,30,17.5131
+no,no,any,31,18.0316
+no,no,any,32,18.5474
+no,no,any,33,19.0598
+no,no,any,34,19.5782
+no,no,any,35,20.0976
+no,no,any,36,20.6096
+no,no,any,37,21.1214
+no,no,any,38,21.628
+no,no,any,39,22.125
+no,no,any,40,22.6302
+no,no,scattered,1,0.4025
+no,no,scattered,2,0.8143
+no,no,scattered,3,1.224
+no,no,scattered,4,1.6269
+no,no,scattered,5,2.0315
+no,no,scattered,6,2.6465
+no,no,scattered,7,3.2592
+no,no,scattered,8,3.8537
+no,no,scattered,9,4.4593
+no,no,scattered,10,5.0604
+no,no,scattered,11,5.6641
+no,no,scattered,12,6.2558
+no,no,scattered,13,6.8447
+no,no,scattered,14,7.4296
+no,no,scattered,15,8.0119
+no,no,scattered,16,8.6003
+no,no,scattered,17,9.179
+no,no,scattered,18,9.7648
+no,no,scattered,19,10.3355
+no,no,scattered,20,10.8987
+no,no,scattered,21,11.4617
+no,no,scattered,22,12.0271
+no,no,scattered,23,12.5801
+no,no,scattered,24,13.14
+no,no,scattered,25,13.6999
+no,no,scattered,26,14.2442
+no,no,scattered,27,14.7901
+no,no,scattered,28,15.3418
+no,no,scattered,29,15.8906
+no,no,scattered,30,16.4298
+no,no,scattered,31,16.9662
+no,no,scattered,32,17.5021
+no,no,scattered,33,18.0354
+no,no,scattered,34,18.5555
+no,no,scattered,35,19.0822
+no,no,scattered,36,19.6149
+no,no,scattered,37,20.1511
+no,no,scattered,38,20.6751
+no,no,scattered,39,21.1854
+no,no,scattered,40,21.7032
+forgotten,yes,alike,1,0.7155
+forgotten,yes,alike,2,1.4332
+forgotten,yes,alike,3,2.1461
+forgotten,yes,alike,4,2.86
+forgotten,yes,alike,5,3.5796
+forgotten,yes,alike,6,4.1539
+forgotten,yes,alike,7,5.4587
+forgotten,yes,alike,8,8.5341
+forgotten,yes,alike,9,15.5575
+forgotten,yes,alike,10,29.1689
+forgotten,yes,alike,11,49.2206
+forgotten,yes,alike,12,70.1897
+forgotten,yes,alike,13,85.8827
+forgotten,yes,alike,14,94.568
+forgotten,yes,alike,15,98.2935
+forgotten,yes,alike,16,99.5633
+forgotten,yes,alike,17,99.9065
+forgotten,yes,alike,18,99.9829
+forgotten,yes,alike,19,99.9977
+forgotten,yes,alike,20,99.9997
+forgotten,yes,alike,21,100.0
+forgotten,yes,alike,22,100.0
+forgotten,yes,alike,23,100.0
+forgotten,yes,alike,24,100.0
+forgotten,yes,alike,25,100.0
+forgotten,yes,alike,26,100.0
+forgotten,yes,alike,27,100.0
+forgotten,yes,alike,28,100.0
+forgotten,yes,alike,29,100.0
+forgotten,yes,alike,30,100.0
+forgotten,yes,alike,31,100.0
+forgotten,yes,alike,32,100.0
+forgotten,yes,alike,33,100.0
+forgotten,yes,alike,34,100.0
+forgotten,yes,alike,35,100.0
+forgotten,yes,alike,36,100.0
+forgotten,yes,alike,37,100.0
+forgotten,yes,alike,38,100.0
+forgotten,yes,alike,39,100.0
+forgotten,yes,alike,40,100.0
+forgotten,yes,any,1,0.6998
+forgotten,yes,any,2,1.3998
+forgotten,yes,any,3,2.0875
+forgotten,yes,any,4,2.7988
+forgotten,yes,any,5,3.4987
+forgotten,yes,any,6,4.0625
+forgotten,yes,any,7,5.3687
+forgotten,yes,any,8,8.4789
+forgotten,yes,any,9,15.4833
+forgotten,yes,any,10,29.0991
+forgotten,yes,any,11,49.1465
+forgotten,yes,any,12,70.1549
+forgotten,yes,any,13,85.8673
+forgotten,yes,any,14,94.5746
+forgotten,yes,any,15,98.2929
+forgotten,yes,any,16,99.5616
+forgotten,yes,any,17,99.9049
+forgotten,yes,any,18,99.9841
+forgotten,yes,any,19,99.9977
+forgotten,yes,any,20,99.9997
+forgotten,yes,any,21,100.0
+forgotten,yes,any,22,100.0
+forgotten,yes,any,23,100.0
+forgotten,yes,any,24,100.0
+forgotten,yes,any,25,100.0
+forgotten,yes,any,26,100.0
+forgotten,yes,any,27,100.0
+forgotten,yes,any,28,100.0
+forgotten,yes,any,29,100.0
+forgotten,yes,any,30,100.0
+forgotten,yes,any,31,100.0
+forgotten,yes,any,32,100.0
+forgotten,yes,any,33,100.0
+forgotten,yes,any,34,100.0
+forgotten,yes,any,35,100.0
+forgotten,yes,any,36,100.0
+forgotten,yes,any,37,100.0
+forgotten,yes,any,38,100.0
+forgotten,yes,any,39,100.0
+forgotten,yes,any,40,100.0
+forgotten,yes,scattered,1,0.4025
+forgotten,yes,scattered,2,0.8143
+forgotten,yes,scattered,3,1.224
+forgotten,yes,scattered,4,1.6269
+forgotten,yes,scattered,5,2.0315
+forgotten,yes,scattered,6,2.6316
+forgotten,yes,scattered,7,3.9948
+forgotten,yes,scattered,8,7.1999
+forgotten,yes,scattered,9,14.3658
+forgotten,yes,scattered,10,28.2121
+forgotten,yes,scattered,11,48.4962
+forgotten,yes,scattered,12,69.7216
+forgotten,yes,scattered,13,85.6805
+forgotten,yes,scattered,14,94.4843
+forgotten,yes,scattered,15,98.2689
+forgotten,yes,scattered,16,99.5487
+forgotten,yes,scattered,17,99.9013
+forgotten,yes,scattered,18,99.9824
+forgotten,yes,scattered,19,99.9971
+forgotten,yes,scattered,20,99.9996
+forgotten,yes,scattered,21,100.0
+forgotten,yes,scattered,22,100.0
+forgotten,yes,scattered,23,100.0
+forgotten,yes,scattered,24,100.0
+forgotten,yes,scattered,25,100.0
+forgotten,yes,scattered,26,100.0
+forgotten,yes,scattered,27,100.0
+forgotten,yes,scattered,28,100.0
+forgotten,yes,scattered,29,100.0
+forgotten,yes,scattered,30,100.0
+forgotten,yes,scattered,31,100.0
+forgotten,yes,scattered,32,100.0
+forgotten,yes,scattered,33,100.0
+forgotten,yes,scattered,34,100.0
+forgotten,yes,scattered,35,100.0
+forgotten,yes,scattered,36,100.0
+forgotten,yes,scattered,37,100.0
+forgotten,yes,scattered,38,100.0
+forgotten,yes,scattered,39,100.0
+forgotten,yes,scattered,40,100.0
+yes,no,alike,1,0.7155
+yes,no,alike,2,1.4332
+yes,no,alike,3,2.1461
+yes,no,alike,4,2.86
+yes,no,alike,5,3.5796
+yes,no,alike,6,15.6158
+yes,no,alike,7,25.5166
+yes,no,alike,8,33.4562
+yes,no,alike,9,40.1078
+yes,no,alike,10,45.6916
+yes,no,alike,11,50.4906
+yes,no,alike,12,54.7293
+yes,no,alike,13,58.5044
+yes,no,alike,14,61.9199
+yes,no,alike,15,64.8426
+yes,no,alike,16,67.521
+yes,no,alike,17,69.9079
+yes,no,alike,18,72.0967
+yes,no,alike,19,74.0826
+yes,no,alike,20,75.9043
+yes,no,alike,21,77.5371
+yes,no,alike,22,79.0401
+yes,no,alike,23,80.4395
+yes,no,alike,24,81.721
+yes,no,alike,25,82.8909
+yes,no,alike,26,83.9523
+yes,no,alike,27,84.9513
+yes,no,alike,28,85.8993
+yes,no,alike,29,86.7947
+yes,no,alike,30,87.5636
+yes,no,alike,31,88.2967
+yes,no,alike,32,88.9813
+yes,no,alike,33,89.6241
+yes,no,alike,34,90.205
+yes,no,alike,35,90.7453
+yes,no,alike,36,91.2614
+yes,no,alike,37,91.7449
+yes,no,alike,38,92.2092
+yes,no,alike,39,92.6177
+yes,no,alike,40,93.0151
+yes,no,any,1,0.6998
+yes,no,any,2,1.3998
+yes,no,any,3,2.0875
+yes,no,any,4,2.7988
+yes,no,any,5,3.4987
+yes,no,any,6,17.514
+yes,no,any,7,28.7817
+yes,no,any,8,37.7351
+yes,no,any,9,45.0785
+yes,no,any,10,51.069
+yes,no,any,11,56.2111
+yes,no,any,12,60.6597
+yes,no,any,13,64.5898
+yes,no,any,14,68.0555
+yes,no,any,15,70.952
+yes,no,any,16,73.6026
+yes,no,any,17,75.9313
+yes,no,any,18,78.047
+yes,no,any,19,79.9029
+yes,no,any,20,81.6039
+yes,no,any,21,83.0933
+yes,no,any,22,84.4503
+yes,no,any,23,85.6817
+yes,no,any,24,86.8141
+yes,no,any,25,87.8283
+yes,no,any,26,88.7352
+yes,no,any,27,89.5788
+yes,no,any,28,90.3726
+yes,no,any,29,91.1029
+yes,no,any,30,91.7315
+yes,no,any,31,92.3203
+yes,no,any,32,92.8669
+yes,no,any,33,93.373
+yes,no,any,34,93.8232
+yes,no,any,35,94.2464
+yes,no,any,36,94.6255
+yes,no,any,37,94.987
+yes,no,any,38,95.3322
+yes,no,any,39,95.6374
+yes,no,any,40,95.9208
+yes,no,scattered,1,0.4025
+yes,no,scattered,2,0.8143
+yes,no,scattered,3,1.224
+yes,no,scattered,4,1.6269
+yes,no,scattered,5,2.0315
+yes,no,scattered,6,15.6846
+yes,no,scattered,7,26.9531
+yes,no,scattered,8,36.0802
+yes,no,scattered,9,43.6885
+yes,no,scattered,10,50.0205
+yes,no,scattered,11,55.4619
+yes,no,scattered,12,60.1996
+yes,no,scattered,13,64.3524
+yes,no,scattered,14,68.0011
+yes,no,scattered,15,71.142
+yes,no,scattered,16,73.9326
+yes,no,scattered,17,76.3798
+yes,no,scattered,18,78.596
+yes,no,scattered,19,80.5754
+yes,no,scattered,20,82.3483
+yes,no,scattered,21,83.9105
+yes,no,scattered,22,85.3076
+yes,no,scattered,23,86.5802
+yes,no,scattered,24,87.7216
+yes,no,scattered,25,88.7388
+yes,no,scattered,26,89.6616
+yes,no,scattered,27,90.5139
+yes,no,scattered,28,91.2916
+yes,no,scattered,29,92.01
+yes,no,scattered,30,92.6404
+yes,no,scattered,31,93.2152
+yes,no,scattered,32,93.7441
+yes,no,scattered,33,94.2393
+yes,no,scattered,34,94.6865
+yes,no,scattered,35,95.0898
+yes,no,scattered,36,95.4531
+yes,no,scattered,37,95.8053
+yes,no,scattered,38,96.1296
+yes,no,scattered,39,96.4125
+yes,no,scattered,40,96.6834
