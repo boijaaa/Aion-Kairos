@@ -78,6 +78,10 @@ Aは規則を言わず、Bの選択に承認か拒否だけを返します。40�
 
 同じ16件から中間の研究を1件ずつ外し、最後の研究を受理できるか調べました。手法の共通度が25%以上なら進む条件では、R08とR12のどちらを外しても止まりました。中間14件の残し方を全16,384通り試すと、R08を通らずに届く例は1,024通りありました。R12を通らずに届く例はありませんでした。許容幅を広げると、R12にも迂回路ができます。
 
+#### [RSSI — Functional Bridge Ablation（Logic Hybrid Engine）](experiments/lhe-bridge/)
+
+R12（Logic Hybrid Engine）のどの機能が前後の研究をつなぐのでしょうか。前回と同じ順序・共通度25%以上の条件で、R12の4機能の残し方16通りを比較しました。グラフ計算・根拠の保持・介入選択をそろえた2通りでR15に届きました。6モジュールの機能の重なりと、保存済みの重みを使える場合の違いも調べました。
+
 ### [Series and Parallel](v0.7/series-and-parallel/)
 
 二人の予測を一つにそろえる直列と、予測は別々のまま同じ所を聞く並列を比べました。質問18回、役割交換なしの400組で、最終誤り率は直列8.6823%、並列6.7734%、普通の質問6.6546%でした。並列が普通の質問より良かったのは188組です。
@@ -169,6 +173,7 @@ python -m venv .venv
 | v0.7 各実験 | 各実験のディレクトリ | `python run.py` の後に `python check.py` |
 | [=DISTILLATION($A1)](v0.7/mixed-reference/distillation/) | v0.7/mixed-reference/distillation | `python run_main.py`、`python run_supplement.py` の後に `python check.py` |
 | [追加対照Q](v0.7/series-and-parallel/natural-agreement/question-only/) | natural-agreement | `python question_only.py` の後に `python check_question_only.py` |
+| [Logic Hybrid Engineの機能除外](experiments/lhe-bridge/) | experiments/lhe-bridge | `python check.py` で再計算と全列挙による検算 |
 | [RSSIの順序付き到達性](experiments/rssi-ordered-reachability/) | experiments/rssi-ordered-reachability | `python check.py` で再計算と独立検算 |
 | [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
 | [誤収束後の文脈追加](experiments/delayed-context/) | experiments/delayed-context | `python check.py` でZIPと主要結果を検査。展開後に `python reproduce.py` で再計算 |

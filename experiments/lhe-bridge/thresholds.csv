@@ -1,0 +1,2199 @@
+mask,order,metric,lower,upper,reached,path
+0,original,jaccard,0,1/6,0,0
+0,original,jaccard,1/6,1/5,0,0
+0,original,jaccard,1/5,1/4,0,0
+0,original,jaccard,1/4,1/3,0,0
+0,original,jaccard,1/3,2/5,0,0
+0,original,jaccard,2/5,1/2,0,0
+0,original,jaccard,1/2,3/5,0,0
+0,original,jaccard,3/5,2/3,0,0 4 5 6
+0,original,jaccard,2/3,5/7,0,0 4 5 6 8
+0,original,jaccard,5/7,3/4,0,0 4 5 6 8
+0,original,jaccard,3/4,4/5,0,0 2 4 5 6 8
+0,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8
+0,original,jaccard,5/6,6/7,0,0 2 3 4 5 6 8
+0,original,jaccard,6/7,7/8,0,0 2 3 4 5 6 8
+0,original,jaccard,7/8,8/9,0,0 2 3 4 5 6 8
+0,original,jaccard,8/9,9/10,0,0 2 3 4 5 6 8 11 13
+0,original,jaccard,9/10,1,0,0 2 3 4 5 6 8 11 13
+0,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+0,first_commit,jaccard,0,1/6,0,0
+0,first_commit,jaccard,1/6,1/5,0,0
+0,first_commit,jaccard,1/5,1/4,0,0
+0,first_commit,jaccard,1/4,1/3,0,0
+0,first_commit,jaccard,1/3,2/5,0,0
+0,first_commit,jaccard,2/5,1/2,0,0
+0,first_commit,jaccard,1/2,3/5,0,0
+0,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+0,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+0,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+0,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8
+0,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8
+0,first_commit,jaccard,5/6,6/7,0,0 2 4 5 6 3 8
+0,first_commit,jaccard,6/7,7/8,0,0 2 4 5 6 3 8
+0,first_commit,jaccard,7/8,8/9,0,0 2 4 5 6 3 8
+0,first_commit,jaccard,8/9,9/10,0,0 2 4 5 6 3 8 11 13
+0,first_commit,jaccard,9/10,1,0,0 2 4 5 6 3 8 11 13
+0,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+0,original,scalar,0,1/90,0,0
+0,original,scalar,1/90,1/42,0,0
+0,original,scalar,1/42,2/63,0,0 1 2
+0,original,scalar,2/63,3/70,0,0 1 2 4 8
+0,original,scalar,3/70,1/18,0,0 1 2 4 8
+0,original,scalar,1/18,1/15,0,0 1 2 4 8
+0,original,scalar,1/15,1/10,0,0 1 2 4 8
+0,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 12 13
+0,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 12 13
+0,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 12 13
+0,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 12 13
+0,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 12 13
+0,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 12 13
+0,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 12 13
+0,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 12 13
+0,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 12 13
+0,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+0,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+0,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+0,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+0,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+0,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+0,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+0,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+0,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+0,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+0,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+0,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+0,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+0,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+0,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+0,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+0,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+0,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+0,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+0,first_commit,scalar,0,1/90,0,0
+0,first_commit,scalar,1/90,1/42,0,0
+0,first_commit,scalar,1/42,2/63,0,0 1 2
+0,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+0,first_commit,scalar,3/70,1/18,0,0 1 2 4 8
+0,first_commit,scalar,1/18,1/15,0,0 1 2 4 8
+0,first_commit,scalar,1/15,1/10,0,0 1 2 4 8
+0,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 12 13
+0,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 12 13
+0,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+0,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 12 13
+0,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 12 13
+0,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 12 13
+0,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 12 13
+0,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 12 13
+0,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+0,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+0,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+0,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+0,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+0,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+0,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+0,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+0,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+0,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+0,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+0,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+0,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+0,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+0,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+0,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+0,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+0,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+0,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+0,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+0,original,hamming,0,1/15,0,0
+0,original,hamming,1/15,2/15,0,0
+0,original,hamming,2/15,1/5,0,0 12 13
+0,original,hamming,1/5,4/15,0,0 2 12 13
+0,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+0,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8
+0,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+0,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+0,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+0,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+0,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+0,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+0,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+0,first_commit,hamming,0,1/15,0,0
+0,first_commit,hamming,1/15,2/15,0,0
+0,first_commit,hamming,2/15,1/5,0,0 12 13
+0,first_commit,hamming,1/5,4/15,0,0 2 12 13
+0,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+0,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8
+0,first_commit,hamming,2/5,7/15,1,0 1 2 4 5 6 3 8 12 13 14 15
+0,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+0,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+0,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+0,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+0,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+0,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+0,original,shared2,0,0,0,0 4 5 6 8
+0,first_commit,shared2,0,0,0,0 4 5 6 8
+1,original,jaccard,0,1/6,0,0
+1,original,jaccard,1/6,1/5,0,0
+1,original,jaccard,1/5,1/4,0,0
+1,original,jaccard,1/4,1/3,0,0
+1,original,jaccard,1/3,2/5,0,0
+1,original,jaccard,2/5,1/2,0,0
+1,original,jaccard,1/2,3/5,0,0 12
+1,original,jaccard,3/5,2/3,0,0 4 5 6
+1,original,jaccard,2/3,5/7,0,0 4 5 6 8
+1,original,jaccard,5/7,3/4,0,0 4 5 6 8
+1,original,jaccard,3/4,4/5,0,0 2 4 5 6 8
+1,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8
+1,original,jaccard,5/6,6/7,1,0 2 3 4 5 6 8 12 14 15
+1,original,jaccard,6/7,7/8,1,0 2 3 4 5 6 8 12 14 15
+1,original,jaccard,7/8,8/9,1,0 2 3 4 5 6 8 12 14 15
+1,original,jaccard,8/9,9/10,1,0 2 3 4 5 6 8 11 12 14 15
+1,original,jaccard,9/10,1,1,0 2 3 4 5 6 8 11 12 14 15
+1,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+1,first_commit,jaccard,0,1/6,0,0
+1,first_commit,jaccard,1/6,1/5,0,0
+1,first_commit,jaccard,1/5,1/4,0,0
+1,first_commit,jaccard,1/4,1/3,0,0
+1,first_commit,jaccard,1/3,2/5,0,0
+1,first_commit,jaccard,2/5,1/2,0,0
+1,first_commit,jaccard,1/2,3/5,0,0 12
+1,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+1,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+1,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+1,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8
+1,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8
+1,first_commit,jaccard,5/6,6/7,1,0 2 4 5 6 3 8 12 14 15
+1,first_commit,jaccard,6/7,7/8,1,0 2 4 5 6 3 8 12 14 15
+1,first_commit,jaccard,7/8,8/9,1,0 2 4 5 6 3 8 12 14 15
+1,first_commit,jaccard,8/9,9/10,1,0 2 4 5 6 3 8 11 12 14 15
+1,first_commit,jaccard,9/10,1,1,0 2 4 5 6 3 8 11 12 14 15
+1,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+1,original,scalar,0,1/90,0,0
+1,original,scalar,1/90,1/42,0,0
+1,original,scalar,1/42,2/63,0,0 1 2
+1,original,scalar,2/63,1/30,0,0 1 2 4 8
+1,original,scalar,1/30,3/70,0,0 1 2 4 8
+1,original,scalar,3/70,1/18,0,0 1 2 4 8
+1,original,scalar,1/18,2/35,0,0 1 2 4 8
+1,original,scalar,2/35,1/15,0,0 1 2 4 8
+1,original,scalar,1/15,3/35,0,0 1 2 4 8
+1,original,scalar,3/35,4/45,0,0 1 2 4 8
+1,original,scalar,4/45,1/10,0,0 1 2 4 8
+1,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+1,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 13
+1,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 13
+1,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 13
+1,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 13
+1,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 13
+1,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 13
+1,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 12 13
+1,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 12 13
+1,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+1,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+1,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+1,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+1,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+1,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+1,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+1,original,scalar,18/35,3/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+1,original,scalar,3/5,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+1,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+1,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+1,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+1,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+1,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+1,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+1,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+1,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+1,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+1,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+1,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+1,first_commit,scalar,0,1/90,0,0
+1,first_commit,scalar,1/90,1/42,0,0
+1,first_commit,scalar,1/42,2/63,0,0 1 2
+1,first_commit,scalar,2/63,1/30,0,0 1 2 4 8
+1,first_commit,scalar,1/30,3/70,0,0 1 2 4 8
+1,first_commit,scalar,3/70,1/18,0,0 1 2 4 8
+1,first_commit,scalar,1/18,2/35,0,0 1 2 4 8
+1,first_commit,scalar,2/35,1/15,0,0 1 2 4 8
+1,first_commit,scalar,1/15,3/35,0,0 1 2 4 8
+1,first_commit,scalar,3/35,4/45,0,0 1 2 4 8
+1,first_commit,scalar,4/45,1/10,0,0 1 2 4 8
+1,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+1,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 13
+1,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 13
+1,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 13
+1,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 13
+1,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 13
+1,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 13
+1,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 12 13
+1,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+1,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+1,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+1,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+1,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+1,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+1,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+1,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+1,first_commit,scalar,18/35,3/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+1,first_commit,scalar,3/5,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+1,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+1,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+1,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+1,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+1,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+1,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+1,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+1,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+1,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+1,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+1,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+1,original,hamming,0,1/15,0,0
+1,original,hamming,1/15,2/15,0,0 12
+1,original,hamming,2/15,1/5,0,0 12
+1,original,hamming,1/5,4/15,0,0 2 12 13
+1,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+1,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8 12 13
+1,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+1,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+1,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+1,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+1,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+1,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+1,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+1,first_commit,hamming,0,1/15,0,0
+1,first_commit,hamming,1/15,2/15,0,0 12
+1,first_commit,hamming,2/15,1/5,0,0 12
+1,first_commit,hamming,1/5,4/15,0,0 2 12 13
+1,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+1,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8 12 13
+1,first_commit,hamming,2/5,7/15,1,0 1 2 4 5 6 3 8 12 13 14 15
+1,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+1,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+1,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+1,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+1,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+1,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+1,original,shared2,0,0,0,0 4 5 6 8
+1,first_commit,shared2,0,0,0,0 4 5 6 8
+2,original,jaccard,0,1/6,0,0
+2,original,jaccard,1/6,1/5,0,0
+2,original,jaccard,1/5,1/4,0,0
+2,original,jaccard,1/4,1/3,0,0
+2,original,jaccard,1/3,2/5,0,0
+2,original,jaccard,2/5,1/2,0,0
+2,original,jaccard,1/2,3/5,0,0
+2,original,jaccard,3/5,2/3,0,0 4 5 6
+2,original,jaccard,2/3,5/7,0,0 4 5 6 8
+2,original,jaccard,5/7,3/4,0,0 4 5 6 8
+2,original,jaccard,3/4,4/5,0,0 2 4 5 6 8
+2,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8
+2,original,jaccard,5/6,6/7,0,0 2 3 4 5 6 8
+2,original,jaccard,6/7,7/8,0,0 2 3 4 5 6 8
+2,original,jaccard,7/8,8/9,0,0 2 3 4 5 6 8
+2,original,jaccard,8/9,9/10,0,0 2 3 4 5 6 8 11 13
+2,original,jaccard,9/10,1,0,0 2 3 4 5 6 8 11 13
+2,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+2,first_commit,jaccard,0,1/6,0,0
+2,first_commit,jaccard,1/6,1/5,0,0
+2,first_commit,jaccard,1/5,1/4,0,0
+2,first_commit,jaccard,1/4,1/3,0,0
+2,first_commit,jaccard,1/3,2/5,0,0
+2,first_commit,jaccard,2/5,1/2,0,0
+2,first_commit,jaccard,1/2,3/5,0,0
+2,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+2,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+2,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+2,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8
+2,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8
+2,first_commit,jaccard,5/6,6/7,0,0 2 4 5 6 3 8
+2,first_commit,jaccard,6/7,7/8,0,0 2 4 5 6 3 8
+2,first_commit,jaccard,7/8,8/9,0,0 2 4 5 6 3 8
+2,first_commit,jaccard,8/9,9/10,0,0 2 4 5 6 3 8 11 13
+2,first_commit,jaccard,9/10,1,0,0 2 4 5 6 3 8 11 13
+2,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+2,original,scalar,0,1/90,0,0
+2,original,scalar,1/90,1/42,0,0
+2,original,scalar,1/42,2/63,0,0 1 2
+2,original,scalar,2/63,1/30,0,0 1 2 4 8
+2,original,scalar,1/30,3/70,0,0 1 2 4 8
+2,original,scalar,3/70,1/18,0,0 1 2 4 8
+2,original,scalar,1/18,2/35,0,0 1 2 4 8
+2,original,scalar,2/35,1/15,0,0 1 2 4 8
+2,original,scalar,1/15,3/35,0,0 1 2 4 8
+2,original,scalar,3/35,4/45,0,0 1 2 4 8
+2,original,scalar,4/45,1/10,0,0 1 2 4 8
+2,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+2,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 13
+2,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 13
+2,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 13
+2,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 13
+2,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 13
+2,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 13
+2,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 12 13
+2,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 12 13
+2,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+2,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+2,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+2,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+2,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+2,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+2,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+2,original,scalar,18/35,3/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+2,original,scalar,3/5,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+2,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+2,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+2,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+2,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+2,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+2,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+2,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+2,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+2,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+2,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+2,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+2,first_commit,scalar,0,1/90,0,0
+2,first_commit,scalar,1/90,1/42,0,0
+2,first_commit,scalar,1/42,2/63,0,0 1 2
+2,first_commit,scalar,2/63,1/30,0,0 1 2 4 8
+2,first_commit,scalar,1/30,3/70,0,0 1 2 4 8
+2,first_commit,scalar,3/70,1/18,0,0 1 2 4 8
+2,first_commit,scalar,1/18,2/35,0,0 1 2 4 8
+2,first_commit,scalar,2/35,1/15,0,0 1 2 4 8
+2,first_commit,scalar,1/15,3/35,0,0 1 2 4 8
+2,first_commit,scalar,3/35,4/45,0,0 1 2 4 8
+2,first_commit,scalar,4/45,1/10,0,0 1 2 4 8
+2,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+2,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 13
+2,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 13
+2,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 13
+2,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 13
+2,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 13
+2,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 13
+2,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 12 13
+2,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+2,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+2,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+2,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+2,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+2,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+2,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+2,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+2,first_commit,scalar,18/35,3/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+2,first_commit,scalar,3/5,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+2,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+2,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+2,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+2,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+2,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+2,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+2,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+2,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+2,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+2,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+2,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+2,original,hamming,0,1/15,0,0
+2,original,hamming,1/15,2/15,0,0
+2,original,hamming,2/15,1/5,0,0
+2,original,hamming,1/5,4/15,0,0 2
+2,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+2,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8
+2,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+2,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+2,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+2,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+2,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+2,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+2,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+2,first_commit,hamming,0,1/15,0,0
+2,first_commit,hamming,1/15,2/15,0,0
+2,first_commit,hamming,2/15,1/5,0,0
+2,first_commit,hamming,1/5,4/15,0,0 2
+2,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+2,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8
+2,first_commit,hamming,2/5,7/15,0,0 1 2 4 5 6 3 8
+2,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+2,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+2,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+2,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+2,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+2,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+2,original,shared2,0,0,0,0 4 5 6 8
+2,first_commit,shared2,0,0,0,0 4 5 6 8
+3,original,jaccard,0,1/6,0,0
+3,original,jaccard,1/6,1/5,0,0
+3,original,jaccard,1/5,1/4,0,0
+3,original,jaccard,1/4,1/3,0,0
+3,original,jaccard,1/3,2/5,0,0
+3,original,jaccard,2/5,1/2,0,0
+3,original,jaccard,1/2,3/5,0,0
+3,original,jaccard,3/5,2/3,0,0 4 5 6
+3,original,jaccard,2/3,5/7,0,0 4 5 6 8
+3,original,jaccard,5/7,3/4,0,0 4 5 6 8
+3,original,jaccard,3/4,4/5,0,0 2 4 5 6 8
+3,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8
+3,original,jaccard,5/6,6/7,0,0 2 3 4 5 6 8
+3,original,jaccard,6/7,7/8,1,0 2 3 4 5 6 8 12 14 15
+3,original,jaccard,7/8,8/9,1,0 2 3 4 5 6 8 12 14 15
+3,original,jaccard,8/9,9/10,1,0 2 3 4 5 6 8 11 12 14 15
+3,original,jaccard,9/10,1,1,0 2 3 4 5 6 8 11 12 14 15
+3,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+3,first_commit,jaccard,0,1/6,0,0
+3,first_commit,jaccard,1/6,1/5,0,0
+3,first_commit,jaccard,1/5,1/4,0,0
+3,first_commit,jaccard,1/4,1/3,0,0
+3,first_commit,jaccard,1/3,2/5,0,0
+3,first_commit,jaccard,2/5,1/2,0,0
+3,first_commit,jaccard,1/2,3/5,0,0
+3,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+3,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+3,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+3,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8
+3,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8
+3,first_commit,jaccard,5/6,6/7,0,0 2 4 5 6 3 8
+3,first_commit,jaccard,6/7,7/8,1,0 2 4 5 6 3 8 12 14 15
+3,first_commit,jaccard,7/8,8/9,1,0 2 4 5 6 3 8 12 14 15
+3,first_commit,jaccard,8/9,9/10,1,0 2 4 5 6 3 8 11 12 14 15
+3,first_commit,jaccard,9/10,1,1,0 2 4 5 6 3 8 11 12 14 15
+3,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+3,original,scalar,0,1/90,0,0
+3,original,scalar,1/90,1/42,0,0
+3,original,scalar,1/42,2/63,0,0 1 2
+3,original,scalar,2/63,3/70,0,0 1 2 4 8
+3,original,scalar,3/70,1/18,0,0 1 2 4 8
+3,original,scalar,1/18,1/15,0,0 1 2 4 8
+3,original,scalar,1/15,1/10,0,0 1 2 4 8
+3,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+3,original,scalar,1/9,4/35,0,0 1 2 4 5 6 8 9 10 13
+3,original,scalar,4/35,5/42,0,0 1 2 4 5 6 8 9 10 13
+3,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 13
+3,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 13
+3,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 13
+3,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 13
+3,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 13
+3,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 13
+3,original,scalar,3/14,7/30,0,0 1 2 3 4 5 6 8 9 10 13
+3,original,scalar,7/30,9/35,0,0 1 2 3 4 5 6 8 9 10 13
+3,original,scalar,9/35,2/7,0,0 1 2 3 4 5 6 8 9 10 13
+3,original,scalar,2/7,13/45,0,0 1 2 3 4 5 6 8 9 10 11 12
+3,original,scalar,13/45,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12
+3,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12
+3,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12
+3,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12
+3,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12
+3,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+3,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+3,original,scalar,18/35,3/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+3,original,scalar,3/5,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+3,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+3,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+3,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+3,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+3,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+3,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+3,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+3,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+3,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+3,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+3,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+3,first_commit,scalar,0,1/90,0,0
+3,first_commit,scalar,1/90,1/42,0,0
+3,first_commit,scalar,1/42,2/63,0,0 1 2
+3,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+3,first_commit,scalar,3/70,1/18,0,0 1 2 4 8
+3,first_commit,scalar,1/18,1/15,0,0 1 2 4 8
+3,first_commit,scalar,1/15,1/10,0,0 1 2 4 8
+3,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+3,first_commit,scalar,1/9,4/35,0,0 1 2 4 5 6 3 8 9 10 13
+3,first_commit,scalar,4/35,5/42,0,0 1 2 4 5 6 3 8 9 10 13
+3,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 13
+3,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 13
+3,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 13
+3,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 13
+3,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 13
+3,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 13
+3,first_commit,scalar,3/14,7/30,0,0 1 2 4 5 6 3 8 9 10 13
+3,first_commit,scalar,7/30,9/35,0,0 1 2 4 5 6 3 8 9 10 13
+3,first_commit,scalar,9/35,2/7,0,0 1 2 4 5 6 3 8 9 10 13
+3,first_commit,scalar,2/7,13/45,0,0 1 2 4 5 6 3 8 9 10 11 12
+3,first_commit,scalar,13/45,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12
+3,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12
+3,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12
+3,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12
+3,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12
+3,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+3,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+3,first_commit,scalar,18/35,3/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+3,first_commit,scalar,3/5,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+3,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+3,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+3,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+3,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+3,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+3,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+3,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+3,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+3,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+3,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+3,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+3,original,hamming,0,1/15,0,0
+3,original,hamming,1/15,2/15,0,0
+3,original,hamming,2/15,1/5,1,0 12 14 15
+3,original,hamming,1/5,4/15,1,0 2 12 14 15
+3,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+3,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8
+3,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+3,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+3,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+3,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+3,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+3,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+3,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+3,first_commit,hamming,0,1/15,0,0
+3,first_commit,hamming,1/15,2/15,0,0
+3,first_commit,hamming,2/15,1/5,1,0 12 14 15
+3,first_commit,hamming,1/5,4/15,1,0 2 12 14 15
+3,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+3,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8
+3,first_commit,hamming,2/5,7/15,1,0 1 2 4 5 6 3 8 12 13 14 15
+3,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+3,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+3,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+3,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+3,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+3,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+3,original,shared2,0,0,0,0 4 5 6 8
+3,first_commit,shared2,0,0,0,0 4 5 6 8
+4,original,jaccard,0,1/6,0,0
+4,original,jaccard,1/6,1/5,0,0
+4,original,jaccard,1/5,1/4,0,0
+4,original,jaccard,1/4,1/3,0,0
+4,original,jaccard,1/3,2/5,0,0
+4,original,jaccard,2/5,1/2,0,0
+4,original,jaccard,1/2,3/5,0,0
+4,original,jaccard,3/5,2/3,0,0 4 5 6 12
+4,original,jaccard,2/3,5/7,0,0 4 5 6 8
+4,original,jaccard,5/7,3/4,0,0 4 5 6 8
+4,original,jaccard,3/4,4/5,0,0 2 4 5 6 8
+4,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8
+4,original,jaccard,5/6,6/7,0,0 2 3 4 5 6 8 12
+4,original,jaccard,6/7,7/8,0,0 2 3 4 5 6 8 12
+4,original,jaccard,7/8,8/9,0,0 2 3 4 5 6 8 12
+4,original,jaccard,8/9,9/10,0,0 2 3 4 5 6 8 11 13
+4,original,jaccard,9/10,1,0,0 2 3 4 5 6 8 11 13
+4,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+4,first_commit,jaccard,0,1/6,0,0
+4,first_commit,jaccard,1/6,1/5,0,0
+4,first_commit,jaccard,1/5,1/4,0,0
+4,first_commit,jaccard,1/4,1/3,0,0
+4,first_commit,jaccard,1/3,2/5,0,0
+4,first_commit,jaccard,2/5,1/2,0,0
+4,first_commit,jaccard,1/2,3/5,0,0
+4,first_commit,jaccard,3/5,2/3,0,0 4 5 6 12
+4,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+4,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+4,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8
+4,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8
+4,first_commit,jaccard,5/6,6/7,0,0 2 4 5 6 3 8 12
+4,first_commit,jaccard,6/7,7/8,0,0 2 4 5 6 3 8 12
+4,first_commit,jaccard,7/8,8/9,0,0 2 4 5 6 3 8 12
+4,first_commit,jaccard,8/9,9/10,0,0 2 4 5 6 3 8 11 13
+4,first_commit,jaccard,9/10,1,0,0 2 4 5 6 3 8 11 13
+4,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+4,original,scalar,0,1/90,0,0
+4,original,scalar,1/90,1/42,0,0
+4,original,scalar,1/42,2/63,0,0 1 2
+4,original,scalar,2/63,3/70,0,0 1 2 4 8
+4,original,scalar,3/70,1/18,0,0 1 2 4 8
+4,original,scalar,1/18,1/15,0,0 1 2 4 8
+4,original,scalar,1/15,1/10,0,0 1 2 4 8
+4,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 12 13
+4,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 12 13
+4,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 12 13
+4,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 12 13
+4,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 12 13
+4,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 12 13
+4,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 12 13
+4,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 12 13
+4,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 12 13
+4,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+4,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+4,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+4,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+4,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+4,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+4,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+4,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+4,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+4,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+4,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+4,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+4,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+4,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+4,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+4,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+4,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+4,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+4,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+4,first_commit,scalar,0,1/90,0,0
+4,first_commit,scalar,1/90,1/42,0,0
+4,first_commit,scalar,1/42,2/63,0,0 1 2
+4,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+4,first_commit,scalar,3/70,1/18,0,0 1 2 4 8
+4,first_commit,scalar,1/18,1/15,0,0 1 2 4 8
+4,first_commit,scalar,1/15,1/10,0,0 1 2 4 8
+4,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 12 13
+4,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 12 13
+4,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+4,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 12 13
+4,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 12 13
+4,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 12 13
+4,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 12 13
+4,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 12 13
+4,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+4,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+4,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+4,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+4,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+4,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+4,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+4,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+4,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+4,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+4,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+4,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+4,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+4,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+4,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+4,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+4,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+4,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+4,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+4,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+4,original,hamming,0,1/15,0,0
+4,original,hamming,1/15,2/15,0,0
+4,original,hamming,2/15,1/5,0,0
+4,original,hamming,1/5,4/15,0,0 2
+4,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+4,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8 12 13
+4,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+4,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+4,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+4,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+4,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+4,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+4,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+4,first_commit,hamming,0,1/15,0,0
+4,first_commit,hamming,1/15,2/15,0,0
+4,first_commit,hamming,2/15,1/5,0,0
+4,first_commit,hamming,1/5,4/15,0,0 2
+4,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+4,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8 12 13
+4,first_commit,hamming,2/5,7/15,1,0 1 2 4 5 6 3 8 12 13 14 15
+4,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+4,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+4,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+4,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+4,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+4,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+4,original,shared2,0,0,0,0 4 5 6 8
+4,first_commit,shared2,0,0,0,0 4 5 6 8
+5,original,jaccard,0,1/6,0,0
+5,original,jaccard,1/6,1/5,0,0
+5,original,jaccard,1/5,1/4,0,0
+5,original,jaccard,1/4,1/3,0,0
+5,original,jaccard,1/3,2/5,0,0
+5,original,jaccard,2/5,1/2,0,0
+5,original,jaccard,1/2,3/5,0,0
+5,original,jaccard,3/5,2/3,0,0 4 5 6
+5,original,jaccard,2/3,5/7,0,0 4 5 6 8 12
+5,original,jaccard,5/7,3/4,0,0 4 5 6 8 12
+5,original,jaccard,3/4,4/5,0,0 2 4 5 6 8 12
+5,original,jaccard,4/5,5/6,1,0 2 3 4 5 6 8 12 14 15
+5,original,jaccard,5/6,6/7,1,0 2 3 4 5 6 8 12 14 15
+5,original,jaccard,6/7,7/8,1,0 2 3 4 5 6 8 12 14 15
+5,original,jaccard,7/8,8/9,1,0 2 3 4 5 6 8 12 14 15
+5,original,jaccard,8/9,9/10,1,0 2 3 4 5 6 8 11 12 14 15
+5,original,jaccard,9/10,1,1,0 2 3 4 5 6 8 11 12 14 15
+5,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+5,first_commit,jaccard,0,1/6,0,0
+5,first_commit,jaccard,1/6,1/5,0,0
+5,first_commit,jaccard,1/5,1/4,0,0
+5,first_commit,jaccard,1/4,1/3,0,0
+5,first_commit,jaccard,1/3,2/5,0,0
+5,first_commit,jaccard,2/5,1/2,0,0
+5,first_commit,jaccard,1/2,3/5,0,0
+5,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+5,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8 12
+5,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8 12
+5,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8 12
+5,first_commit,jaccard,4/5,5/6,1,0 2 4 5 6 3 8 12 14 15
+5,first_commit,jaccard,5/6,6/7,1,0 2 4 5 6 3 8 12 14 15
+5,first_commit,jaccard,6/7,7/8,1,0 2 4 5 6 3 8 12 14 15
+5,first_commit,jaccard,7/8,8/9,1,0 2 4 5 6 3 8 12 14 15
+5,first_commit,jaccard,8/9,9/10,1,0 2 4 5 6 3 8 11 12 14 15
+5,first_commit,jaccard,9/10,1,1,0 2 4 5 6 3 8 11 12 14 15
+5,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+5,original,scalar,0,1/90,0,0 12
+5,original,scalar,1/90,1/42,0,0 12
+5,original,scalar,1/42,2/63,0,0 1 2 12
+5,original,scalar,2/63,3/70,0,0 1 2 4 8
+5,original,scalar,3/70,1/18,0,0 1 2 4 8
+5,original,scalar,1/18,1/15,0,0 1 2 4 8
+5,original,scalar,1/15,1/10,0,0 1 2 4 8 12
+5,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+5,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 13
+5,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 13
+5,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 13
+5,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 12 13
+5,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 12 13
+5,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 12 13
+5,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 12 13
+5,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 12 13
+5,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+5,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+5,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+5,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+5,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+5,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+5,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+5,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+5,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+5,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+5,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+5,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+5,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+5,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+5,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+5,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+5,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+5,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+5,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+5,first_commit,scalar,0,1/90,0,0 12
+5,first_commit,scalar,1/90,1/42,0,0 12
+5,first_commit,scalar,1/42,2/63,0,0 1 2 12
+5,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+5,first_commit,scalar,3/70,1/18,0,0 1 2 4 8
+5,first_commit,scalar,1/18,1/15,0,0 1 2 4 8
+5,first_commit,scalar,1/15,1/10,0,0 1 2 4 8 12
+5,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+5,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 13
+5,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 13
+5,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 13
+5,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 12 13
+5,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 12 13
+5,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 12 13
+5,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 12 13
+5,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+5,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+5,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+5,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+5,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+5,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+5,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+5,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+5,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+5,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+5,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+5,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+5,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+5,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+5,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+5,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+5,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+5,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+5,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+5,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+5,original,hamming,0,1/15,0,0
+5,original,hamming,1/15,2/15,0,0
+5,original,hamming,2/15,1/5,0,0 12
+5,original,hamming,1/5,4/15,0,0 2 12
+5,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8 12 13
+5,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8 12 13
+5,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+5,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+5,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+5,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+5,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+5,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+5,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+5,first_commit,hamming,0,1/15,0,0
+5,first_commit,hamming,1/15,2/15,0,0
+5,first_commit,hamming,2/15,1/5,0,0 12
+5,first_commit,hamming,1/5,4/15,0,0 2 12
+5,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8 12 13
+5,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8 12 13
+5,first_commit,hamming,2/5,7/15,1,0 1 2 4 5 6 3 8 12 13 14 15
+5,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+5,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+5,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+5,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+5,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+5,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+5,original,shared2,0,0,0,0 4 5 6 8 12
+5,first_commit,shared2,0,0,0,0 4 5 6 8 12
+6,original,jaccard,0,1/6,0,0
+6,original,jaccard,1/6,1/5,0,0
+6,original,jaccard,1/5,1/4,0,0
+6,original,jaccard,1/4,1/3,0,0
+6,original,jaccard,1/3,2/5,0,0
+6,original,jaccard,2/5,1/2,0,0
+6,original,jaccard,1/2,3/5,0,0
+6,original,jaccard,3/5,2/3,0,0 4 5 6
+6,original,jaccard,2/3,5/7,0,0 4 5 6 8
+6,original,jaccard,5/7,3/4,0,0 4 5 6 8
+6,original,jaccard,3/4,4/5,0,0 2 4 5 6 8
+6,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8
+6,original,jaccard,5/6,6/7,0,0 2 3 4 5 6 8
+6,original,jaccard,6/7,7/8,1,0 2 3 4 5 6 8 12 14 15
+6,original,jaccard,7/8,8/9,1,0 2 3 4 5 6 8 12 14 15
+6,original,jaccard,8/9,9/10,0,0 2 3 4 5 6 8 11 13
+6,original,jaccard,9/10,1,0,0 2 3 4 5 6 8 11 13
+6,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+6,first_commit,jaccard,0,1/6,0,0
+6,first_commit,jaccard,1/6,1/5,0,0
+6,first_commit,jaccard,1/5,1/4,0,0
+6,first_commit,jaccard,1/4,1/3,0,0
+6,first_commit,jaccard,1/3,2/5,0,0
+6,first_commit,jaccard,2/5,1/2,0,0
+6,first_commit,jaccard,1/2,3/5,0,0
+6,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+6,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+6,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+6,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8
+6,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8
+6,first_commit,jaccard,5/6,6/7,0,0 2 4 5 6 3 8
+6,first_commit,jaccard,6/7,7/8,1,0 2 4 5 6 3 8 12 14 15
+6,first_commit,jaccard,7/8,8/9,1,0 2 4 5 6 3 8 12 14 15
+6,first_commit,jaccard,8/9,9/10,0,0 2 4 5 6 3 8 11 13
+6,first_commit,jaccard,9/10,1,0,0 2 4 5 6 3 8 11 13
+6,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+6,original,scalar,0,1/90,0,0 12
+6,original,scalar,1/90,1/42,0,0 12
+6,original,scalar,1/42,2/63,0,0 1 2 12
+6,original,scalar,2/63,3/70,0,0 1 2 4 8
+6,original,scalar,3/70,1/18,0,0 1 2 4 8
+6,original,scalar,1/18,1/15,0,0 1 2 4 8
+6,original,scalar,1/15,1/10,0,0 1 2 4 8 12
+6,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+6,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 13
+6,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 13
+6,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 13
+6,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 12 13
+6,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 12 13
+6,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 12 13
+6,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 12 13
+6,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 12 13
+6,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+6,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+6,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+6,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+6,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+6,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+6,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+6,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+6,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+6,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+6,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+6,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+6,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+6,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+6,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+6,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+6,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+6,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+6,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+6,first_commit,scalar,0,1/90,0,0 12
+6,first_commit,scalar,1/90,1/42,0,0 12
+6,first_commit,scalar,1/42,2/63,0,0 1 2 12
+6,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+6,first_commit,scalar,3/70,1/18,0,0 1 2 4 8
+6,first_commit,scalar,1/18,1/15,0,0 1 2 4 8
+6,first_commit,scalar,1/15,1/10,0,0 1 2 4 8 12
+6,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+6,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 13
+6,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 13
+6,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 13
+6,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 12 13
+6,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 12 13
+6,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 12 13
+6,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 12 13
+6,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+6,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+6,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+6,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+6,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+6,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+6,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+6,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+6,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+6,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+6,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+6,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+6,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+6,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+6,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+6,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+6,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+6,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+6,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+6,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+6,original,hamming,0,1/15,0,0
+6,original,hamming,1/15,2/15,0,0
+6,original,hamming,2/15,1/5,0,0
+6,original,hamming,1/5,4/15,0,0 2
+6,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+6,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8
+6,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+6,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+6,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+6,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+6,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+6,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+6,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+6,first_commit,hamming,0,1/15,0,0
+6,first_commit,hamming,1/15,2/15,0,0
+6,first_commit,hamming,2/15,1/5,0,0
+6,first_commit,hamming,1/5,4/15,0,0 2
+6,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+6,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8
+6,first_commit,hamming,2/5,7/15,1,0 1 2 4 5 6 3 8 12 13 14 15
+6,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+6,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+6,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+6,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+6,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+6,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+6,original,shared2,0,0,0,0 4 5 6 8
+6,first_commit,shared2,0,0,0,0 4 5 6 8
+7,original,jaccard,0,1/6,0,0
+7,original,jaccard,1/6,1/5,0,0
+7,original,jaccard,1/5,1/4,0,0
+7,original,jaccard,1/4,1/3,0,0
+7,original,jaccard,1/3,2/5,0,0
+7,original,jaccard,2/5,1/2,0,0
+7,original,jaccard,1/2,3/5,0,0
+7,original,jaccard,3/5,2/3,0,0 4 5 6
+7,original,jaccard,2/3,5/7,0,0 4 5 6 8
+7,original,jaccard,5/7,3/4,1,0 4 5 6 8 12 14 15
+7,original,jaccard,3/4,4/5,1,0 2 4 5 6 8 12 14 15
+7,original,jaccard,4/5,5/6,1,0 2 3 4 5 6 8 12 14 15
+7,original,jaccard,5/6,6/7,1,0 2 3 4 5 6 8 12 14 15
+7,original,jaccard,6/7,7/8,1,0 2 3 4 5 6 8 12 14 15
+7,original,jaccard,7/8,8/9,1,0 2 3 4 5 6 8 12 14 15
+7,original,jaccard,8/9,9/10,1,0 2 3 4 5 6 8 11 12 14 15
+7,original,jaccard,9/10,1,1,0 2 3 4 5 6 8 11 12 14 15
+7,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+7,first_commit,jaccard,0,1/6,0,0
+7,first_commit,jaccard,1/6,1/5,0,0
+7,first_commit,jaccard,1/5,1/4,0,0
+7,first_commit,jaccard,1/4,1/3,0,0
+7,first_commit,jaccard,1/3,2/5,0,0
+7,first_commit,jaccard,2/5,1/2,0,0
+7,first_commit,jaccard,1/2,3/5,0,0
+7,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+7,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+7,first_commit,jaccard,5/7,3/4,1,0 4 5 6 8 12 14 15
+7,first_commit,jaccard,3/4,4/5,1,0 2 4 5 6 3 8 12 14 15
+7,first_commit,jaccard,4/5,5/6,1,0 2 4 5 6 3 8 12 14 15
+7,first_commit,jaccard,5/6,6/7,1,0 2 4 5 6 3 8 12 14 15
+7,first_commit,jaccard,6/7,7/8,1,0 2 4 5 6 3 8 12 14 15
+7,first_commit,jaccard,7/8,8/9,1,0 2 4 5 6 3 8 12 14 15
+7,first_commit,jaccard,8/9,9/10,1,0 2 4 5 6 3 8 11 12 14 15
+7,first_commit,jaccard,9/10,1,1,0 2 4 5 6 3 8 11 12 14 15
+7,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+7,original,scalar,0,1/90,0,0
+7,original,scalar,1/90,1/42,0,0
+7,original,scalar,1/42,2/63,0,0 1 2
+7,original,scalar,2/63,3/70,0,0 1 2 4 8
+7,original,scalar,3/70,1/21,0,0 1 2 4 8
+7,original,scalar,1/21,1/18,0,0 1 2 4 8
+7,original,scalar,1/18,1/15,0,0 1 2 4 8
+7,original,scalar,1/15,1/10,0,0 1 2 4 8
+7,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+7,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 13
+7,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 13
+7,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 13
+7,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 13
+7,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 13
+7,original,scalar,13/70,4/21,0,0 1 2 3 4 5 6 8 9 10 13
+7,original,scalar,4/21,1/5,0,0 1 2 3 4 5 6 8 9 10 13
+7,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 13
+7,original,scalar,3/14,2/9,0,0 1 2 3 4 5 6 8 9 10 13
+7,original,scalar,2/9,7/30,0,0 1 2 3 4 5 6 8 9 10 13
+7,original,scalar,7/30,2/7,0,0 1 2 3 4 5 6 8 9 10 13
+7,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12
+7,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12
+7,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+7,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+7,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+7,original,scalar,2/5,7/15,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+7,original,scalar,7/15,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+7,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+7,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+7,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+7,original,scalar,23/35,2/3,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+7,original,scalar,2/3,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+7,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+7,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+7,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+7,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+7,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+7,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+7,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+7,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+7,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+7,first_commit,scalar,0,1/90,0,0
+7,first_commit,scalar,1/90,1/42,0,0
+7,first_commit,scalar,1/42,2/63,0,0 1 2
+7,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+7,first_commit,scalar,3/70,1/21,0,0 1 2 4 8
+7,first_commit,scalar,1/21,1/18,0,0 1 2 4 8
+7,first_commit,scalar,1/18,1/15,0,0 1 2 4 8
+7,first_commit,scalar,1/15,1/10,0,0 1 2 4 8
+7,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+7,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 13
+7,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 13
+7,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 13
+7,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 13
+7,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 13
+7,first_commit,scalar,13/70,4/21,0,0 1 2 4 5 6 3 8 9 10 13
+7,first_commit,scalar,4/21,1/5,0,0 1 2 4 5 6 3 8 9 10 13
+7,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 13
+7,first_commit,scalar,3/14,2/9,0,0 1 2 4 5 6 3 8 9 10 13
+7,first_commit,scalar,2/9,7/30,0,0 1 2 4 5 6 3 8 9 10 13
+7,first_commit,scalar,7/30,2/7,0,0 1 2 4 5 6 3 8 9 10 13
+7,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12
+7,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12
+7,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+7,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+7,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+7,first_commit,scalar,2/5,7/15,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+7,first_commit,scalar,7/15,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+7,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+7,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+7,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+7,first_commit,scalar,23/35,2/3,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+7,first_commit,scalar,2/3,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+7,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+7,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+7,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+7,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+7,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+7,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+7,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+7,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+7,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+7,original,hamming,0,1/15,0,0
+7,original,hamming,1/15,2/15,0,0
+7,original,hamming,2/15,1/5,0,0
+7,original,hamming,1/5,4/15,0,0 2
+7,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+7,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8 12 13
+7,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+7,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+7,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+7,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+7,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+7,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+7,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+7,first_commit,hamming,0,1/15,0,0
+7,first_commit,hamming,1/15,2/15,0,0
+7,first_commit,hamming,2/15,1/5,0,0
+7,first_commit,hamming,1/5,4/15,0,0 2
+7,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+7,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8 12 13
+7,first_commit,hamming,2/5,7/15,1,0 1 2 4 5 6 3 8 12 13 14 15
+7,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+7,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+7,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+7,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+7,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+7,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+7,original,shared2,0,0,1,0 4 5 6 8 12 14 15
+7,first_commit,shared2,0,0,1,0 4 5 6 8 12 14 15
+8,original,jaccard,0,1/6,0,0
+8,original,jaccard,1/6,1/5,0,0
+8,original,jaccard,1/5,1/4,0,0
+8,original,jaccard,1/4,1/3,0,0
+8,original,jaccard,1/3,2/5,0,0
+8,original,jaccard,2/5,1/2,0,0
+8,original,jaccard,1/2,3/5,0,0
+8,original,jaccard,3/5,2/3,0,0 4 5 6
+8,original,jaccard,2/3,5/7,0,0 4 5 6 8
+8,original,jaccard,5/7,3/4,0,0 4 5 6 8
+8,original,jaccard,3/4,4/5,0,0 2 4 5 6 8
+8,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8
+8,original,jaccard,5/6,6/7,0,0 2 3 4 5 6 8
+8,original,jaccard,6/7,7/8,0,0 2 3 4 5 6 8
+8,original,jaccard,7/8,8/9,0,0 2 3 4 5 6 8
+8,original,jaccard,8/9,9/10,0,0 2 3 4 5 6 8 11 13
+8,original,jaccard,9/10,1,0,0 2 3 4 5 6 8 11 13
+8,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+8,first_commit,jaccard,0,1/6,0,0
+8,first_commit,jaccard,1/6,1/5,0,0
+8,first_commit,jaccard,1/5,1/4,0,0
+8,first_commit,jaccard,1/4,1/3,0,0
+8,first_commit,jaccard,1/3,2/5,0,0
+8,first_commit,jaccard,2/5,1/2,0,0
+8,first_commit,jaccard,1/2,3/5,0,0
+8,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+8,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+8,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+8,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8
+8,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8
+8,first_commit,jaccard,5/6,6/7,0,0 2 4 5 6 3 8
+8,first_commit,jaccard,6/7,7/8,0,0 2 4 5 6 3 8
+8,first_commit,jaccard,7/8,8/9,0,0 2 4 5 6 3 8
+8,first_commit,jaccard,8/9,9/10,0,0 2 4 5 6 3 8 11 13
+8,first_commit,jaccard,9/10,1,0,0 2 4 5 6 3 8 11 13
+8,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+8,original,scalar,0,1/90,0,0
+8,original,scalar,1/90,1/42,0,0
+8,original,scalar,1/42,2/63,0,0 1 2
+8,original,scalar,2/63,3/70,0,0 1 2 4 8
+8,original,scalar,3/70,1/18,0,0 1 2 4 8
+8,original,scalar,1/18,1/15,0,0 1 2 4 8
+8,original,scalar,1/15,1/10,0,0 1 2 4 8
+8,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 12 13
+8,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 12 13
+8,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 12 13
+8,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 12 13
+8,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 12 13
+8,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 12 13
+8,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 12 13
+8,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 12 13
+8,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 12 13
+8,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+8,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+8,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+8,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+8,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+8,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+8,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+8,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+8,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+8,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+8,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+8,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+8,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+8,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+8,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+8,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+8,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+8,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+8,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+8,first_commit,scalar,0,1/90,0,0
+8,first_commit,scalar,1/90,1/42,0,0
+8,first_commit,scalar,1/42,2/63,0,0 1 2
+8,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+8,first_commit,scalar,3/70,1/18,0,0 1 2 4 8
+8,first_commit,scalar,1/18,1/15,0,0 1 2 4 8
+8,first_commit,scalar,1/15,1/10,0,0 1 2 4 8
+8,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 12 13
+8,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 12 13
+8,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+8,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 12 13
+8,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 12 13
+8,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 12 13
+8,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 12 13
+8,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 12 13
+8,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+8,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+8,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+8,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+8,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+8,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+8,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+8,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+8,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+8,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+8,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+8,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+8,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+8,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+8,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+8,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+8,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+8,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+8,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+8,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+8,original,hamming,0,1/15,0,0
+8,original,hamming,1/15,2/15,0,0
+8,original,hamming,2/15,1/5,0,0
+8,original,hamming,1/5,4/15,0,0 2
+8,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+8,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8
+8,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+8,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+8,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+8,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+8,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+8,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+8,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+8,first_commit,hamming,0,1/15,0,0
+8,first_commit,hamming,1/15,2/15,0,0
+8,first_commit,hamming,2/15,1/5,0,0
+8,first_commit,hamming,1/5,4/15,0,0 2
+8,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+8,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8
+8,first_commit,hamming,2/5,7/15,0,0 1 2 4 5 6 3 8
+8,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+8,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+8,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+8,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+8,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+8,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+8,original,shared2,0,0,0,0 4 5 6 8
+8,first_commit,shared2,0,0,0,0 4 5 6 8
+9,original,jaccard,0,1/6,0,0
+9,original,jaccard,1/6,1/5,0,0
+9,original,jaccard,1/5,1/4,0,0
+9,original,jaccard,1/4,1/3,0,0
+9,original,jaccard,1/3,2/5,0,0
+9,original,jaccard,2/5,1/2,0,0
+9,original,jaccard,1/2,3/5,0,0
+9,original,jaccard,3/5,2/3,0,0 4 5 6
+9,original,jaccard,2/3,5/7,0,0 4 5 6 8
+9,original,jaccard,5/7,3/4,0,0 4 5 6 8
+9,original,jaccard,3/4,4/5,0,0 2 4 5 6 8
+9,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8
+9,original,jaccard,5/6,6/7,0,0 2 3 4 5 6 8
+9,original,jaccard,6/7,7/8,1,0 2 3 4 5 6 8 12 14 15
+9,original,jaccard,7/8,8/9,1,0 2 3 4 5 6 8 12 14 15
+9,original,jaccard,8/9,9/10,1,0 2 3 4 5 6 8 11 12 14 15
+9,original,jaccard,9/10,1,1,0 2 3 4 5 6 8 11 12 14 15
+9,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+9,first_commit,jaccard,0,1/6,0,0
+9,first_commit,jaccard,1/6,1/5,0,0
+9,first_commit,jaccard,1/5,1/4,0,0
+9,first_commit,jaccard,1/4,1/3,0,0
+9,first_commit,jaccard,1/3,2/5,0,0
+9,first_commit,jaccard,2/5,1/2,0,0
+9,first_commit,jaccard,1/2,3/5,0,0
+9,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+9,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+9,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+9,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8
+9,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8
+9,first_commit,jaccard,5/6,6/7,0,0 2 4 5 6 3 8
+9,first_commit,jaccard,6/7,7/8,1,0 2 4 5 6 3 8 12 14 15
+9,first_commit,jaccard,7/8,8/9,1,0 2 4 5 6 3 8 12 14 15
+9,first_commit,jaccard,8/9,9/10,1,0 2 4 5 6 3 8 11 12 14 15
+9,first_commit,jaccard,9/10,1,1,0 2 4 5 6 3 8 11 12 14 15
+9,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+9,original,scalar,0,1/90,0,0 12
+9,original,scalar,1/90,1/42,0,0 12
+9,original,scalar,1/42,2/63,0,0 1 2 12
+9,original,scalar,2/63,3/70,0,0 1 2 4 8
+9,original,scalar,3/70,1/18,0,0 1 2 4 8
+9,original,scalar,1/18,1/15,0,0 1 2 4 8
+9,original,scalar,1/15,1/10,0,0 1 2 4 8 12
+9,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+9,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 13
+9,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 13
+9,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 13
+9,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 12 13
+9,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 12 13
+9,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 12 13
+9,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 12 13
+9,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 12 13
+9,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+9,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+9,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+9,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+9,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+9,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+9,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+9,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+9,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+9,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+9,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+9,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+9,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+9,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+9,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+9,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+9,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+9,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+9,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+9,first_commit,scalar,0,1/90,0,0 12
+9,first_commit,scalar,1/90,1/42,0,0 12
+9,first_commit,scalar,1/42,2/63,0,0 1 2 12
+9,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+9,first_commit,scalar,3/70,1/18,0,0 1 2 4 8
+9,first_commit,scalar,1/18,1/15,0,0 1 2 4 8
+9,first_commit,scalar,1/15,1/10,0,0 1 2 4 8 12
+9,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+9,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 13
+9,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 13
+9,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 13
+9,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 12 13
+9,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 12 13
+9,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 12 13
+9,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 12 13
+9,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+9,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+9,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+9,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+9,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+9,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+9,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+9,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+9,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+9,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+9,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+9,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+9,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+9,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+9,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+9,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+9,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+9,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+9,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+9,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+9,original,hamming,0,1/15,0,0
+9,original,hamming,1/15,2/15,0,0
+9,original,hamming,2/15,1/5,0,0 12
+9,original,hamming,1/5,4/15,0,0 2 12
+9,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+9,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8
+9,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+9,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+9,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+9,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+9,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+9,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+9,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+9,first_commit,hamming,0,1/15,0,0
+9,first_commit,hamming,1/15,2/15,0,0
+9,first_commit,hamming,2/15,1/5,0,0 12
+9,first_commit,hamming,1/5,4/15,0,0 2 12
+9,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+9,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8
+9,first_commit,hamming,2/5,7/15,1,0 1 2 4 5 6 3 8 12 13 14 15
+9,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+9,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+9,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+9,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+9,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+9,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+9,original,shared2,0,0,0,0 4 5 6 8
+9,first_commit,shared2,0,0,0,0 4 5 6 8
+10,original,jaccard,0,1/6,0,0
+10,original,jaccard,1/6,1/5,0,0
+10,original,jaccard,1/5,1/4,0,0
+10,original,jaccard,1/4,1/3,0,0
+10,original,jaccard,1/3,2/5,0,0
+10,original,jaccard,2/5,1/2,0,0
+10,original,jaccard,1/2,3/5,0,0
+10,original,jaccard,3/5,2/3,0,0 4 5 6
+10,original,jaccard,2/3,5/7,0,0 4 5 6 8
+10,original,jaccard,5/7,3/4,0,0 4 5 6 8
+10,original,jaccard,3/4,4/5,0,0 2 4 5 6 8
+10,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8
+10,original,jaccard,5/6,6/7,0,0 2 3 4 5 6 8
+10,original,jaccard,6/7,7/8,0,0 2 3 4 5 6 8
+10,original,jaccard,7/8,8/9,0,0 2 3 4 5 6 8
+10,original,jaccard,8/9,9/10,0,0 2 3 4 5 6 8 11 13
+10,original,jaccard,9/10,1,0,0 2 3 4 5 6 8 11 13
+10,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+10,first_commit,jaccard,0,1/6,0,0
+10,first_commit,jaccard,1/6,1/5,0,0
+10,first_commit,jaccard,1/5,1/4,0,0
+10,first_commit,jaccard,1/4,1/3,0,0
+10,first_commit,jaccard,1/3,2/5,0,0
+10,first_commit,jaccard,2/5,1/2,0,0
+10,first_commit,jaccard,1/2,3/5,0,0
+10,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+10,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+10,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+10,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8
+10,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8
+10,first_commit,jaccard,5/6,6/7,0,0 2 4 5 6 3 8
+10,first_commit,jaccard,6/7,7/8,0,0 2 4 5 6 3 8
+10,first_commit,jaccard,7/8,8/9,0,0 2 4 5 6 3 8
+10,first_commit,jaccard,8/9,9/10,0,0 2 4 5 6 3 8 11 13
+10,first_commit,jaccard,9/10,1,0,0 2 4 5 6 3 8 11 13
+10,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+10,original,scalar,0,1/90,0,0 12
+10,original,scalar,1/90,1/42,0,0 12
+10,original,scalar,1/42,2/63,0,0 1 2 12
+10,original,scalar,2/63,3/70,0,0 1 2 4 8
+10,original,scalar,3/70,1/18,0,0 1 2 4 8
+10,original,scalar,1/18,1/15,0,0 1 2 4 8
+10,original,scalar,1/15,1/10,0,0 1 2 4 8 12
+10,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+10,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 13
+10,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 13
+10,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 13
+10,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 12 13
+10,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 12 13
+10,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 12 13
+10,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 12 13
+10,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 12 13
+10,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+10,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+10,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+10,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+10,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+10,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+10,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+10,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+10,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+10,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+10,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+10,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+10,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+10,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+10,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+10,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+10,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+10,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+10,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+10,first_commit,scalar,0,1/90,0,0 12
+10,first_commit,scalar,1/90,1/42,0,0 12
+10,first_commit,scalar,1/42,2/63,0,0 1 2 12
+10,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+10,first_commit,scalar,3/70,1/18,0,0 1 2 4 8
+10,first_commit,scalar,1/18,1/15,0,0 1 2 4 8
+10,first_commit,scalar,1/15,1/10,0,0 1 2 4 8 12
+10,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+10,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 13
+10,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 13
+10,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 13
+10,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 12 13
+10,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 12 13
+10,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 12 13
+10,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 12 13
+10,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+10,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+10,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+10,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+10,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+10,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+10,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+10,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+10,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+10,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+10,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+10,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+10,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+10,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+10,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+10,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+10,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+10,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+10,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+10,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+10,original,hamming,0,1/15,0,0
+10,original,hamming,1/15,2/15,0,0
+10,original,hamming,2/15,1/5,0,0
+10,original,hamming,1/5,4/15,0,0 2
+10,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+10,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8
+10,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+10,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+10,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+10,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+10,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+10,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+10,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+10,first_commit,hamming,0,1/15,0,0
+10,first_commit,hamming,1/15,2/15,0,0
+10,first_commit,hamming,2/15,1/5,0,0
+10,first_commit,hamming,1/5,4/15,0,0 2
+10,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+10,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8
+10,first_commit,hamming,2/5,7/15,0,0 1 2 4 5 6 3 8
+10,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+10,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+10,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+10,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+10,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+10,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+10,original,shared2,0,0,0,0 4 5 6 8
+10,first_commit,shared2,0,0,0,0 4 5 6 8
+11,original,jaccard,0,1/6,0,0
+11,original,jaccard,1/6,1/5,0,0
+11,original,jaccard,1/5,1/4,0,0
+11,original,jaccard,1/4,1/3,0,0
+11,original,jaccard,1/3,2/5,0,0
+11,original,jaccard,2/5,1/2,0,0
+11,original,jaccard,1/2,3/5,0,0
+11,original,jaccard,3/5,2/3,0,0 4 5 6
+11,original,jaccard,2/3,5/7,0,0 4 5 6 8
+11,original,jaccard,5/7,3/4,0,0 4 5 6 8
+11,original,jaccard,3/4,4/5,0,0 2 4 5 6 8
+11,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8
+11,original,jaccard,5/6,6/7,0,0 2 3 4 5 6 8
+11,original,jaccard,6/7,7/8,0,0 2 3 4 5 6 8
+11,original,jaccard,7/8,8/9,1,0 2 3 4 5 6 8 12 14 15
+11,original,jaccard,8/9,9/10,1,0 2 3 4 5 6 8 11 12 14 15
+11,original,jaccard,9/10,1,1,0 2 3 4 5 6 8 11 12 14 15
+11,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+11,first_commit,jaccard,0,1/6,0,0
+11,first_commit,jaccard,1/6,1/5,0,0
+11,first_commit,jaccard,1/5,1/4,0,0
+11,first_commit,jaccard,1/4,1/3,0,0
+11,first_commit,jaccard,1/3,2/5,0,0
+11,first_commit,jaccard,2/5,1/2,0,0
+11,first_commit,jaccard,1/2,3/5,0,0
+11,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+11,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+11,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+11,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8
+11,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8
+11,first_commit,jaccard,5/6,6/7,0,0 2 4 5 6 3 8
+11,first_commit,jaccard,6/7,7/8,0,0 2 4 5 6 3 8
+11,first_commit,jaccard,7/8,8/9,1,0 2 4 5 6 3 8 12 14 15
+11,first_commit,jaccard,8/9,9/10,1,0 2 4 5 6 3 8 11 12 14 15
+11,first_commit,jaccard,9/10,1,1,0 2 4 5 6 3 8 11 12 14 15
+11,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+11,original,scalar,0,1/90,0,0
+11,original,scalar,1/90,1/42,0,0
+11,original,scalar,1/42,2/63,0,0 1 2
+11,original,scalar,2/63,3/70,0,0 1 2 4 8
+11,original,scalar,3/70,1/21,0,0 1 2 4 8
+11,original,scalar,1/21,1/18,0,0 1 2 4 8
+11,original,scalar,1/18,1/15,0,0 1 2 4 8
+11,original,scalar,1/15,1/10,0,0 1 2 4 8
+11,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+11,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 13
+11,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 13
+11,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 13
+11,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 13
+11,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 13
+11,original,scalar,13/70,4/21,0,0 1 2 3 4 5 6 8 9 10 13
+11,original,scalar,4/21,1/5,0,0 1 2 3 4 5 6 8 9 10 13
+11,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 13
+11,original,scalar,3/14,2/9,0,0 1 2 3 4 5 6 8 9 10 13
+11,original,scalar,2/9,7/30,0,0 1 2 3 4 5 6 8 9 10 13
+11,original,scalar,7/30,2/7,0,0 1 2 3 4 5 6 8 9 10 13
+11,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12
+11,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12
+11,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+11,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+11,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+11,original,scalar,2/5,7/15,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+11,original,scalar,7/15,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+11,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+11,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+11,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+11,original,scalar,23/35,2/3,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+11,original,scalar,2/3,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+11,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+11,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+11,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+11,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+11,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+11,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+11,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+11,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+11,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+11,first_commit,scalar,0,1/90,0,0
+11,first_commit,scalar,1/90,1/42,0,0
+11,first_commit,scalar,1/42,2/63,0,0 1 2
+11,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+11,first_commit,scalar,3/70,1/21,0,0 1 2 4 8
+11,first_commit,scalar,1/21,1/18,0,0 1 2 4 8
+11,first_commit,scalar,1/18,1/15,0,0 1 2 4 8
+11,first_commit,scalar,1/15,1/10,0,0 1 2 4 8
+11,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+11,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 13
+11,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 13
+11,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 13
+11,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 13
+11,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 13
+11,first_commit,scalar,13/70,4/21,0,0 1 2 4 5 6 3 8 9 10 13
+11,first_commit,scalar,4/21,1/5,0,0 1 2 4 5 6 3 8 9 10 13
+11,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 13
+11,first_commit,scalar,3/14,2/9,0,0 1 2 4 5 6 3 8 9 10 13
+11,first_commit,scalar,2/9,7/30,0,0 1 2 4 5 6 3 8 9 10 13
+11,first_commit,scalar,7/30,2/7,0,0 1 2 4 5 6 3 8 9 10 13
+11,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12
+11,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12
+11,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+11,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+11,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+11,first_commit,scalar,2/5,7/15,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+11,first_commit,scalar,7/15,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+11,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+11,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+11,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+11,first_commit,scalar,23/35,2/3,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+11,first_commit,scalar,2/3,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+11,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+11,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+11,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+11,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+11,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+11,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+11,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+11,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+11,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+11,original,hamming,0,1/15,0,0
+11,original,hamming,1/15,2/15,0,0
+11,original,hamming,2/15,1/5,0,0
+11,original,hamming,1/5,4/15,0,0 2
+11,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+11,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8
+11,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+11,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+11,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+11,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+11,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+11,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+11,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+11,first_commit,hamming,0,1/15,0,0
+11,first_commit,hamming,1/15,2/15,0,0
+11,first_commit,hamming,2/15,1/5,0,0
+11,first_commit,hamming,1/5,4/15,0,0 2
+11,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+11,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8
+11,first_commit,hamming,2/5,7/15,0,0 1 2 4 5 6 3 8
+11,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+11,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+11,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+11,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+11,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+11,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+11,original,shared2,0,0,0,0 4 5 6 8
+11,first_commit,shared2,0,0,0,0 4 5 6 8
+12,original,jaccard,0,1/6,0,0
+12,original,jaccard,1/6,1/5,0,0
+12,original,jaccard,1/5,1/4,0,0
+12,original,jaccard,1/4,1/3,0,0
+12,original,jaccard,1/3,2/5,0,0
+12,original,jaccard,2/5,1/2,0,0
+12,original,jaccard,1/2,3/5,0,0
+12,original,jaccard,3/5,2/3,0,0 4 5 6
+12,original,jaccard,2/3,5/7,0,0 4 5 6 8
+12,original,jaccard,5/7,3/4,0,0 4 5 6 8
+12,original,jaccard,3/4,4/5,0,0 2 4 5 6 8
+12,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8
+12,original,jaccard,5/6,6/7,0,0 2 3 4 5 6 8
+12,original,jaccard,6/7,7/8,0,0 2 3 4 5 6 8 12
+12,original,jaccard,7/8,8/9,0,0 2 3 4 5 6 8 12
+12,original,jaccard,8/9,9/10,0,0 2 3 4 5 6 8 11 13
+12,original,jaccard,9/10,1,0,0 2 3 4 5 6 8 11 13
+12,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+12,first_commit,jaccard,0,1/6,0,0
+12,first_commit,jaccard,1/6,1/5,0,0
+12,first_commit,jaccard,1/5,1/4,0,0
+12,first_commit,jaccard,1/4,1/3,0,0
+12,first_commit,jaccard,1/3,2/5,0,0
+12,first_commit,jaccard,2/5,1/2,0,0
+12,first_commit,jaccard,1/2,3/5,0,0
+12,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+12,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+12,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+12,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8
+12,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8
+12,first_commit,jaccard,5/6,6/7,0,0 2 4 5 6 3 8
+12,first_commit,jaccard,6/7,7/8,0,0 2 4 5 6 3 8 12
+12,first_commit,jaccard,7/8,8/9,0,0 2 4 5 6 3 8 12
+12,first_commit,jaccard,8/9,9/10,0,0 2 4 5 6 3 8 11 13
+12,first_commit,jaccard,9/10,1,0,0 2 4 5 6 3 8 11 13
+12,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+12,original,scalar,0,1/90,0,0
+12,original,scalar,1/90,1/42,0,0
+12,original,scalar,1/42,2/63,0,0 1 2
+12,original,scalar,2/63,3/70,0,0 1 2 4 8
+12,original,scalar,3/70,1/18,0,0 1 2 4 8
+12,original,scalar,1/18,1/15,0,0 1 2 4 8
+12,original,scalar,1/15,1/10,0,0 1 2 4 8
+12,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 12 13
+12,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 12 13
+12,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 12 13
+12,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 12 13
+12,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 12 13
+12,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 12 13
+12,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 12 13
+12,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 12 13
+12,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 12 13
+12,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+12,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+12,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+12,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+12,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+12,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+12,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+12,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+12,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+12,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+12,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+12,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+12,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+12,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+12,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+12,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+12,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+12,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+12,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+12,first_commit,scalar,0,1/90,0,0
+12,first_commit,scalar,1/90,1/42,0,0
+12,first_commit,scalar,1/42,2/63,0,0 1 2
+12,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+12,first_commit,scalar,3/70,1/18,0,0 1 2 4 8
+12,first_commit,scalar,1/18,1/15,0,0 1 2 4 8
+12,first_commit,scalar,1/15,1/10,0,0 1 2 4 8
+12,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 12 13
+12,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 12 13
+12,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+12,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 12 13
+12,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 12 13
+12,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 12 13
+12,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 12 13
+12,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 12 13
+12,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+12,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+12,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+12,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+12,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+12,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+12,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+12,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+12,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+12,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+12,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+12,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+12,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+12,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+12,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+12,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+12,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+12,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+12,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+12,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+12,original,hamming,0,1/15,0,0
+12,original,hamming,1/15,2/15,0,0
+12,original,hamming,2/15,1/5,0,0
+12,original,hamming,1/5,4/15,0,0 2
+12,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+12,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8
+12,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+12,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+12,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+12,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+12,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+12,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+12,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+12,first_commit,hamming,0,1/15,0,0
+12,first_commit,hamming,1/15,2/15,0,0
+12,first_commit,hamming,2/15,1/5,0,0
+12,first_commit,hamming,1/5,4/15,0,0 2
+12,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+12,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8
+12,first_commit,hamming,2/5,7/15,1,0 1 2 4 5 6 3 8 12 13 14 15
+12,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+12,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+12,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+12,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+12,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+12,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+12,original,shared2,0,0,0,0 4 5 6 8
+12,first_commit,shared2,0,0,0,0 4 5 6 8
+13,original,jaccard,0,1/6,0,0
+13,original,jaccard,1/6,1/5,0,0
+13,original,jaccard,1/5,1/4,0,0
+13,original,jaccard,1/4,1/3,0,0
+13,original,jaccard,1/3,2/5,0,0
+13,original,jaccard,2/5,1/2,0,0
+13,original,jaccard,1/2,3/5,0,0
+13,original,jaccard,3/5,2/3,0,0 4 5 6
+13,original,jaccard,2/3,5/7,0,0 4 5 6 8
+13,original,jaccard,5/7,3/4,0,0 4 5 6 8 12
+13,original,jaccard,3/4,4/5,0,0 2 4 5 6 8 12
+13,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8 12
+13,original,jaccard,5/6,6/7,1,0 2 3 4 5 6 8 12 14 15
+13,original,jaccard,6/7,7/8,1,0 2 3 4 5 6 8 12 14 15
+13,original,jaccard,7/8,8/9,1,0 2 3 4 5 6 8 12 14 15
+13,original,jaccard,8/9,9/10,1,0 2 3 4 5 6 8 11 12 14 15
+13,original,jaccard,9/10,1,1,0 2 3 4 5 6 8 11 12 14 15
+13,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+13,first_commit,jaccard,0,1/6,0,0
+13,first_commit,jaccard,1/6,1/5,0,0
+13,first_commit,jaccard,1/5,1/4,0,0
+13,first_commit,jaccard,1/4,1/3,0,0
+13,first_commit,jaccard,1/3,2/5,0,0
+13,first_commit,jaccard,2/5,1/2,0,0
+13,first_commit,jaccard,1/2,3/5,0,0
+13,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+13,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+13,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8 12
+13,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8 12
+13,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8 12
+13,first_commit,jaccard,5/6,6/7,1,0 2 4 5 6 3 8 12 14 15
+13,first_commit,jaccard,6/7,7/8,1,0 2 4 5 6 3 8 12 14 15
+13,first_commit,jaccard,7/8,8/9,1,0 2 4 5 6 3 8 12 14 15
+13,first_commit,jaccard,8/9,9/10,1,0 2 4 5 6 3 8 11 12 14 15
+13,first_commit,jaccard,9/10,1,1,0 2 4 5 6 3 8 11 12 14 15
+13,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+13,original,scalar,0,1/90,0,0
+13,original,scalar,1/90,1/42,0,0
+13,original,scalar,1/42,2/63,0,0 1 2 12
+13,original,scalar,2/63,3/70,0,0 1 2 4 8
+13,original,scalar,3/70,1/18,0,0 1 2 4 8 12
+13,original,scalar,1/18,1/15,0,0 1 2 4 8 12
+13,original,scalar,1/15,1/10,0,0 1 2 4 8 12
+13,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+13,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 13
+13,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 13
+13,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 12 13
+13,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 12 13
+13,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 12 13
+13,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 12 13
+13,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 12 13
+13,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 12 13
+13,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+13,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+13,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+13,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+13,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+13,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+13,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+13,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+13,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+13,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+13,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+13,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+13,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+13,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+13,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+13,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+13,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+13,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+13,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+13,first_commit,scalar,0,1/90,0,0
+13,first_commit,scalar,1/90,1/42,0,0
+13,first_commit,scalar,1/42,2/63,0,0 1 2 12
+13,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+13,first_commit,scalar,3/70,1/18,0,0 1 2 4 8 12
+13,first_commit,scalar,1/18,1/15,0,0 1 2 4 8 12
+13,first_commit,scalar,1/15,1/10,0,0 1 2 4 8 12
+13,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+13,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 13
+13,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 13
+13,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 12 13
+13,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 12 13
+13,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 12 13
+13,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 12 13
+13,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 12 13
+13,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+13,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+13,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+13,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+13,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+13,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+13,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+13,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+13,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+13,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+13,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+13,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+13,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+13,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+13,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+13,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+13,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+13,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+13,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+13,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+13,original,hamming,0,1/15,0,0
+13,original,hamming,1/15,2/15,0,0
+13,original,hamming,2/15,1/5,0,0
+13,original,hamming,1/5,4/15,0,0 2
+13,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+13,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8 12 13
+13,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+13,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+13,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+13,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+13,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+13,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+13,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+13,first_commit,hamming,0,1/15,0,0
+13,first_commit,hamming,1/15,2/15,0,0
+13,first_commit,hamming,2/15,1/5,0,0
+13,first_commit,hamming,1/5,4/15,0,0 2
+13,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+13,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8 12 13
+13,first_commit,hamming,2/5,7/15,1,0 1 2 4 5 6 3 8 12 13 14 15
+13,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+13,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+13,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+13,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+13,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+13,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+13,original,shared2,0,0,0,0 4 5 6 8 12
+13,first_commit,shared2,0,0,0,0 4 5 6 8 12
+14,original,jaccard,0,1/6,0,0
+14,original,jaccard,1/6,1/5,0,0
+14,original,jaccard,1/5,1/4,0,0
+14,original,jaccard,1/4,1/3,0,0
+14,original,jaccard,1/3,2/5,0,0
+14,original,jaccard,2/5,1/2,0,0
+14,original,jaccard,1/2,3/5,0,0
+14,original,jaccard,3/5,2/3,0,0 4 5 6
+14,original,jaccard,2/3,5/7,0,0 4 5 6 8
+14,original,jaccard,5/7,3/4,0,0 4 5 6 8
+14,original,jaccard,3/4,4/5,0,0 2 4 5 6 8
+14,original,jaccard,4/5,5/6,0,0 2 3 4 5 6 8
+14,original,jaccard,5/6,6/7,0,0 2 3 4 5 6 8
+14,original,jaccard,6/7,7/8,0,0 2 3 4 5 6 8
+14,original,jaccard,7/8,8/9,1,0 2 3 4 5 6 8 12 14 15
+14,original,jaccard,8/9,9/10,0,0 2 3 4 5 6 8 11 13
+14,original,jaccard,9/10,1,0,0 2 3 4 5 6 8 11 13
+14,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+14,first_commit,jaccard,0,1/6,0,0
+14,first_commit,jaccard,1/6,1/5,0,0
+14,first_commit,jaccard,1/5,1/4,0,0
+14,first_commit,jaccard,1/4,1/3,0,0
+14,first_commit,jaccard,1/3,2/5,0,0
+14,first_commit,jaccard,2/5,1/2,0,0
+14,first_commit,jaccard,1/2,3/5,0,0
+14,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+14,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+14,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+14,first_commit,jaccard,3/4,4/5,0,0 2 4 5 6 3 8
+14,first_commit,jaccard,4/5,5/6,0,0 2 4 5 6 3 8
+14,first_commit,jaccard,5/6,6/7,0,0 2 4 5 6 3 8
+14,first_commit,jaccard,6/7,7/8,0,0 2 4 5 6 3 8
+14,first_commit,jaccard,7/8,8/9,1,0 2 4 5 6 3 8 12 14 15
+14,first_commit,jaccard,8/9,9/10,0,0 2 4 5 6 3 8 11 13
+14,first_commit,jaccard,9/10,1,0,0 2 4 5 6 3 8 11 13
+14,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+14,original,scalar,0,1/90,0,0
+14,original,scalar,1/90,1/42,0,0
+14,original,scalar,1/42,2/63,0,0 1 2 12
+14,original,scalar,2/63,3/70,0,0 1 2 4 8
+14,original,scalar,3/70,1/18,0,0 1 2 4 8 12
+14,original,scalar,1/18,1/15,0,0 1 2 4 8 12
+14,original,scalar,1/15,1/10,0,0 1 2 4 8 12
+14,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+14,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 13
+14,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 13
+14,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 12 13
+14,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 12 13
+14,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 12 13
+14,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 12 13
+14,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 12 13
+14,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 12 13
+14,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+14,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+14,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+14,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+14,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+14,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+14,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+14,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+14,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+14,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+14,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+14,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+14,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+14,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+14,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+14,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+14,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+14,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+14,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+14,first_commit,scalar,0,1/90,0,0
+14,first_commit,scalar,1/90,1/42,0,0
+14,first_commit,scalar,1/42,2/63,0,0 1 2 12
+14,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+14,first_commit,scalar,3/70,1/18,0,0 1 2 4 8 12
+14,first_commit,scalar,1/18,1/15,0,0 1 2 4 8 12
+14,first_commit,scalar,1/15,1/10,0,0 1 2 4 8 12
+14,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+14,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 13
+14,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 13
+14,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 12 13
+14,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 12 13
+14,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 12 13
+14,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 12 13
+14,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 12 13
+14,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 12 13
+14,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+14,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+14,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+14,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+14,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+14,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+14,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+14,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+14,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+14,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+14,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+14,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+14,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+14,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+14,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+14,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+14,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+14,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+14,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+14,original,hamming,0,1/15,0,0
+14,original,hamming,1/15,2/15,0,0
+14,original,hamming,2/15,1/5,0,0
+14,original,hamming,1/5,4/15,0,0 2
+14,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+14,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8
+14,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 13 14 15
+14,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+14,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+14,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+14,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+14,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+14,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+14,first_commit,hamming,0,1/15,0,0
+14,first_commit,hamming,1/15,2/15,0,0
+14,first_commit,hamming,2/15,1/5,0,0
+14,first_commit,hamming,1/5,4/15,0,0 2
+14,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+14,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8
+14,first_commit,hamming,2/5,7/15,0,0 1 2 4 5 6 3 8
+14,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+14,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+14,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+14,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+14,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+14,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+14,original,shared2,0,0,0,0 4 5 6 8
+14,first_commit,shared2,0,0,0,0 4 5 6 8
+15,original,jaccard,0,1/6,0,0
+15,original,jaccard,1/6,1/5,0,0
+15,original,jaccard,1/5,1/4,0,0
+15,original,jaccard,1/4,1/3,0,0
+15,original,jaccard,1/3,2/5,0,0
+15,original,jaccard,2/5,1/2,0,0
+15,original,jaccard,1/2,3/5,0,0
+15,original,jaccard,3/5,2/3,0,0 4 5 6
+15,original,jaccard,2/3,5/7,0,0 4 5 6 8
+15,original,jaccard,5/7,3/4,0,0 4 5 6 8
+15,original,jaccard,3/4,4/5,1,0 2 4 5 6 8 12 14 15
+15,original,jaccard,4/5,5/6,1,0 2 3 4 5 6 8 12 14 15
+15,original,jaccard,5/6,6/7,1,0 2 3 4 5 6 8 12 14 15
+15,original,jaccard,6/7,7/8,1,0 2 3 4 5 6 8 12 14 15
+15,original,jaccard,7/8,8/9,1,0 2 3 4 5 6 8 12 14 15
+15,original,jaccard,8/9,9/10,1,0 2 3 4 5 6 8 11 12 14 15
+15,original,jaccard,9/10,1,1,0 2 3 4 5 6 8 11 12 14 15
+15,original,jaccard,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+15,first_commit,jaccard,0,1/6,0,0
+15,first_commit,jaccard,1/6,1/5,0,0
+15,first_commit,jaccard,1/5,1/4,0,0
+15,first_commit,jaccard,1/4,1/3,0,0
+15,first_commit,jaccard,1/3,2/5,0,0
+15,first_commit,jaccard,2/5,1/2,0,0
+15,first_commit,jaccard,1/2,3/5,0,0
+15,first_commit,jaccard,3/5,2/3,0,0 4 5 6
+15,first_commit,jaccard,2/3,5/7,0,0 4 5 6 8
+15,first_commit,jaccard,5/7,3/4,0,0 4 5 6 8
+15,first_commit,jaccard,3/4,4/5,1,0 2 4 5 6 3 8 12 14 15
+15,first_commit,jaccard,4/5,5/6,1,0 2 4 5 6 3 8 12 14 15
+15,first_commit,jaccard,5/6,6/7,1,0 2 4 5 6 3 8 12 14 15
+15,first_commit,jaccard,6/7,7/8,1,0 2 4 5 6 3 8 12 14 15
+15,first_commit,jaccard,7/8,8/9,1,0 2 4 5 6 3 8 12 14 15
+15,first_commit,jaccard,8/9,9/10,1,0 2 4 5 6 3 8 11 12 14 15
+15,first_commit,jaccard,9/10,1,1,0 2 4 5 6 3 8 11 12 14 15
+15,first_commit,jaccard,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+15,original,scalar,0,1/90,0,0
+15,original,scalar,1/90,1/42,0,0
+15,original,scalar,1/42,2/63,0,0 1 2
+15,original,scalar,2/63,3/70,0,0 1 2 4 8
+15,original,scalar,3/70,1/18,0,0 1 2 4 8
+15,original,scalar,1/18,1/15,0,0 1 2 4 8
+15,original,scalar,1/15,1/10,0,0 1 2 4 8
+15,original,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+15,original,scalar,1/9,5/42,0,0 1 2 4 5 6 8 9 10 13
+15,original,scalar,5/42,1/7,0,0 1 2 4 5 6 8 9 10 13
+15,original,scalar,1/7,1/6,0,0 1 2 3 4 5 6 8 9 10 13
+15,original,scalar,1/6,11/63,0,0 1 2 3 4 5 6 8 9 10 13
+15,original,scalar,11/63,13/70,0,0 1 2 3 4 5 6 8 9 10 13
+15,original,scalar,13/70,1/5,0,0 1 2 3 4 5 6 8 9 10 13
+15,original,scalar,1/5,3/14,0,0 1 2 3 4 5 6 8 9 10 13
+15,original,scalar,3/14,2/7,0,0 1 2 3 4 5 6 8 9 10 13
+15,original,scalar,2/7,3/10,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+15,original,scalar,3/10,1/3,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+15,original,scalar,1/3,5/14,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+15,original,scalar,5/14,7/18,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+15,original,scalar,7/18,2/5,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+15,original,scalar,2/5,1/2,0,0 1 2 3 4 5 6 8 9 10 11 12 13
+15,original,scalar,1/2,18/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+15,original,scalar,18/35,19/30,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+15,original,scalar,19/30,23/35,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+15,original,scalar,23/35,31/45,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+15,original,scalar,31/45,7/10,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+15,original,scalar,7/10,5/7,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+15,original,scalar,5/7,4/5,0,0 1 2 3 4 5 6 7 8 9 10 11 12 13
+15,original,scalar,4/5,5/6,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+15,original,scalar,5/6,6/7,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+15,original,scalar,6/7,8/9,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+15,original,scalar,8/9,9/10,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+15,original,scalar,9/10,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+15,original,scalar,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+15,first_commit,scalar,0,1/90,0,0
+15,first_commit,scalar,1/90,1/42,0,0
+15,first_commit,scalar,1/42,2/63,0,0 1 2
+15,first_commit,scalar,2/63,3/70,0,0 1 2 4 8
+15,first_commit,scalar,3/70,1/18,0,0 1 2 4 8
+15,first_commit,scalar,1/18,1/15,0,0 1 2 4 8
+15,first_commit,scalar,1/15,1/10,0,0 1 2 4 8
+15,first_commit,scalar,1/10,1/9,0,0 1 2 4 8 9 10 13
+15,first_commit,scalar,1/9,5/42,0,0 1 2 4 5 6 3 8 9 10 13
+15,first_commit,scalar,5/42,1/7,0,0 1 2 4 5 6 3 8 9 10 13
+15,first_commit,scalar,1/7,1/6,0,0 1 2 4 5 6 3 8 9 10 13
+15,first_commit,scalar,1/6,11/63,0,0 1 2 4 5 6 3 8 9 10 13
+15,first_commit,scalar,11/63,13/70,0,0 1 2 4 5 6 3 8 9 10 13
+15,first_commit,scalar,13/70,1/5,0,0 1 2 4 5 6 3 8 9 10 13
+15,first_commit,scalar,1/5,3/14,0,0 1 2 4 5 6 3 8 9 10 13
+15,first_commit,scalar,3/14,2/7,0,0 1 2 4 5 6 3 8 9 10 13
+15,first_commit,scalar,2/7,3/10,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+15,first_commit,scalar,3/10,1/3,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+15,first_commit,scalar,1/3,5/14,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+15,first_commit,scalar,5/14,7/18,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+15,first_commit,scalar,7/18,2/5,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+15,first_commit,scalar,2/5,1/2,0,0 1 2 4 5 6 3 8 9 10 11 12 13
+15,first_commit,scalar,1/2,18/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+15,first_commit,scalar,18/35,19/30,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+15,first_commit,scalar,19/30,23/35,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+15,first_commit,scalar,23/35,31/45,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+15,first_commit,scalar,31/45,7/10,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+15,first_commit,scalar,7/10,5/7,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+15,first_commit,scalar,5/7,4/5,0,0 1 2 4 5 6 3 7 8 9 10 11 12 13
+15,first_commit,scalar,4/5,5/6,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+15,first_commit,scalar,5/6,6/7,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+15,first_commit,scalar,6/7,8/9,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+15,first_commit,scalar,8/9,9/10,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+15,first_commit,scalar,9/10,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+15,first_commit,scalar,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+15,original,hamming,0,1/15,0,0
+15,original,hamming,1/15,2/15,0,0
+15,original,hamming,2/15,1/5,0,0
+15,original,hamming,1/5,4/15,0,0 2
+15,original,hamming,4/15,1/3,0,0 2 3 4 5 6 8
+15,original,hamming,1/3,2/5,0,0 1 2 3 4 5 6 8
+15,original,hamming,2/5,7/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+15,original,hamming,7/15,8/15,1,0 1 2 3 4 5 6 7 9 10 11 12 13 14 15
+15,original,hamming,8/15,3/5,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+15,original,hamming,3/5,2/3,1,0 1 2 3 4 5 6 7 8 11 12 13 14 15
+15,original,hamming,2/3,11/15,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+15,original,hamming,11/15,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+15,original,hamming,1,1,1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+15,first_commit,hamming,0,1/15,0,0
+15,first_commit,hamming,1/15,2/15,0,0
+15,first_commit,hamming,2/15,1/5,0,0
+15,first_commit,hamming,1/5,4/15,0,0 2
+15,first_commit,hamming,4/15,1/3,0,0 2 4 5 6 3 8
+15,first_commit,hamming,1/3,2/5,0,0 1 2 4 5 6 3 8
+15,first_commit,hamming,2/5,7/15,1,0 1 2 4 5 6 3 8 12 13 14 15
+15,first_commit,hamming,7/15,8/15,1,0 1 2 4 5 6 3 7 9 10 11 12 13 14 15
+15,first_commit,hamming,8/15,3/5,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+15,first_commit,hamming,3/5,2/3,1,0 1 2 4 5 6 3 7 8 11 12 13 14 15
+15,first_commit,hamming,2/3,11/15,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+15,first_commit,hamming,11/15,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+15,first_commit,hamming,1,1,1,0 1 2 4 5 6 3 7 8 9 10 11 12 13 14 15
+15,original,shared2,0,0,1,0 4 5 6 8 12 14 15
+15,first_commit,shared2,0,0,1,0 4 5 6 8 12 14 15

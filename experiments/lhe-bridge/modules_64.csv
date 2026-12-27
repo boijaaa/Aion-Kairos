@@ -1,0 +1,193 @@
+condition,mask,kept,removed,tags,target,last,subsets
+fixed_weights,0,,M01 M02 M03 M04 M05 M06,,0,8,0
+no_inherited_ranking,0,,M01 M02 M03 M04 M05 M06,,0,8,0
+strict_sources,0,,M01 M02 M03 M04 M05 M06,,0,8,0
+fixed_weights,1,M01,M02 M03 M04 M05 M06,1 8,0,12,0
+no_inherited_ranking,1,M01,M02 M03 M04 M05 M06,1 8,0,12,0
+strict_sources,1,M01,M02 M03 M04 M05 M06,1,0,8,1024
+fixed_weights,2,M02,M01 M03 M04 M05 M06,8,0,8,0
+no_inherited_ranking,2,M02,M01 M03 M04 M05 M06,8,0,8,0
+strict_sources,2,M02,M01 M03 M04 M05 M06,8,0,8,0
+fixed_weights,3,M01 M02,M03 M04 M05 M06,1 8,0,12,0
+no_inherited_ranking,3,M01 M02,M03 M04 M05 M06,1 8,0,12,0
+strict_sources,3,M01 M02,M03 M04 M05 M06,1 8,0,12,0
+fixed_weights,4,M03,M01 M02 M04 M05 M06,1 8,0,12,0
+no_inherited_ranking,4,M03,M01 M02 M04 M05 M06,1 8,0,12,0
+strict_sources,4,M03,M01 M02 M04 M05 M06,1 8,0,12,0
+fixed_weights,5,M01 M03,M02 M04 M05 M06,1 8,0,12,0
+no_inherited_ranking,5,M01 M03,M02 M04 M05 M06,1 8,0,12,0
+strict_sources,5,M01 M03,M02 M04 M05 M06,1 8,0,12,0
+fixed_weights,6,M02 M03,M01 M04 M05 M06,1 8,0,12,0
+no_inherited_ranking,6,M02 M03,M01 M04 M05 M06,1 8,0,12,0
+strict_sources,6,M02 M03,M01 M04 M05 M06,1 8,0,12,0
+fixed_weights,7,M01 M02 M03,M04 M05 M06,1 8,0,12,0
+no_inherited_ranking,7,M01 M02 M03,M04 M05 M06,1 8,0,12,0
+strict_sources,7,M01 M02 M03,M04 M05 M06,1 8,0,12,0
+fixed_weights,8,M04,M01 M02 M03 M05 M06,1 8,0,12,0
+no_inherited_ranking,8,M04,M01 M02 M03 M05 M06,1 8,0,12,0
+strict_sources,8,M04,M01 M02 M03 M05 M06,1 8,0,12,0
+fixed_weights,9,M01 M04,M02 M03 M05 M06,1 8,0,12,0
+no_inherited_ranking,9,M01 M04,M02 M03 M05 M06,1 8,0,12,0
+strict_sources,9,M01 M04,M02 M03 M05 M06,1 8,0,12,0
+fixed_weights,10,M02 M04,M01 M03 M05 M06,1 8,0,12,0
+no_inherited_ranking,10,M02 M04,M01 M03 M05 M06,1 8,0,12,0
+strict_sources,10,M02 M04,M01 M03 M05 M06,1 8,0,12,0
+fixed_weights,11,M01 M02 M04,M03 M05 M06,1 8,0,12,0
+no_inherited_ranking,11,M01 M02 M04,M03 M05 M06,1 8,0,12,0
+strict_sources,11,M01 M02 M04,M03 M05 M06,1 8,0,12,0
+fixed_weights,12,M03 M04,M01 M02 M05 M06,1 8,0,12,0
+no_inherited_ranking,12,M03 M04,M01 M02 M05 M06,1 8,0,12,0
+strict_sources,12,M03 M04,M01 M02 M05 M06,1 8,0,12,0
+fixed_weights,13,M01 M03 M04,M02 M05 M06,1 8,0,12,0
+no_inherited_ranking,13,M01 M03 M04,M02 M05 M06,1 8,0,12,0
+strict_sources,13,M01 M03 M04,M02 M05 M06,1 8,0,12,0
+fixed_weights,14,M02 M03 M04,M01 M05 M06,1 8,0,12,0
+no_inherited_ranking,14,M02 M03 M04,M01 M05 M06,1 8,0,12,0
+strict_sources,14,M02 M03 M04,M01 M05 M06,1 8,0,12,0
+fixed_weights,15,M01 M02 M03 M04,M05 M06,1 8,0,12,0
+no_inherited_ranking,15,M01 M02 M03 M04,M05 M06,1 8,0,12,0
+strict_sources,15,M01 M02 M03 M04,M05 M06,1 8,0,12,0
+fixed_weights,16,M05,M01 M02 M03 M04 M06,4 16,0,8,0
+no_inherited_ranking,16,M05,M01 M02 M03 M04 M06,4 16,0,8,0
+strict_sources,16,M05,M01 M02 M03 M04 M06,4 16,0,8,0
+fixed_weights,17,M01 M05,M02 M03 M04 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,17,M01 M05,M02 M03 M04 M06,1 4 8 16,1,15,5120
+strict_sources,17,M01 M05,M02 M03 M04 M06,1 4 16,0,8,1024
+fixed_weights,18,M02 M05,M01 M03 M04 M06,4 8 16,0,8,0
+no_inherited_ranking,18,M02 M05,M01 M03 M04 M06,4 8 16,0,8,0
+strict_sources,18,M02 M05,M01 M03 M04 M06,4 8 16,0,8,0
+fixed_weights,19,M01 M02 M05,M03 M04 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,19,M01 M02 M05,M03 M04 M06,1 4 8 16,1,15,5120
+strict_sources,19,M01 M02 M05,M03 M04 M06,1 4 8 16,1,15,5120
+fixed_weights,20,M03 M05,M01 M02 M04 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,20,M03 M05,M01 M02 M04 M06,1 4 8 16,1,15,5120
+strict_sources,20,M03 M05,M01 M02 M04 M06,1 4 8 16,1,15,5120
+fixed_weights,21,M01 M03 M05,M02 M04 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,21,M01 M03 M05,M02 M04 M06,1 4 8 16,1,15,5120
+strict_sources,21,M01 M03 M05,M02 M04 M06,1 4 8 16,1,15,5120
+fixed_weights,22,M02 M03 M05,M01 M04 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,22,M02 M03 M05,M01 M04 M06,1 4 8 16,1,15,5120
+strict_sources,22,M02 M03 M05,M01 M04 M06,1 4 8 16,1,15,5120
+fixed_weights,23,M01 M02 M03 M05,M04 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,23,M01 M02 M03 M05,M04 M06,1 4 8 16,1,15,5120
+strict_sources,23,M01 M02 M03 M05,M04 M06,1 4 8 16,1,15,5120
+fixed_weights,24,M04 M05,M01 M02 M03 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,24,M04 M05,M01 M02 M03 M06,1 4 8 16,1,15,5120
+strict_sources,24,M04 M05,M01 M02 M03 M06,1 4 8 16,1,15,5120
+fixed_weights,25,M01 M04 M05,M02 M03 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,25,M01 M04 M05,M02 M03 M06,1 4 8 16,1,15,5120
+strict_sources,25,M01 M04 M05,M02 M03 M06,1 4 8 16,1,15,5120
+fixed_weights,26,M02 M04 M05,M01 M03 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,26,M02 M04 M05,M01 M03 M06,1 4 8 16,1,15,5120
+strict_sources,26,M02 M04 M05,M01 M03 M06,1 4 8 16,1,15,5120
+fixed_weights,27,M01 M02 M04 M05,M03 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,27,M01 M02 M04 M05,M03 M06,1 4 8 16,1,15,5120
+strict_sources,27,M01 M02 M04 M05,M03 M06,1 4 8 16,1,15,5120
+fixed_weights,28,M03 M04 M05,M01 M02 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,28,M03 M04 M05,M01 M02 M06,1 4 8 16,1,15,5120
+strict_sources,28,M03 M04 M05,M01 M02 M06,1 4 8 16,1,15,5120
+fixed_weights,29,M01 M03 M04 M05,M02 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,29,M01 M03 M04 M05,M02 M06,1 4 8 16,1,15,5120
+strict_sources,29,M01 M03 M04 M05,M02 M06,1 4 8 16,1,15,5120
+fixed_weights,30,M02 M03 M04 M05,M01 M06,1 4 8 16,1,15,5120
+no_inherited_ranking,30,M02 M03 M04 M05,M01 M06,1 4 8 16,1,15,5120
+strict_sources,30,M02 M03 M04 M05,M01 M06,1 4 8 16,1,15,5120
+fixed_weights,31,M01 M02 M03 M04 M05,M06,1 4 8 16,1,15,5120
+no_inherited_ranking,31,M01 M02 M03 M04 M05,M06,1 4 8 16,1,15,5120
+strict_sources,31,M01 M02 M03 M04 M05,M06,1 4 8 16,1,15,5120
+fixed_weights,32,M06,M01 M02 M03 M04 M05,4,0,8,0
+no_inherited_ranking,32,M06,M01 M02 M03 M04 M05,,0,8,0
+strict_sources,32,M06,M01 M02 M03 M04 M05,4,0,8,0
+fixed_weights,33,M01 M06,M02 M03 M04 M05,1 4 8,1,15,6656
+no_inherited_ranking,33,M01 M06,M02 M03 M04 M05,1 8,0,12,0
+strict_sources,33,M01 M06,M02 M03 M04 M05,1 4,0,8,2048
+fixed_weights,34,M02 M06,M01 M03 M04 M05,4 8,0,8,0
+no_inherited_ranking,34,M02 M06,M01 M03 M04 M05,8,0,8,0
+strict_sources,34,M02 M06,M01 M03 M04 M05,4 8,0,8,0
+fixed_weights,35,M01 M02 M06,M03 M04 M05,1 4 8,1,15,6656
+no_inherited_ranking,35,M01 M02 M06,M03 M04 M05,1 8,0,12,0
+strict_sources,35,M01 M02 M06,M03 M04 M05,1 4 8,1,15,6656
+fixed_weights,36,M03 M06,M01 M02 M04 M05,1 4 8,1,15,6656
+no_inherited_ranking,36,M03 M06,M01 M02 M04 M05,1 8,0,12,0
+strict_sources,36,M03 M06,M01 M02 M04 M05,1 4 8,1,15,6656
+fixed_weights,37,M01 M03 M06,M02 M04 M05,1 4 8,1,15,6656
+no_inherited_ranking,37,M01 M03 M06,M02 M04 M05,1 8,0,12,0
+strict_sources,37,M01 M03 M06,M02 M04 M05,1 4 8,1,15,6656
+fixed_weights,38,M02 M03 M06,M01 M04 M05,1 4 8,1,15,6656
+no_inherited_ranking,38,M02 M03 M06,M01 M04 M05,1 8,0,12,0
+strict_sources,38,M02 M03 M06,M01 M04 M05,1 4 8,1,15,6656
+fixed_weights,39,M01 M02 M03 M06,M04 M05,1 4 8,1,15,6656
+no_inherited_ranking,39,M01 M02 M03 M06,M04 M05,1 8,0,12,0
+strict_sources,39,M01 M02 M03 M06,M04 M05,1 4 8,1,15,6656
+fixed_weights,40,M04 M06,M01 M02 M03 M05,1 4 8,1,15,6656
+no_inherited_ranking,40,M04 M06,M01 M02 M03 M05,1 8,0,12,0
+strict_sources,40,M04 M06,M01 M02 M03 M05,1 4 8,1,15,6656
+fixed_weights,41,M01 M04 M06,M02 M03 M05,1 4 8,1,15,6656
+no_inherited_ranking,41,M01 M04 M06,M02 M03 M05,1 8,0,12,0
+strict_sources,41,M01 M04 M06,M02 M03 M05,1 4 8,1,15,6656
+fixed_weights,42,M02 M04 M06,M01 M03 M05,1 4 8,1,15,6656
+no_inherited_ranking,42,M02 M04 M06,M01 M03 M05,1 8,0,12,0
+strict_sources,42,M02 M04 M06,M01 M03 M05,1 4 8,1,15,6656
+fixed_weights,43,M01 M02 M04 M06,M03 M05,1 4 8,1,15,6656
+no_inherited_ranking,43,M01 M02 M04 M06,M03 M05,1 8,0,12,0
+strict_sources,43,M01 M02 M04 M06,M03 M05,1 4 8,1,15,6656
+fixed_weights,44,M03 M04 M06,M01 M02 M05,1 4 8,1,15,6656
+no_inherited_ranking,44,M03 M04 M06,M01 M02 M05,1 8,0,12,0
+strict_sources,44,M03 M04 M06,M01 M02 M05,1 4 8,1,15,6656
+fixed_weights,45,M01 M03 M04 M06,M02 M05,1 4 8,1,15,6656
+no_inherited_ranking,45,M01 M03 M04 M06,M02 M05,1 8,0,12,0
+strict_sources,45,M01 M03 M04 M06,M02 M05,1 4 8,1,15,6656
+fixed_weights,46,M02 M03 M04 M06,M01 M05,1 4 8,1,15,6656
+no_inherited_ranking,46,M02 M03 M04 M06,M01 M05,1 8,0,12,0
+strict_sources,46,M02 M03 M04 M06,M01 M05,1 4 8,1,15,6656
+fixed_weights,47,M01 M02 M03 M04 M06,M05,1 4 8,1,15,6656
+no_inherited_ranking,47,M01 M02 M03 M04 M06,M05,1 8,0,12,0
+strict_sources,47,M01 M02 M03 M04 M06,M05,1 4 8,1,15,6656
+fixed_weights,48,M05 M06,M01 M02 M03 M04,4 16,0,8,0
+no_inherited_ranking,48,M05 M06,M01 M02 M03 M04,4 16,0,8,0
+strict_sources,48,M05 M06,M01 M02 M03 M04,4 16,0,8,0
+fixed_weights,49,M01 M05 M06,M02 M03 M04,1 4 8 16,1,15,5120
+no_inherited_ranking,49,M01 M05 M06,M02 M03 M04,1 4 8 16,1,15,5120
+strict_sources,49,M01 M05 M06,M02 M03 M04,1 4 16,0,8,1024
+fixed_weights,50,M02 M05 M06,M01 M03 M04,4 8 16,0,8,0
+no_inherited_ranking,50,M02 M05 M06,M01 M03 M04,4 8 16,0,8,0
+strict_sources,50,M02 M05 M06,M01 M03 M04,4 8 16,0,8,0
+fixed_weights,51,M01 M02 M05 M06,M03 M04,1 4 8 16,1,15,5120
+no_inherited_ranking,51,M01 M02 M05 M06,M03 M04,1 4 8 16,1,15,5120
+strict_sources,51,M01 M02 M05 M06,M03 M04,1 4 8 16,1,15,5120
+fixed_weights,52,M03 M05 M06,M01 M02 M04,1 4 8 16,1,15,5120
+no_inherited_ranking,52,M03 M05 M06,M01 M02 M04,1 4 8 16,1,15,5120
+strict_sources,52,M03 M05 M06,M01 M02 M04,1 4 8 16,1,15,5120
+fixed_weights,53,M01 M03 M05 M06,M02 M04,1 4 8 16,1,15,5120
+no_inherited_ranking,53,M01 M03 M05 M06,M02 M04,1 4 8 16,1,15,5120
+strict_sources,53,M01 M03 M05 M06,M02 M04,1 4 8 16,1,15,5120
+fixed_weights,54,M02 M03 M05 M06,M01 M04,1 4 8 16,1,15,5120
+no_inherited_ranking,54,M02 M03 M05 M06,M01 M04,1 4 8 16,1,15,5120
+strict_sources,54,M02 M03 M05 M06,M01 M04,1 4 8 16,1,15,5120
+fixed_weights,55,M01 M02 M03 M05 M06,M04,1 4 8 16,1,15,5120
+no_inherited_ranking,55,M01 M02 M03 M05 M06,M04,1 4 8 16,1,15,5120
+strict_sources,55,M01 M02 M03 M05 M06,M04,1 4 8 16,1,15,5120
+fixed_weights,56,M04 M05 M06,M01 M02 M03,1 4 8 16,1,15,5120
+no_inherited_ranking,56,M04 M05 M06,M01 M02 M03,1 4 8 16,1,15,5120
+strict_sources,56,M04 M05 M06,M01 M02 M03,1 4 8 16,1,15,5120
+fixed_weights,57,M01 M04 M05 M06,M02 M03,1 4 8 16,1,15,5120
+no_inherited_ranking,57,M01 M04 M05 M06,M02 M03,1 4 8 16,1,15,5120
+strict_sources,57,M01 M04 M05 M06,M02 M03,1 4 8 16,1,15,5120
+fixed_weights,58,M02 M04 M05 M06,M01 M03,1 4 8 16,1,15,5120
+no_inherited_ranking,58,M02 M04 M05 M06,M01 M03,1 4 8 16,1,15,5120
+strict_sources,58,M02 M04 M05 M06,M01 M03,1 4 8 16,1,15,5120
+fixed_weights,59,M01 M02 M04 M05 M06,M03,1 4 8 16,1,15,5120
+no_inherited_ranking,59,M01 M02 M04 M05 M06,M03,1 4 8 16,1,15,5120
+strict_sources,59,M01 M02 M04 M05 M06,M03,1 4 8 16,1,15,5120
+fixed_weights,60,M03 M04 M05 M06,M01 M02,1 4 8 16,1,15,5120
+no_inherited_ranking,60,M03 M04 M05 M06,M01 M02,1 4 8 16,1,15,5120
+strict_sources,60,M03 M04 M05 M06,M01 M02,1 4 8 16,1,15,5120
+fixed_weights,61,M01 M03 M04 M05 M06,M02,1 4 8 16,1,15,5120
+no_inherited_ranking,61,M01 M03 M04 M05 M06,M02,1 4 8 16,1,15,5120
+strict_sources,61,M01 M03 M04 M05 M06,M02,1 4 8 16,1,15,5120
+fixed_weights,62,M02 M03 M04 M05 M06,M01,1 4 8 16,1,15,5120
+no_inherited_ranking,62,M02 M03 M04 M05 M06,M01,1 4 8 16,1,15,5120
+strict_sources,62,M02 M03 M04 M05 M06,M01,1 4 8 16,1,15,5120
+fixed_weights,63,M01 M02 M03 M04 M05 M06,,1 4 8 16,1,15,5120
+no_inherited_ranking,63,M01 M02 M03 M04 M05 M06,,1 4 8 16,1,15,5120
+strict_sources,63,M01 M02 M03 M04 M05 M06,,1 4 8 16,1,15,5120
