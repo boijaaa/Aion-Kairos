@@ -1,0 +1,15 @@
+regrouping,units,steps_until_all_have_all,same_in_either_order
+mod 1,ABCDEFGHIJKL,2,1
+mod 2,ACEGIK BDFHJL,2,1
+mod 3,ADGJ BEHK CFIL,2,1
+mod 4,AEI BFJ CGK DHL,3,0
+mod 5,AFK BGL CH DI EJ,3,0
+mod 6,AG BH CI DJ EK FL,,1
+mod 7,AH BI CJ DK EL F G,7,0
+mod 8,AI BJ CK DL E F G H,7,0
+mod 9,AJ BK CL D E F G H I,,1
+mod 10,AK BL C D E F G H I J,,0
+mod 11,AL B C D E F G H I J K,,0
+mod 12,A B C D E F G H I J K L,,1
+"mod 7, F with G",AH BI CJ DK EL FG,4,0
+quotient by 7,ABCDEFG HIJKL,4,0

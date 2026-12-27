@@ -1,0 +1,21 @@
+setting,shared,regrouping,before,step_1,step_2,step_3,step_4,step_5,step_6,step_7,step_8
+"480 circuits, song section 1",answers,mod 1,7.098,0.4385,0.4385,0.4385,0.4385,0.4385,0.4385,0.4385,0.4385
+"480 circuits, song section 1",answers,mod 3,7.098,0.4385,0.4385,0.4385,0.4385,0.4385,0.4385,0.4385,0.4385
+"480 circuits, song section 1",answers,mod 7,7.098,3.0853,1.6402,1.1018,0.6984,0.5245,0.4346,0.4365,0.4346
+"480 circuits, song section 1",answers,"mod 7, F with G",7.098,2.3067,0.9445,0.4389,0.436,0.4398,0.436,0.4398,0.436
+"480 circuits, song section 1",answers,quotient by 7,7.098,1.5364,1.1701,0.4351,0.4347,0.4351,0.4347,0.4351,0.4347
+"480 circuits, song section 1",views only,mod 1,7.098,4.1372,4.1372,3.7342,3.7342,3.6989,3.6989,3.6973,3.6973
+"480 circuits, song section 1",views only,mod 3,7.098,4.1372,4.1372,3.7342,3.7342,3.6989,3.6989,3.6973,3.6973
+"480 circuits, song section 1",views only,mod 7,7.098,6.2299,6.0614,5.9309,5.9112,5.8956,5.9066,5.8946,5.9065
+"480 circuits, song section 1",views only,"mod 7, F with G",7.098,6.0597,6.0614,5.8941,5.9112,5.8744,5.9066,5.874,5.9065
+"480 circuits, song section 1",views only,quotient by 7,7.098,4.9891,4.9626,4.4937,4.5705,4.4628,4.5446,4.4617,4.5437
+"96 facts, song sections 1 and 2",answers,mod 1,25.0548,11.07,11.07,11.07,11.07,11.07,11.07,11.07,11.07
+"96 facts, song sections 1 and 2",answers,mod 3,25.0548,11.0796,11.0726,11.0726,11.0726,11.0726,11.0726,11.0726,11.0726
+"96 facts, song sections 1 and 2",answers,mod 7,25.0548,21.7305,18.8556,17.3314,15.7582,14.8162,14.3207,14.3169,14.3107
+"96 facts, song sections 1 and 2",answers,"mod 7, F with G",25.0548,21.0494,16.5738,13.9876,13.7439,13.7423,13.6845,13.681,13.6684
+"96 facts, song sections 1 and 2",answers,quotient by 7,25.0548,16.5261,15.5967,12.6926,13.0157,12.6926,13.0157,12.6926,13.0157
+"96 facts, song sections 1 and 2",views only,mod 1,25.0548,14.8117,14.8117,14.6804,14.6804,14.6162,14.6162,14.5843,14.5843
+"96 facts, song sections 1 and 2",views only,mod 3,25.0548,14.8109,14.807,14.678,14.6769,14.6135,14.6132,14.5812,14.5813
+"96 facts, song sections 1 and 2",views only,mod 7,25.0548,23.4006,22.8284,21.7088,21.7587,20.931,21.1527,20.5047,20.7708
+"96 facts, song sections 1 and 2",views only,"mod 7, F with G",25.0548,23.0606,21.6036,20.3337,20.2105,19.2843,19.5494,18.8161,19.2063
+"96 facts, song sections 1 and 2",views only,quotient by 7,25.0548,18.7233,19.259,18.1962,18.8637,18.1962,18.8637,18.1962,18.8637

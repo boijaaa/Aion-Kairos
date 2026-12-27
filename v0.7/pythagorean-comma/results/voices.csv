@@ -1,0 +1,16 @@
+structures,people_off,identified_pct
+groups,1,0
+groups,2,0
+groups,3,0
+columns,1,0
+columns,2,0
+columns,3,0
+mod 7,1,16.6667
+mod 7,2,1.5152
+mod 7,3,0
+groups + columns,1,100
+groups + columns,2,45.4545
+groups + columns,3,7.2727
+groups + columns + mod 7,1,100
+groups + columns + mod 7,2,100
+groups + columns + mod 7,3,74.5455

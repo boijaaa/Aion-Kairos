@@ -1,0 +1,7 @@
+setting,pairing,runs,wrong_after,se,gone,se,made_sure,se,wrong_after_7_checks,se
+"480 circuits, one question each",other pairings,400000,11.6096,0.0059,0.3885,0.0067,11.0375,0.0389,0.5764,0.0039
+"480 circuits, one question each",mod 7,400000,11.6103,0.0092,0.4504,0.0009,9.8356,0.0129,0.6245,0.0016
+"480 circuits, song section 1",other pairings,400000,3.0858,0.0034,0.045,0.0009,1.944,0.006,0.058,0.0008
+"480 circuits, song section 1",mod 7,400000,3.0714,0.0027,0.0508,0.0006,1.8008,0.005,0.0599,0.0009
+"1200 circuits, song section 1",other pairings,96000,8.8436,0.0159,0.1245,0.0028,9.8343,0.032,0.1674,0.0037
+"1200 circuits, song section 1",mod 7,96000,8.824,0.0161,0.1538,0.0033,9.2207,0.0397,0.1684,0.0043
