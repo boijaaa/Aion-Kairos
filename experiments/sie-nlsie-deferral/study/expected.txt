@@ -1,0 +1,23 @@
+24 response sets, 12 pairs, 24 full exchanges checked.
+tables,orbits,possible-value sets = (625, 175, 30)
+book pairs = 15625
+route tests = 126976
+one 1 A 維持 維持 維持 維持
+one 1 B 転換 転換 転換 転換
+one 1 C 転換 転換 転換 転換
+one 1 D 転換 維持 転換 転換
+two 2 A 転換 転換 転換 転換
+two 3 A 転換 転換 転換 転換
+two 2 B 転換 転換 転換 転換
+two 3 B 転換 転換 転換 転換
+two 2 C 転換 転換 転換 転換
+two 3 C 転換 転換 転換 転換
+two 2 D 転換 転換 転換 転換
+two 3 D 転換 転換 転換 転換
+repeat 1 A 維持 維持 維持 維持
+repeat 1 B 限定 限定 限定 限定
+repeat 1 C 維持 維持 維持 維持
+repeat 1 D 転換 維持 維持 転換
+Different judgment ('v31', 'r3', 1) ('維持', 0) ('転換', 0)
+Total matches: 63 / 64
+Narrow matches found by each review: 0 0

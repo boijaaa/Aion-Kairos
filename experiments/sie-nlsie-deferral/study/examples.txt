@@ -1,0 +1,3 @@
+tables,orbits,possible-value sets = (625, 175, 30)
+book pairs = 15625
+route tests = 126976

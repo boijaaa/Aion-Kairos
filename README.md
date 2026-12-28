@@ -4,6 +4,10 @@
 
 [実験の再現と検査](#verification) · [修正履歴](CHANGES.md)
 
+## [追加実験　何を保留するか自分で選ぶと、解き方は変わるか](experiments/sie-nlsie-deferral/)
+
+二人に初案を作らせ、通常の再検討、却下、保留対象の指定、自己選択の4条件で比べました。自己選択の追試では、SIE役が[結果表全体を比較する方法](experiments/sie-nlsie-deferral/study/records/v34/r2)を提案し、交換後にNL-SIE役が[入力と結果表を一緒に扱う方法](experiments/sie-nlsie-deferral/study/records/v35/r3)を採用しました。各条件1組の言語モデルによる観察で、自己選択の優位は判定できません。
+
 ## [追加実験　AIは実験結果を見て、自分で問いを変えられるか](experiments/autonomous-research/)
 
 3つのエージェントに各3回の実験を任せました。6回の切り替えのうち、研究内で問いや介入方法が変わったのは **5回**（境界例を除くと4回）、異分野への転用は **0回** でした。[追加の担当が264型の全34,716組を比較](experiments/autonomous-research/study/D/result1.md)し、他の担当が次に試そうとしていた予想を反証しました。
@@ -202,6 +206,7 @@ python -m venv .venv
 | [Logic Hybrid Engineの機能除外](experiments/lhe-bridge/) | experiments/lhe-bridge | `python check.py` で再計算と全列挙による検算 |
 | [RSSIの順序付き到達性](experiments/rssi-ordered-reachability/) | experiments/rssi-ordered-reachability | `python check.py` で再計算と独立検算 |
 | [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
+| [保留対象の自己選択・SIE × NL-SIE](experiments/sie-nlsie-deferral/) | experiments/sie-nlsie-deferral | `python -B check.py` で12組の記録、64判定、有限例、HTML、ZIPを照合 |
 | [自律的な研究課題の選択](experiments/autonomous-research/) | experiments/autonomous-research | `python -B check.py` で全10実験と判定記録、ZIPを照合 |
 | [100本の引用と撤回](experiments/retraction/) | experiments/retraction | `python -B check.py` で全履歴と集計を照合。再計算はZIPを展開して `python -B run.py` |
 | [否定後の質問選び・SIE × NL-SIE](experiments/sie-nlsie-negation/) | experiments/sie-nlsie-negation | `python check.py` で配布物と集計を検査。`python check.py --join` で全ログ版を復元 |
