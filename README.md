@@ -4,6 +4,8 @@
 
 [実験の再現と検査](#verification) · [修正履歴](CHANGES.md)
 
+[APIによるDelayed Context追試（実験計画・実行方法）](experiments/api-delayed-context/)
+
 ## [追加実験　完全観測なしで完全制御は可能か — 観測・演算・制御の分離](experiments/three-abilities/)
 
 通常の観測だけでは、出力を反転できる5,760件のうち **85%** が制御成功率の上限でした。既知の480回路を照合し、個別ゲートの効果を最大1問追加で調べると全5,760件で成功しました。それでも[96回路](experiments/three-abilities/probe.csv)は元の構造を一意に特定できませんでした。

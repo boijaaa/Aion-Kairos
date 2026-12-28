@@ -1,0 +1,57 @@
+name: API Delayed Context pilot
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "Number of distinct circuit answer patterns"
+        required: true
+        type: choice
+        options:
+          - "4"
+          - "12"
+        default: "4"
+      mode:
+        description: "Plan only (free) or run a bounded paid API pilot"
+        required: true
+        type: choice
+        options:
+          - plan
+          - live
+        default: plan
+permissions:
+  contents: read
+concurrency:
+  group: api-delayed-context-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B experiments/api-delayed-context/test_pilot.py
+      - name: Prepare sample (no network)
+        if: inputs.mode == 'plan'
+        env:
+          CASES: ${{ inputs.cases }}
+        run: python -B experiments/api-delayed-context/pilot.py --cases "$CASES"
+      - name: Run paid pilot (read key only here)
+        if: inputs.mode == 'live'
+        env:
+          CASES: ${{ inputs.cases }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -B experiments/api-delayed-context/pilot.py --cases "$CASES" --live
+      - name: Upload records, including partial results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-delayed-context-${{ github.run_id }}
+          path: api-pilot-output/
+          if-no-files-found: warn
+          retention-days: 14
