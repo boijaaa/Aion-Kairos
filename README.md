@@ -4,6 +4,10 @@
 
 [実験の再現と検査](#verification) · [修正履歴](CHANGES.md)
 
+## [追加実験　0 → ∞　消えた別解は復活するか](experiments/zero-to-infinity/)
+
+[思考重力の実験](experiments/thought-gravity/)で正解を含む複数の案が重みを失った20,772系列に、元の誤答を再び反証する観測を渡しました。重み0の案に一度だけ全ての重みを移すと **92.75%** が正解に定着し、0が現れるたびに同じ操作をすると **0%** でした。繰り返した場合は、最後の16回で全系列の[重み0の候補集合が周期2で交代](experiments/zero-to-infinity/cycles_summary.csv)しました。
+
 ## [追加実験　正しい別解を選んでも、元の誤答に戻るのか](experiments/thought-gravity/)
 
 32項目すべてに正しく答えられる別解を採用した21,135経路を調べました。元の誤答を初めだけ強く優遇した条件では復帰率は **0%**、毎回強く優遇した条件では **53.63%** でした。復帰は、113〜128回目の16回すべてで元と同じ32回答が単独首位になることです。[追試](experiments/thought-gravity/timing_summary.csv)では、同じ反証を渡す時期と、別解を再び選びやすくする効果を調べました。
@@ -180,6 +184,7 @@ python -m venv .venv
 | [Logic Hybrid Engineの機能除外](experiments/lhe-bridge/) | experiments/lhe-bridge | `python check.py` で再計算と全列挙による検算 |
 | [RSSIの順序付き到達性](experiments/rssi-ordered-reachability/) | experiments/rssi-ordered-reachability | `python check.py` で再計算と独立検算 |
 | [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
+| [0 → ∞ と別解の復活](experiments/zero-to-infinity/) | experiments/zero-to-infinity | `python check.py` でZIPと主要な集計を検査。展開後に `python -B run.py` で再計算 |
 | [思考重力と別解の維持](experiments/thought-gravity/) | experiments/thought-gravity | `python check.py` でZIPと52条件の集計を検査。展開後に `python -B run.py` で主実験と追試を再計算 |
 | [誤収束後の文脈追加](experiments/delayed-context/) | experiments/delayed-context | `python check.py` でZIPと主要結果を検査。展開後に `python reproduce.py` で再計算 |
 | [方針転換と更新履歴の3実験](experiments/revision-continuity/) | experiments/revision-continuity | `python check.py` でZIPと主要な集計を検査。各ZIPの `python reproduce.py` で全件再計算 |
