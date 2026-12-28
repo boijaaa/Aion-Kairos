@@ -6,6 +6,10 @@
 
 [APIによるDelayed Context追試（実験計画・実行方法）](experiments/api-delayed-context/)
 
+## [追加実験　Geminiが励ましをやめて実験の分析に戻る条件](experiments/gemini-analysis-switch/)
+
+架空のロボットが紙飛行機の試験結果を話す4会話で、指示を変える位置と時期を比べました。「励ましはいらないよ。実験を分析して。」と伝えると、最初の励ましの直後も、もう1往復した後も、**4件中4件**で自己評価に触れずに測定条件の違いを指摘し、折り方の効果も断定しませんでした。同じ指示を再試行すると4件中3件がこの基準を満たしました。[全152回答の判定と40回答の本文](experiments/gemini-analysis-switch/responses.csv)は、同じ4会話の分岐を含みます。
+
 ## [追加実験　完全観測なしで完全制御は可能か — 観測・演算・制御の分離](experiments/three-abilities/)
 
 通常の観測だけでは、出力を反転できる5,760件のうち **85%** が制御成功率の上限でした。既知の480回路を照合し、個別ゲートの効果を最大1問追加で調べると全5,760件で成功しました。それでも[96回路](experiments/three-abilities/probe.csv)は元の構造を一意に特定できませんでした。
@@ -212,6 +216,7 @@ python -m venv .venv
 | [Logic Hybrid Engineの機能除外](experiments/lhe-bridge/) | experiments/lhe-bridge | `python check.py` で再計算と全列挙による検算 |
 | [RSSIの順序付き到達性](experiments/rssi-ordered-reachability/) | experiments/rssi-ordered-reachability | `python check.py` で再計算と独立検算 |
 | [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
+| [Gemini Analysis Switch](experiments/gemini-analysis-switch/) | experiments/gemini-analysis-switch | コピー先で `python -B summarize.py`、`python -B report.py` の順に実行。保存済みの判定から表とレポートを再生成 |
 | [観測・演算・制御の分離](experiments/three-abilities/) | experiments/three-abilities | コピー先で `python -B experiment.py` と `python -B probe.py` を実行して3表を再生成（依存関係は実験ページ参照） |
 | [保留対象の自己選択・SIE × NL-SIE](experiments/sie-nlsie-deferral/) | experiments/sie-nlsie-deferral | `python -B check.py` で12組の記録、64判定、有限例、HTML、ZIPを照合 |
 | [自律的な研究課題の選択](experiments/autonomous-research/) | experiments/autonomous-research | `python -B check.py` で全10実験と判定記録、ZIPを照合 |
