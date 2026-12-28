@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>必ず変えるのはどの1マスか｜Bit Triangle</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e37;--muted:#4f6670;--paper:#f7f6f1;--line:#cdd8d5;--sea:#046a61;--lite:#d9efe9;--warm:#a63c18;--soft:#ffeadc}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.85 system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:890px;padding:25px clamp(14px,5vw,48px) 60px;margin:auto}
+header{border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);padding:9px 0;display:flex;justify-content:space-between;font:bold 12px/1.6 ui-monospace,monospace;letter-spacing:.08em}
+h1,h2{font-family:"Yu Mincho","Noto Serif CJK JP",serif;line-height:1.5;letter-spacing:.01em;text-wrap:balance}
+h1{margin:30px 0 12px;font-size:clamp(25px,4.8vw,40px)}h2{font-size:clamp(21px,3.1vw,27px);margin:8px 0}
+p{margin:.5em 0 1em}strong{color:var(--sea)}
+.lead{font-size:clamp(16px,2.2vw,18px);max-width:40em}
+.eyebrow{font:bold 12px/1.6 ui-monospace,monospace;letter-spacing:.09em;color:var(--sea);margin-top:36px;padding-top:16px;border-top:1px solid var(--ink)}
+section.lab{margin-top:26px;background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3.2vw,25px)}
+.bar,.toggle,.actions,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar{justify-content:space-between}
+button{color:var(--ink);border:1px solid #afbebb;font:inherit;font-size:14px;font-weight:600;min-height:43px;padding:6px 13px;border-radius:7px;background:white;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #c6510a;outline-offset:2px}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.42;cursor:default}
+#reset{border-color:transparent;color:var(--sea);padding:6px}
+.metric{font-size:14px;color:var(--muted);display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 12px;padding:13px 0;border-block:1px solid var(--line);line-height:1.6}
+.metric div{padding-left:12px;border-left:1px solid var(--line)}.metric div:first-child{padding:0;border:none}
+.metric b{display:block;color:var(--ink);font-size:26px;line-height:1.4}
+.metric #min{color:var(--sea)}
+.hint,small,footer{font-size:14px;color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:20px repeat(var(--n),minmax(0,1fr));gap:4px;margin:6px 0 12px;align-items:center;text-align:center}
+.grid button{font:600 19px/1 ui-monospace,monospace;border:1px solid transparent;border-radius:4px;background:#eef2f1;min-width:0;padding:0;width:100%;height:44px;color:var(--ink)}
+.grid button.added{border-color:#94b9af}
+.grid button.changed{background:var(--sea);color:white}
+.grid button.locked{background:repeating-linear-gradient(135deg,#ffeadc,#ffeadc 5px,#f9d9c8 5px,#f9d9c8 7px);border:1.5px solid var(--warm);color:#892a0c}
+.grid .idx{font:12px/1.4 ui-monospace,monospace;color:var(--muted)}
+.grid .idx.plus{color:var(--sea);font-weight:700}
+.grid b{font:bold 15px ui-monospace,monospace}
+.legend{font-size:13px;color:var(--muted);gap:13px}.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:baseline;background:var(--sea);margin-right:5px}.legend i.lock{background:var(--soft);border:1px solid var(--warm)}
+.actions{margin-top:14px}.actions button{flex:1}
+.status{background:#eff6f4;padding:11px 14px;border-left:3px solid var(--sea);margin:15px 0 0;font-size:15px}
+.side{display:flex;justify-content:space-between;gap:4px;align-items:center;flex-wrap:wrap;margin:10px 0;color:var(--muted);font-size:14px}.side b{font-family:ui-monospace,monospace;color:var(--ink)}
+table{border-collapse:collapse;width:100%;margin:17px 0;font-size:15px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 6px}
+th{font-weight:600;color:var(--muted)}th:first-child,td:first-child{text-align:left;padding-left:0}
+tr.em{background:var(--lite);color:#09544f;font-weight:700}td:last-child,th:last-child{padding-right:4px}
+code{font-family:ui-monospace,monospace;letter-spacing:.02em}details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:650;color:var(--sea);cursor:pointer}details p{font-size:15px}
+footer{margin-top:23px;padding-top:16px;border-top:1px solid var(--ink)}
+@media(max-width:520px){.grid{gap:2px;grid-template-columns:16px repeat(var(--n),minmax(0,1fr))}.grid button{font-size:16px}.metric{font-size:12px}.metric b{font-size:21px}.metric div{padding-left:8px}button{font-size:13px;padding:6px 10px}th,td{font-size:13px;padding:9px 3px}.toggle{gap:5px}.actions button{min-width:100px}header{font-size:11px}.bar{gap:2px}}
+@media print{body{background:white}section,.lab,table,details{break-inside:avoid}*{print-color-adjust:exact}.toggle,.actions,#reset{display:none}}
+</style></head>
+<body><main>
+<header><span>BIT TRIANGLE　/　03</span><span>2026.12.29</span></header>
+<h1>必ず変えるのは、どの1マスか</h1>
+<p class="lead">3行の末尾に同じ 0 を足すと、3組の距離はそのままです。それでも、等距離にする最小反転数が<strong>4回から3回</strong>に減る例があります。追加した桁のうち、どの行を変更できるかが決め手でした。</p>
+<p class="hint">1回で1行の1桁を反転します。距離は2行で異なる桁の数です。3組の距離がすべて同じ正の値になれば成功です。</p>
+<section class="lab" aria-label="反転位置を固定して比較する実験">
+<div class="bar"><div class="toggle" role="group" aria-label="各行の幅">
+<button data-n="8" aria-pressed="false">8桁</button><button data-n="9" aria-pressed="true">9桁</button><button data-n="10" aria-pressed="false">10桁</button>
+</div><button id="reset">固定を解除</button></div>
+<div class="metric" aria-live="polite"><div>最小反転数<b id="min">3回</b></div><div>最短解の数<b id="ways">16通り</b></div><div>必須の位置<b id="forced">B9</b></div></div>
+<p class="hint">各マスを押すと、その値を固定して再計算します。最初に B 行の9桁目を固定してみてください。通常は1マス、10桁の B9 と B10 は同時に固定できます。</p>
+<div class="bar"><b id="stage">反転前</b><small id="held"></small></div>
+<div class="grid" id="grid"></div>
+<noscript>操作にはJavaScriptが必要です。下の表で同じ実験結果を確認できます。</noscript>
+<div class="legend"><span><i></i>最短解の一例で反転する位置</span><span><i class="lock"></i>固定した位置</span></div>
+<div class="side"><span id="cells"></span><b id="sides"></b></div>
+<div class="actions"><button id="switch">反転後を見る</button><button id="next">別の最短解</button></div>
+<p class="status" id="status" aria-live="polite"></p>
+</section>
+<div class="eyebrow">01　/　固定したときの変化</div>
+<h2>9桁では1か所に集中し、10桁では分かれる</h2>
+<p>初めの8桁は A が <code>00000000</code>、B が <code>11110000</code>、C が <code>11111111</code> です。9桁と10桁では各行の右端に 0 を加えます。初期距離はすべて AB＝4、BC＝4、CA＝8 です。</p>
+<table><thead><tr><th>各行の幅</th><th>固定位置</th><th>最小反転</th><th>最短解</th></tr></thead>
+<tbody>
+<tr><td>8桁</td><td>なし</td><td>4回</td><td>216通り</td></tr>
+<tr class="em"><td>9桁</td><td>なし</td><td>3回</td><td>16通り</td></tr>
+<tr><td>9桁</td><td>B9</td><td>4回</td><td>280通り</td></tr>
+<tr><td>10桁</td><td>なし</td><td>3回</td><td>32通り</td></tr>
+<tr><td>10桁</td><td>B9</td><td>3回</td><td>16通り</td></tr>
+<tr><td>10桁</td><td>B9 と B10</td><td>4回</td><td>344通り</td></tr>
+</tbody></table>
+<p>9桁の16通りは、A5〜A8 から1か所、B9、C1〜C4 から1か所を選ぶ組合せです。4 × 1 × 4 で、どれも反転後の距離が 6 にそろいます。10桁では B9 の代わりに B10 も使えるため、4 × 2 × 4 通りになります。</p>
+<p class="hint">固定後に解の個数が増える箇所では、最短の長さも変わっています。3回で済む解を失い、今度は4回の解を数えています。操作順だけが違うものは同じ解です。</p>
+<div class="eyebrow">02　/　なぜ共通の桁が効くのか</div>
+<h2>3行のうち、どの行だけが違うかを数えます</h2>
+<p>9桁の初期状態では、A だけが違う列は4本、B は0本、C は4本です。残り1本は全行が同じです。B9 を反転すると、この共通列が「B だけ違う列」になります。さらに A8 と C4 を反転すると、ほかの2種類からも1本ずつ B に移ります。</p>
+<table><thead><tr><th>反転の経過</th><th>Aだけ</th><th>Bだけ</th><th>Cだけ</th><th>共通</th></tr></thead>
+<tbody><tr><td>開始時</td><td>4</td><td>0</td><td>4</td><td>1</td></tr>
+<tr><td>B9</td><td>4</td><td>1</td><td>4</td><td>0</td></tr>
+<tr><td>次に A8</td><td>4</td><td>2</td><td>3</td><td>0</td></tr>
+<tr class="em"><td>最後に C4</td><td>3</td><td>3</td><td>3</td><td>0</td></tr></tbody></table>
+<p>各辺の距離は、対応する2行の個数を足した値です。3種類の列が3本ずつなら、全辺が 3 ＋ 3 ＝ 6 です。8桁では3本ずつを置く場所が足りません。2本ずつにそろえるために、A と C から2本ずつ、計4本を変える必要があります。</p>
+<div class="eyebrow">03　/　元の5桁と一般則</div>
+<h2>行が必須でも、桁まで決まるとは限りません</h2>
+<p>元の <code>00110</code>、<code>01111</code>、<code>11111</code> では、C2 または C5 を1回反転すれば等距離です。どちらも C 行を使いますが、特定の1マスには依存していません。</p>
+<p>各行が3桁以上で、初めに1の位置が A ⊊ B ⊊ C と厳密に増えるなら、<strong>全最短解に共通するマスは最大1か所</strong>です。あるとすれば、3行が一致する唯一の列の B 行です。</p>
+<details><summary>必須の1マスが生じる条件と証明</summary>
+<p>AB の距離を p、BC を q、共通列の数を u とします。p ＋ q ＝ 3t ＋ r と書き、r は 0、1、2 のいずれかとします。必須の1マスが生じる必要十分条件は、u ＝ 1、r ＝ 2、p と q がともに t ＋ 1 以上です。</p>
+<p>初めの列数を（共通、A、B、C）の順に書くと（u, p, 0, q）です。幅 n、共通距離 2k の目標は（n−3k, k, k, k）です。余った種類から足りない種類へ移すと、1列につき1回で済みます。したがって最小値は、目標を上回る個数の総和を k について最小にしたものです。</p>
+<p>この総和は k が（p＋q）/3 に近づくにつれて各側で減るため、切り捨てと切り上げを比較すれば足ります。1 ≤ k ≤ ⌊n/3⌋ を満たすことも必要です。A 型と C 型は各1列以上を残せるので、同型のどの1列も動かさずに済みます。共通列をすべて動かす必要があるのは、切り上げだけが最適で n＝3k のときです。この条件が上の3条件に一致します。移す先は B 型だけなので、共通列の B を必ず変えます。</p>
+</details>
+<details><summary>検算の範囲と限界</summary>
+<p>前回の2〜10桁、1,223,002組で35,551,548か所の単独反転を再計算しました。今回の最小反転数と解の個数は、3〜12桁の1,805種類の列構成で、数式、幅優先探索、各列に8通りを試す動的計画法が一致しました。行の制限を加えた12,635条件も照合しました。</p>
+<p>全最短解に共通するマスは、3〜16桁の厳密な包含を列の種類でまとめた679構成で別計算しました。上の固定実験は8〜10桁の85条件で反転位置の組合せを直接列挙しています。最大1万桁では9例について実際に出力を作りました。結果の対象はビット列で、AIの内部状態や人の心理にはそのまま適用できません。</p>
+</details>
+<footer>Bit Triangle　/　最小反転実験　　2026年12月29日<br>各マスの番号は左端を1として数えます。実験はこのページ内で完結します。</footer>
+</main>
+<script>
+(()=>{
+const el=id=>document.getElementById(id);
+const labels='ABC';
+let n=9,held=[],before=[],solutions=[],current=0,after=false,mandatory=[];
+const idOf=t=>labels[Math.floor(t/n)]+(t%n+1);
+const pop=x=>{let s=0;while(x){x&=x-1;s++}return s};
+const sides=([a,b,c])=>[pop(a^b),pop(b^c),pop(c^a)];
+function solve(){
+ before=[0,240<<(n-8),255<<(n-8)];
+ let x=before.slice(),path=[];
+ solutions=[];current=0;after=false;
+ const sites=Array.from({length:3*n},(_,i)=>i).filter(t=>!held.includes(idOf(t)));
+ function walk(start,left){
+   if(left===0){
+    const [a,b,c]=sides(x);
+    if(a===b&&b===c&&a>0)solutions.push({rows:x.slice(),cells:path.map(idOf)});
+    return;
+   }
+   for(let z=start;z<=sites.length-left;z++){
+    const t=sites[z],r=Math.floor(t/n),bit=1<<(n-t%n-1);
+    x[r]^=bit;path.push(t);walk(z+1,left-1);path.pop();x[r]^=bit;
+   }
+ }
+ for(let d=0;d<=4&&!solutions.length;d++)walk(0,d);
+ if(!solutions.length)throw Error('Unexpected input');
+ mandatory=solutions[0].cells.filter(c=>solutions.every(s=>s.cells.includes(c)));
+ const a=solutions.findIndex(s=>s.cells.includes('A8')&&s.cells.includes('C4'));
+ if(a>=0)current=a;
+ draw();
+}
+function lock(c){
+ if(held.includes(c))held=held.filter(x=>x!==c);
+ else if(n===10&&['B9','B10'].includes(c)&&held.every(x=>['B9','B10'].includes(x)))held.push(c);
+ else held=[c];
+ solve();el('site'+c).focus({preventScroll:true});
+}
+function draw(){
+ const s=solutions[current],now=after?s.rows:before, d=s.cells.length;
+ document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.n)===n)));
+ el('min').textContent=d+'回';el('ways').textContent=solutions.length+'通り';el('forced').textContent=mandatory.join('・')||'なし';
+ el('stage').textContent=after?'反転後':'反転前';
+ el('held').textContent=held.length?'固定　'+held.join('・'):'固定なし';
+ const g=el('grid');g.replaceChildren();g.style.setProperty('--n',n);g.append(document.createElement('span'));
+ for(let j=0;j<n;j++){const lab=document.createElement('span');lab.className=j>=8?'idx plus':'idx';lab.textContent=j+1;g.append(lab)}
+ for(let r=0;r<3;r++){
+   const lab=document.createElement('b');lab.textContent=labels[r];g.append(lab);
+   for(let j=0;j<n;j++){
+    const c=labels[r]+(j+1),b=document.createElement('button'),bit=(now[r]>>(n-1-j))&1;
+    b.id='site'+c;b.textContent=bit;b.setAttribute('aria-pressed',String(held.includes(c)));
+    b.classList.toggle('locked',held.includes(c));b.classList.toggle('changed',s.cells.includes(c));b.classList.toggle('added',j>=8);
+    b.setAttribute('aria-label',c+'、値'+bit+(s.cells.includes(c)?'、反転位置':'')+(held.includes(c)?'、固定解除':'、固定する'));
+    b.addEventListener('click',()=>lock(c));g.append(b);
+   }
+ }
+ el('cells').textContent='反転　'+s.cells.join('・');
+ const [a,b,c]=sides(now);el('sides').textContent='AB '+a+'　BC '+b+'　CA '+c;
+ el('switch').textContent=after?'反転前に戻る':'反転後を見る';
+ el('reset').disabled=held.length===0;
+ el('status').textContent=n===8?'8桁では、1マスだけを固定しても最小反転数は4回です。':d===4?'共通列の B を使えないので、3回の解はなくなりました。4回の解から一例を表示します。':mandatory.length?'全'+solutions.length+'通りで '+mandatory.join('・')+' を使います。ここを変更できることが3回で済む条件です。':'B9 と B10 のどちらかを選べます。全最短解に共通するマスはありません。';
+}
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{n=Number(b.dataset.n);held=[];solve()}));
+el('switch').onclick=()=>{after=!after;draw()};el('next').onclick=()=>{current=(current+1)%solutions.length;draw()};
+el('reset').onclick=()=>{held=[];solve()};solve();
+})();
+</script></body></html>

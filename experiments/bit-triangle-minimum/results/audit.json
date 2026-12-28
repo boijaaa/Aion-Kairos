@@ -1,0 +1,32 @@
+{
+  "replicated": {
+    "chains": 1223002,
+    "cells_checked": 35551548
+  },
+  "independent": {
+    "histograms": 1805,
+    "mask_comparisons": 12635,
+    "labeled_matrices": 78536544768,
+    "strict_chains": 20783488,
+    "mismatches": 0
+  },
+  "chain_classes": {
+    "cases": 5455,
+    "first_all_three": 7,
+    "first_gain": 5,
+    "first_penalty_two": 11,
+    "three_rows_n3_to_12": 1158984,
+    "gains_n3_to_12": 1786
+  },
+  "literal_subsets": 147719,
+  "large_examples": 9,
+  "locks": {
+    "classes": 679,
+    "classes_with_mandatory": 15,
+    "labeled_chains": 5597613968,
+    "labeled_chains_with_mandatory": 444804,
+    "cases": 85,
+    "subsets": 523965,
+    "max_mandatory": 1
+  }
+}
