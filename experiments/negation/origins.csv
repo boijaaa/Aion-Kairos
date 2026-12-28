@@ -1,0 +1,11 @@
+condition,observable,weight,unique,best
+none,set,21625,0.0,0.5
+none,center,21625,0.0,0.5
+reject,set,21625,1.0,1.0
+reject,center,21625,0.5814566474,0.7907283237
+reason,set,21625,0.4728385356,0.7667119461
+reason,center,21625,0.2171300578,0.6566822736
+fact,set,21625,0.4728385356,0.7667119461
+fact,center,21625,0.2171300578,0.6566822736
+random,set,21625,0.0,0.5
+random,center,21625,0.0,0.5

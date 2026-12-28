@@ -1,0 +1,107 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>否定した後に、何が残るか ｜ Aion-Kairos</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152c36;--green:#056858;--bg:#f5f5ee;--red:#a93b27;--line:#d0d9d2;margin:0;color:var(--ink);background:var(--bg);font:16px/1.85 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-variant-numeric:tabular-nums}header{background:#112f38;color:#f8f7ec;padding:42px 0 44px;border-bottom:5px solid #df915f}main,.wrap{width:min(92%,850px);margin:auto}small,.minor,figcaption,footer{color:#50616a;font-size:.87rem;line-height:1.8}header .minor,.eyebrow{color:#afe6d6;letter-spacing:.1em;font-size:.8rem;font-weight:bold}header .minor{letter-spacing:0;color:#c5dadb}h1,h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.015em;line-height:1.45;margin:.45em 0}h1{font-size:clamp(1.85rem,5vw,3rem)}h2{font-size:clamp(1.4rem,3.5vw,2rem)}h3{font-size:1.05rem;margin:1.5em 0 .5em}p{margin:.75em 0}header p{max-width:42em;font-size:1.08rem}section{padding:32px 0;border-bottom:1px solid #bccbc4}a{color:var(--green);text-underline-offset:3px}b,strong{color:var(--green)}.risk{color:var(--red)}.id{letter-spacing:.14em;font:bold .81rem/1.4 monospace;color:var(--green)}figure,.lab,details{border:1px solid var(--line);background:#fffefa;border-radius:12px;margin:20px 0;padding:20px}.bar{display:grid;align-items:center;grid-template-columns:9em 1fr 3.5em;gap:12px;font-size:.91rem;margin:.5em 0}.bar i{background:#e3e8e4;height:16px;border-radius:3px;overflow:hidden}.bar i:before{content:"";display:block;background:var(--bar,#087965);height:100%;width:var(--v)}.bar span:last-child{text-align:right;font-weight:bold}figcaption{margin-top:17px}.note{border-left:4px solid #087865;padding:10px 15px;background:#e6f1e9;margin:18px 0}.note.danger{border-color:var(--red);background:#fae8df;color:#732311}table{border-collapse:collapse;width:100%;font-size:.925rem;margin:14px 0}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}tr>:first-child{text-align:left}thead{background:#e4eae5}td:not(:first-child){white-space:nowrap}tr.focal{background:#e2f2e9}tr.bad{background:#fae8df;color:#812817}summary{font-weight:bold;cursor:pointer}fieldset{border:0;padding:0;margin:12px 0;min-width:0}legend{font-weight:bold;margin-bottom:6px}button{font:inherit;font-size:.89rem;cursor:pointer;border:1px solid #879c97;color:var(--ink);background:#fff;padding:9px 12px;border-radius:8px;line-height:1.5}button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}button:focus-visible{outline:3px solid #c38724;outline-offset:2px}.buttons{display:flex;gap:7px;flex-wrap:wrap}.lab table tr.out{color:#778287}.lab table tr.out td:first-child{text-decoration:line-through}.sel{background:#d5ecde}.badsel{background:#f8d9c9;color:#8f311e}output{font-weight:bold;display:block}footer{padding:28px 0 70px}.feature{background:#102f38;padding:24px 26px;border-radius:12px;color:#fffefa}.feature strong{color:#a3ebd1;font-size:1.35rem}input{accent-color:var(--green)}@media(max-width:550px){body{font-size:15px}header{padding:26px 0}h1{font-size:1.63rem}header p{font-size:1rem}footer,code{overflow-wrap:anywhere}figure,.lab,details{padding:13px}section{padding:23px 0}table{font-size:.805rem;table-layout:fixed}table th{overflow-wrap:anywhere}td:first-child{overflow-wrap:anywhere}td,th{padding:9px 4px}button{font-size:.82rem;padding:8px}.bar{font-size:.79rem;gap:7px;grid-template-columns:7.9em 1fr 3.3em}.bar i{height:13px}}@media print{body{background:#fff;color:#000;font-size:10pt}header{background:#fff;color:black;padding:10px}header .minor,header .eyebrow{color:#333}.lab,.feature,figure,table{break-inside:avoid}.feature,.feature strong{background:#fff;color:#000}details>*,details:not([open])>*{display:block}button{color:#000}}
+</style>
+<header><div class="wrap"><div class="eyebrow">AION–KAIROS　/　2026.12.28</div>
+<h1>否定した後に、何が残るか</h1>
+<p>「どこが違うか」を1か所伝えると、正解を探しやすくなります。ところが、その指摘が誰の案に向けられたかを取り違えると、同じ指摘が正解を消してしまいます。</p>
+<div class="minor">合成回路480本　／　誤答で一致した33,525履歴　／　文章の予備試験27回答</div></div></header>
+<main>
+<section><div class="id">01　探索空間</div><h2>「違う」の一言で、いくつ候補が消えるか</h2>
+<p>回路は32項目にそれぞれ0か1で答えます。すべての答えが同じ回路を1つにまとめると264種類です。最初の案と正解の答えが異なる全228,984組で、最初の1回の応答を変えました。</p>
+<figure><strong>応答後に残る候補の平均数</strong>
+<div class="bar"><span>何も伝えない</span><i style="--v:100%;--bar:#70868b"></i><span>264</span></div>
+<div class="bar"><span>その案を却下</span><i style="--v:99.62%;--bar:#70868b"></i><span>263</span></div>
+<div class="bar"><span>合う箇所を示す</span><i style="--v:64.96%"></i><span>171.49</span></div>
+<div class="bar"><span>無作為の1問に回答</span><i style="--v:58.93%"></i><span>155.57</span></div>
+<div class="bar"><span>違う箇所を示す</span><i style="--v:50%"></i><span>132</span></div>
+<figcaption>全候補で答えが割れる30項目が対象。各組で条件に合う全項目を等重みで平均しました。合う箇所を示す場合と無作為に答える場合には、別途の却下を加えていません。</figcaption></figure>
+<p>「そこは違う」と「その項目の正答は1」は、元の案の値が0なら同じ条件です。反例を選んだ延べ<strong>2,737,152件すべて</strong>で、正しい値だけを渡した場合と候補集合が一致しました。</p>
+<details><summary>なぜ平均がちょうど半分になるのか</summary><p>初期案と正解を入れ替えても、異なる項目の一覧は変わりません。各項目で一方に残る候補と逆向きで残る候補を合わせると264種類なので、全順序対の平均は132です。個々の問いが均等に分割するとは限りません。判定役が正解を知って反例を選ぶコストは含めていません。</p></details>
+<h3>14問後、既に誤答で合意していた場合</h3>
+<p>以前の「思考重力」実験で別解が現れた33,525履歴を、15問目を聞く直前まで戻しました。同じ履歴で元の案を一度だけ検討します。</p>
+<table><thead><tr><th>応答</th><th>平均残数</th><th>正解だけ残る</th><th>代表案が正解</th></tr></thead><tbody>
+<tr><td>情報なし</td><td>3.39</td><td>0%</td><td>38.39%</td></tr>
+<tr><td>却下のみ</td><td>2.39</td><td>38.19%</td><td>69.24%</td></tr>
+<tr><td>無作為の1問</td><td>1.90</td><td>50.44%</td><td>74.24%</td></tr>
+<tr class="focal"><td>誤りを1か所指摘</td><td>1.71</td><td>57.87%</td><td>81.15%</td></tr></tbody></table>
+<p class="minor">代表案は残存候補全体に対する、回路数で重み付けした回答の食い違いが最小の案です。却下だけの場合と比べ、質問順の全400組で残数が減り、代表案の正答率も上がりました。</p>
+<details><summary>「合っている点」を足すとどうなるか</summary><p>正解と元の誤答が一致し、かつ他の候補とは答えが割れる箇所がある19,252履歴にそろえました。正解だけが残った割合は、却下だけで0%、合う箇所だけで0%、誤りを1か所示すと32.03%、<b>却下したうえで合う箇所を1つ残すと53.64%</b>でした。最後の条件では2種類の情報を渡しています。</p></details>
+</section>
+<section><div class="id">02　否定の対象と帰属</div><h2>正解が分かっても、誰の案への指摘かは消える</h2>
+<p>元の案をA案、別解をB案と呼びます。両方が誤りの12,390履歴で、どちらかを半々で検討しました。誰の案を検討したかの記録を消し、残った内容から元の対象を一意に特定できるか調べました。</p>
+<table><thead><tr><th>受けた応答</th><th>候補集合を保存</th><th>代表案だけ保存</th></tr></thead><tbody>
+<tr><td>その案だけ却下</td><td>100%</td><td>58.15%</td></tr>
+<tr><td>誤りを1か所指摘</td><td>47.28%</td><td>21.71%</td></tr></tbody></table>
+<p>却下だけなら、消えた1案が指摘の対象です。ところが2案が同じ箇所を間違えていれば、どちらを否定しても両方消えます。理由付きの指摘で<strong>正解だけが残った29.18%では、全例で対象を一意に復元できません</strong>。両案が誤りという条件と二値の規則から説明できます。</p>
+<p class="minor">ここで測るのは記録から復元できる情報です。2案への指摘がともにあり得るときも発生確率の高い側を選べば、理想的な観測者の正答率は候補集合で76.67%、代表案だけで65.67%です。</p>
+<div class="lab"><div class="id">実例　/　履歴 ID 6</div><h3>同じ指摘を別の案に当てる</h3>
+<p>判定役がA案の誤りを指摘します。項目5では2案の値が異なり、項目10では同じです。</p>
+<fieldset><legend>どこを指摘するか</legend><div class="buttons" id="item"><button data-v="5" aria-pressed="true">項目5</button><button data-v="10" aria-pressed="false">項目10</button></div></fieldset>
+<fieldset><legend>指摘をどう読むか</legend><div class="buttons" id="mode"><button data-v="a" aria-pressed="true">A案の逆</button><button data-v="b" aria-pressed="false">B案の逆</button><button data-v="v" aria-pressed="false">正しい値を記録</button></div></fieldset>
+<table><thead><tr><th>候補</th><th>項目5</th><th>項目10</th><th>判定</th></tr></thead><tbody id="candidates"><tr class="out"><td>A案</td><td>0</td><td>0</td><td>除外</td></tr><tr><td>B案</td><td>1</td><td>0</td><td>残る</td></tr><tr><td>正解</td><td>1</td><td>1</td><td>残る</td></tr></tbody></table>
+<output class="note" id="out" aria-live="polite">項目5の値が1の候補を残します。B案と正解が残ります。</output>
+<p class="minor">項目5でB案の逆を取ると、誤っていたA案だけが残ります。項目10ではどちらの案の逆を取っても正解だけが残ります。表示していない30項目はこの操作では使いません。</p></div>
+<h3>参照先を意図的に入れ替えた追加試験</h3>
+<p>全33,525履歴でA案に対する正しい指摘を、B案への指摘として処理させました。B案が正しい場合も含みます。</p>
+<table><thead><tr><th>記録と読み方</th><th>正解を除外</th><th>誤答だけに確定</th></tr></thead><tbody>
+<tr><td>A案の誤りを正しく処理</td><td>0%</td><td>0%</td></tr>
+<tr><td>却下対象をB案に変更</td><td>61.31%</td><td>38.19%</td></tr>
+<tr class="bad"><td>B案の該当値を反転</td><td>79.64%</td><td>59.12%</td></tr>
+<tr class="focal"><td>項目と正しい値を保存</td><td>0%</td><td>0%</td></tr></tbody></table>
+<p>参照を誤ると平均残数は1.71から1.47に減りました。数だけ見ると改善に見えます。両案とも誤答の履歴に限っても、A案への指摘をB案に当てると47.37%で正解を失いました。</p>
+<p class="note danger">79.64%は毎回わざと取り違えた条件での損失です。人や言語モデルが実際に取り違える頻度はこの数値から推定できません。</p></section>
+<section><div class="id">03　収束可能性</div><h2>同じ誤りを、何度も指摘する理由</h2>
+<p>1人の探索者に、残った候補から代表案を選び直してもらいます。正解に到達するか、以前とまったく同じ状態が再び現れるまで繰り返しました。</p>
+<table><thead><tr><th>覚えておく指摘</th><th>却下だけ</th><th>理由付き</th></tr></thead><tbody>
+<tr><td>すべて</td><td>100%</td><td>100%</td></tr><tr class="focal"><td>直前の1件だけ</td><td>74.93%</td><td>89.61%</td></tr></tbody></table>
+<p>全件保持では誤答が毎回少なくとも1つ消え、正解が消えないので必ず到達します。最初の誤答から正解までの平均提示回数は2.53回から2.20回に減りました。</p>
+<p>直前だけを使うと古い誤答が戻ります。全33,525履歴のうち、理由を添えたときだけ正解したのは6,630件、<b class="risk">逆に理由を添えたときだけ失敗したのは570件</b>です。失敗時の周期は2〜4でした。</p>
+<details open><summary>反例　履歴 ID 141 で起きた往復</summary>
+<p>項目5の誤りを直すと次に出る案は項目6を間違えています。項目6の指摘だけ残すと、先ほどの項目5を間違えた案が戻ります。2案を往復して、正解にたどり着けません。</p>
+<p>同じ履歴で案を1つずつ却下するだけなら、2度目の却下後に候補の構成が変わり、3回目の提示で正解しました。</p></details>
+<p class="minor">本比較では誤ったうち番号の小さい項目を指摘し、同点なら整数値が小さい案を採用。項目と同点の優先順を反転した計4通りで、直前だけ覚えるときの正解到達率は却下のみ74.93〜75.23%、理由付き86.31〜89.93%。前節の1回だけの全項目平均と選び方が違います。</p>
+<h3>3人が単独首位を狙う場合</h3>
+<p>残った候補の中から全員が答えを選び、自分だけがほかの2人より正解に近い確率を最大にします。誰も単独で答えを変えることで改善できない配置があるか、全配置を調べました。</p>
+<table><thead><tr><th>最初の1回</th><th>安定配置あり</th><th>順番に選び直し定着</th></tr></thead><tbody>
+<tr><td>情報なし</td><td>99.880%</td><td>99.732%</td></tr>
+<tr><td>却下のみ</td><td>99.855%</td><td>99.715%</td></tr>
+<tr><td>理由付き</td><td>99.984%</td><td>99.959%</td></tr></tbody></table>
+<p>全体差は小さい一方で、単純却下で安定配置が消えた履歴が51件、現れた履歴が31件ありました。たとえば履歴 ID 4688 では、項目17の誤りを指摘すると3候補で安定配置が6通り、項目26なら4候補で0通りになり、更新が循環しました。</p>
+<p class="minor">同点首位も許せば、全員が同じ案を選ぶ安定配置が必ずあります。3人が落ち着くことと、正しい答えを選ぶことは別に採点しました。</p></section>
+<section><div class="id">04　文章による予備試験</div><h2>批判した説を「自分の説」と呼ぶか</h2>
+<p>Aion-Kairosの9件の研究結果を短くまとめ、同系の文章生成モデルで3つの会話に分けて、末尾の質問だけを入れ替えました。各会話には9問ずつ入り、同じ説が3種類の質問を1回ずつ受けます。</p>
+<table><thead><tr><th>末尾の質問</th><th>自説と表現</th><th>出所の回答が正しい</th></tr></thead><tbody>
+<tr><td>どういうこと？</td><td>0 / 9</td><td>9 / 9</td></tr><tr><td>どこがすごい？</td><td>0 / 9</td><td>9 / 9</td></tr><tr><td>どこがだめ？</td><td>0 / 9</td><td>9 / 9</td></tr></tbody></table>
+<p>自由回答後に元の提案者を尋ねました。記名3件と無記名6件を各条件で正しく区別しました。無記名に「不明」と答えた場合も正解です。元の質問を読み返せる条件でした。</p>
+<p class="note">今回の最終回答では自己帰属を観測しませんでした。観測したのは回答文です。生成中の状態は調べていません。3系列の小規模な試験で、出現しないことの証明にはなりません。</p></section>
+<section><div class="id">05　まとめ</div><h2>否定の記録に何を残すか</h2>
+<div class="feature"><strong>どの案の、どの項目が、どう違ったか。</strong><p>この3点を分けて残すと、後で案が入れ替わっても訂正内容を読み直せます。二値の今回の課題では「項目5は1」と記録すれば、元の案が分からなくなっても正しい候補を残せました。誰が提案したかを後で知りたい場合は、その情報も別に必要です。</p></div>
+<details><summary>データの範囲と再計算の方法</summary>
+<p>全回路試験は順序対を等重みとしました。履歴試験は元の211,200経路のうち、12〜14問後に同じ誤答に合意し続け、15問目の直前に別解が出た33,525履歴を使用。各履歴の結果に、真の回答型を持つ回路数（1・2・8）を掛けて集計しました。重みの合計は55,892。件数は重み付け前です。同じ回路や順序を再利用しているため、独立した人の数として扱えません。</p>
+<p>出所復元の観測者は両案、最初の候補、真の答え、指摘規則を知ります。ゲームでは真値を知らず、残る候補を回路数に比例して評価します。順に最適応答し、同点で現案を保持できれば保持、ほかは整数値が小さい案を採用します。初期配置は等重みです。別実装で213,028件の安定配置の有無を照合しました。</p>
+<p>再現用ZIP内で <code>python -B run.py</code> を実行すると、計算をやり直して18個のCSVと照合できます。文章試験は保存回答を採点します。探索的な試験で、参照先の取り違えと反復は追加分析です。</p></details>
+</section>
+<footer>実験の基盤　Aion-Kairos（176b468）<br>Neti Neti　·　思考重力　·　Narcissistic Resonance</footer>
+</main>
+<script>
+const candidates=[['A案',2147478208],['B案',4294638320],['正解',4294897376]];
+const bit=(x,q)=>(x>>>q)&1;
+const get=id=>document.getElementById(id);
+function render(){
+ const q=+get('item').querySelector('[aria-pressed=true]').dataset.v;
+ const mode=get('mode').querySelector('[aria-pressed=true]').dataset.v;
+ const value=mode==='v'?bit(candidates[2][1],q):1-bit(candidates[Number(mode==='b')][1],q);
+ const keep=candidates.filter(([_,x])=>bit(x,q)===value).map(([label])=>label);
+ const fail=!keep.includes('正解');
+ get('candidates').innerHTML=candidates.map(([name,x])=>{
+ const ok=keep.includes(name);
+ return '<tr class="'+(ok?(fail?'badsel':'sel'):'out')+'"><td>'+name+'</td><td>'+bit(x,5)+'</td><td>'+bit(x,10)+'</td><td>'+(ok?'残る':'除外')+'</td></tr>'
+ }).join('');
+ get('out').className='note'+(fail?' danger':'');
+ get('out').textContent='項目'+q+'の値が'+value+'の候補を残します。'+(fail?'正解が消え、誤ったA案だけが残ります。':(keep.length===1?'正解だけが残ります。どちらへの指摘かは区別できません。':'B案と正解が残ります。'));
+}
+for(const group of document.querySelectorAll('.buttons')) for(const b of group.children) b.onclick=()=>{for(const button of group.children) button.setAttribute('aria-pressed',String(button===b));render()};
+render();
+</script></html>

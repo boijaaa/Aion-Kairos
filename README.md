@@ -4,6 +4,10 @@
 
 [実験の再現と検査](#verification) · [修正履歴](CHANGES.md)
 
+## [追加実験　否定した後に、何が残るか](experiments/negation/)
+
+誤答で合意した33,525履歴で、直前の指摘だけを覚えて正解を探しました。正解への到達率は、案を却下するだけで **74.93%**、間違った項目を1つ示すと **89.61%** でした。一方、理由を添えたときだけ誤答を繰り返す履歴も570件ありました。[誰の案への指摘かを記録しない場合](experiments/negation/origins.csv)と、[対象を入れ替えた場合](experiments/negation/binding.csv)も調べました。
+
 ## [追加実験　0 → ∞　消えた別解は復活するか](experiments/zero-to-infinity/)
 
 [思考重力の実験](experiments/thought-gravity/)で正解を含む複数の案が重みを失った20,772系列に、元の誤答を再び反証する観測を渡しました。重み0の案に一度だけ全ての重みを移すと **92.75%** が正解に定着し、0が現れるたびに同じ操作をすると **0%** でした。繰り返した場合は、最後の16回で全系列の[重み0の候補集合が周期2で交代](experiments/zero-to-infinity/cycles_summary.csv)しました。
@@ -186,6 +190,7 @@ python -m venv .venv
 | [Logic Hybrid Engineの機能除外](experiments/lhe-bridge/) | experiments/lhe-bridge | `python check.py` で再計算と全列挙による検算 |
 | [RSSIの順序付き到達性](experiments/rssi-ordered-reachability/) | experiments/rssi-ordered-reachability | `python check.py` で再計算と独立検算 |
 | [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
+| [否定と探索・帰属・収束](experiments/negation/) | experiments/negation | `python check.py` でZIPと主要集計を検査。展開後に `python -B run.py` で再計算 |
 | [0 → ∞ と別解の復活](experiments/zero-to-infinity/) | experiments/zero-to-infinity | `python check.py` でZIPと主要な集計を検査。展開後に `python -B run.py` で再計算 |
 | [思考重力と別解の維持](experiments/thought-gravity/) | experiments/thought-gravity | `python check.py` でZIPと52条件の集計を検査。展開後に `python -B run.py` で主実験と追試を再計算 |
 | [誤収束後の文脈追加](experiments/delayed-context/) | experiments/delayed-context | `python check.py` でZIPと主要結果を検査。展開後に `python reproduce.py` で再計算 |
