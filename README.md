@@ -4,6 +4,10 @@
 
 [実験の再現と検査](#verification) · [修正履歴](CHANGES.md)
 
+## [追加実験　正しい別解を選んでも、元の誤答に戻るのか](experiments/thought-gravity/)
+
+32項目すべてに正しく答えられる別解を採用した21,135経路を調べました。元の誤答を初めだけ強く優遇した条件では復帰率は **0%**、毎回強く優遇した条件では **53.63%** でした。復帰は、113〜128回目の16回すべてで元と同じ32回答が単独首位になることです。[追試](experiments/thought-gravity/timing_summary.csv)では、同じ反証を渡す時期と、別解を再び選びやすくする効果を調べました。
+
 ## [追加実験　後から文脈を渡すと、一度固まった誤解は解けるか](experiments/delayed-context/)
 
 合成回路の予測で、3回続けて誤答し、追加の4件だけで正解が決まる786件を調べました。小型モデルが履歴を引き継いで訂正できたのは **542件（68.96%）**、白紙から同じ4件を読んで正解したのは **704件（89.57%）** でした。誤答で絞る前の12,038件では、正解数は11,750件と11,752件でした。[順番だけ変えた比較と延長試験](experiments/delayed-context/)も収録しています。
@@ -176,6 +180,7 @@ python -m venv .venv
 | [Logic Hybrid Engineの機能除外](experiments/lhe-bridge/) | experiments/lhe-bridge | `python check.py` で再計算と全列挙による検算 |
 | [RSSIの順序付き到達性](experiments/rssi-ordered-reachability/) | experiments/rssi-ordered-reachability | `python check.py` で再計算と独立検算 |
 | [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
+| [思考重力と別解の維持](experiments/thought-gravity/) | experiments/thought-gravity | `python check.py` でZIPと52条件の集計を検査。展開後に `python -B run.py` で主実験と追試を再計算 |
 | [誤収束後の文脈追加](experiments/delayed-context/) | experiments/delayed-context | `python check.py` でZIPと主要結果を検査。展開後に `python reproduce.py` で再計算 |
 | [方針転換と更新履歴の3実験](experiments/revision-continuity/) | experiments/revision-continuity | `python check.py` でZIPと主要な集計を検査。各ZIPの `python reproduce.py` で全件再計算 |
 | [指摘規則と記憶の8実験](experiments/rule-memory/) | experiments/rule-memory | `python check.py` でZIPと主要な集計を検査。個別の再現手順は各実験のページに掲載 |
