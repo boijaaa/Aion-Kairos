@@ -1,0 +1,81 @@
+setting,way,dictionaries_left,runs,errors_left_pct
+together twice,nothing / never,2,449497,28.7397
+together twice,nothing / never,4,27449,51.4372
+together twice,nothing / never,6,76958,62.4821
+together twice,nothing / never,8,33572,51.0306
+together twice,nothing / if agreed,2,448947,25.9507
+together twice,nothing / if agreed,4,27721,48.4182
+together twice,nothing / if agreed,6,77436,59.626
+together twice,nothing / if agreed,8,33372,48.5617
+together twice,nothing / always,2,448784,26.4597
+together twice,nothing / always,4,28165,48.2656
+together twice,nothing / always,6,77794,59.7604
+together twice,nothing / always,8,32733,49.1919
+together twice,names / never,2,447899,29.0235
+together twice,names / never,4,28077,52.1779
+together twice,names / never,6,77358,62.5663
+together twice,names / never,8,34142,51.6373
+together twice,names / if agreed,2,447301,26.1256
+together twice,names / if agreed,4,28439,49.0277
+together twice,names / if agreed,6,77846,59.6652
+together twice,names / if agreed,8,33890,48.9613
+together twice,names / always,2,447143,26.6344
+together twice,names / always,4,28758,48.922
+together twice,names / always,6,78247,59.8732
+together twice,names / always,8,33328,49.4839
+together twice,joint answer / never,2,446395,31.5539
+together twice,joint answer / never,4,28956,53.267
+together twice,joint answer / never,6,78546,63.7041
+together twice,joint answer / never,8,33579,53.6853
+together twice,joint answer / reopen,2,444005,27.0733
+together twice,joint answer / reopen,4,30359,49.5767
+together twice,joint answer / reopen,6,80071,60.0854
+together twice,joint answer / reopen,8,33041,49.6081
+together first only,nothing / never,6,221930,62.3431
+together first only,nothing / never,8,169628,51.0723
+together first only,nothing / if agreed,6,221930,59.7499
+together first only,nothing / if agreed,8,169628,48.6689
+together first only,nothing / always,6,221930,59.9365
+together first only,nothing / always,8,169628,48.874
+together first only,names / never,6,221930,62.3981
+together first only,names / never,8,169628,51.4679
+together first only,names / if agreed,6,221930,59.7152
+together first only,names / if agreed,8,169628,48.8534
+together first only,names / always,6,221930,59.9315
+together first only,names / always,8,169628,49.0556
+together first only,joint answer / never,6,221930,63.653
+together first only,joint answer / never,8,169628,53.0596
+together first only,joint answer / reopen,6,221930,60.2109
+together first only,joint answer / reopen,8,169628,49.437
+together second only,nothing / never,6,193451,62.7952
+together second only,nothing / never,8,148285,61.3683
+together second only,nothing / never,24,49822,79.7921
+together second only,nothing / if agreed,6,194340,60.8717
+together second only,nothing / if agreed,8,146995,59.7973
+together second only,nothing / if agreed,24,50223,78.0559
+together second only,nothing / always,6,193919,60.9961
+together second only,nothing / always,8,148197,59.6881
+together second only,nothing / always,24,49442,77.7598
+together second only,names / never,6,191473,62.7451
+together second only,names / never,8,150867,61.5761
+together second only,names / never,24,49218,79.8427
+together second only,names / if agreed,6,192200,60.5609
+together second only,names / if agreed,8,149510,59.5853
+together second only,names / if agreed,24,49848,77.8045
+together second only,names / always,6,192008,60.9235
+together second only,names / always,8,149598,59.9106
+together second only,names / always,24,49952,77.8808
+together second only,joint answer / never,6,190619,63.9422
+together second only,joint answer / never,8,152017,62.7226
+together second only,joint answer / never,24,48922,80.4055
+together second only,joint answer / reopen,6,191766,60.9764
+together second only,joint answer / reopen,8,149913,60.0682
+together second only,joint answer / reopen,24,49879,78.1792
+together twice at chosen places,nothing / never,2,391558,33.5514
+together twice at chosen places,nothing / if agreed,2,391558,30.7472
+together twice at chosen places,nothing / always,2,391558,31.226
+together twice at chosen places,names / never,2,391558,33.6349
+together twice at chosen places,names / if agreed,2,391558,30.7788
+together twice at chosen places,names / always,2,391558,31.247
+together twice at chosen places,joint answer / never,2,391558,36.0248
+together twice at chosen places,joint answer / reopen,2,391558,31.6135

@@ -1,0 +1,79 @@
+setting,way,minus,mean_points,standard_error,pairs_below_zero,pairs_above_zero
+different names,joint answer / reopen,nothing / if agreed,-0.0935,0.0206,227,166
+different names,names / always,joint answer / reopen,-0.2166,0.0137,304,85
+different names,nothing / always,joint answer / reopen,-0.1448,0.019,267,129
+different names,joint answer / never,nothing / never,0.37,0.0192,61,332
+different names,nothing / if agreed,nothing / never,-1.3348,0.0218,400,0
+different names,joint answer / reopen,joint answer / never,-1.7983,0.0276,400,0
+same names known,joint answer / reopen,nothing / if agreed,0.898,0.0345,10,385
+same names known,names / always,joint answer / reopen,-0.6592,0.0291,371,22
+same names known,nothing / always,joint answer / reopen,-0.6592,0.0291,371,22
+same names known,joint answer / never,nothing / never,1.9793,0.0534,0,400
+same names known,nothing / if agreed,nothing / never,-3.9932,0.0803,400,0
+same names known,joint answer / reopen,joint answer / never,-5.0745,0.1016,400,0
+same names not known,joint answer / reopen,nothing / if agreed,0.3515,0.0754,154,236
+same names not known,names / always,joint answer / reopen,0.613,0.0571,109,276
+same names not known,nothing / always,joint answer / reopen,0.0275,0.07,198,192
+same names not known,joint answer / never,nothing / never,1.677,0.0668,33,362
+same names not known,nothing / if agreed,nothing / never,6.3245,0.1127,2,398
+same names not known,joint answer / reopen,joint answer / never,4.999,0.13,9,391
+together twice,joint answer / reopen,nothing / if agreed,1.2691,0.057,52,343
+together twice,names / always,joint answer / reopen,-0.5544,0.0544,270,120
+together twice,nothing / always,joint answer / reopen,-0.8219,0.0599,294,98
+together twice,joint answer / never,nothing / never,2.6934,0.1105,39,359
+together twice,nothing / if agreed,nothing / never,-2.76,0.0734,390,10
+together twice,joint answer / reopen,joint answer / never,-4.1844,0.1579,368,29
+together first only,joint answer / reopen,nothing / if agreed,0.5943,0.0386,74,304
+together first only,names / always,joint answer / reopen,-0.3235,0.0363,258,120
+together first only,nothing / always,joint answer / reopen,-0.3994,0.0407,267,118
+together first only,joint answer / never,nothing / never,1.6036,0.0419,6,392
+together first only,nothing / if agreed,nothing / never,-2.5111,0.0506,398,1
+together first only,joint answer / reopen,joint answer / never,-3.5204,0.0633,400,0
+together second only,joint answer / reopen,nothing / if agreed,0.1476,0.0628,186,200
+together second only,names / always,joint answer / reopen,-0.12,0.0485,210,172
+together second only,nothing / always,joint answer / reopen,-0.202,0.0614,231,161
+together second only,joint answer / never,nothing / never,1.1088,0.0774,92,298
+together second only,nothing / if agreed,nothing / never,-1.7452,0.0759,346,50
+together second only,joint answer / reopen,joint answer / never,-2.7064,0.1117,357,39
+together twice at chosen places,joint answer / reopen,nothing / if agreed,0.8664,0.0557,83,305
+together twice at chosen places,names / always,joint answer / reopen,-0.3665,0.0542,242,143
+together twice at chosen places,nothing / always,joint answer / reopen,-0.3875,0.0569,248,143
+together twice at chosen places,joint answer / never,nothing / never,2.4737,0.0693,11,388
+together twice at chosen places,nothing / if agreed,nothing / never,-2.8048,0.0649,395,5
+together twice at chosen places,joint answer / reopen,joint answer / never,-4.4121,0.0951,397,3
+30 questions,joint answer / reopen,nothing / if agreed,-0.0254,0.0201,202,177
+30 questions,names / always,joint answer / reopen,-0.0443,0.0124,208,154
+30 questions,nothing / always,joint answer / reopen,-0.0052,0.0186,188,195
+30 questions,joint answer / never,nothing / never,-0.0128,0.0182,185,193
+30 questions,nothing / if agreed,nothing / never,-0.2556,0.0166,305,78
+30 questions,joint answer / reopen,joint answer / never,-0.2682,0.0188,300,87
+all 32 questions,joint answer / reopen,nothing / if agreed,-0.0279,0.0281,191,184
+all 32 questions,names / always,joint answer / reopen,-0.0451,0.0177,198,152
+all 32 questions,nothing / always,joint answer / reopen,0.0031,0.0262,184,191
+all 32 questions,joint answer / never,nothing / never,-0.0019,0.0257,181,191
+all 32 questions,nothing / if agreed,nothing / never,-0.2474,0.023,271,96
+all 32 questions,joint answer / reopen,joint answer / never,-0.2733,0.0263,263,113
+renaming is free,joint answer / reopen,nothing / if agreed,0.0948,0.1535,166,195
+renaming is free,names / always,joint answer / reopen,-0.4156,0.1119,212,143
+renaming is free,nothing / always,joint answer / reopen,-0.4114,0.1573,203,162
+renaming is free,joint answer / never,nothing / never,1.6704,0.138,92,270
+renaming is free,nothing / if agreed,nothing / never,-0.1643,0.0661,182,133
+renaming is free,joint answer / reopen,joint answer / never,-1.7399,0.1425,281,89
+renaming costs 3,joint answer / reopen,nothing / if agreed,0.1402,0.0329,140,222
+renaming costs 3,names / always,joint answer / reopen,-0.1649,0.027,223,137
+renaming costs 3,nothing / always,joint answer / reopen,-0.1881,0.0302,225,138
+renaming costs 3,joint answer / never,nothing / never,0.3133,0.0214,79,285
+renaming costs 3,nothing / if agreed,nothing / never,-1.683,0.0448,383,10
+renaming costs 3,joint answer / reopen,joint answer / never,-1.8561,0.0483,390,10
+first dictionaries at random,joint answer / reopen,nothing / if agreed,0.4903,0.0737,138,251
+first dictionaries at random,names / always,joint answer / reopen,-0.0828,0.0396,203,172
+first dictionaries at random,nothing / always,joint answer / reopen,-0.8262,0.0714,278,115
+first dictionaries at random,joint answer / never,nothing / never,1.8688,0.0705,36,357
+first dictionaries at random,nothing / if agreed,nothing / never,-0.3279,0.028,277,96
+first dictionaries at random,joint answer / reopen,joint answer / never,-1.7063,0.0508,382,13
+ties to larger numbers,joint answer / reopen,nothing / if agreed,-0.0276,0.0465,184,190
+ties to larger numbers,names / always,joint answer / reopen,-0.2029,0.0355,241,135
+ties to larger numbers,nothing / always,joint answer / reopen,-0.1808,0.0454,227,143
+ties to larger numbers,joint answer / never,nothing / never,0.3621,0.0387,117,254
+ties to larger numbers,nothing / if agreed,nothing / never,-1.3482,0.044,366,23
+ties to larger numbers,joint answer / reopen,joint answer / never,-1.7378,0.0529,380,11

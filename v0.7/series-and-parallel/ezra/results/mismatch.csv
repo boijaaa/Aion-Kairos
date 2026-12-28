@@ -1,0 +1,97 @@
+setting,way,names_off,runs,errors_left_pct
+different names,nothing / never,0,41599,20.7337
+different names,nothing / never,1,41829,51.646
+different names,nothing / never,2,249849,74.2765
+different names,nothing / never,3,583029,86.8638
+different names,nothing / never,4,708693,89.0178
+different names,nothing / never,5,375001,89.9342
+different names,nothing / if agreed,0,41599,27.0848
+different names,nothing / if agreed,1,41829,52.7744
+different names,nothing / if agreed,2,249849,73.0653
+different names,nothing / if agreed,3,583029,85.0786
+different names,nothing / if agreed,4,708693,87.7126
+different names,nothing / if agreed,5,375001,88.8867
+different names,nothing / always,0,41599,27.6016
+different names,nothing / always,1,41829,50.8642
+different names,nothing / always,2,249849,73.1934
+different names,nothing / always,3,583029,84.7814
+different names,nothing / always,4,708693,87.5331
+different names,nothing / always,5,375001,88.5715
+different names,names / never,0,41599,21.3587
+different names,names / never,1,41829,48.5907
+different names,names / never,2,249849,74.6359
+different names,names / never,3,583029,86.6629
+different names,names / never,4,708693,89.2317
+different names,names / never,5,375001,89.8835
+different names,names / if agreed,0,41599,28.0175
+different names,names / if agreed,1,41829,49.2051
+different names,names / if agreed,2,249849,73.2959
+different names,names / if agreed,3,583029,84.5479
+different names,names / if agreed,4,708693,87.5832
+different names,names / if agreed,5,375001,88.3659
+different names,names / always,0,41599,28.1185
+different names,names / always,1,41829,49.6354
+different names,names / always,2,249849,73.3423
+different names,names / always,3,583029,84.6222
+different names,names / always,4,708693,87.5884
+different names,names / always,5,375001,88.3768
+different names,joint answer / never,0,41599,22.2097
+different names,joint answer / never,1,41829,50.8403
+different names,joint answer / never,2,249849,75.0701
+different names,joint answer / never,3,583029,87.1161
+different names,joint answer / never,4,708693,89.4336
+different names,joint answer / never,5,375001,90.2491
+different names,joint answer / reopen,0,41599,27.5343
+different names,joint answer / reopen,1,41829,51.5073
+different names,joint answer / reopen,2,249849,73.2959
+different names,joint answer / reopen,3,583029,85.0043
+different names,joint answer / reopen,4,708693,87.6501
+different names,joint answer / reopen,5,375001,88.6195
+together twice,nothing / never,0,12524,6.9227
+together twice,nothing / never,1,12654,6.6935
+together twice,nothing / never,2,74863,18.2707
+together twice,nothing / never,3,174893,29.5249
+together twice,nothing / never,4,212480,42.4511
+together twice,nothing / never,5,112586,46.3273
+together twice,nothing / if agreed,0,12524,6.1881
+together twice,nothing / if agreed,1,12654,5.7215
+together twice,nothing / if agreed,2,74863,16.6905
+together twice,nothing / if agreed,3,174893,27.1783
+together twice,nothing / if agreed,4,212480,39.1185
+together twice,nothing / if agreed,5,112586,43.0196
+together twice,nothing / always,0,12524,6.3398
+together twice,nothing / always,1,12654,5.8242
+together twice,nothing / always,2,74863,17.0832
+together twice,nothing / always,3,174893,27.5305
+together twice,nothing / always,4,212480,39.6974
+together twice,nothing / always,5,112586,43.4415
+together twice,names / never,0,12524,6.9626
+together twice,names / never,1,12654,6.7884
+together twice,names / never,2,74863,18.4217
+together twice,names / never,3,174893,29.7073
+together twice,names / never,4,212480,42.9311
+together twice,names / never,5,112586,46.9419
+together twice,names / if agreed,0,12524,6.252
+together twice,names / if agreed,1,12654,5.8401
+together twice,names / if agreed,2,74863,16.8161
+together twice,names / if agreed,3,174893,27.3253
+together twice,names / if agreed,4,212480,39.4597
+together twice,names / if agreed,5,112586,43.4166
+together twice,names / always,0,12524,6.3718
+together twice,names / always,1,12654,5.9586
+together twice,names / always,2,74863,17.1874
+together twice,names / always,3,174893,27.6666
+together twice,names / always,4,212480,40.0414
+together twice,names / always,5,112586,43.8918
+together twice,joint answer / never,0,12524,9.0546
+together twice,joint answer / never,1,12654,9.9731
+together twice,joint answer / never,2,74863,20.7606
+together twice,joint answer / never,3,174893,32.019
+together twice,joint answer / never,4,212480,45.1153
+together twice,joint answer / never,5,112586,49.4546
+together twice,joint answer / reopen,0,12524,6.8908
+together twice,joint answer / reopen,1,12654,6.9938
+together twice,joint answer / reopen,2,74863,17.7805
+together twice,joint answer / reopen,3,174893,28.2967
+together twice,joint answer / reopen,4,212480,40.4669
+together twice,joint answer / reopen,5,112586,44.4913

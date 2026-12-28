@@ -1,0 +1,353 @@
+setting,way,step,what,wrong_answers_of_32,names_right_pct
+different names,nothing / never,0,start,11.8798,5.8521
+different names,nothing / never,1,hand 1,11.2109,5.8507
+different names,nothing / never,2,hand 2,10.4514,5.8897
+different names,nothing / never,3,hand 3,9.7923,5.9166
+different names,nothing / never,4,hand 4,9.0611,6.0456
+different names,nothing / never,5,hand 5,8.4918,6.1346
+different names,nothing / never,6,hand 6,7.7442,6.596
+different names,nothing / never,7,middle 1 question,7.2667,6.8041
+different names,nothing / never,8,middle 1 brought into line,7.2667,6.8041
+different names,nothing / never,9,hand 7,6.5701,7.5524
+different names,nothing / never,10,hand 8,6.1958,7.9195
+different names,nothing / never,11,hand 9,5.6447,8.8477
+different names,nothing / never,12,hand 10,5.3409,9.3956
+different names,nothing / never,13,hand 11,4.9178,10.437
+different names,nothing / never,14,hand 12,4.6617,11.1435
+different names,nothing / never,15,middle 2 question,4.3262,12.257
+different names,nothing / never,16,middle 2 brought into line,4.3262,12.257
+different names,nothing / never,17,hand 13,4.1141,13.0797
+different names,nothing / never,18,hand 14,3.8535,14.1678
+different names,nothing / never,19,hand 15,3.6927,14.9944
+different names,nothing / never,20,hand 16,3.4829,16.0561
+different names,nothing / never,21,last joint answer,3.5042,16.3693
+different names,nothing / if agreed,0,start,11.8798,5.8521
+different names,nothing / if agreed,1,hand 1,11.2109,5.8507
+different names,nothing / if agreed,2,hand 2,10.4514,5.8897
+different names,nothing / if agreed,3,hand 3,9.7923,5.9166
+different names,nothing / if agreed,4,hand 4,9.0611,6.0456
+different names,nothing / if agreed,5,hand 5,8.4918,6.1346
+different names,nothing / if agreed,6,hand 6,7.7442,6.596
+different names,nothing / if agreed,7,middle 1 question,7.2667,6.8041
+different names,nothing / if agreed,8,middle 1 brought into line,7.2667,6.8041
+different names,nothing / if agreed,9,hand 7,6.5308,7.4891
+different names,nothing / if agreed,10,hand 8,6.1448,7.916
+different names,nothing / if agreed,11,hand 9,5.5497,8.9544
+different names,nothing / if agreed,12,hand 10,5.2475,9.5537
+different names,nothing / if agreed,13,hand 11,4.8282,10.6301
+different names,nothing / if agreed,14,hand 12,4.5768,11.3676
+different names,nothing / if agreed,15,middle 2 question,4.2573,12.4808
+different names,nothing / if agreed,16,middle 2 brought into line,4.2573,12.4808
+different names,nothing / if agreed,17,hand 13,3.9843,13.8249
+different names,nothing / if agreed,18,hand 14,3.6984,15.1024
+different names,nothing / if agreed,19,hand 15,3.5679,15.8346
+different names,nothing / if agreed,20,hand 16,3.3756,16.8924
+different names,nothing / if agreed,21,last joint answer,3.3877,17.2743
+different names,nothing / always,0,start,11.8798,5.8521
+different names,nothing / always,1,hand 1,11.2109,5.8507
+different names,nothing / always,2,hand 2,10.4514,5.8897
+different names,nothing / always,3,hand 3,9.7923,5.9166
+different names,nothing / always,4,hand 4,9.0611,6.0456
+different names,nothing / always,5,hand 5,8.4918,6.1346
+different names,nothing / always,6,hand 6,7.7442,6.596
+different names,nothing / always,7,middle 1 question,7.2667,6.8041
+different names,nothing / always,8,middle 1 brought into line,7.2667,6.8041
+different names,nothing / always,9,hand 7,6.498,7.615
+different names,nothing / always,10,hand 8,6.1132,8.0303
+different names,nothing / always,11,hand 9,5.5179,9.0345
+different names,nothing / always,12,hand 10,5.2155,9.6318
+different names,nothing / always,13,hand 11,4.7953,10.6987
+different names,nothing / always,14,hand 12,4.5451,11.4315
+different names,nothing / always,15,middle 2 question,4.2262,12.5459
+different names,nothing / always,16,middle 2 brought into line,4.2262,12.5459
+different names,nothing / always,17,hand 13,3.8961,14.0683
+different names,nothing / always,18,hand 14,3.6133,15.314
+different names,nothing / always,19,hand 15,3.489,16.0446
+different names,nothing / always,20,hand 16,3.3071,17.0845
+different names,nothing / always,21,last joint answer,3.3049,17.4532
+different names,names / never,0,start,11.8798,5.8521
+different names,names / never,1,hand 1,11.2109,5.8507
+different names,names / never,2,hand 2,10.4514,5.8897
+different names,names / never,3,hand 3,9.7923,5.9166
+different names,names / never,4,hand 4,9.0611,6.0456
+different names,names / never,5,hand 5,8.4918,6.1346
+different names,names / never,6,hand 6,7.7442,6.596
+different names,names / never,7,middle 1 question,7.2667,6.8041
+different names,names / never,8,middle 1 brought into line,7.2034,6.8605
+different names,names / never,9,hand 7,6.4839,7.619
+different names,names / never,10,hand 8,6.0936,7.9863
+different names,names / never,11,hand 9,5.5378,8.911
+different names,names / never,12,hand 10,5.2329,9.4619
+different names,names / never,13,hand 11,4.8212,10.4809
+different names,names / never,14,hand 12,4.57,11.1889
+different names,names / never,15,middle 2 question,4.2507,12.2799
+different names,names / never,16,middle 2 brought into line,4.2392,12.4826
+different names,names / never,17,hand 13,4.027,13.2807
+different names,names / never,18,hand 14,3.7769,14.2714
+different names,names / never,19,hand 15,3.6182,15.1203
+different names,names / never,20,hand 16,3.4289,16.1303
+different names,names / never,21,last joint answer,3.4319,16.2105
+different names,names / if agreed,0,start,11.8798,5.8521
+different names,names / if agreed,1,hand 1,11.2109,5.8507
+different names,names / if agreed,2,hand 2,10.4514,5.8897
+different names,names / if agreed,3,hand 3,9.7923,5.9166
+different names,names / if agreed,4,hand 4,9.0611,6.0456
+different names,names / if agreed,5,hand 5,8.4918,6.1346
+different names,names / if agreed,6,hand 6,7.7442,6.596
+different names,names / if agreed,7,middle 1 question,7.2667,6.8041
+different names,names / if agreed,8,middle 1 brought into line,7.2034,6.8605
+different names,names / if agreed,9,hand 7,6.4345,7.5637
+different names,names / if agreed,10,hand 8,6.0327,7.9925
+different names,names / if agreed,11,hand 9,5.425,9.0483
+different names,names / if agreed,12,hand 10,5.1242,9.6515
+different names,names / if agreed,13,hand 11,4.7158,10.7091
+different names,names / if agreed,14,hand 12,4.4715,11.4474
+different names,names / if agreed,15,middle 2 question,4.1702,12.5358
+different names,names / if agreed,16,middle 2 brought into line,4.1696,12.719
+different names,names / if agreed,17,hand 13,3.8484,14.2587
+different names,names / if agreed,18,hand 14,3.5624,15.4865
+different names,names / if agreed,19,hand 15,3.4447,16.1889
+different names,names / if agreed,20,hand 16,3.2786,17.1929
+different names,names / if agreed,21,last joint answer,3.2488,17.3697
+different names,names / always,0,start,11.8798,5.8521
+different names,names / always,1,hand 1,11.2109,5.8507
+different names,names / always,2,hand 2,10.4514,5.8897
+different names,names / always,3,hand 3,9.7923,5.9166
+different names,names / always,4,hand 4,9.0611,6.0456
+different names,names / always,5,hand 5,8.4918,6.1346
+different names,names / always,6,hand 6,7.7442,6.596
+different names,names / always,7,middle 1 question,7.2667,6.8041
+different names,names / always,8,middle 1 brought into line,7.2034,6.8605
+different names,names / always,9,hand 7,6.4769,7.6253
+different names,names / always,10,hand 8,6.0798,8.0458
+different names,names / always,11,hand 9,5.4718,9.0699
+different names,names / always,12,hand 10,5.1703,9.6622
+different names,names / always,13,hand 11,4.7543,10.7073
+different names,names / always,14,hand 12,4.5079,11.4332
+different names,names / always,15,middle 2 question,4.196,12.5193
+different names,names / always,16,middle 2 brought into line,4.1973,12.7046
+different names,names / always,17,hand 13,3.8732,14.2406
+different names,names / always,18,hand 14,3.5792,15.4667
+different names,names / always,19,hand 15,3.4586,16.1708
+different names,names / always,20,hand 16,3.2873,17.1763
+different names,names / always,21,last joint answer,3.2586,17.363
+different names,joint answer / never,0,start,11.8798,5.8521
+different names,joint answer / never,1,hand 1,11.2109,5.8507
+different names,joint answer / never,2,hand 2,10.4514,5.8897
+different names,joint answer / never,3,hand 3,9.7923,5.9166
+different names,joint answer / never,4,hand 4,9.0611,6.0456
+different names,joint answer / never,5,hand 5,8.4918,6.1346
+different names,joint answer / never,6,hand 6,7.7442,6.596
+different names,joint answer / never,7,middle 1 question,7.2667,6.8041
+different names,joint answer / never,8,middle 1 brought into line,7.2275,6.8605
+different names,joint answer / never,9,hand 7,6.5553,7.7213
+different names,joint answer / never,10,hand 8,6.2079,8.0823
+different names,joint answer / never,11,hand 9,5.6918,8.9472
+different names,joint answer / never,12,hand 10,5.3894,9.4534
+different names,joint answer / never,13,hand 11,4.9773,10.4153
+different names,joint answer / never,14,hand 12,4.7162,11.0798
+different names,joint answer / never,15,middle 2 question,4.3757,12.1286
+different names,joint answer / never,16,middle 2 brought into line,4.3828,12.3257
+different names,joint answer / never,17,hand 13,4.1627,13.1097
+different names,joint answer / never,18,hand 14,3.896,14.1003
+different names,joint answer / never,19,hand 15,3.7226,14.9458
+different names,joint answer / never,20,hand 16,3.5103,15.9612
+different names,joint answer / never,21,last joint answer,3.5157,16.0474
+different names,joint answer / reopen,0,start,11.8798,5.8521
+different names,joint answer / reopen,1,hand 1,11.2109,5.8507
+different names,joint answer / reopen,2,hand 2,10.4514,5.8897
+different names,joint answer / reopen,3,hand 3,9.7923,5.9166
+different names,joint answer / reopen,4,hand 4,9.0611,6.0456
+different names,joint answer / reopen,5,hand 5,8.4918,6.1346
+different names,joint answer / reopen,6,hand 6,7.7442,6.596
+different names,joint answer / reopen,7,middle 1 question,7.2667,6.8041
+different names,joint answer / reopen,8,middle 1 brought into line,7.2275,6.8605
+different names,joint answer / reopen,9,hand 7,6.4655,7.5427
+different names,joint answer / reopen,10,hand 8,6.1043,7.9881
+different names,joint answer / reopen,11,hand 9,5.5184,9.0589
+different names,joint answer / reopen,12,hand 10,5.223,9.6417
+different names,joint answer / reopen,13,hand 11,4.8177,10.6641
+different names,joint answer / reopen,14,hand 12,4.5645,11.386
+different names,joint answer / reopen,15,middle 2 question,4.2524,12.4435
+different names,joint answer / reopen,16,middle 2 brought into line,4.2721,12.6209
+different names,joint answer / reopen,17,hand 13,3.9252,14.1121
+different names,joint answer / reopen,18,hand 14,3.6298,15.3367
+different names,joint answer / reopen,19,hand 15,3.5078,16.0558
+different names,joint answer / reopen,20,hand 16,3.3278,17.0679
+different names,joint answer / reopen,21,last joint answer,3.3007,17.237
+together twice,nothing / never,0,start,11.8763,5.8775
+together twice,nothing / never,1,hand 1,11.2067,5.8758
+together twice,nothing / never,2,hand 2,10.4486,5.9148
+together twice,nothing / never,3,hand 3,9.7912,5.9413
+together twice,nothing / never,4,hand 4,9.0652,6.0628
+together twice,nothing / never,5,hand 5,8.4959,6.1586
+together twice,nothing / never,6,hand 6,7.7481,6.6103
+together twice,nothing / never,7,middle 1 question,5.3067,33.2754
+together twice,nothing / never,8,middle 1 brought into line,5.3067,33.2754
+together twice,nothing / never,9,hand 7,4.5655,33.912
+together twice,nothing / never,10,hand 8,4.0348,34.6127
+together twice,nothing / never,11,hand 9,3.5111,35.6948
+together twice,nothing / never,12,hand 10,3.1616,36.7439
+together twice,nothing / never,13,hand 11,2.7877,38.128
+together twice,nothing / never,14,hand 12,2.5471,39.2752
+together twice,nothing / never,15,middle 2 question,1.6227,64.8865
+together twice,nothing / never,16,middle 2 brought into line,1.6227,64.8865
+together twice,nothing / never,17,hand 13,1.4219,65.6819
+together twice,nothing / never,18,hand 14,1.2262,66.6893
+together twice,nothing / never,19,hand 15,1.1134,67.4172
+together twice,nothing / never,20,hand 16,0.9866,68.2793
+together twice,nothing / never,21,last joint answer,0.985,68.2878
+together twice,nothing / if agreed,0,start,11.8763,5.8775
+together twice,nothing / if agreed,1,hand 1,11.2067,5.8758
+together twice,nothing / if agreed,2,hand 2,10.4486,5.9148
+together twice,nothing / if agreed,3,hand 3,9.7912,5.9413
+together twice,nothing / if agreed,4,hand 4,9.0652,6.0628
+together twice,nothing / if agreed,5,hand 5,8.4959,6.1586
+together twice,nothing / if agreed,6,hand 6,7.7481,6.6103
+together twice,nothing / if agreed,7,middle 1 question,5.3067,33.2754
+together twice,nothing / if agreed,8,middle 1 brought into line,5.3067,33.2754
+together twice,nothing / if agreed,9,hand 7,4.4454,33.9838
+together twice,nothing / if agreed,10,hand 8,3.891,34.8122
+together twice,nothing / if agreed,11,hand 9,3.3723,35.9483
+together twice,nothing / if agreed,12,hand 10,3.0273,37.0939
+together twice,nothing / if agreed,13,hand 11,2.6815,38.4432
+together twice,nothing / if agreed,14,hand 12,2.45,39.6456
+together twice,nothing / if agreed,15,middle 2 question,1.5516,65.1
+together twice,nothing / if agreed,16,middle 2 brought into line,1.5516,65.1
+together twice,nothing / if agreed,17,hand 13,1.1954,66.7149
+together twice,nothing / if agreed,18,hand 14,0.9937,67.8306
+together twice,nothing / if agreed,19,hand 15,0.9428,68.3713
+together twice,nothing / if agreed,20,hand 16,0.8499,69.1972
+together twice,nothing / if agreed,21,last joint answer,0.8472,69.2095
+together twice,nothing / always,0,start,11.8763,5.8775
+together twice,nothing / always,1,hand 1,11.2067,5.8758
+together twice,nothing / always,2,hand 2,10.4486,5.9148
+together twice,nothing / always,3,hand 3,9.7912,5.9413
+together twice,nothing / always,4,hand 4,9.0652,6.0628
+together twice,nothing / always,5,hand 5,8.4959,6.1586
+together twice,nothing / always,6,hand 6,7.7481,6.6103
+together twice,nothing / always,7,middle 1 question,5.3067,33.2754
+together twice,nothing / always,8,middle 1 brought into line,5.3067,33.2754
+together twice,nothing / always,9,hand 7,4.5185,34.0767
+together twice,nothing / always,10,hand 8,3.9775,34.8506
+together twice,nothing / always,11,hand 9,3.4489,35.9417
+together twice,nothing / always,12,hand 10,3.1005,37.0439
+together twice,nothing / always,13,hand 11,2.7388,38.3783
+together twice,nothing / always,14,hand 12,2.5017,39.5762
+together twice,nothing / always,15,middle 2 question,1.5903,65.0518
+together twice,nothing / always,16,middle 2 brought into line,1.5903,65.0518
+together twice,nothing / always,17,hand 13,1.2441,66.6353
+together twice,nothing / always,18,hand 14,1.0329,67.7362
+together twice,nothing / always,19,hand 15,0.9723,68.2825
+together twice,nothing / always,20,hand 16,0.8703,69.1117
+together twice,nothing / always,21,last joint answer,0.868,69.1128
+together twice,names / never,0,start,11.8763,5.8775
+together twice,names / never,1,hand 1,11.2067,5.8758
+together twice,names / never,2,hand 2,10.4486,5.9148
+together twice,names / never,3,hand 3,9.7912,5.9413
+together twice,names / never,4,hand 4,9.0652,6.0628
+together twice,names / never,5,hand 5,8.4959,6.1586
+together twice,names / never,6,hand 6,7.7481,6.6103
+together twice,names / never,7,middle 1 question,5.3067,33.2754
+together twice,names / never,8,middle 1 brought into line,5.295,33.332
+together twice,names / never,9,hand 7,4.5591,33.8992
+together twice,names / never,10,hand 8,4.0326,34.5448
+together twice,names / never,11,hand 9,3.5187,35.5838
+together twice,names / never,12,hand 10,3.175,36.6036
+together twice,names / never,13,hand 11,2.8064,37.9605
+together twice,names / never,14,hand 12,2.5659,39.1
+together twice,names / never,15,middle 2 question,1.6477,64.5588
+together twice,names / never,16,middle 2 brought into line,1.6463,64.5717
+together twice,names / never,17,hand 13,1.4436,65.3647
+together twice,names / never,18,hand 14,1.2459,66.3816
+together twice,names / never,19,hand 15,1.1303,67.1248
+together twice,names / never,20,hand 16,1.0006,68.0049
+together twice,names / never,21,last joint answer,0.9995,68.0078
+together twice,names / if agreed,0,start,11.8763,5.8775
+together twice,names / if agreed,1,hand 1,11.2067,5.8758
+together twice,names / if agreed,2,hand 2,10.4486,5.9148
+together twice,names / if agreed,3,hand 3,9.7912,5.9413
+together twice,names / if agreed,4,hand 4,9.0652,6.0628
+together twice,names / if agreed,5,hand 5,8.4959,6.1586
+together twice,names / if agreed,6,hand 6,7.7481,6.6103
+together twice,names / if agreed,7,middle 1 question,5.3067,33.2754
+together twice,names / if agreed,8,middle 1 brought into line,5.295,33.332
+together twice,names / if agreed,9,hand 7,4.4309,33.9868
+together twice,names / if agreed,10,hand 8,3.879,34.7663
+together twice,names / if agreed,11,hand 9,3.371,35.8609
+together twice,names / if agreed,12,hand 10,3.0327,36.9798
+together twice,names / if agreed,13,hand 11,2.6942,38.2993
+together twice,names / if agreed,14,hand 12,2.4633,39.4957
+together twice,names / if agreed,15,middle 2 question,1.573,64.7818
+together twice,names / if agreed,16,middle 2 brought into line,1.5715,64.8005
+together twice,names / if agreed,17,hand 13,1.2071,66.4582
+together twice,names / if agreed,18,hand 14,1.003,67.5859
+together twice,names / if agreed,19,hand 15,0.952,68.1331
+together twice,names / if agreed,20,hand 16,0.8576,68.9707
+together twice,names / if agreed,21,last joint answer,0.8556,68.9703
+together twice,names / always,0,start,11.8763,5.8775
+together twice,names / always,1,hand 1,11.2067,5.8758
+together twice,names / always,2,hand 2,10.4486,5.9148
+together twice,names / always,3,hand 3,9.7912,5.9413
+together twice,names / always,4,hand 4,9.0652,6.0628
+together twice,names / always,5,hand 5,8.4959,6.1586
+together twice,names / always,6,hand 6,7.7481,6.6103
+together twice,names / always,7,middle 1 question,5.3067,33.2754
+together twice,names / always,8,middle 1 brought into line,5.295,33.332
+together twice,names / always,9,hand 7,4.5081,34.0875
+together twice,names / always,10,hand 8,3.9696,34.8265
+together twice,names / always,11,hand 9,3.4506,35.8738
+together twice,names / always,12,hand 10,3.1075,36.9504
+together twice,names / always,13,hand 11,2.7537,38.2505
+together twice,names / always,14,hand 12,2.5172,39.4355
+together twice,names / always,15,middle 2 question,1.6137,64.7398
+together twice,names / always,16,middle 2 brought into line,1.612,64.764
+together twice,names / always,17,hand 13,1.2582,66.3798
+together twice,names / always,18,hand 14,1.0444,67.4961
+together twice,names / always,19,hand 15,0.9829,68.0532
+together twice,names / always,20,hand 16,0.8792,68.8899
+together twice,names / always,21,last joint answer,0.8773,68.8842
+together twice,joint answer / never,0,start,11.8763,5.8775
+together twice,joint answer / never,1,hand 1,11.2067,5.8758
+together twice,joint answer / never,2,hand 2,10.4486,5.9148
+together twice,joint answer / never,3,hand 3,9.7912,5.9413
+together twice,joint answer / never,4,hand 4,9.0652,6.0628
+together twice,joint answer / never,5,hand 5,8.4959,6.1586
+together twice,joint answer / never,6,hand 6,7.7481,6.6103
+together twice,joint answer / never,7,middle 1 question,5.3067,33.2754
+together twice,joint answer / never,8,middle 1 brought into line,5.2983,33.332
+together twice,joint answer / never,9,hand 7,4.7602,34.0953
+together twice,joint answer / never,10,hand 8,4.3642,34.7011
+together twice,joint answer / never,11,hand 9,3.9033,35.6728
+together twice,joint answer / never,12,hand 10,3.5608,36.5451
+together twice,joint answer / never,13,hand 11,3.1674,37.7647
+together twice,joint answer / never,14,hand 12,2.8919,38.792
+together twice,joint answer / never,15,middle 2 question,1.9311,64.1205
+together twice,joint answer / never,16,middle 2 brought into line,1.9247,64.1337
+together twice,joint answer / never,17,hand 13,1.7042,64.8985
+together twice,joint answer / never,18,hand 14,1.4596,65.9174
+together twice,joint answer / never,19,hand 15,1.3004,66.6526
+together twice,joint answer / never,20,hand 16,1.1196,67.5615
+together twice,joint answer / never,21,last joint answer,1.1185,67.5568
+together twice,joint answer / reopen,0,start,11.8763,5.8775
+together twice,joint answer / reopen,1,hand 1,11.2067,5.8758
+together twice,joint answer / reopen,2,hand 2,10.4486,5.9148
+together twice,joint answer / reopen,3,hand 3,9.7912,5.9413
+together twice,joint answer / reopen,4,hand 4,9.0652,6.0628
+together twice,joint answer / reopen,5,hand 5,8.4959,6.1586
+together twice,joint answer / reopen,6,hand 6,7.7481,6.6103
+together twice,joint answer / reopen,7,middle 1 question,5.3067,33.2754
+together twice,joint answer / reopen,8,middle 1 brought into line,5.2983,33.332
+together twice,joint answer / reopen,9,hand 7,4.4859,33.9853
+together twice,joint answer / reopen,10,hand 8,4.0287,34.8393
+together twice,joint answer / reopen,11,hand 9,3.5739,35.9359
+together twice,joint answer / reopen,12,hand 10,3.2373,37.0185
+together twice,joint answer / reopen,13,hand 11,2.9026,38.2327
+together twice,joint answer / reopen,14,hand 12,2.6471,39.423
+together twice,joint answer / reopen,15,middle 2 question,1.7434,64.4455
+together twice,joint answer / reopen,16,middle 2 brought into line,1.7373,64.4683
+together twice,joint answer / reopen,17,hand 13,1.3135,66.0069
+together twice,joint answer / reopen,18,hand 14,1.0855,67.1255
+together twice,joint answer / reopen,19,hand 15,1.0235,67.7162
+together twice,joint answer / reopen,20,hand 16,0.9068,68.5748
+together twice,joint answer / reopen,21,last joint answer,0.9047,68.5902

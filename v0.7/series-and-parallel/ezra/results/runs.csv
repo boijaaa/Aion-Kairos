@@ -1,0 +1,1473 @@
+id,setting,way,looks,true_circuit,first_a,first_b,true_dictionary,first_dictionary_a,first_dictionary_b,wrong_at_the_end
+0,different names,nothing / never,123,409,129,166,12,0,0,1
+1,different names,nothing / never,243,98,421,58,18,0,0,1
+2,different names,nothing / never,284,285,313,121,9,0,0,1
+3,different names,nothing / never,143,322,338,256,0,0,0,0
+4,different names,nothing / never,97,14,427,254,11,0,0,1
+5,different names,nothing / never,169,259,427,198,11,0,0,0
+6,different names,nothing / never,398,164,60,44,35,0,0,1
+7,different names,nothing / never,115,133,273,240,13,0,0,1
+8,different names,nothing / never,356,98,36,41,12,0,0,1
+9,different names,nothing / never,360,286,461,224,38,0,0,1
+10,different names,nothing / never,378,275,39,51,45,0,0,1
+11,different names,nothing / never,48,108,380,168,5,0,0,1
+12,different names,nothing / never,275,295,236,423,5,0,0,1
+13,different names,nothing / never,397,54,139,227,40,0,0,1
+14,different names,nothing / never,271,470,282,62,22,0,0,1
+15,different names,nothing / never,384,28,424,431,25,0,0,1
+16,different names,nothing / never,112,298,310,271,15,0,0,1
+17,different names,nothing / never,70,293,241,206,47,0,0,1
+18,different names,nothing / never,17,393,411,196,0,0,0,0
+19,different names,nothing / never,381,26,253,323,2,0,0,0
+20,different names,nothing / never,131,183,389,221,7,0,0,0
+21,different names,nothing / never,250,258,463,288,44,0,0,1
+22,different names,nothing / never,335,28,333,241,44,0,0,1
+23,different names,nothing / never,47,48,75,152,33,0,0,1
+24,different names,nothing / never,384,8,431,248,22,0,0,1
+25,different names,nothing / never,246,212,294,0,3,0,0,0
+26,different names,nothing / never,358,74,389,424,1,0,0,1
+27,different names,nothing / never,238,4,122,45,42,0,0,1
+28,different names,nothing / never,52,58,442,199,30,0,0,1
+29,different names,nothing / never,133,452,437,69,15,0,0,1
+30,different names,nothing / never,82,107,395,428,5,0,0,1
+31,different names,nothing / never,119,84,76,12,3,0,0,1
+32,different names,nothing / never,295,343,256,394,24,0,0,1
+33,different names,nothing / never,250,364,374,307,26,0,0,1
+34,different names,nothing / never,241,259,137,306,6,0,0,1
+35,different names,nothing / never,141,318,212,151,34,0,0,1
+36,different names,nothing / never,9,147,232,447,12,0,0,1
+37,different names,nothing / never,9,303,249,36,2,0,0,1
+38,different names,nothing / never,337,376,72,4,5,0,0,0
+39,different names,nothing / never,347,449,55,261,13,0,0,1
+40,different names,nothing / if agreed,55,42,398,217,10,0,0,1
+41,different names,nothing / if agreed,250,340,196,145,29,0,0,1
+42,different names,nothing / if agreed,99,272,355,418,25,0,0,0
+43,different names,nothing / if agreed,128,449,424,332,27,0,0,1
+44,different names,nothing / if agreed,268,145,442,460,5,0,0,1
+45,different names,nothing / if agreed,397,165,161,467,12,0,0,1
+46,different names,nothing / if agreed,348,143,188,386,46,0,0,0
+47,different names,nothing / if agreed,268,244,383,393,41,0,0,1
+48,different names,nothing / if agreed,130,201,258,273,25,0,0,1
+49,different names,nothing / if agreed,361,193,382,448,35,0,0,1
+50,different names,nothing / if agreed,140,337,158,473,5,0,0,1
+51,different names,nothing / if agreed,184,345,52,74,8,0,0,1
+52,different names,nothing / if agreed,108,475,400,356,3,0,0,1
+53,different names,nothing / if agreed,287,466,422,301,39,0,0,1
+54,different names,nothing / if agreed,270,309,346,296,3,0,0,1
+55,different names,nothing / if agreed,61,11,438,368,37,0,0,1
+56,different names,nothing / if agreed,138,327,354,421,8,0,0,1
+57,different names,nothing / if agreed,30,406,82,334,21,0,0,1
+58,different names,nothing / if agreed,298,347,264,374,39,0,0,1
+59,different names,nothing / if agreed,153,192,44,450,44,0,0,1
+60,different names,nothing / if agreed,317,40,184,232,41,0,0,0
+61,different names,nothing / if agreed,230,377,434,2,3,0,0,1
+62,different names,nothing / if agreed,207,383,431,76,31,0,0,1
+63,different names,nothing / if agreed,220,403,272,435,4,0,0,1
+64,different names,nothing / if agreed,399,2,56,16,24,0,0,1
+65,different names,nothing / if agreed,133,64,19,471,40,0,0,1
+66,different names,nothing / if agreed,324,418,306,479,16,0,0,1
+67,different names,nothing / if agreed,342,464,422,89,34,0,0,1
+68,different names,nothing / if agreed,373,44,35,23,35,0,0,1
+69,different names,nothing / if agreed,91,198,261,365,4,0,0,0
+70,different names,nothing / if agreed,290,377,246,104,34,0,0,1
+71,different names,nothing / if agreed,240,393,377,165,20,0,0,1
+72,different names,nothing / if agreed,223,117,97,248,36,0,0,1
+73,different names,nothing / if agreed,285,289,197,377,42,0,0,0
+74,different names,nothing / if agreed,49,401,100,205,44,0,0,0
+75,different names,nothing / if agreed,331,108,402,314,41,0,0,1
+76,different names,nothing / if agreed,173,157,329,342,21,0,0,1
+77,different names,nothing / if agreed,256,329,219,97,32,0,0,0
+78,different names,nothing / if agreed,130,180,401,329,13,0,0,1
+79,different names,nothing / if agreed,176,181,407,115,10,0,0,1
+80,different names,nothing / always,269,343,74,425,16,0,0,1
+81,different names,nothing / always,122,228,149,154,31,0,0,1
+82,different names,nothing / always,349,356,48,245,37,0,0,1
+83,different names,nothing / always,4,34,142,148,11,0,0,1
+84,different names,nothing / always,221,465,151,298,26,0,0,1
+85,different names,nothing / always,353,266,268,315,27,0,0,1
+86,different names,nothing / always,351,204,448,420,6,0,0,1
+87,different names,nothing / always,182,225,412,441,34,0,0,1
+88,different names,nothing / always,86,242,250,468,24,0,0,1
+89,different names,nothing / always,219,197,198,444,35,0,0,0
+90,different names,nothing / always,304,313,384,133,1,0,0,1
+91,different names,nothing / always,226,156,145,224,32,0,0,1
+92,different names,nothing / always,39,348,290,10,36,0,0,1
+93,different names,nothing / always,336,198,169,464,23,0,0,1
+94,different names,nothing / always,179,136,306,440,7,0,0,1
+95,different names,nothing / always,357,182,74,63,28,0,0,1
+96,different names,nothing / always,252,464,73,84,3,0,0,1
+97,different names,nothing / always,47,295,150,175,22,0,0,1
+98,different names,nothing / always,395,451,464,339,16,0,0,1
+99,different names,nothing / always,218,404,70,88,21,0,0,1
+100,different names,nothing / always,51,356,12,242,37,0,0,1
+101,different names,nothing / always,102,260,324,221,14,0,0,1
+102,different names,nothing / always,247,368,326,300,2,0,0,1
+103,different names,nothing / always,46,54,312,217,1,0,0,1
+104,different names,nothing / always,249,15,29,371,22,0,0,1
+105,different names,nothing / always,39,239,142,207,34,0,0,1
+106,different names,nothing / always,265,445,99,260,23,0,0,1
+107,different names,nothing / always,16,118,299,450,44,0,0,1
+108,different names,nothing / always,366,339,339,406,36,0,0,1
+109,different names,nothing / always,109,368,84,91,35,0,0,1
+110,different names,nothing / always,379,142,179,155,3,0,0,1
+111,different names,nothing / always,96,279,274,44,33,0,0,0
+112,different names,nothing / always,337,187,326,230,45,0,0,1
+113,different names,nothing / always,245,245,125,58,34,0,0,1
+114,different names,nothing / always,210,229,374,196,46,0,0,0
+115,different names,nothing / always,86,302,236,49,23,0,0,1
+116,different names,nothing / always,145,62,327,254,14,0,0,0
+117,different names,nothing / always,381,412,405,259,20,0,0,1
+118,different names,nothing / always,378,134,168,244,23,0,0,1
+119,different names,nothing / always,22,161,117,462,1,0,0,1
+120,different names,names / never,12,13,285,127,38,0,0,1
+121,different names,names / never,373,216,441,46,13,0,0,0
+122,different names,names / never,308,381,345,218,14,0,0,1
+123,different names,names / never,156,249,366,399,15,0,0,1
+124,different names,names / never,331,169,120,473,7,0,0,1
+125,different names,names / never,254,170,250,304,36,0,0,1
+126,different names,names / never,77,92,204,247,26,0,0,1
+127,different names,names / never,25,95,15,417,2,0,0,0
+128,different names,names / never,130,87,8,187,31,0,0,1
+129,different names,names / never,143,286,239,260,5,0,0,1
+130,different names,names / never,49,216,462,440,34,0,0,1
+131,different names,names / never,69,312,463,239,2,0,0,1
+132,different names,names / never,53,473,188,236,11,0,0,1
+133,different names,names / never,137,390,83,479,35,0,0,1
+134,different names,names / never,355,386,151,472,7,0,0,1
+135,different names,names / never,7,188,429,267,16,0,0,1
+136,different names,names / never,114,81,148,137,28,0,0,1
+137,different names,names / never,88,211,129,370,21,0,0,1
+138,different names,names / never,384,332,3,284,42,0,0,1
+139,different names,names / never,363,247,439,348,11,0,0,1
+140,different names,names / never,15,412,343,16,45,0,0,1
+141,different names,names / never,328,405,360,360,27,0,0,1
+142,different names,names / never,66,197,108,411,25,0,0,0
+143,different names,names / never,173,63,471,158,6,0,0,1
+144,different names,names / never,303,470,158,111,40,0,0,1
+145,different names,names / never,139,238,463,126,34,0,0,1
+146,different names,names / never,341,348,201,53,8,0,0,1
+147,different names,names / never,299,396,13,59,32,0,0,1
+148,different names,names / never,56,14,70,157,26,0,0,1
+149,different names,names / never,122,230,140,318,8,0,0,1
+150,different names,names / never,396,349,423,269,9,0,0,1
+151,different names,names / never,172,253,415,44,45,0,0,1
+152,different names,names / never,394,308,375,267,14,0,0,1
+153,different names,names / never,363,365,221,204,24,0,0,1
+154,different names,names / never,19,203,12,102,13,0,0,1
+155,different names,names / never,56,318,105,201,27,0,0,1
+156,different names,names / never,300,48,281,78,33,0,0,1
+157,different names,names / never,258,409,478,183,38,0,0,1
+158,different names,names / never,84,292,265,383,9,0,0,1
+159,different names,names / never,34,154,231,357,8,0,0,1
+160,different names,names / if agreed,212,272,32,36,0,0,0,0
+161,different names,names / if agreed,201,397,410,406,17,0,0,1
+162,different names,names / if agreed,118,151,74,467,33,0,0,1
+163,different names,names / if agreed,209,376,461,232,1,0,0,1
+164,different names,names / if agreed,130,436,233,208,25,0,0,1
+165,different names,names / if agreed,20,184,438,360,43,0,0,1
+166,different names,names / if agreed,29,426,61,118,19,0,0,1
+167,different names,names / if agreed,154,270,316,405,6,0,0,1
+168,different names,names / if agreed,390,419,149,48,28,0,0,1
+169,different names,names / if agreed,162,222,111,428,27,0,0,1
+170,different names,names / if agreed,219,38,470,14,18,0,0,1
+171,different names,names / if agreed,152,162,449,346,18,0,0,1
+172,different names,names / if agreed,142,14,156,353,41,0,0,1
+173,different names,names / if agreed,9,183,43,103,40,0,0,0
+174,different names,names / if agreed,353,254,256,243,7,0,0,1
+175,different names,names / if agreed,399,435,175,443,24,0,0,1
+176,different names,names / if agreed,291,469,341,31,47,0,0,1
+177,different names,names / if agreed,121,389,423,193,19,0,0,1
+178,different names,names / if agreed,361,343,328,443,35,0,0,1
+179,different names,names / if agreed,200,82,297,112,0,0,0,1
+180,different names,names / if agreed,338,448,248,17,27,0,0,0
+181,different names,names / if agreed,42,206,191,319,19,0,0,1
+182,different names,names / if agreed,117,21,10,272,46,0,0,1
+183,different names,names / if agreed,4,195,260,440,18,0,0,1
+184,different names,names / if agreed,349,127,200,189,29,0,0,0
+185,different names,names / if agreed,205,426,263,175,47,0,0,1
+186,different names,names / if agreed,301,388,431,384,33,0,0,1
+187,different names,names / if agreed,351,11,215,471,43,0,0,1
+188,different names,names / if agreed,97,444,295,216,27,0,0,1
+189,different names,names / if agreed,55,4,306,447,3,0,0,0
+190,different names,names / if agreed,103,47,397,242,18,0,0,1
+191,different names,names / if agreed,239,173,174,139,14,0,0,1
+192,different names,names / if agreed,66,280,403,91,21,0,0,1
+193,different names,names / if agreed,310,397,282,189,22,0,0,1
+194,different names,names / if agreed,214,458,460,31,10,0,0,1
+195,different names,names / if agreed,95,68,216,194,25,0,0,1
+196,different names,names / if agreed,50,20,404,299,35,0,0,1
+197,different names,names / if agreed,303,424,391,412,32,0,0,1
+198,different names,names / if agreed,108,369,216,69,44,0,0,1
+199,different names,names / if agreed,66,302,286,437,10,0,0,0
+200,different names,names / always,259,205,62,335,9,0,0,1
+201,different names,names / always,326,8,353,178,12,0,0,1
+202,different names,names / always,328,395,120,199,1,0,0,1
+203,different names,names / always,316,26,477,434,42,0,0,1
+204,different names,names / always,264,386,353,250,30,0,0,1
+205,different names,names / always,19,467,251,241,7,0,0,1
+206,different names,names / always,140,291,159,81,30,0,0,1
+207,different names,names / always,291,8,30,50,47,0,0,1
+208,different names,names / always,186,421,88,244,7,0,0,1
+209,different names,names / always,4,156,47,367,24,0,0,1
+210,different names,names / always,35,271,313,116,8,0,0,1
+211,different names,names / always,58,56,245,180,37,0,0,1
+212,different names,names / always,162,131,128,215,31,0,0,1
+213,different names,names / always,381,158,358,59,42,0,0,1
+214,different names,names / always,332,344,447,232,28,0,0,1
+215,different names,names / always,153,58,73,428,2,0,0,0
+216,different names,names / always,237,54,3,13,20,0,0,1
+217,different names,names / always,121,210,46,278,28,0,0,1
+218,different names,names / always,225,292,123,152,43,0,0,1
+219,different names,names / always,269,261,221,162,6,0,0,1
+220,different names,names / always,77,466,17,381,35,0,0,1
+221,different names,names / always,255,87,94,68,35,0,0,1
+222,different names,names / always,41,270,345,109,36,0,0,1
+223,different names,names / always,89,80,446,178,12,0,0,1
+224,different names,names / always,27,167,453,308,19,0,0,0
+225,different names,names / always,188,217,18,196,23,0,0,1
+226,different names,names / always,290,91,52,349,37,0,0,1
+227,different names,names / always,17,284,118,398,40,0,0,1
+228,different names,names / always,98,479,352,191,27,0,0,1
+229,different names,names / always,164,415,168,37,23,0,0,1
+230,different names,names / always,317,466,337,28,2,0,0,0
+231,different names,names / always,90,390,447,0,2,0,0,1
+232,different names,names / always,27,280,448,181,2,0,0,0
+233,different names,names / always,327,444,249,82,24,0,0,1
+234,different names,names / always,53,153,333,323,10,0,0,0
+235,different names,names / always,131,134,370,250,4,0,0,1
+236,different names,names / always,346,245,332,286,9,0,0,1
+237,different names,names / always,263,19,435,238,24,0,0,1
+238,different names,names / always,247,373,338,50,13,0,0,1
+239,different names,names / always,88,32,465,437,29,0,0,0
+240,different names,joint answer / never,276,452,241,473,21,0,0,1
+241,different names,joint answer / never,224,143,185,68,38,0,0,1
+242,different names,joint answer / never,346,204,252,270,28,0,0,1
+243,different names,joint answer / never,268,342,448,455,34,0,0,1
+244,different names,joint answer / never,192,280,460,90,27,0,0,1
+245,different names,joint answer / never,331,314,157,463,45,0,0,1
+246,different names,joint answer / never,118,64,294,242,20,0,0,1
+247,different names,joint answer / never,248,142,456,230,11,0,0,1
+248,different names,joint answer / never,373,294,268,162,38,0,0,1
+249,different names,joint answer / never,147,11,49,397,40,0,0,1
+250,different names,joint answer / never,126,267,203,119,38,0,0,1
+251,different names,joint answer / never,268,476,219,288,40,0,0,1
+252,different names,joint answer / never,7,316,44,244,10,0,0,1
+253,different names,joint answer / never,9,91,366,438,8,0,0,1
+254,different names,joint answer / never,393,416,415,170,14,0,0,1
+255,different names,joint answer / never,198,439,239,468,27,0,0,1
+256,different names,joint answer / never,304,169,84,317,23,0,0,1
+257,different names,joint answer / never,230,406,75,231,41,0,0,1
+258,different names,joint answer / never,300,429,205,2,41,0,0,1
+259,different names,joint answer / never,321,172,6,296,40,0,0,1
+260,different names,joint answer / never,394,243,281,377,18,0,0,1
+261,different names,joint answer / never,254,132,260,183,15,0,0,1
+262,different names,joint answer / never,28,326,218,427,4,0,0,1
+263,different names,joint answer / never,353,102,412,212,13,0,0,1
+264,different names,joint answer / never,219,50,404,384,32,0,0,1
+265,different names,joint answer / never,73,440,19,458,15,0,0,1
+266,different names,joint answer / never,40,24,143,233,10,0,0,1
+267,different names,joint answer / never,4,213,278,40,26,0,0,1
+268,different names,joint answer / never,369,93,344,310,17,0,0,1
+269,different names,joint answer / never,197,178,62,166,22,0,0,1
+270,different names,joint answer / never,372,267,72,310,20,0,0,1
+271,different names,joint answer / never,303,166,466,11,27,0,0,1
+272,different names,joint answer / never,134,351,385,251,4,0,0,1
+273,different names,joint answer / never,151,455,214,42,44,0,0,1
+274,different names,joint answer / never,345,259,144,282,32,0,0,0
+275,different names,joint answer / never,120,54,360,166,6,0,0,1
+276,different names,joint answer / never,31,7,260,63,13,0,0,0
+277,different names,joint answer / never,392,477,346,378,43,0,0,1
+278,different names,joint answer / never,275,251,217,281,40,0,0,1
+279,different names,joint answer / never,198,463,150,229,29,0,0,1
+280,different names,joint answer / reopen,172,49,144,454,29,0,0,1
+281,different names,joint answer / reopen,73,300,391,115,18,0,0,1
+282,different names,joint answer / reopen,68,144,114,333,7,0,0,0
+283,different names,joint answer / reopen,390,75,319,217,7,0,0,1
+284,different names,joint answer / reopen,114,179,202,346,31,0,0,0
+285,different names,joint answer / reopen,76,274,208,474,45,0,0,1
+286,different names,joint answer / reopen,308,274,334,424,18,0,0,1
+287,different names,joint answer / reopen,314,160,43,317,21,0,0,1
+288,different names,joint answer / reopen,22,14,336,153,3,0,0,1
+289,different names,joint answer / reopen,120,94,290,233,12,0,0,1
+290,different names,joint answer / reopen,82,370,69,38,44,0,0,1
+291,different names,joint answer / reopen,364,449,45,330,0,0,0,0
+292,different names,joint answer / reopen,173,334,148,163,27,0,0,1
+293,different names,joint answer / reopen,13,132,115,451,38,0,0,1
+294,different names,joint answer / reopen,204,94,125,425,6,0,0,1
+295,different names,joint answer / reopen,265,165,446,114,40,0,0,1
+296,different names,joint answer / reopen,9,334,86,356,15,0,0,0
+297,different names,joint answer / reopen,287,309,89,123,8,0,0,1
+298,different names,joint answer / reopen,203,28,129,81,42,0,0,1
+299,different names,joint answer / reopen,366,406,335,466,41,0,0,1
+300,different names,joint answer / reopen,182,456,98,282,16,0,0,0
+301,different names,joint answer / reopen,237,331,344,58,42,0,0,1
+302,different names,joint answer / reopen,388,149,386,289,4,0,0,1
+303,different names,joint answer / reopen,4,428,48,151,28,0,0,1
+304,different names,joint answer / reopen,206,133,99,419,23,0,0,1
+305,different names,joint answer / reopen,338,428,142,218,41,0,0,1
+306,different names,joint answer / reopen,355,431,476,208,2,0,0,1
+307,different names,joint answer / reopen,277,260,14,341,45,0,0,1
+308,different names,joint answer / reopen,12,310,4,381,31,0,0,1
+309,different names,joint answer / reopen,397,238,385,15,2,0,0,1
+310,different names,joint answer / reopen,267,57,433,69,30,0,0,1
+311,different names,joint answer / reopen,106,324,452,23,10,0,0,1
+312,different names,joint answer / reopen,154,244,15,86,3,0,0,1
+313,different names,joint answer / reopen,224,102,132,192,29,0,0,1
+314,different names,joint answer / reopen,47,309,357,16,7,0,0,1
+315,different names,joint answer / reopen,172,441,294,73,4,0,0,0
+316,different names,joint answer / reopen,259,325,172,331,5,0,0,1
+317,different names,joint answer / reopen,358,316,66,304,41,0,0,1
+318,different names,joint answer / reopen,12,11,44,110,41,0,0,1
+319,different names,joint answer / reopen,139,92,238,270,16,0,0,1
+320,same names known,nothing / never,26,226,190,424,0,0,0,0
+321,same names known,nothing / never,362,424,438,308,0,0,0,0
+322,same names known,nothing / never,20,324,298,49,0,0,0,0
+323,same names known,nothing / never,34,464,42,65,0,0,0,0
+324,same names known,nothing / never,370,388,476,257,0,0,0,0
+325,same names known,nothing / never,337,121,206,383,0,0,0,0
+326,same names known,nothing / never,144,456,360,138,0,0,0,0
+327,same names known,nothing / never,232,170,432,278,0,0,0,0
+328,same names known,nothing / never,294,209,205,128,0,0,0,0
+329,same names known,nothing / never,142,206,379,4,0,0,0,0
+330,same names known,nothing / never,39,233,461,0,0,0,0,0
+331,same names known,nothing / never,135,299,101,221,0,0,0,0
+332,same names known,nothing / if agreed,44,186,315,289,0,0,0,0
+333,same names known,nothing / if agreed,162,190,333,474,0,0,0,0
+334,same names known,nothing / if agreed,141,298,360,459,0,0,0,1
+335,same names known,nothing / if agreed,85,396,163,216,0,0,0,0
+336,same names known,nothing / if agreed,54,421,229,318,0,0,0,0
+337,same names known,nothing / if agreed,228,180,312,71,0,0,0,0
+338,same names known,nothing / if agreed,189,304,315,223,0,0,0,0
+339,same names known,nothing / if agreed,200,414,315,1,0,0,0,0
+340,same names known,nothing / if agreed,16,297,129,16,0,0,0,0
+341,same names known,nothing / if agreed,194,259,285,205,0,0,0,0
+342,same names known,nothing / if agreed,148,413,30,5,0,0,0,0
+343,same names known,nothing / if agreed,130,363,61,144,0,0,0,0
+344,same names known,nothing / always,144,190,388,135,0,0,0,0
+345,same names known,nothing / always,61,191,89,1,0,0,0,0
+346,same names known,nothing / always,63,277,281,61,0,0,0,0
+347,same names known,nothing / always,83,441,359,183,0,0,0,0
+348,same names known,nothing / always,189,13,189,448,0,0,0,0
+349,same names known,nothing / always,286,129,76,205,0,0,0,0
+350,same names known,nothing / always,279,61,67,364,0,0,0,0
+351,same names known,nothing / always,335,156,183,196,0,0,0,0
+352,same names known,nothing / always,372,307,319,168,0,0,0,0
+353,same names known,nothing / always,245,321,283,325,0,0,0,0
+354,same names known,nothing / always,388,63,404,0,0,0,0,0
+355,same names known,nothing / always,33,76,288,285,0,0,0,0
+356,same names known,names / never,137,423,303,350,0,0,0,0
+357,same names known,names / never,357,184,449,141,0,0,0,0
+358,same names known,names / never,237,466,150,17,0,0,0,0
+359,same names known,names / never,86,341,402,115,0,0,0,0
+360,same names known,names / never,319,475,422,50,0,0,0,0
+361,same names known,names / never,64,303,228,356,0,0,0,0
+362,same names known,names / never,358,468,348,234,0,0,0,1
+363,same names known,names / never,265,396,232,44,0,0,0,0
+364,same names known,names / never,138,283,165,54,0,0,0,0
+365,same names known,names / never,299,72,335,373,0,0,0,1
+366,same names known,names / never,277,255,437,14,0,0,0,0
+367,same names known,names / never,381,422,376,363,0,0,0,0
+368,same names known,names / if agreed,265,5,311,188,0,0,0,0
+369,same names known,names / if agreed,246,305,405,159,0,0,0,0
+370,same names known,names / if agreed,353,214,28,79,0,0,0,0
+371,same names known,names / if agreed,68,393,154,141,0,0,0,0
+372,same names known,names / if agreed,87,460,106,211,0,0,0,0
+373,same names known,names / if agreed,115,373,35,95,0,0,0,0
+374,same names known,names / if agreed,105,210,391,112,0,0,0,0
+375,same names known,names / if agreed,195,91,55,160,0,0,0,0
+376,same names known,names / if agreed,360,342,400,170,0,0,0,0
+377,same names known,names / if agreed,258,474,364,174,0,0,0,0
+378,same names known,names / if agreed,151,345,255,165,0,0,0,0
+379,same names known,names / if agreed,143,256,214,133,0,0,0,0
+380,same names known,names / always,103,196,303,223,0,0,0,0
+381,same names known,names / always,125,343,465,351,0,0,0,0
+382,same names known,names / always,183,276,268,16,0,0,0,0
+383,same names known,names / always,263,158,449,133,0,0,0,0
+384,same names known,names / always,3,242,80,7,0,0,0,0
+385,same names known,names / always,164,67,462,73,0,0,0,0
+386,same names known,names / always,14,252,142,104,0,0,0,0
+387,same names known,names / always,203,54,249,92,0,0,0,0
+388,same names known,names / always,192,31,213,316,0,0,0,0
+389,same names known,names / always,0,134,277,99,0,0,0,0
+390,same names known,names / always,122,420,468,224,0,0,0,0
+391,same names known,names / always,43,328,328,80,0,0,0,0
+392,same names known,joint answer / never,215,359,118,384,0,0,0,0
+393,same names known,joint answer / never,166,345,347,452,0,0,0,0
+394,same names known,joint answer / never,128,469,43,265,0,0,0,1
+395,same names known,joint answer / never,321,301,91,259,0,0,0,0
+396,same names known,joint answer / never,389,425,179,213,0,0,0,0
+397,same names known,joint answer / never,301,200,289,68,0,0,0,0
+398,same names known,joint answer / never,284,414,74,421,0,0,0,0
+399,same names known,joint answer / never,311,61,198,471,0,0,0,0
+400,same names known,joint answer / never,183,195,375,364,0,0,0,0
+401,same names known,joint answer / never,223,333,40,141,0,0,0,0
+402,same names known,joint answer / never,55,38,346,297,0,0,0,0
+403,same names known,joint answer / never,47,162,6,307,0,0,0,0
+404,same names known,joint answer / reopen,114,59,86,367,0,0,0,0
+405,same names known,joint answer / reopen,171,229,446,204,0,0,0,0
+406,same names known,joint answer / reopen,383,88,411,269,0,0,0,0
+407,same names known,joint answer / reopen,42,286,23,23,0,0,0,0
+408,same names known,joint answer / reopen,215,45,131,182,0,0,0,0
+409,same names known,joint answer / reopen,236,148,448,473,0,0,0,0
+410,same names known,joint answer / reopen,348,26,464,425,0,0,0,0
+411,same names known,joint answer / reopen,135,118,358,271,0,0,0,0
+412,same names known,joint answer / reopen,80,408,90,217,0,0,0,0
+413,same names known,joint answer / reopen,159,369,417,385,0,0,0,0
+414,same names known,joint answer / reopen,84,154,129,126,0,0,0,0
+415,same names known,joint answer / reopen,187,345,206,116,0,0,0,0
+416,same names not known,nothing / never,26,37,329,229,0,0,0,0
+417,same names not known,nothing / never,49,323,61,423,0,0,0,0
+418,same names not known,nothing / never,17,102,437,103,0,0,0,0
+419,same names not known,nothing / never,237,289,72,408,0,0,0,1
+420,same names not known,nothing / never,315,179,172,302,0,0,0,0
+421,same names not known,nothing / never,384,41,451,55,0,0,0,0
+422,same names not known,nothing / never,277,409,161,290,0,0,0,0
+423,same names not known,nothing / never,351,463,145,68,0,0,0,0
+424,same names not known,nothing / never,34,110,31,208,0,0,0,0
+425,same names not known,nothing / never,267,375,134,16,0,0,0,0
+426,same names not known,nothing / never,344,361,324,91,0,0,0,1
+427,same names not known,nothing / never,151,462,96,236,0,0,0,1
+428,same names not known,nothing / if agreed,83,198,428,134,0,0,0,0
+429,same names not known,nothing / if agreed,382,263,238,440,0,0,0,1
+430,same names not known,nothing / if agreed,352,333,268,87,0,0,0,1
+431,same names not known,nothing / if agreed,189,439,157,60,0,0,0,1
+432,same names not known,nothing / if agreed,150,77,247,388,0,0,0,0
+433,same names not known,nothing / if agreed,393,451,375,306,0,0,0,0
+434,same names not known,nothing / if agreed,202,170,151,256,0,0,0,1
+435,same names not known,nothing / if agreed,198,470,421,288,0,0,0,0
+436,same names not known,nothing / if agreed,81,61,190,149,0,0,0,0
+437,same names not known,nothing / if agreed,127,56,168,162,0,0,0,0
+438,same names not known,nothing / if agreed,342,18,178,61,0,0,0,0
+439,same names not known,nothing / if agreed,166,131,49,10,0,0,0,0
+440,same names not known,nothing / always,281,29,460,60,0,0,0,0
+441,same names not known,nothing / always,368,263,248,199,0,0,0,0
+442,same names not known,nothing / always,285,252,150,318,0,0,0,0
+443,same names not known,nothing / always,54,52,239,446,0,0,0,1
+444,same names not known,nothing / always,52,263,227,307,0,0,0,0
+445,same names not known,nothing / always,381,427,251,473,0,0,0,0
+446,same names not known,nothing / always,200,396,17,50,0,0,0,1
+447,same names not known,nothing / always,296,376,147,8,0,0,0,0
+448,same names not known,nothing / always,321,54,436,52,0,0,0,1
+449,same names not known,nothing / always,18,83,89,355,0,0,0,0
+450,same names not known,nothing / always,198,256,80,473,0,0,0,0
+451,same names not known,nothing / always,50,297,80,219,0,0,0,0
+452,same names not known,names / never,86,103,139,212,0,0,0,0
+453,same names not known,names / never,338,348,369,400,0,0,0,0
+454,same names not known,names / never,169,325,105,82,0,0,0,0
+455,same names not known,names / never,251,14,436,55,0,0,0,0
+456,same names not known,names / never,360,15,347,438,0,0,0,0
+457,same names not known,names / never,175,452,314,290,0,0,0,0
+458,same names not known,names / never,151,180,74,226,0,0,0,1
+459,same names not known,names / never,30,217,253,330,0,0,0,0
+460,same names not known,names / never,260,346,96,18,0,0,0,0
+461,same names not known,names / never,85,416,96,335,0,0,0,0
+462,same names not known,names / never,33,280,461,478,0,0,0,0
+463,same names not known,names / never,106,235,437,153,0,0,0,0
+464,same names not known,names / if agreed,300,56,157,155,0,0,0,0
+465,same names not known,names / if agreed,190,26,272,25,0,0,0,1
+466,same names not known,names / if agreed,378,350,300,257,0,0,0,0
+467,same names not known,names / if agreed,133,458,428,2,0,0,0,0
+468,same names not known,names / if agreed,138,242,446,218,0,0,0,0
+469,same names not known,names / if agreed,36,360,244,206,0,0,0,0
+470,same names not known,names / if agreed,330,44,348,73,0,0,0,0
+471,same names not known,names / if agreed,299,463,374,412,0,0,0,0
+472,same names not known,names / if agreed,26,72,287,43,0,0,0,0
+473,same names not known,names / if agreed,325,298,465,274,0,0,0,1
+474,same names not known,names / if agreed,200,134,436,179,0,0,0,0
+475,same names not known,names / if agreed,245,279,371,263,0,0,0,0
+476,same names not known,names / always,96,20,154,139,0,0,0,1
+477,same names not known,names / always,304,316,26,137,0,0,0,1
+478,same names not known,names / always,38,472,120,212,0,0,0,1
+479,same names not known,names / always,250,90,344,316,0,0,0,1
+480,same names not known,names / always,241,470,229,296,0,0,0,0
+481,same names not known,names / always,180,11,97,17,0,0,0,0
+482,same names not known,names / always,321,112,347,465,0,0,0,0
+483,same names not known,names / always,165,20,284,205,0,0,0,1
+484,same names not known,names / always,138,224,426,430,0,0,0,0
+485,same names not known,names / always,114,475,303,105,0,0,0,0
+486,same names not known,names / always,377,372,393,217,0,0,0,0
+487,same names not known,names / always,157,124,24,80,0,0,0,0
+488,same names not known,joint answer / never,110,117,289,336,0,0,0,0
+489,same names not known,joint answer / never,186,132,72,101,0,0,0,0
+490,same names not known,joint answer / never,240,123,3,194,0,0,0,0
+491,same names not known,joint answer / never,169,363,51,361,0,0,0,0
+492,same names not known,joint answer / never,23,357,389,469,0,0,0,0
+493,same names not known,joint answer / never,370,342,258,359,0,0,0,1
+494,same names not known,joint answer / never,30,419,182,107,0,0,0,0
+495,same names not known,joint answer / never,270,63,366,121,0,0,0,0
+496,same names not known,joint answer / never,315,378,242,313,0,0,0,0
+497,same names not known,joint answer / never,138,81,81,229,0,0,0,0
+498,same names not known,joint answer / never,145,75,250,305,0,0,0,0
+499,same names not known,joint answer / never,390,285,477,100,0,0,0,0
+500,same names not known,joint answer / reopen,29,391,456,128,0,0,0,0
+501,same names not known,joint answer / reopen,393,183,149,454,0,0,0,0
+502,same names not known,joint answer / reopen,202,143,395,478,0,0,0,0
+503,same names not known,joint answer / reopen,181,321,371,114,0,0,0,0
+504,same names not known,joint answer / reopen,84,120,432,102,0,0,0,0
+505,same names not known,joint answer / reopen,19,372,277,295,0,0,0,0
+506,same names not known,joint answer / reopen,395,374,3,298,0,0,0,0
+507,same names not known,joint answer / reopen,248,149,467,348,0,0,0,1
+508,same names not known,joint answer / reopen,331,381,177,84,0,0,0,0
+509,same names not known,joint answer / reopen,348,226,479,262,0,0,0,0
+510,same names not known,joint answer / reopen,133,381,268,189,0,0,0,0
+511,same names not known,joint answer / reopen,40,256,22,8,0,0,0,1
+512,together twice,nothing / never,98,358,66,92,6,0,0,1
+513,together twice,nothing / never,259,124,141,341,28,0,0,0
+514,together twice,nothing / never,250,288,385,274,43,0,0,1
+515,together twice,nothing / never,223,80,176,159,41,0,0,0
+516,together twice,nothing / never,246,173,277,396,29,0,0,0
+517,together twice,nothing / never,103,387,154,71,7,0,0,1
+518,together twice,nothing / never,295,11,305,207,26,0,0,1
+519,together twice,nothing / never,202,269,329,249,17,0,0,0
+520,together twice,nothing / never,239,189,278,479,33,0,0,0
+521,together twice,nothing / never,213,123,151,140,29,0,0,0
+522,together twice,nothing / never,241,289,229,253,9,0,0,0
+523,together twice,nothing / never,270,217,76,107,23,0,0,0
+524,together twice,nothing / if agreed,393,277,188,113,9,0,0,0
+525,together twice,nothing / if agreed,343,18,462,164,41,0,0,1
+526,together twice,nothing / if agreed,3,117,163,270,17,0,0,1
+527,together twice,nothing / if agreed,303,105,139,356,22,0,0,0
+528,together twice,nothing / if agreed,109,304,204,19,45,0,0,1
+529,together twice,nothing / if agreed,361,45,373,68,18,0,0,1
+530,together twice,nothing / if agreed,28,465,47,234,23,0,0,1
+531,together twice,nothing / if agreed,115,14,196,296,30,0,0,0
+532,together twice,nothing / if agreed,291,225,50,17,29,0,0,0
+533,together twice,nothing / if agreed,278,66,189,30,5,0,0,0
+534,together twice,nothing / if agreed,11,429,466,281,6,0,0,1
+535,together twice,nothing / if agreed,323,264,365,405,28,0,0,0
+536,together twice,nothing / always,228,216,468,283,16,0,0,0
+537,together twice,nothing / always,143,122,151,312,0,0,0,0
+538,together twice,nothing / always,221,239,234,125,44,0,0,1
+539,together twice,nothing / always,377,342,360,390,13,0,0,1
+540,together twice,nothing / always,317,140,188,372,27,0,0,1
+541,together twice,nothing / always,398,279,169,185,16,0,0,0
+542,together twice,nothing / always,21,297,146,285,7,0,0,0
+543,together twice,nothing / always,175,328,61,422,21,0,0,0
+544,together twice,nothing / always,275,379,130,259,2,0,0,0
+545,together twice,nothing / always,392,284,253,105,15,0,0,1
+546,together twice,nothing / always,329,367,414,83,36,0,0,0
+547,together twice,nothing / always,110,316,225,354,35,0,0,0
+548,together twice,names / never,66,474,327,387,18,0,0,1
+549,together twice,names / never,281,360,61,11,8,0,0,0
+550,together twice,names / never,379,297,290,347,8,0,0,1
+551,together twice,names / never,87,233,203,196,23,0,0,1
+552,together twice,names / never,44,384,1,350,26,0,0,0
+553,together twice,names / never,120,231,381,48,30,0,0,0
+554,together twice,names / never,47,425,189,291,27,0,0,1
+555,together twice,names / never,205,322,214,13,0,0,0,0
+556,together twice,names / never,219,131,436,165,36,0,0,1
+557,together twice,names / never,68,217,212,474,45,0,0,0
+558,together twice,names / never,164,208,157,439,18,0,0,0
+559,together twice,names / never,348,216,329,141,12,0,0,0
+560,together twice,names / if agreed,348,11,251,205,6,0,0,0
+561,together twice,names / if agreed,99,235,277,151,17,0,0,1
+562,together twice,names / if agreed,298,290,65,418,41,0,0,0
+563,together twice,names / if agreed,50,283,101,176,17,0,0,1
+564,together twice,names / if agreed,287,250,304,71,20,0,0,1
+565,together twice,names / if agreed,21,432,241,463,45,0,0,0
+566,together twice,names / if agreed,72,433,172,202,24,0,0,0
+567,together twice,names / if agreed,94,166,58,239,32,0,0,1
+568,together twice,names / if agreed,182,194,462,297,7,0,0,0
+569,together twice,names / if agreed,247,381,129,474,26,0,0,1
+570,together twice,names / if agreed,144,217,100,208,37,0,0,0
+571,together twice,names / if agreed,136,134,241,256,15,0,0,0
+572,together twice,names / always,228,449,132,196,27,0,0,0
+573,together twice,names / always,394,110,20,193,27,0,0,1
+574,together twice,names / always,16,135,4,316,29,0,0,1
+575,together twice,names / always,174,67,325,452,19,0,0,0
+576,together twice,names / always,284,388,65,71,24,0,0,0
+577,together twice,names / always,387,407,407,97,35,0,0,1
+578,together twice,names / always,13,216,153,13,11,0,0,0
+579,together twice,names / always,356,225,212,87,13,0,0,0
+580,together twice,names / always,3,206,22,55,27,0,0,0
+581,together twice,names / always,317,172,377,427,47,0,0,1
+582,together twice,names / always,60,346,137,371,44,0,0,0
+583,together twice,names / always,279,469,99,460,16,0,0,1
+584,together twice,joint answer / never,30,39,81,258,45,0,0,1
+585,together twice,joint answer / never,5,91,356,62,1,0,0,0
+586,together twice,joint answer / never,0,310,396,469,39,0,0,0
+587,together twice,joint answer / never,137,242,80,126,10,0,0,0
+588,together twice,joint answer / never,26,314,69,245,15,0,0,1
+589,together twice,joint answer / never,318,260,164,160,23,0,0,0
+590,together twice,joint answer / never,88,463,169,402,32,0,0,0
+591,together twice,joint answer / never,231,241,45,249,41,0,0,0
+592,together twice,joint answer / never,20,154,253,200,46,0,0,0
+593,together twice,joint answer / never,337,57,274,139,39,0,0,0
+594,together twice,joint answer / never,148,203,180,389,25,0,0,0
+595,together twice,joint answer / never,168,17,414,367,24,0,0,1
+596,together twice,joint answer / reopen,381,170,376,351,31,0,0,1
+597,together twice,joint answer / reopen,383,463,223,78,37,0,0,0
+598,together twice,joint answer / reopen,355,75,175,186,0,0,0,0
+599,together twice,joint answer / reopen,21,462,111,73,36,0,0,0
+600,together twice,joint answer / reopen,348,372,457,193,16,0,0,0
+601,together twice,joint answer / reopen,387,437,221,370,14,0,0,0
+602,together twice,joint answer / reopen,85,67,348,35,2,0,0,0
+603,together twice,joint answer / reopen,327,409,314,349,25,0,0,0
+604,together twice,joint answer / reopen,267,187,245,147,38,0,0,1
+605,together twice,joint answer / reopen,15,289,421,338,3,0,0,1
+606,together twice,joint answer / reopen,260,301,300,265,1,0,0,0
+607,together twice,joint answer / reopen,259,124,45,315,13,0,0,0
+608,together first only,nothing / never,82,362,70,240,27,0,0,0
+609,together first only,nothing / never,366,58,409,25,23,0,0,1
+610,together first only,nothing / never,331,135,207,33,32,0,0,1
+611,together first only,nothing / never,235,334,109,39,19,0,0,1
+612,together first only,nothing / never,348,264,310,409,15,0,0,1
+613,together first only,nothing / never,175,44,201,454,38,0,0,1
+614,together first only,nothing / never,94,14,311,266,23,0,0,1
+615,together first only,nothing / never,90,102,138,330,23,0,0,0
+616,together first only,nothing / never,207,379,290,394,10,0,0,0
+617,together first only,nothing / never,371,282,432,221,35,0,0,1
+618,together first only,nothing / never,252,187,190,462,9,0,0,1
+619,together first only,nothing / never,199,100,203,74,4,0,0,1
+620,together first only,nothing / if agreed,99,314,15,353,5,0,0,0
+621,together first only,nothing / if agreed,3,380,114,250,5,0,0,1
+622,together first only,nothing / if agreed,219,125,90,10,14,0,0,0
+623,together first only,nothing / if agreed,377,452,175,56,12,0,0,1
+624,together first only,nothing / if agreed,397,14,309,313,19,0,0,0
+625,together first only,nothing / if agreed,26,447,164,118,22,0,0,0
+626,together first only,nothing / if agreed,88,470,93,14,2,0,0,0
+627,together first only,nothing / if agreed,178,343,207,424,20,0,0,1
+628,together first only,nothing / if agreed,166,246,360,320,28,0,0,0
+629,together first only,nothing / if agreed,355,20,372,277,39,0,0,1
+630,together first only,nothing / if agreed,315,195,233,52,1,0,0,0
+631,together first only,nothing / if agreed,242,94,69,105,2,0,0,0
+632,together first only,nothing / always,375,274,416,438,32,0,0,1
+633,together first only,nothing / always,301,64,154,444,30,0,0,0
+634,together first only,nothing / always,48,158,316,42,19,0,0,1
+635,together first only,nothing / always,373,151,68,39,46,0,0,0
+636,together first only,nothing / always,292,367,56,149,34,0,0,0
+637,together first only,nothing / always,137,144,215,363,5,0,0,0
+638,together first only,nothing / always,76,336,231,289,29,0,0,0
+639,together first only,nothing / always,271,169,444,450,4,0,0,0
+640,together first only,nothing / always,7,165,358,56,7,0,0,1
+641,together first only,nothing / always,132,370,400,76,35,0,0,1
+642,together first only,nothing / always,22,251,444,28,46,0,0,0
+643,together first only,nothing / always,233,320,477,195,40,0,0,1
+644,together first only,names / never,135,46,337,286,32,0,0,1
+645,together first only,names / never,224,380,97,279,0,0,0,0
+646,together first only,names / never,137,307,321,346,40,0,0,0
+647,together first only,names / never,228,336,283,59,11,0,0,0
+648,together first only,names / never,391,311,421,47,11,0,0,1
+649,together first only,names / never,332,398,323,309,27,0,0,1
+650,together first only,names / never,3,433,88,19,38,0,0,0
+651,together first only,names / never,186,6,175,3,45,0,0,0
+652,together first only,names / never,299,12,204,325,45,0,0,1
+653,together first only,names / never,8,120,323,120,42,0,0,1
+654,together first only,names / never,234,293,365,2,17,0,0,0
+655,together first only,names / never,196,187,95,374,33,0,0,1
+656,together first only,names / if agreed,394,170,359,409,41,0,0,1
+657,together first only,names / if agreed,239,30,326,157,24,0,0,1
+658,together first only,names / if agreed,36,281,223,225,36,0,0,1
+659,together first only,names / if agreed,53,159,405,268,9,0,0,0
+660,together first only,names / if agreed,91,357,47,64,34,0,0,1
+661,together first only,names / if agreed,204,124,323,434,47,0,0,0
+662,together first only,names / if agreed,251,452,65,167,41,0,0,0
+663,together first only,names / if agreed,17,191,281,216,18,0,0,1
+664,together first only,names / if agreed,150,143,355,114,34,0,0,1
+665,together first only,names / if agreed,98,350,423,82,4,0,0,1
+666,together first only,names / if agreed,392,441,477,412,34,0,0,1
+667,together first only,names / if agreed,291,31,38,277,43,0,0,0
+668,together first only,names / always,181,217,164,257,17,0,0,1
+669,together first only,names / always,78,229,322,26,28,0,0,0
+670,together first only,names / always,343,324,137,457,33,0,0,1
+671,together first only,names / always,328,69,296,197,9,0,0,1
+672,together first only,names / always,3,90,188,364,43,0,0,1
+673,together first only,names / always,301,299,369,69,24,0,0,1
+674,together first only,names / always,17,405,400,0,38,0,0,0
+675,together first only,names / always,113,328,353,251,8,0,0,1
+676,together first only,names / always,397,265,307,339,12,0,0,0
+677,together first only,names / always,364,248,391,319,40,0,0,1
+678,together first only,names / always,354,431,394,467,44,0,0,1
+679,together first only,names / always,293,214,4,101,28,0,0,0
+680,together first only,joint answer / never,279,115,316,283,46,0,0,1
+681,together first only,joint answer / never,104,427,204,444,38,0,0,1
+682,together first only,joint answer / never,287,250,16,246,9,0,0,1
+683,together first only,joint answer / never,74,441,209,69,45,0,0,0
+684,together first only,joint answer / never,19,201,296,31,29,0,0,0
+685,together first only,joint answer / never,315,112,191,171,20,0,0,1
+686,together first only,joint answer / never,394,239,159,441,13,0,0,0
+687,together first only,joint answer / never,191,245,265,131,8,0,0,1
+688,together first only,joint answer / never,214,80,455,61,8,0,0,0
+689,together first only,joint answer / never,326,170,19,220,31,0,0,1
+690,together first only,joint answer / never,155,17,10,45,18,0,0,1
+691,together first only,joint answer / never,35,378,53,227,11,0,0,1
+692,together first only,joint answer / reopen,166,291,193,73,26,0,0,0
+693,together first only,joint answer / reopen,183,218,371,437,35,0,0,0
+694,together first only,joint answer / reopen,97,208,157,323,34,0,0,1
+695,together first only,joint answer / reopen,119,360,115,318,40,0,0,0
+696,together first only,joint answer / reopen,124,98,183,48,10,0,0,0
+697,together first only,joint answer / reopen,70,350,462,290,19,0,0,1
+698,together first only,joint answer / reopen,298,459,56,84,11,0,0,0
+699,together first only,joint answer / reopen,91,352,298,302,12,0,0,0
+700,together first only,joint answer / reopen,101,165,296,108,10,0,0,0
+701,together first only,joint answer / reopen,296,327,115,71,15,0,0,1
+702,together first only,joint answer / reopen,385,101,267,270,46,0,0,1
+703,together first only,joint answer / reopen,355,282,176,172,26,0,0,1
+704,together second only,nothing / never,104,190,205,158,25,0,0,1
+705,together second only,nothing / never,233,258,65,424,40,0,0,1
+706,together second only,nothing / never,127,238,407,40,44,0,0,1
+707,together second only,nothing / never,95,241,313,176,15,0,0,1
+708,together second only,nothing / never,110,240,325,52,26,0,0,1
+709,together second only,nothing / never,362,134,174,365,11,0,0,0
+710,together second only,nothing / never,273,183,65,439,10,0,0,0
+711,together second only,nothing / never,388,82,377,471,11,0,0,0
+712,together second only,nothing / never,35,42,386,60,29,0,0,1
+713,together second only,nothing / never,130,315,202,111,43,0,0,0
+714,together second only,nothing / never,54,450,238,57,37,0,0,1
+715,together second only,nothing / never,332,105,299,276,34,0,0,1
+716,together second only,nothing / if agreed,371,405,357,173,29,0,0,0
+717,together second only,nothing / if agreed,61,295,324,151,40,0,0,1
+718,together second only,nothing / if agreed,273,318,109,106,6,0,0,1
+719,together second only,nothing / if agreed,215,250,124,443,28,0,0,0
+720,together second only,nothing / if agreed,248,161,83,99,45,0,0,1
+721,together second only,nothing / if agreed,114,240,229,170,45,0,0,1
+722,together second only,nothing / if agreed,62,458,469,334,15,0,0,0
+723,together second only,nothing / if agreed,344,14,57,283,41,0,0,0
+724,together second only,nothing / if agreed,21,468,335,347,11,0,0,1
+725,together second only,nothing / if agreed,247,318,229,138,25,0,0,1
+726,together second only,nothing / if agreed,187,94,256,271,15,0,0,0
+727,together second only,nothing / if agreed,330,52,309,200,46,0,0,1
+728,together second only,nothing / always,192,70,413,253,6,0,0,1
+729,together second only,nothing / always,21,152,359,94,36,0,0,0
+730,together second only,nothing / always,47,289,142,132,29,0,0,1
+731,together second only,nothing / always,239,67,224,92,27,0,0,1
+732,together second only,nothing / always,354,93,257,191,42,0,0,0
+733,together second only,nothing / always,244,432,459,428,8,0,0,1
+734,together second only,nothing / always,132,210,108,83,17,0,0,1
+735,together second only,nothing / always,223,165,344,400,25,0,0,1
+736,together second only,nothing / always,17,141,133,131,31,0,0,1
+737,together second only,nothing / always,75,186,329,435,39,0,0,1
+738,together second only,nothing / always,350,479,324,435,39,0,0,1
+739,together second only,nothing / always,332,71,239,133,29,0,0,1
+740,together second only,names / never,368,80,67,298,10,0,0,0
+741,together second only,names / never,166,77,165,156,20,0,0,1
+742,together second only,names / never,0,153,222,371,17,0,0,1
+743,together second only,names / never,278,25,331,381,7,0,0,1
+744,together second only,names / never,181,156,322,464,3,0,0,1
+745,together second only,names / never,94,65,441,75,47,0,0,1
+746,together second only,names / never,325,202,246,8,30,0,0,1
+747,together second only,names / never,299,245,162,53,36,0,0,1
+748,together second only,names / never,391,155,107,393,1,0,0,0
+749,together second only,names / never,320,340,202,383,26,0,0,1
+750,together second only,names / never,330,256,38,439,39,0,0,1
+751,together second only,names / never,159,162,14,376,11,0,0,1
+752,together second only,names / if agreed,255,478,387,85,15,0,0,1
+753,together second only,names / if agreed,196,196,280,369,30,0,0,1
+754,together second only,names / if agreed,368,392,150,93,38,0,0,1
+755,together second only,names / if agreed,113,274,390,149,30,0,0,1
+756,together second only,names / if agreed,26,147,391,422,25,0,0,1
+757,together second only,names / if agreed,338,334,251,96,7,0,0,0
+758,together second only,names / if agreed,251,228,225,244,47,0,0,0
+759,together second only,names / if agreed,289,193,192,397,15,0,0,0
+760,together second only,names / if agreed,23,346,247,435,32,0,0,0
+761,together second only,names / if agreed,246,316,202,441,25,0,0,0
+762,together second only,names / if agreed,345,42,25,243,22,0,0,1
+763,together second only,names / if agreed,218,470,175,1,21,0,0,1
+764,together second only,names / always,83,69,383,159,14,0,0,0
+765,together second only,names / always,66,5,58,199,31,0,0,1
+766,together second only,names / always,155,103,418,123,4,0,0,0
+767,together second only,names / always,385,8,157,212,46,0,0,1
+768,together second only,names / always,186,286,129,172,32,0,0,1
+769,together second only,names / always,314,406,445,21,29,0,0,1
+770,together second only,names / always,162,461,121,56,19,0,0,1
+771,together second only,names / always,31,470,429,129,25,0,0,0
+772,together second only,names / always,92,234,127,103,26,0,0,1
+773,together second only,names / always,123,407,57,346,6,0,0,0
+774,together second only,names / always,235,205,358,397,38,0,0,1
+775,together second only,names / always,181,13,431,142,30,0,0,1
+776,together second only,joint answer / never,383,358,405,176,22,0,0,0
+777,together second only,joint answer / never,76,337,271,212,2,0,0,0
+778,together second only,joint answer / never,49,219,426,275,31,0,0,1
+779,together second only,joint answer / never,20,143,203,240,14,0,0,1
+780,together second only,joint answer / never,17,453,468,232,42,0,0,0
+781,together second only,joint answer / never,90,259,359,348,6,0,0,1
+782,together second only,joint answer / never,204,463,440,26,20,0,0,0
+783,together second only,joint answer / never,356,305,218,286,21,0,0,1
+784,together second only,joint answer / never,141,64,402,174,38,0,0,1
+785,together second only,joint answer / never,107,370,183,244,17,0,0,1
+786,together second only,joint answer / never,350,383,289,353,0,0,0,0
+787,together second only,joint answer / never,73,127,86,228,4,0,0,0
+788,together second only,joint answer / reopen,285,297,232,454,35,0,0,1
+789,together second only,joint answer / reopen,197,137,190,90,45,0,0,1
+790,together second only,joint answer / reopen,132,475,376,250,21,0,0,1
+791,together second only,joint answer / reopen,366,390,366,313,36,0,0,1
+792,together second only,joint answer / reopen,366,475,425,441,2,0,0,1
+793,together second only,joint answer / reopen,155,410,42,406,1,0,0,0
+794,together second only,joint answer / reopen,398,465,303,79,47,0,0,1
+795,together second only,joint answer / reopen,210,233,107,364,5,0,0,0
+796,together second only,joint answer / reopen,259,1,137,464,10,0,0,0
+797,together second only,joint answer / reopen,376,312,198,166,45,0,0,1
+798,together second only,joint answer / reopen,190,363,8,48,2,0,0,1
+799,together second only,joint answer / reopen,57,296,418,93,27,0,0,1
+800,together twice at chosen places,nothing / never,37,453,307,14,27,0,0,0
+801,together twice at chosen places,nothing / never,352,117,330,402,4,0,0,0
+802,together twice at chosen places,nothing / never,145,125,157,10,18,0,0,0
+803,together twice at chosen places,nothing / never,84,260,379,155,22,0,0,0
+804,together twice at chosen places,nothing / never,254,43,384,253,14,0,0,0
+805,together twice at chosen places,nothing / never,159,458,173,21,30,0,0,1
+806,together twice at chosen places,nothing / never,171,51,131,215,37,0,0,0
+807,together twice at chosen places,nothing / never,300,388,223,473,26,0,0,1
+808,together twice at chosen places,nothing / never,242,235,157,237,16,0,0,1
+809,together twice at chosen places,nothing / never,97,294,202,54,8,0,0,0
+810,together twice at chosen places,nothing / never,88,355,367,371,47,0,0,0
+811,together twice at chosen places,nothing / never,208,276,293,288,10,0,0,0
+812,together twice at chosen places,nothing / if agreed,329,420,351,262,35,0,0,1
+813,together twice at chosen places,nothing / if agreed,186,42,338,183,25,0,0,0
+814,together twice at chosen places,nothing / if agreed,323,440,344,117,40,0,0,0
+815,together twice at chosen places,nothing / if agreed,392,141,121,422,46,0,0,1
+816,together twice at chosen places,nothing / if agreed,125,372,132,180,34,0,0,1
+817,together twice at chosen places,nothing / if agreed,238,471,290,79,3,0,0,0
+818,together twice at chosen places,nothing / if agreed,111,419,411,181,36,0,0,1
+819,together twice at chosen places,nothing / if agreed,174,323,190,279,38,0,0,1
+820,together twice at chosen places,nothing / if agreed,74,176,430,287,2,0,0,0
+821,together twice at chosen places,nothing / if agreed,154,169,283,353,44,0,0,1
+822,together twice at chosen places,nothing / if agreed,215,448,439,129,10,0,0,0
+823,together twice at chosen places,nothing / if agreed,107,219,278,120,32,0,0,1
+824,together twice at chosen places,nothing / always,101,82,357,280,3,0,0,1
+825,together twice at chosen places,nothing / always,323,258,456,186,27,0,0,0
+826,together twice at chosen places,nothing / always,20,301,232,409,38,0,0,1
+827,together twice at chosen places,nothing / always,381,290,156,337,3,0,0,0
+828,together twice at chosen places,nothing / always,323,398,139,123,5,0,0,0
+829,together twice at chosen places,nothing / always,83,435,267,155,30,0,0,0
+830,together twice at chosen places,nothing / always,268,291,370,447,12,0,0,1
+831,together twice at chosen places,nothing / always,126,472,283,478,15,0,0,1
+832,together twice at chosen places,nothing / always,212,344,252,205,20,0,0,0
+833,together twice at chosen places,nothing / always,310,225,388,244,41,0,0,0
+834,together twice at chosen places,nothing / always,382,89,137,194,39,0,0,0
+835,together twice at chosen places,nothing / always,343,138,214,132,21,0,0,1
+836,together twice at chosen places,names / never,184,220,318,43,30,0,0,0
+837,together twice at chosen places,names / never,36,447,478,383,22,0,0,0
+838,together twice at chosen places,names / never,236,80,241,82,41,0,0,0
+839,together twice at chosen places,names / never,394,346,39,374,44,0,0,0
+840,together twice at chosen places,names / never,88,61,113,71,3,0,0,0
+841,together twice at chosen places,names / never,25,232,263,436,37,0,0,0
+842,together twice at chosen places,names / never,159,334,113,223,37,0,0,0
+843,together twice at chosen places,names / never,247,17,36,88,1,0,0,0
+844,together twice at chosen places,names / never,200,468,447,204,20,0,0,1
+845,together twice at chosen places,names / never,221,214,82,164,20,0,0,0
+846,together twice at chosen places,names / never,43,142,316,434,42,0,0,0
+847,together twice at chosen places,names / never,261,166,41,70,22,0,0,0
+848,together twice at chosen places,names / if agreed,1,223,45,227,18,0,0,0
+849,together twice at chosen places,names / if agreed,374,462,264,152,23,0,0,0
+850,together twice at chosen places,names / if agreed,98,41,76,365,31,0,0,0
+851,together twice at chosen places,names / if agreed,123,376,383,129,25,0,0,0
+852,together twice at chosen places,names / if agreed,145,218,282,150,9,0,0,1
+853,together twice at chosen places,names / if agreed,118,282,15,296,2,0,0,0
+854,together twice at chosen places,names / if agreed,67,213,214,317,24,0,0,1
+855,together twice at chosen places,names / if agreed,234,286,415,88,47,0,0,0
+856,together twice at chosen places,names / if agreed,224,278,188,441,36,0,0,0
+857,together twice at chosen places,names / if agreed,334,107,395,277,2,0,0,0
+858,together twice at chosen places,names / if agreed,6,106,303,104,27,0,0,0
+859,together twice at chosen places,names / if agreed,134,37,425,361,20,0,0,0
+860,together twice at chosen places,names / always,307,292,120,386,34,0,0,1
+861,together twice at chosen places,names / always,75,271,205,363,7,0,0,0
+862,together twice at chosen places,names / always,146,398,203,463,37,0,0,0
+863,together twice at chosen places,names / always,319,32,21,183,20,0,0,0
+864,together twice at chosen places,names / always,215,399,315,150,18,0,0,1
+865,together twice at chosen places,names / always,247,430,254,270,37,0,0,1
+866,together twice at chosen places,names / always,84,275,53,62,8,0,0,1
+867,together twice at chosen places,names / always,266,221,281,268,46,0,0,0
+868,together twice at chosen places,names / always,218,204,7,270,12,0,0,0
+869,together twice at chosen places,names / always,325,295,410,183,21,0,0,0
+870,together twice at chosen places,names / always,38,425,282,342,41,0,0,1
+871,together twice at chosen places,names / always,145,109,321,372,19,0,0,1
+872,together twice at chosen places,joint answer / never,177,94,358,194,30,0,0,1
+873,together twice at chosen places,joint answer / never,144,234,186,53,26,0,0,1
+874,together twice at chosen places,joint answer / never,15,212,344,0,14,0,0,0
+875,together twice at chosen places,joint answer / never,209,398,211,174,5,0,0,1
+876,together twice at chosen places,joint answer / never,122,479,384,408,5,0,0,0
+877,together twice at chosen places,joint answer / never,95,101,241,23,0,0,0,0
+878,together twice at chosen places,joint answer / never,175,439,293,161,10,0,0,0
+879,together twice at chosen places,joint answer / never,273,3,135,431,45,0,0,1
+880,together twice at chosen places,joint answer / never,9,3,261,153,38,0,0,1
+881,together twice at chosen places,joint answer / never,267,338,346,29,3,0,0,0
+882,together twice at chosen places,joint answer / never,274,399,129,369,14,0,0,0
+883,together twice at chosen places,joint answer / never,140,351,59,416,30,0,0,0
+884,together twice at chosen places,joint answer / reopen,138,44,30,373,19,0,0,1
+885,together twice at chosen places,joint answer / reopen,154,410,127,15,45,0,0,1
+886,together twice at chosen places,joint answer / reopen,364,435,36,183,36,0,0,1
+887,together twice at chosen places,joint answer / reopen,16,212,221,418,37,0,0,0
+888,together twice at chosen places,joint answer / reopen,357,126,294,20,32,0,0,0
+889,together twice at chosen places,joint answer / reopen,106,109,43,0,10,0,0,0
+890,together twice at chosen places,joint answer / reopen,236,58,386,422,32,0,0,0
+891,together twice at chosen places,joint answer / reopen,368,172,313,324,24,0,0,1
+892,together twice at chosen places,joint answer / reopen,370,405,85,316,25,0,0,0
+893,together twice at chosen places,joint answer / reopen,268,61,161,57,8,0,0,0
+894,together twice at chosen places,joint answer / reopen,105,166,271,451,27,0,0,1
+895,together twice at chosen places,joint answer / reopen,283,26,154,463,13,0,0,0
+896,30 questions,nothing / never,6,68,367,346,40,0,0,1
+897,30 questions,nothing / never,252,385,327,150,16,0,0,1
+898,30 questions,nothing / never,170,61,358,150,12,0,0,0
+899,30 questions,nothing / never,72,392,458,475,36,0,0,1
+900,30 questions,nothing / never,378,28,340,251,30,0,0,0
+901,30 questions,nothing / never,379,340,196,240,33,0,0,1
+902,30 questions,nothing / never,151,197,137,224,31,0,0,0
+903,30 questions,nothing / never,355,244,248,54,33,0,0,1
+904,30 questions,nothing / never,272,313,64,471,44,0,0,1
+905,30 questions,nothing / never,349,191,411,203,0,0,0,0
+906,30 questions,nothing / never,124,475,279,162,40,0,0,1
+907,30 questions,nothing / never,213,114,208,456,3,0,0,1
+908,30 questions,nothing / if agreed,288,209,384,284,17,0,0,1
+909,30 questions,nothing / if agreed,83,96,291,378,45,0,0,1
+910,30 questions,nothing / if agreed,186,157,316,58,12,0,0,1
+911,30 questions,nothing / if agreed,200,360,49,165,35,0,0,0
+912,30 questions,nothing / if agreed,325,31,55,174,21,0,0,1
+913,30 questions,nothing / if agreed,170,267,5,450,5,0,0,1
+914,30 questions,nothing / if agreed,57,82,354,390,41,0,0,1
+915,30 questions,nothing / if agreed,111,110,417,372,3,0,0,1
+916,30 questions,nothing / if agreed,45,292,400,41,11,0,0,1
+917,30 questions,nothing / if agreed,55,324,97,223,14,0,0,1
+918,30 questions,nothing / if agreed,10,74,165,441,7,0,0,1
+919,30 questions,nothing / if agreed,109,428,153,89,3,0,0,1
+920,30 questions,nothing / always,259,214,417,31,25,0,0,1
+921,30 questions,nothing / always,248,392,268,348,11,0,0,1
+922,30 questions,nothing / always,360,124,289,379,45,0,0,0
+923,30 questions,nothing / always,90,235,385,153,0,0,0,1
+924,30 questions,nothing / always,172,355,193,361,10,0,0,1
+925,30 questions,nothing / always,173,150,270,42,41,0,0,1
+926,30 questions,nothing / always,369,449,255,370,31,0,0,1
+927,30 questions,nothing / always,102,152,465,341,20,0,0,1
+928,30 questions,nothing / always,322,402,136,452,22,0,0,0
+929,30 questions,nothing / always,9,452,475,308,22,0,0,1
+930,30 questions,nothing / always,212,123,234,113,4,0,0,0
+931,30 questions,nothing / always,177,265,454,261,20,0,0,1
+932,30 questions,names / never,55,461,238,198,13,0,0,1
+933,30 questions,names / never,380,289,301,364,28,0,0,1
+934,30 questions,names / never,199,395,134,30,15,0,0,1
+935,30 questions,names / never,336,447,344,1,12,0,0,0
+936,30 questions,names / never,350,79,212,325,39,0,0,1
+937,30 questions,names / never,248,198,353,429,2,0,0,1
+938,30 questions,names / never,251,80,468,223,20,0,0,1
+939,30 questions,names / never,328,255,146,179,0,0,0,0
+940,30 questions,names / never,73,466,7,370,24,0,0,1
+941,30 questions,names / never,379,275,315,131,7,0,0,1
+942,30 questions,names / never,351,16,57,465,17,0,0,1
+943,30 questions,names / never,133,354,272,104,31,0,0,1
+944,30 questions,names / if agreed,186,352,224,187,27,0,0,1
+945,30 questions,names / if agreed,87,335,375,60,36,0,0,1
+946,30 questions,names / if agreed,263,319,353,370,17,0,0,0
+947,30 questions,names / if agreed,290,51,276,457,28,0,0,1
+948,30 questions,names / if agreed,218,344,261,87,15,0,0,1
+949,30 questions,names / if agreed,141,34,120,46,7,0,0,0
+950,30 questions,names / if agreed,188,293,378,412,12,0,0,1
+951,30 questions,names / if agreed,225,352,470,52,9,0,0,1
+952,30 questions,names / if agreed,199,147,332,154,17,0,0,1
+953,30 questions,names / if agreed,351,235,13,307,33,0,0,1
+954,30 questions,names / if agreed,382,454,248,272,17,0,0,1
+955,30 questions,names / if agreed,107,455,209,249,10,0,0,1
+956,30 questions,names / always,278,301,303,214,13,0,0,1
+957,30 questions,names / always,315,26,352,270,36,0,0,1
+958,30 questions,names / always,64,155,147,183,17,0,0,0
+959,30 questions,names / always,154,94,193,454,40,0,0,1
+960,30 questions,names / always,274,148,172,275,31,0,0,1
+961,30 questions,names / always,134,171,288,71,31,0,0,1
+962,30 questions,names / always,119,105,447,286,14,0,0,1
+963,30 questions,names / always,87,36,106,173,10,0,0,1
+964,30 questions,names / always,10,145,159,97,12,0,0,1
+965,30 questions,names / always,22,464,358,333,38,0,0,1
+966,30 questions,names / always,182,202,159,268,36,0,0,1
+967,30 questions,names / always,346,256,373,334,26,0,0,0
+968,30 questions,joint answer / never,82,80,25,327,40,0,0,1
+969,30 questions,joint answer / never,36,312,244,209,4,0,0,0
+970,30 questions,joint answer / never,55,107,277,119,6,0,0,1
+971,30 questions,joint answer / never,380,241,313,429,13,0,0,1
+972,30 questions,joint answer / never,135,265,217,251,34,0,0,1
+973,30 questions,joint answer / never,238,216,35,340,5,0,0,0
+974,30 questions,joint answer / never,360,418,130,350,8,0,0,1
+975,30 questions,joint answer / never,57,160,141,269,6,0,0,0
+976,30 questions,joint answer / never,1,14,318,449,43,0,0,1
+977,30 questions,joint answer / never,34,472,166,333,10,0,0,0
+978,30 questions,joint answer / never,178,294,103,242,36,0,0,1
+979,30 questions,joint answer / never,357,34,202,253,9,0,0,1
+980,30 questions,joint answer / reopen,298,383,414,344,10,0,0,1
+981,30 questions,joint answer / reopen,110,284,177,185,15,0,0,1
+982,30 questions,joint answer / reopen,395,376,180,325,26,0,0,1
+983,30 questions,joint answer / reopen,344,418,362,196,14,0,0,1
+984,30 questions,joint answer / reopen,374,74,4,190,35,0,0,1
+985,30 questions,joint answer / reopen,227,437,297,5,34,0,0,1
+986,30 questions,joint answer / reopen,7,135,67,193,32,0,0,1
+987,30 questions,joint answer / reopen,123,324,411,434,12,0,0,1
+988,30 questions,joint answer / reopen,387,415,253,143,5,0,0,0
+989,30 questions,joint answer / reopen,339,11,176,353,26,0,0,1
+990,30 questions,joint answer / reopen,294,469,365,254,37,0,0,1
+991,30 questions,joint answer / reopen,269,21,37,452,25,0,0,1
+992,all 32 questions,nothing / never,369,97,189,127,35,0,0,1
+993,all 32 questions,nothing / never,188,289,119,315,25,0,0,1
+994,all 32 questions,nothing / never,90,90,210,376,18,0,0,0
+995,all 32 questions,nothing / never,81,283,319,4,34,0,0,1
+996,all 32 questions,nothing / never,257,318,21,151,14,0,0,1
+997,all 32 questions,nothing / never,111,72,476,449,34,0,0,1
+998,all 32 questions,nothing / never,343,109,313,33,1,0,0,1
+999,all 32 questions,nothing / never,255,447,466,317,37,0,0,1
+1000,all 32 questions,nothing / never,302,228,437,358,30,0,0,1
+1001,all 32 questions,nothing / never,40,426,323,216,15,0,0,1
+1002,all 32 questions,nothing / never,35,161,51,122,32,0,0,0
+1003,all 32 questions,nothing / never,316,287,138,257,25,0,0,1
+1004,all 32 questions,nothing / if agreed,369,423,88,153,39,0,0,1
+1005,all 32 questions,nothing / if agreed,300,310,141,65,23,0,0,1
+1006,all 32 questions,nothing / if agreed,381,369,287,318,20,0,0,1
+1007,all 32 questions,nothing / if agreed,369,132,92,56,3,0,0,1
+1008,all 32 questions,nothing / if agreed,211,449,189,423,23,0,0,1
+1009,all 32 questions,nothing / if agreed,279,474,209,257,16,0,0,1
+1010,all 32 questions,nothing / if agreed,392,185,128,149,14,0,0,1
+1011,all 32 questions,nothing / if agreed,360,20,85,220,11,0,0,1
+1012,all 32 questions,nothing / if agreed,92,111,353,434,0,0,0,0
+1013,all 32 questions,nothing / if agreed,292,376,323,207,37,0,0,1
+1014,all 32 questions,nothing / if agreed,303,175,169,97,18,0,0,1
+1015,all 32 questions,nothing / if agreed,363,1,53,199,5,0,0,1
+1016,all 32 questions,nothing / always,319,238,28,52,36,0,0,1
+1017,all 32 questions,nothing / always,141,238,71,417,42,0,0,0
+1018,all 32 questions,nothing / always,364,126,300,101,42,0,0,1
+1019,all 32 questions,nothing / always,255,227,409,42,34,0,0,1
+1020,all 32 questions,nothing / always,231,55,105,76,0,0,0,0
+1021,all 32 questions,nothing / always,336,293,189,329,7,0,0,1
+1022,all 32 questions,nothing / always,309,328,457,287,22,0,0,1
+1023,all 32 questions,nothing / always,70,62,460,311,22,0,0,1
+1024,all 32 questions,nothing / always,187,326,147,393,47,0,0,1
+1025,all 32 questions,nothing / always,152,462,223,109,8,0,0,1
+1026,all 32 questions,nothing / always,110,476,309,62,12,0,0,0
+1027,all 32 questions,nothing / always,177,249,293,103,41,0,0,1
+1028,all 32 questions,names / never,203,423,379,263,21,0,0,1
+1029,all 32 questions,names / never,191,438,100,471,16,0,0,1
+1030,all 32 questions,names / never,96,304,119,38,30,0,0,0
+1031,all 32 questions,names / never,391,398,440,456,9,0,0,1
+1032,all 32 questions,names / never,389,99,247,105,7,0,0,1
+1033,all 32 questions,names / never,204,7,94,240,39,0,0,0
+1034,all 32 questions,names / never,344,94,450,202,33,0,0,1
+1035,all 32 questions,names / never,167,264,149,331,20,0,0,1
+1036,all 32 questions,names / never,376,115,208,331,9,0,0,1
+1037,all 32 questions,names / never,4,202,227,310,8,0,0,1
+1038,all 32 questions,names / never,328,472,161,123,26,0,0,0
+1039,all 32 questions,names / never,313,272,177,35,13,0,0,0
+1040,all 32 questions,names / if agreed,7,234,356,141,37,0,0,1
+1041,all 32 questions,names / if agreed,181,336,133,44,16,0,0,0
+1042,all 32 questions,names / if agreed,261,427,84,449,17,0,0,1
+1043,all 32 questions,names / if agreed,9,0,375,22,44,0,0,0
+1044,all 32 questions,names / if agreed,131,45,118,285,2,0,0,1
+1045,all 32 questions,names / if agreed,257,60,156,203,42,0,0,0
+1046,all 32 questions,names / if agreed,115,190,162,4,21,0,0,1
+1047,all 32 questions,names / if agreed,36,57,269,163,33,0,0,0
+1048,all 32 questions,names / if agreed,176,268,437,275,6,0,0,1
+1049,all 32 questions,names / if agreed,193,447,201,434,14,0,0,1
+1050,all 32 questions,names / if agreed,229,134,8,71,30,0,0,1
+1051,all 32 questions,names / if agreed,355,112,413,441,14,0,0,0
+1052,all 32 questions,names / always,395,462,315,30,19,0,0,1
+1053,all 32 questions,names / always,251,108,136,301,9,0,0,1
+1054,all 32 questions,names / always,217,414,88,350,21,0,0,1
+1055,all 32 questions,names / always,19,345,399,320,25,0,0,1
+1056,all 32 questions,names / always,164,309,155,193,19,0,0,1
+1057,all 32 questions,names / always,71,82,455,33,37,0,0,1
+1058,all 32 questions,names / always,20,174,68,7,39,0,0,1
+1059,all 32 questions,names / always,295,413,145,219,14,0,0,1
+1060,all 32 questions,names / always,262,423,256,111,46,0,0,1
+1061,all 32 questions,names / always,343,363,288,409,8,0,0,1
+1062,all 32 questions,names / always,177,50,197,460,35,0,0,1
+1063,all 32 questions,names / always,244,114,305,251,13,0,0,1
+1064,all 32 questions,joint answer / never,182,119,410,279,7,0,0,1
+1065,all 32 questions,joint answer / never,238,229,84,155,40,0,0,1
+1066,all 32 questions,joint answer / never,58,451,94,473,38,0,0,1
+1067,all 32 questions,joint answer / never,84,417,70,246,37,0,0,1
+1068,all 32 questions,joint answer / never,240,309,19,420,41,0,0,1
+1069,all 32 questions,joint answer / never,56,216,150,266,29,0,0,0
+1070,all 32 questions,joint answer / never,232,354,383,213,20,0,0,1
+1071,all 32 questions,joint answer / never,254,428,20,74,9,0,0,1
+1072,all 32 questions,joint answer / never,224,159,324,213,8,0,0,1
+1073,all 32 questions,joint answer / never,53,15,266,347,9,0,0,0
+1074,all 32 questions,joint answer / never,322,136,182,4,5,0,0,1
+1075,all 32 questions,joint answer / never,115,446,166,61,47,0,0,0
+1076,all 32 questions,joint answer / reopen,256,55,214,201,17,0,0,1
+1077,all 32 questions,joint answer / reopen,183,465,434,351,8,0,0,1
+1078,all 32 questions,joint answer / reopen,185,228,273,321,12,0,0,0
+1079,all 32 questions,joint answer / reopen,319,285,53,441,0,0,0,0
+1080,all 32 questions,joint answer / reopen,202,404,210,164,8,0,0,0
+1081,all 32 questions,joint answer / reopen,192,319,214,233,12,0,0,1
+1082,all 32 questions,joint answer / reopen,203,412,421,350,31,0,0,1
+1083,all 32 questions,joint answer / reopen,1,116,479,465,2,0,0,1
+1084,all 32 questions,joint answer / reopen,36,202,323,227,10,0,0,1
+1085,all 32 questions,joint answer / reopen,328,417,206,249,45,0,0,1
+1086,all 32 questions,joint answer / reopen,395,439,206,331,29,0,0,0
+1087,all 32 questions,joint answer / reopen,376,8,369,8,27,0,0,1
+1088,renaming is free,nothing / never,399,94,32,321,0,0,0,0
+1089,renaming is free,nothing / never,235,59,56,317,7,0,0,1
+1090,renaming is free,nothing / never,381,10,259,399,21,0,0,1
+1091,renaming is free,nothing / never,133,388,87,18,2,0,0,0
+1092,renaming is free,nothing / never,140,214,438,163,29,0,0,1
+1093,renaming is free,nothing / never,317,23,256,216,12,0,0,0
+1094,renaming is free,nothing / never,104,278,462,165,0,0,0,0
+1095,renaming is free,nothing / never,300,105,305,248,44,0,0,1
+1096,renaming is free,nothing / never,199,167,10,472,24,0,0,1
+1097,renaming is free,nothing / never,212,202,123,183,19,0,0,1
+1098,renaming is free,nothing / never,239,121,263,136,35,0,0,0
+1099,renaming is free,nothing / never,348,189,192,1,2,0,0,1
+1100,renaming is free,nothing / if agreed,88,302,82,229,22,0,0,1
+1101,renaming is free,nothing / if agreed,274,393,418,85,23,0,0,1
+1102,renaming is free,nothing / if agreed,98,403,62,394,14,0,0,1
+1103,renaming is free,nothing / if agreed,100,406,391,334,9,0,0,1
+1104,renaming is free,nothing / if agreed,262,203,155,438,33,0,0,1
+1105,renaming is free,nothing / if agreed,137,271,86,321,20,0,0,1
+1106,renaming is free,nothing / if agreed,1,446,60,471,35,0,0,1
+1107,renaming is free,nothing / if agreed,73,323,435,248,14,0,0,1
+1108,renaming is free,nothing / if agreed,47,452,83,94,33,0,0,1
+1109,renaming is free,nothing / if agreed,360,417,312,404,33,0,0,1
+1110,renaming is free,nothing / if agreed,214,371,107,448,42,0,0,1
+1111,renaming is free,nothing / if agreed,115,69,203,101,31,0,0,1
+1112,renaming is free,nothing / always,395,164,428,315,14,0,0,1
+1113,renaming is free,nothing / always,194,133,310,61,32,0,0,1
+1114,renaming is free,nothing / always,129,341,151,357,39,0,0,1
+1115,renaming is free,nothing / always,163,278,194,176,6,0,0,0
+1116,renaming is free,nothing / always,15,350,45,31,3,0,0,1
+1117,renaming is free,nothing / always,354,468,364,43,1,0,0,1
+1118,renaming is free,nothing / always,263,232,428,145,9,0,0,1
+1119,renaming is free,nothing / always,200,439,478,67,20,0,0,1
+1120,renaming is free,nothing / always,325,312,148,476,11,0,0,1
+1121,renaming is free,nothing / always,6,367,194,329,46,0,0,0
+1122,renaming is free,nothing / always,28,111,386,293,8,0,0,0
+1123,renaming is free,nothing / always,126,144,19,286,8,0,0,1
+1124,renaming is free,names / never,108,161,220,400,38,0,0,1
+1125,renaming is free,names / never,112,275,136,198,32,0,0,1
+1126,renaming is free,names / never,164,135,452,231,5,0,0,1
+1127,renaming is free,names / never,256,290,455,384,15,0,0,1
+1128,renaming is free,names / never,158,430,155,33,42,0,0,1
+1129,renaming is free,names / never,295,412,273,425,37,0,0,1
+1130,renaming is free,names / never,156,280,446,405,37,0,0,1
+1131,renaming is free,names / never,220,79,149,463,40,0,0,1
+1132,renaming is free,names / never,377,111,8,24,39,0,0,1
+1133,renaming is free,names / never,209,128,135,88,34,0,0,0
+1134,renaming is free,names / never,35,161,17,172,13,0,0,1
+1135,renaming is free,names / never,30,195,425,138,44,0,0,1
+1136,renaming is free,names / if agreed,140,54,404,422,41,0,0,1
+1137,renaming is free,names / if agreed,207,428,295,88,5,0,0,1
+1138,renaming is free,names / if agreed,100,470,402,425,10,0,0,1
+1139,renaming is free,names / if agreed,218,11,309,380,36,0,0,1
+1140,renaming is free,names / if agreed,186,468,453,353,14,0,0,1
+1141,renaming is free,names / if agreed,4,4,459,477,22,0,0,1
+1142,renaming is free,names / if agreed,218,225,385,458,30,0,0,1
+1143,renaming is free,names / if agreed,243,117,453,12,14,0,0,1
+1144,renaming is free,names / if agreed,337,70,137,311,11,0,0,1
+1145,renaming is free,names / if agreed,148,426,318,367,44,0,0,1
+1146,renaming is free,names / if agreed,346,410,462,253,42,0,0,1
+1147,renaming is free,names / if agreed,12,232,396,306,15,0,0,1
+1148,renaming is free,names / always,115,231,479,28,28,0,0,1
+1149,renaming is free,names / always,323,100,281,212,6,0,0,1
+1150,renaming is free,names / always,295,79,381,291,19,0,0,0
+1151,renaming is free,names / always,29,117,97,226,41,0,0,1
+1152,renaming is free,names / always,264,431,147,133,44,0,0,1
+1153,renaming is free,names / always,93,34,42,335,18,0,0,1
+1154,renaming is free,names / always,239,6,424,452,34,0,0,1
+1155,renaming is free,names / always,199,122,224,143,45,0,0,1
+1156,renaming is free,names / always,31,107,272,164,31,0,0,1
+1157,renaming is free,names / always,76,233,109,178,35,0,0,1
+1158,renaming is free,names / always,163,58,440,317,29,0,0,0
+1159,renaming is free,names / always,311,34,231,338,44,0,0,1
+1160,renaming is free,joint answer / never,180,78,226,434,26,0,0,1
+1161,renaming is free,joint answer / never,180,246,235,61,21,0,0,1
+1162,renaming is free,joint answer / never,378,97,79,75,15,0,0,0
+1163,renaming is free,joint answer / never,246,455,151,232,41,0,0,1
+1164,renaming is free,joint answer / never,100,298,271,185,4,0,0,1
+1165,renaming is free,joint answer / never,303,266,77,295,6,0,0,1
+1166,renaming is free,joint answer / never,323,294,419,154,35,0,0,1
+1167,renaming is free,joint answer / never,79,236,475,393,44,0,0,1
+1168,renaming is free,joint answer / never,375,308,388,145,45,0,0,1
+1169,renaming is free,joint answer / never,284,167,7,89,6,0,0,0
+1170,renaming is free,joint answer / never,322,75,224,68,15,0,0,0
+1171,renaming is free,joint answer / never,73,13,439,106,19,0,0,1
+1172,renaming is free,joint answer / reopen,288,294,189,52,26,0,0,1
+1173,renaming is free,joint answer / reopen,310,181,214,163,41,0,0,1
+1174,renaming is free,joint answer / reopen,298,178,53,322,22,0,0,1
+1175,renaming is free,joint answer / reopen,0,306,252,123,21,0,0,1
+1176,renaming is free,joint answer / reopen,216,368,99,97,23,0,0,1
+1177,renaming is free,joint answer / reopen,181,178,273,242,26,0,0,1
+1178,renaming is free,joint answer / reopen,167,247,207,231,34,0,0,0
+1179,renaming is free,joint answer / reopen,269,332,412,236,9,0,0,0
+1180,renaming is free,joint answer / reopen,147,405,288,164,2,0,0,1
+1181,renaming is free,joint answer / reopen,260,420,19,77,7,0,0,1
+1182,renaming is free,joint answer / reopen,138,294,393,110,16,0,0,1
+1183,renaming is free,joint answer / reopen,33,276,26,267,21,0,0,1
+1184,renaming costs 3,nothing / never,238,427,288,347,39,0,0,1
+1185,renaming costs 3,nothing / never,363,41,25,402,10,0,0,1
+1186,renaming costs 3,nothing / never,216,95,449,88,7,0,0,0
+1187,renaming costs 3,nothing / never,132,25,176,300,10,0,0,1
+1188,renaming costs 3,nothing / never,292,169,302,406,11,0,0,1
+1189,renaming costs 3,nothing / never,107,111,171,256,32,0,0,1
+1190,renaming costs 3,nothing / never,144,67,198,106,26,0,0,1
+1191,renaming costs 3,nothing / never,393,311,433,218,22,0,0,1
+1192,renaming costs 3,nothing / never,310,149,276,112,17,0,0,1
+1193,renaming costs 3,nothing / never,167,122,367,403,34,0,0,0
+1194,renaming costs 3,nothing / never,286,315,113,278,12,0,0,1
+1195,renaming costs 3,nothing / never,31,86,153,201,9,0,0,1
+1196,renaming costs 3,nothing / if agreed,263,312,311,442,4,0,0,1
+1197,renaming costs 3,nothing / if agreed,118,453,111,467,13,0,0,1
+1198,renaming costs 3,nothing / if agreed,102,65,153,368,6,0,0,1
+1199,renaming costs 3,nothing / if agreed,213,283,203,146,28,0,0,1
+1200,renaming costs 3,nothing / if agreed,139,0,429,14,14,0,0,0
+1201,renaming costs 3,nothing / if agreed,36,309,321,237,34,0,0,1
+1202,renaming costs 3,nothing / if agreed,22,454,186,223,29,0,0,1
+1203,renaming costs 3,nothing / if agreed,199,200,335,194,19,0,0,1
+1204,renaming costs 3,nothing / if agreed,181,419,249,204,31,0,0,1
+1205,renaming costs 3,nothing / if agreed,140,286,448,354,21,0,0,1
+1206,renaming costs 3,nothing / if agreed,67,192,332,92,22,0,0,1
+1207,renaming costs 3,nothing / if agreed,259,21,187,192,39,0,0,1
+1208,renaming costs 3,nothing / always,148,33,85,365,5,0,0,1
+1209,renaming costs 3,nothing / always,20,247,203,309,29,0,0,1
+1210,renaming costs 3,nothing / always,81,69,110,149,37,0,0,1
+1211,renaming costs 3,nothing / always,367,313,149,169,36,0,0,1
+1212,renaming costs 3,nothing / always,240,475,356,36,6,0,0,1
+1213,renaming costs 3,nothing / always,266,143,194,102,39,0,0,1
+1214,renaming costs 3,nothing / always,189,52,65,227,14,0,0,1
+1215,renaming costs 3,nothing / always,119,479,420,298,28,0,0,1
+1216,renaming costs 3,nothing / always,300,302,233,201,1,0,0,1
+1217,renaming costs 3,nothing / always,304,159,230,260,29,0,0,0
+1218,renaming costs 3,nothing / always,170,176,265,325,7,0,0,0
+1219,renaming costs 3,nothing / always,254,381,10,436,43,0,0,1
+1220,renaming costs 3,names / never,293,37,143,76,2,0,0,1
+1221,renaming costs 3,names / never,93,144,90,452,40,0,0,1
+1222,renaming costs 3,names / never,333,125,10,99,1,0,0,0
+1223,renaming costs 3,names / never,224,458,382,381,41,0,0,1
+1224,renaming costs 3,names / never,357,108,477,386,22,0,0,1
+1225,renaming costs 3,names / never,14,354,378,450,25,0,0,1
+1226,renaming costs 3,names / never,131,41,153,5,25,0,0,1
+1227,renaming costs 3,names / never,273,440,127,166,38,0,0,1
+1228,renaming costs 3,names / never,241,333,340,261,19,0,0,1
+1229,renaming costs 3,names / never,34,283,397,88,19,0,0,1
+1230,renaming costs 3,names / never,296,157,89,405,28,0,0,0
+1231,renaming costs 3,names / never,139,363,104,128,22,0,0,1
+1232,renaming costs 3,names / if agreed,220,192,336,374,9,0,0,1
+1233,renaming costs 3,names / if agreed,369,145,91,420,9,0,0,1
+1234,renaming costs 3,names / if agreed,230,366,330,347,1,0,0,1
+1235,renaming costs 3,names / if agreed,298,408,6,404,4,0,0,0
+1236,renaming costs 3,names / if agreed,270,197,31,441,17,0,0,0
+1237,renaming costs 3,names / if agreed,1,434,308,355,13,0,0,1
+1238,renaming costs 3,names / if agreed,224,124,449,1,25,0,0,0
+1239,renaming costs 3,names / if agreed,131,177,454,116,38,0,0,1
+1240,renaming costs 3,names / if agreed,179,432,399,455,31,0,0,0
+1241,renaming costs 3,names / if agreed,83,399,84,342,10,0,0,1
+1242,renaming costs 3,names / if agreed,376,1,69,185,28,0,0,1
+1243,renaming costs 3,names / if agreed,141,334,27,414,32,0,0,0
+1244,renaming costs 3,names / always,320,180,123,422,16,0,0,1
+1245,renaming costs 3,names / always,196,87,137,75,41,0,0,0
+1246,renaming costs 3,names / always,147,291,182,215,47,0,0,1
+1247,renaming costs 3,names / always,313,62,83,399,26,0,0,1
+1248,renaming costs 3,names / always,256,42,364,250,14,0,0,1
+1249,renaming costs 3,names / always,276,264,22,24,13,0,0,1
+1250,renaming costs 3,names / always,266,416,76,304,39,0,0,1
+1251,renaming costs 3,names / always,216,52,98,366,46,0,0,1
+1252,renaming costs 3,names / always,159,151,60,324,22,0,0,1
+1253,renaming costs 3,names / always,332,318,240,350,25,0,0,1
+1254,renaming costs 3,names / always,0,397,166,318,42,0,0,1
+1255,renaming costs 3,names / always,25,318,183,435,14,0,0,1
+1256,renaming costs 3,joint answer / never,159,393,116,293,33,0,0,1
+1257,renaming costs 3,joint answer / never,111,478,458,80,45,0,0,1
+1258,renaming costs 3,joint answer / never,382,264,151,174,44,0,0,1
+1259,renaming costs 3,joint answer / never,294,437,68,19,36,0,0,1
+1260,renaming costs 3,joint answer / never,249,208,324,24,40,0,0,0
+1261,renaming costs 3,joint answer / never,67,163,372,68,29,0,0,1
+1262,renaming costs 3,joint answer / never,193,252,197,204,30,0,0,1
+1263,renaming costs 3,joint answer / never,285,119,128,175,15,0,0,1
+1264,renaming costs 3,joint answer / never,282,10,409,322,27,0,0,1
+1265,renaming costs 3,joint answer / never,195,319,136,172,20,0,0,1
+1266,renaming costs 3,joint answer / never,20,112,329,291,7,0,0,0
+1267,renaming costs 3,joint answer / never,269,388,336,462,29,0,0,1
+1268,renaming costs 3,joint answer / reopen,91,427,88,282,2,0,0,0
+1269,renaming costs 3,joint answer / reopen,205,8,69,124,32,0,0,1
+1270,renaming costs 3,joint answer / reopen,197,68,208,113,17,0,0,1
+1271,renaming costs 3,joint answer / reopen,2,467,429,278,37,0,0,1
+1272,renaming costs 3,joint answer / reopen,71,144,331,0,36,0,0,1
+1273,renaming costs 3,joint answer / reopen,69,212,57,294,9,0,0,1
+1274,renaming costs 3,joint answer / reopen,40,423,358,106,32,0,0,0
+1275,renaming costs 3,joint answer / reopen,66,353,429,222,23,0,0,1
+1276,renaming costs 3,joint answer / reopen,157,281,68,20,39,0,0,1
+1277,renaming costs 3,joint answer / reopen,55,309,77,52,32,0,0,1
+1278,renaming costs 3,joint answer / reopen,234,75,238,80,2,0,0,1
+1279,renaming costs 3,joint answer / reopen,127,458,164,155,32,0,0,1
+1280,first dictionaries at random,nothing / never,234,58,69,58,12,9,7,1
+1281,first dictionaries at random,nothing / never,110,353,379,207,47,44,40,1
+1282,first dictionaries at random,nothing / never,241,10,86,77,38,11,17,1
+1283,first dictionaries at random,nothing / never,81,244,378,122,36,36,25,1
+1284,first dictionaries at random,nothing / never,146,245,358,159,25,42,9,1
+1285,first dictionaries at random,nothing / never,288,87,35,274,25,16,13,0
+1286,first dictionaries at random,nothing / never,11,66,31,442,22,5,44,1
+1287,first dictionaries at random,nothing / never,383,226,290,233,22,34,5,1
+1288,first dictionaries at random,nothing / never,92,15,156,58,35,0,25,1
+1289,first dictionaries at random,nothing / never,156,182,200,284,25,11,18,1
+1290,first dictionaries at random,nothing / never,362,433,442,347,9,47,22,1
+1291,first dictionaries at random,nothing / never,42,400,30,384,39,33,5,1
+1292,first dictionaries at random,nothing / if agreed,229,295,230,14,16,47,8,1
+1293,first dictionaries at random,nothing / if agreed,83,422,95,433,18,11,28,1
+1294,first dictionaries at random,nothing / if agreed,35,428,63,430,0,15,21,0
+1295,first dictionaries at random,nothing / if agreed,61,216,54,441,10,36,2,1
+1296,first dictionaries at random,nothing / if agreed,0,101,279,208,42,16,39,1
+1297,first dictionaries at random,nothing / if agreed,89,421,323,92,21,35,45,1
+1298,first dictionaries at random,nothing / if agreed,78,123,479,331,26,20,17,0
+1299,first dictionaries at random,nothing / if agreed,25,270,330,450,33,32,13,1
+1300,first dictionaries at random,nothing / if agreed,205,58,325,318,14,15,44,0
+1301,first dictionaries at random,nothing / if agreed,146,468,327,357,34,39,23,1
+1302,first dictionaries at random,nothing / if agreed,293,45,416,448,13,4,37,1
+1303,first dictionaries at random,nothing / if agreed,28,240,143,227,13,37,42,0
+1304,first dictionaries at random,nothing / always,109,114,477,452,44,30,27,1
+1305,first dictionaries at random,nothing / always,392,273,53,73,42,46,22,1
+1306,first dictionaries at random,nothing / always,111,242,13,341,1,4,35,1
+1307,first dictionaries at random,nothing / always,280,17,414,318,30,27,18,1
+1308,first dictionaries at random,nothing / always,31,455,268,357,1,1,21,0
+1309,first dictionaries at random,nothing / always,194,269,215,119,11,22,14,1
+1310,first dictionaries at random,nothing / always,386,41,4,102,43,30,40,1
+1311,first dictionaries at random,nothing / always,343,313,257,246,3,41,22,1
+1312,first dictionaries at random,nothing / always,292,32,110,144,26,44,40,1
+1313,first dictionaries at random,nothing / always,137,151,234,31,32,5,18,1
+1314,first dictionaries at random,nothing / always,135,419,313,115,25,31,27,1
+1315,first dictionaries at random,nothing / always,207,41,298,343,46,26,20,1
+1316,first dictionaries at random,names / never,111,445,412,152,31,6,34,1
+1317,first dictionaries at random,names / never,159,3,424,269,7,22,8,1
+1318,first dictionaries at random,names / never,7,331,189,343,23,15,32,1
+1319,first dictionaries at random,names / never,234,274,199,442,8,31,6,0
+1320,first dictionaries at random,names / never,39,243,76,322,36,7,30,1
+1321,first dictionaries at random,names / never,144,179,111,425,38,32,9,1
+1322,first dictionaries at random,names / never,14,275,75,165,9,42,29,1
+1323,first dictionaries at random,names / never,161,254,108,61,45,35,10,1
+1324,first dictionaries at random,names / never,40,147,86,196,23,22,47,1
+1325,first dictionaries at random,names / never,73,54,350,353,9,6,18,1
+1326,first dictionaries at random,names / never,79,197,337,259,0,13,30,0
+1327,first dictionaries at random,names / never,367,286,413,238,4,35,38,1
+1328,first dictionaries at random,names / if agreed,266,43,9,40,34,22,32,1
+1329,first dictionaries at random,names / if agreed,123,271,239,38,46,12,47,0
+1330,first dictionaries at random,names / if agreed,129,353,219,15,20,18,18,1
+1331,first dictionaries at random,names / if agreed,255,269,27,395,24,25,18,1
+1332,first dictionaries at random,names / if agreed,339,272,477,335,13,13,6,0
+1333,first dictionaries at random,names / if agreed,214,237,194,476,16,33,28,1
+1334,first dictionaries at random,names / if agreed,14,155,222,212,33,6,11,1
+1335,first dictionaries at random,names / if agreed,60,461,152,205,19,36,33,1
+1336,first dictionaries at random,names / if agreed,228,55,19,272,37,42,24,1
+1337,first dictionaries at random,names / if agreed,221,348,276,155,41,29,2,1
+1338,first dictionaries at random,names / if agreed,215,177,33,466,9,15,11,0
+1339,first dictionaries at random,names / if agreed,20,425,112,20,30,17,3,1
+1340,first dictionaries at random,names / always,18,361,371,167,32,25,20,0
+1341,first dictionaries at random,names / always,297,89,413,253,34,3,47,1
+1342,first dictionaries at random,names / always,359,370,278,86,8,47,22,1
+1343,first dictionaries at random,names / always,28,364,219,279,41,7,29,1
+1344,first dictionaries at random,names / always,355,388,359,228,36,16,22,1
+1345,first dictionaries at random,names / always,298,41,337,247,42,12,41,1
+1346,first dictionaries at random,names / always,332,183,144,185,8,37,46,0
+1347,first dictionaries at random,names / always,179,355,232,66,0,39,15,1
+1348,first dictionaries at random,names / always,247,326,462,150,16,28,6,1
+1349,first dictionaries at random,names / always,331,1,454,183,2,46,37,0
+1350,first dictionaries at random,names / always,301,415,164,275,40,24,13,1
+1351,first dictionaries at random,names / always,135,311,235,400,32,11,36,1
+1352,first dictionaries at random,joint answer / never,26,61,335,421,35,43,4,0
+1353,first dictionaries at random,joint answer / never,316,360,466,10,3,6,21,0
+1354,first dictionaries at random,joint answer / never,325,153,311,243,25,45,27,1
+1355,first dictionaries at random,joint answer / never,86,64,71,65,10,44,37,1
+1356,first dictionaries at random,joint answer / never,117,94,216,137,14,37,16,1
+1357,first dictionaries at random,joint answer / never,140,44,257,299,4,44,33,1
+1358,first dictionaries at random,joint answer / never,0,190,449,252,46,12,13,1
+1359,first dictionaries at random,joint answer / never,153,155,164,318,26,21,33,1
+1360,first dictionaries at random,joint answer / never,88,20,382,263,28,14,6,1
+1361,first dictionaries at random,joint answer / never,239,295,303,476,28,9,39,1
+1362,first dictionaries at random,joint answer / never,106,441,229,449,37,8,13,1
+1363,first dictionaries at random,joint answer / never,364,79,57,296,30,38,19,1
+1364,first dictionaries at random,joint answer / reopen,339,397,244,319,23,21,14,1
+1365,first dictionaries at random,joint answer / reopen,166,443,443,407,35,42,5,1
+1366,first dictionaries at random,joint answer / reopen,84,73,433,476,4,25,32,1
+1367,first dictionaries at random,joint answer / reopen,70,325,136,390,37,38,38,1
+1368,first dictionaries at random,joint answer / reopen,107,144,333,194,7,2,25,1
+1369,first dictionaries at random,joint answer / reopen,315,26,163,190,41,27,44,1
+1370,first dictionaries at random,joint answer / reopen,391,185,175,438,18,39,20,1
+1371,first dictionaries at random,joint answer / reopen,3,308,142,463,37,5,3,1
+1372,first dictionaries at random,joint answer / reopen,8,81,219,321,39,11,41,1
+1373,first dictionaries at random,joint answer / reopen,298,41,204,311,5,41,2,1
+1374,first dictionaries at random,joint answer / reopen,341,436,32,333,36,7,45,1
+1375,first dictionaries at random,joint answer / reopen,111,86,18,18,45,36,26,1
+1376,ties to larger numbers,nothing / never,313,391,169,246,24,0,0,1
+1377,ties to larger numbers,nothing / never,6,19,179,160,5,0,0,1
+1378,ties to larger numbers,nothing / never,164,461,46,243,32,0,0,1
+1379,ties to larger numbers,nothing / never,363,93,383,302,42,0,0,1
+1380,ties to larger numbers,nothing / never,73,215,479,174,27,0,0,1
+1381,ties to larger numbers,nothing / never,55,126,193,400,23,0,0,1
+1382,ties to larger numbers,nothing / never,273,186,44,412,39,0,0,1
+1383,ties to larger numbers,nothing / never,286,259,399,378,39,0,0,1
+1384,ties to larger numbers,nothing / never,105,353,47,216,47,0,0,1
+1385,ties to larger numbers,nothing / never,297,272,282,160,33,0,0,0
+1386,ties to larger numbers,nothing / never,66,111,168,46,39,0,0,1
+1387,ties to larger numbers,nothing / never,262,105,435,128,40,0,0,1
+1388,ties to larger numbers,nothing / if agreed,231,142,448,106,0,0,0,0
+1389,ties to larger numbers,nothing / if agreed,69,408,325,442,30,0,0,1
+1390,ties to larger numbers,nothing / if agreed,81,193,342,372,14,0,0,0
+1391,ties to larger numbers,nothing / if agreed,367,360,78,166,39,0,0,0
+1392,ties to larger numbers,nothing / if agreed,383,450,399,160,24,0,0,1
+1393,ties to larger numbers,nothing / if agreed,130,375,141,14,31,0,0,1
+1394,ties to larger numbers,nothing / if agreed,152,451,66,8,7,0,0,1
+1395,ties to larger numbers,nothing / if agreed,393,455,461,447,14,0,0,1
+1396,ties to larger numbers,nothing / if agreed,384,57,41,254,15,0,0,0
+1397,ties to larger numbers,nothing / if agreed,269,8,47,98,1,0,0,0
+1398,ties to larger numbers,nothing / if agreed,244,26,453,202,12,0,0,0
+1399,ties to larger numbers,nothing / if agreed,36,379,85,409,6,0,0,1
+1400,ties to larger numbers,nothing / always,319,127,329,285,16,0,0,1
+1401,ties to larger numbers,nothing / always,375,57,298,231,19,0,0,1
+1402,ties to larger numbers,nothing / always,36,164,197,44,17,0,0,1
+1403,ties to larger numbers,nothing / always,45,179,211,190,0,0,0,1
+1404,ties to larger numbers,nothing / always,241,62,261,149,22,0,0,1
+1405,ties to larger numbers,nothing / always,224,383,102,95,14,0,0,1
+1406,ties to larger numbers,nothing / always,182,16,48,449,42,0,0,1
+1407,ties to larger numbers,nothing / always,152,391,105,293,3,0,0,1
+1408,ties to larger numbers,nothing / always,135,156,337,360,17,0,0,1
+1409,ties to larger numbers,nothing / always,85,345,169,194,9,0,0,1
+1410,ties to larger numbers,nothing / always,117,4,385,232,0,0,0,1
+1411,ties to larger numbers,nothing / always,177,250,203,91,10,0,0,1
+1412,ties to larger numbers,names / never,90,158,116,148,32,0,0,0
+1413,ties to larger numbers,names / never,160,63,135,326,27,0,0,1
+1414,ties to larger numbers,names / never,150,340,200,187,11,0,0,1
+1415,ties to larger numbers,names / never,254,326,376,221,23,0,0,1
+1416,ties to larger numbers,names / never,212,419,254,413,5,0,0,1
+1417,ties to larger numbers,names / never,232,293,366,183,13,0,0,1
+1418,ties to larger numbers,names / never,189,160,17,361,16,0,0,1
+1419,ties to larger numbers,names / never,84,375,277,4,16,0,0,1
+1420,ties to larger numbers,names / never,76,185,38,280,2,0,0,1
+1421,ties to larger numbers,names / never,107,416,462,246,0,0,0,0
+1422,ties to larger numbers,names / never,253,475,235,11,33,0,0,1
+1423,ties to larger numbers,names / never,125,310,104,459,25,0,0,1
+1424,ties to larger numbers,names / if agreed,265,233,45,31,5,0,0,1
+1425,ties to larger numbers,names / if agreed,16,433,82,325,11,0,0,0
+1426,ties to larger numbers,names / if agreed,116,82,25,367,17,0,0,1
+1427,ties to larger numbers,names / if agreed,198,120,182,78,30,0,0,1
+1428,ties to larger numbers,names / if agreed,335,243,473,352,23,0,0,1
+1429,ties to larger numbers,names / if agreed,45,453,240,313,13,0,0,1
+1430,ties to larger numbers,names / if agreed,54,286,407,441,5,0,0,1
+1431,ties to larger numbers,names / if agreed,358,436,181,53,45,0,0,1
+1432,ties to larger numbers,names / if agreed,265,405,216,295,16,0,0,1
+1433,ties to larger numbers,names / if agreed,271,23,257,231,10,0,0,0
+1434,ties to larger numbers,names / if agreed,182,340,315,2,45,0,0,1
+1435,ties to larger numbers,names / if agreed,266,371,138,196,6,0,0,1
+1436,ties to larger numbers,names / always,356,51,418,385,18,0,0,1
+1437,ties to larger numbers,names / always,237,34,344,145,28,0,0,1
+1438,ties to larger numbers,names / always,300,326,91,239,33,0,0,1
+1439,ties to larger numbers,names / always,124,156,404,463,1,0,0,0
+1440,ties to larger numbers,names / always,179,369,316,224,21,0,0,1
+1441,ties to larger numbers,names / always,4,100,374,31,23,0,0,1
+1442,ties to larger numbers,names / always,191,14,24,436,6,0,0,1
+1443,ties to larger numbers,names / always,318,71,276,197,40,0,0,1
+1444,ties to larger numbers,names / always,187,93,425,421,40,0,0,1
+1445,ties to larger numbers,names / always,250,141,36,111,24,0,0,1
+1446,ties to larger numbers,names / always,302,165,433,283,3,0,0,1
+1447,ties to larger numbers,names / always,298,278,361,63,43,0,0,1
+1448,ties to larger numbers,joint answer / never,138,167,388,227,23,0,0,1
+1449,ties to larger numbers,joint answer / never,347,38,229,3,22,0,0,1
+1450,ties to larger numbers,joint answer / never,347,64,71,322,46,0,0,1
+1451,ties to larger numbers,joint answer / never,57,223,449,44,20,0,0,1
+1452,ties to larger numbers,joint answer / never,24,381,228,18,9,0,0,1
+1453,ties to larger numbers,joint answer / never,44,204,156,119,24,0,0,1
+1454,ties to larger numbers,joint answer / never,251,456,321,327,38,0,0,0
+1455,ties to larger numbers,joint answer / never,295,358,451,341,41,0,0,1
+1456,ties to larger numbers,joint answer / never,128,112,398,48,45,0,0,1
+1457,ties to larger numbers,joint answer / never,250,5,122,263,23,0,0,0
+1458,ties to larger numbers,joint answer / never,308,35,405,249,38,0,0,1
+1459,ties to larger numbers,joint answer / never,361,397,90,208,13,0,0,1
+1460,ties to larger numbers,joint answer / reopen,145,30,341,411,21,0,0,1
+1461,ties to larger numbers,joint answer / reopen,126,210,157,249,29,0,0,1
+1462,ties to larger numbers,joint answer / reopen,238,438,248,130,12,0,0,0
+1463,ties to larger numbers,joint answer / reopen,250,446,252,97,15,0,0,1
+1464,ties to larger numbers,joint answer / reopen,340,162,210,167,18,0,0,1
+1465,ties to larger numbers,joint answer / reopen,96,57,44,424,38,0,0,1
+1466,ties to larger numbers,joint answer / reopen,21,92,257,315,8,0,0,1
+1467,ties to larger numbers,joint answer / reopen,218,291,295,83,6,0,0,1
+1468,ties to larger numbers,joint answer / reopen,201,324,125,312,42,0,0,0
+1469,ties to larger numbers,joint answer / reopen,191,253,314,337,22,0,0,1
+1470,ties to larger numbers,joint answer / reopen,333,419,246,453,40,0,0,1
+1471,ties to larger numbers,joint answer / reopen,66,46,135,354,36,0,0,1
