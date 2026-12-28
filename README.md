@@ -4,6 +4,10 @@
 
 [実験の再現と検査](#verification) · [修正履歴](CHANGES.md)
 
+## [追加実験　AIは実験結果を見て、自分で問いを変えられるか](experiments/autonomous-research/)
+
+3つのエージェントに各3回の実験を任せました。6回の切り替えのうち、研究内で問いや介入方法が変わったのは **5回**（境界例を除くと4回）、異分野への転用は **0回** でした。[追加の担当が264型の全34,716組を比較](experiments/autonomous-research/study/D/result1.md)し、他の担当が次に試そうとしていた予想を反証しました。
+
 ## [追加実験　同じ一次情報を引用した100本と、元論文の撤回](experiments/retraction/)
 
 同じ誤りを引用した100本を、元論文の撤回後も独立した根拠として数えると、この設定では32回の追加観測でも全7,920件で誤答が続きました。引用元をたどって支持を取り消すと、撤回直後に **56.97%** が正解し、28回目に全件が正解しました。一方、[5本の引用を見落とした条件](experiments/retraction/summary.csv)では、最後に対象を直接測り直しても **62.42%** が誤答でした。合成回路で撤回後の支持数を指定した比較です。
@@ -198,6 +202,7 @@ python -m venv .venv
 | [Logic Hybrid Engineの機能除外](experiments/lhe-bridge/) | experiments/lhe-bridge | `python check.py` で再計算と全列挙による検算 |
 | [RSSIの順序付き到達性](experiments/rssi-ordered-reachability/) | experiments/rssi-ordered-reachability | `python check.py` で再計算と独立検算 |
 | [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
+| [自律的な研究課題の選択](experiments/autonomous-research/) | experiments/autonomous-research | `python -B check.py` で全10実験と判定記録、ZIPを照合 |
 | [100本の引用と撤回](experiments/retraction/) | experiments/retraction | `python -B check.py` で全履歴と集計を照合。再計算はZIPを展開して `python -B run.py` |
 | [否定後の質問選び・SIE × NL-SIE](experiments/sie-nlsie-negation/) | experiments/sie-nlsie-negation | `python check.py` で配布物と集計を検査。`python check.py --join` で全ログ版を復元 |
 | [否定と探索・帰属・収束](experiments/negation/) | experiments/negation | `python check.py` でZIPと主要集計を検査。展開後に `python -B run.py` で再計算 |
