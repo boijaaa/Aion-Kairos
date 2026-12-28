@@ -4,6 +4,10 @@
 
 [実験の再現と検査](#verification) · [修正履歴](CHANGES.md)
 
+## [追加実験　どこを否定すると、次に選ぶ質問が変わるか](experiments/sie-nlsie-negation/)
+
+SIEとNL-SIEを使い、単独と二人組の7方式で最大4問を選びました。候補が6〜49型残る5,216件で、二人が予想と観測結果を交換した場合、正しい型を確定できた割合は元の案を却下するだけで **67.09%**、誤りを1か所指摘すると **91.93%** でした。一方、[正しい指摘の後に質問が変わり、確定できなくなった54件](experiments/sie-nlsie-negation/counterexamples.csv)もありました。
+
 ## [追加実験　否定した後に、何が残るか](experiments/negation/)
 
 誤答で合意した33,525履歴で、直前の指摘だけを覚えて正解を探しました。正解への到達率は、案を却下するだけで **74.93%**、間違った項目を1つ示すと **89.61%** でした。一方、理由を添えたときだけ誤答を繰り返す履歴も570件ありました。[誰の案への指摘かを記録しない場合](experiments/negation/origins.csv)と、[対象を入れ替えた場合](experiments/negation/binding.csv)も調べました。
@@ -190,6 +194,7 @@ python -m venv .venv
 | [Logic Hybrid Engineの機能除外](experiments/lhe-bridge/) | experiments/lhe-bridge | `python check.py` で再計算と全列挙による検算 |
 | [RSSIの順序付き到達性](experiments/rssi-ordered-reachability/) | experiments/rssi-ordered-reachability | `python check.py` で再計算と独立検算 |
 | [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
+| [否定後の質問選び・SIE × NL-SIE](experiments/sie-nlsie-negation/) | experiments/sie-nlsie-negation | `python check.py` で配布物と集計を検査。`python check.py --join` で全ログ版を復元 |
 | [否定と探索・帰属・収束](experiments/negation/) | experiments/negation | `python check.py` でZIPと主要集計を検査。展開後に `python -B run.py` で再計算 |
 | [0 → ∞ と別解の復活](experiments/zero-to-infinity/) | experiments/zero-to-infinity | `python check.py` でZIPと主要な集計を検査。展開後に `python -B run.py` で再計算 |
 | [思考重力と別解の維持](experiments/thought-gravity/) | experiments/thought-gravity | `python check.py` でZIPと52条件の集計を検査。展開後に `python -B run.py` で主実験と追試を再計算 |

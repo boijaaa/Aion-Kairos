@@ -1,0 +1,8 @@
+All 480 ordered circuits and both flip masks matched.
+Best internal action given all 32 answers: 6816/7680
+cases.csv: 33525 exact pools, circuit weight 55892
+wide.csv: 5216 exact pools, circuit weight 9320
+main: 2,581,425 / 2,581,425 rows verified, 11 message/time conditions, 7 arms, metrics n0, n1, n2, ok, escape, hit
+wide: 401,632 / 401,632 rows verified, 11 message/time conditions, 7 arms, metrics n0, n1, n2, ok, escape, hit
+wide_order: 146,048 / 146,048 rows verified, 4 message/time conditions, 7 arms, metrics n0, n1, n2, ok, escape, hit
+wide_seat: 146,048 / 146,048 rows verified, 4 message/time conditions, 7 arms, metrics n0, n1, n2, ok, escape, hit
