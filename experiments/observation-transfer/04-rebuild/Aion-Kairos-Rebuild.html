@@ -1,0 +1,129 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外部観察で内部予測を検証する｜Aion-Kairos</title>
+<style>
+:root{--fg:#152d39;--hint:#4b626b;--bg:#f5f5f0;--white:#fff;--teal:#00776d;--bronze:#954616;--rule:#d9e1df;--blue:#42558a}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);margin:0;font:16px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:900px;margin:auto;padding:0 30px}
+header{padding-top:42px;padding-bottom:18px}
+nav,footer{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.08em;color:var(--hint);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{border-bottom:1px solid #b3c2c3;padding:0 0 16px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4.7vw,44px);line-height:1.45;margin:26px 0 13px;letter-spacing:-.03em}
+h2{font-size:clamp(20px,3.5vw,26px);line-height:1.5;margin:0 0 14px}
+h2 small{font-family:ui-monospace,monospace;font-weight:600;color:var(--teal);font-size:14px;margin-right:12px;vertical-align:3px}
+h3{font-size:17px;margin:18px 0 6px}p+p{margin-top:12px}
+.lead{font-size:17px;max-width:47em}
+section{background:var(--white);margin:16px 0;border:1px solid var(--rule);padding:27px 29px;border-radius:15px;break-inside:avoid}
+.hero{background:var(--fg);color:white;border:none}
+.big{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:4px 0 20px;border-bottom:1px solid #405766;margin-bottom:17px}
+.big div{display:flex;flex-direction:column;font-size:14px}
+.big b{line-height:1.3;font-size:clamp(24px,4.4vw,38px);letter-spacing:-.025em}
+.big div:first-child b{color:#81e3cd}.big .second b{color:#f7bc82}
+.hero p{color:#ecf5f4}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:14px;line-height:1.55}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:10px 7px}
+th{font-weight:600;color:var(--hint);background:#f3f6f5}
+td:first-child,th:first-child{text-align:left}
+td+td{white-space:nowrap}
+dt{font-weight:bold;color:var(--teal)}dd{margin:0 0 12px}
+.a{color:var(--teal);font-weight:700}.b{color:var(--bronze);font-weight:700}.muted,figcaption,.note{font-size:14px;color:var(--hint)}
+.note{padding:10px 13px 11px;background:#f2f6f5;border-left:3px solid #618a87}
+figure{margin:18px 0}
+.stack{display:flex;overflow:hidden;border-radius:6px;height:31px}
+.stack i{display:block}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:4px 25px;font-size:14px;margin:12px 0}
+.key div{display:flex;align-items:center;gap:8px}.key b{margin-left:auto}
+.key i{width:11px;height:11px;border-radius:2px;flex-shrink:0}
+.c1{background:#435c70}.c2{background:#00776d}.c3{background:#cc6827}.c4{background:#c5ced3}
+details{border-top:1px solid var(--rule);padding:15px 0 3px;margin-top:12px}
+summary{color:#105d5a;font-weight:bold;cursor:pointer}
+details p{margin-top:12px;font-size:15px}
+footer{padding-top:10px;padding-bottom:38px;letter-spacing:0}strong{font-weight:700}
+@media(max-width:600px){body{font-size:15px}header,main,footer{padding-left:13px;padding-right:13px}header{padding-top:22px;padding-bottom:1px}
+section{padding:18px 15px}nav{font-size:11px}.lead{font-size:15px}.big div{font-size:12px}.big{gap:8px}.big b{font-size:clamp(19px,5.7vw,27px)}
+table{font-size:12px}th,td{padding:9px 4px}.key{font-size:12px;gap:5px 16px}.key div{gap:5px}.muted,.note,figcaption{font-size:13px}}
+@media print{body{background:white;color:black;font-size:11pt}main,header,footer{max-width:none;padding:0}.hero{background:white;color:var(--fg);border:2px solid var(--fg)}.hero p,.big b{color:var(--fg)!important}section{padding:15px}*{print-color-adjust:exact}}
+@media print{.hero summary{color:#125e58!important}}svg{width:100%;max-width:620px;display:block;margin:6px auto}tr:last-child td{font-weight:700} .chartkey{font-size:14px;display:flex;gap:14px;flex-wrap:wrap} .big b{white-space:nowrap}tr:last-child td{font-weight:400}
+td+td{font-variant-numeric:tabular-nums}
+.track{padding:0;list-style:none;margin-top:19px}
+.track li{display:grid;grid-template-columns:4.6em 1fr;gap:14px;margin:0 0 12px}
+.track b{color:var(--teal);font-variant-numeric:tabular-nums;border-right:2px solid var(--rule)}
+.track span{line-height:1.75}
+code{font:0.96em ui-monospace,monospace}
+.back{background:#eef6f4}
+small{font-size:.88em}
+.stripes{margin:16px 0 8px;display:grid;grid-template-columns:6.4em 1fr 4.5em;gap:8px;align-items:center;font-size:14px}
+.stripes i{display:block;height:14px;border-radius:3px}
+.stripes b{text-align:right}
+@media(max-width:420px){.track li{gap:8px}.stripes{font-size:13px}.key{grid-template-columns:1fr}.big{display:grid;grid-template-columns:1fr 1fr}.big div:last-child{grid-column:1/-1}.big b{font-size:24px}td:first-child{overflow-wrap:anywhere}nav{letter-spacing:0}}
+</style></head><body>
+<header><nav><span>AION–KAIROS　/　REBUILD</span><span>FIRST MOVE　·　04</span></nav>
+<h1>観察に戻ったとき、<br>過去の予測をどう直すか</h1>
+<p class="lead">外部で1件観察し、内部で2手だけ試して観察に戻ります。同じ場面で以前の予測と異なる結果を見たとき、どこまで記憶を作り直すと次の判断に役立つかを調べました。</p></header>
+<main>
+<section class="hero">
+<div class="big"><div>新しい反応の予測精度<b>61.09% → 59.56%</b></div><div class="second">未知回路での初手<b>53.73% → 53.63%</b></div></div>
+<p>照合できた矛盾はすべて訂正できました。似た場面にまで補正を広げると、新しい反応の予測は1.54ポイント低下しました。未知の回路での初手には明確な差が出ませんでした。</p>
+</section>
+<section><h2><small>01</small>何が起きたかを1試行で追う</h2>
+<p>モデルは、他者が試した操作を見て、もう一方を自分が試した場合の反応を予測します。出力が変わる確率が50%以上なら「変わる」と判定します。</p>
+<ol class="track">
+<li><b>31回目</b><span>回路136でゲート1を操作すると、出力が変わる確率は<strong>63.15%</strong>と予測しました。</span></li>
+<li><b>35回目</b><span>回路329の入力 <code>1101</code> でゲート1を操作すると、変わる確率は<strong>35.54%</strong>。変化しない前提で、2手目は入力 <code>1011</code> に対してゲート2を選びました。</span></li>
+<li><b>274回目</b><span>35回目に予測したのと同じ操作が外部で行われ、実際には<strong class="a">出力が変わりました</strong>。2手目の入力を <code>1010</code> に訂正し、ゲート1を選ぶように記憶を作り直しました。</span></li>
+<li><b>同じ更新</b><span>その時点で確認できていた正解例も含めて予測の規則を組み直すと、31回目の予測まで<strong class="b">42.32%</strong>に下がり、判定が逆転しました。</span></li>
+<li><b>278回目</b><span>31回目の結果を観察すると、出力は変わりました。<strong>最初の予測が正しかった</strong>ため、記憶を再度修正しました。</span></li>
+</ol>
+<p class="note">主条件の抽選0・分割0の記録です。31回目と35回目は別の回路です。274回目に過去の照合結果をまとめて取り込んだ際、31回目と同じ分類の別の記録も反映されました。</p>
+</section>
+<section><h2><small>02</small>どれだけ答え合わせできたか</h2>
+<p>主条件の768試行で、予測時点に反対側の操作結果が未知だったのは延べ202,661件です。後から同一回路・同一入力・同一操作が観察されたのは<strong>6,551件（3.23%）</strong>でした。照合までの待ち時間の中央値は94往復です。</p>
+<table><thead><tr><th>予測を照合した時点</th><th>件数</th></tr></thead><tbody>
+<tr><td>現在の予測と一致</td><td>3,825</td></tr>
+<tr><td>現在の予測と矛盾</td><td>2,726</td></tr>
+<tr><td>矛盾による再構築</td><td>2,663回</td></tr>
+<tr><td>再構築が起きた試行</td><td>738 / 768</td></tr>
+</tbody></table>
+<p>同じ操作を何度も予測した場合、1件の観察で複数の予測を検証できます。1回の観察で複数の矛盾が見つかっても、再構築は1回です。1試行平均は3.47回でした。</p>
+<details><summary>元の予測と照合直前の予測はどう違うか</summary><p>再構築群では6,551件中、予測を最初に出した時点で2,643件が誤りでした。その後の別の観察による更新で、243件が正しくなり、326件が誤りに変わりました。照合直前の誤りは2,643 − 243 ＋ 326 ＝ 2,726件です。観察後は実測で確定し、それ以降の補正から外しました。</p></details>
+</section>
+<section><h2><small>03</small>どこまで直すと、次に役立つか</h2>
+<p>全方式で新しい観察は通常どおり学習します。「従来」の方式は、過去の内部判断をそのまま保存します。主条件では通常出力16個だけを公開しました。</p>
+<table><thead><tr><th>訂正の範囲</th><th>反応予測</th><th>初手</th><th>均等平均</th></tr></thead><tbody>
+<tr><td>従来</td><td>61.09%</td><td>53.73%</td><td>50.22%</td></tr>
+<tr><td>誤った記録</td><td>61.09%</td><td>53.72%</td><td>50.21%</td></tr>
+<tr><td>後続の判断まで</td><td>61.09%</td><td>53.73%</td><td>50.21%</td></tr>
+<tr class="back"><td>予測規則まで</td><td>59.56%</td><td>53.63%</td><td>50.16%</td></tr>
+</tbody></table>
+<p>訂正を後続の判断までにとどめると、予測式自体は変わらないため反応の予測精度は同じです。予測規則まで変えると、従来の方式と判定が異なる新規予測が15,744件ありました。</p>
+<figure><div class="stripes"><span>誤答から正答</span><i class="c2" style="width:66.97%"></i><b>6,315</b><span>正答から誤答</span><i class="c3" style="width:100%"></i><b>9,429</b></div>
+<figcaption>予測を出した時点で比較すると、差し引き3,114件の正答減です。判定を変えなかった186,917件は図から除きました。</figcaption></figure>
+<p>予測規則まで更新した方式と従来方式の差は、反応予測で<strong>−1.54ポイント</strong>（95%区間 −1.69〜−1.39）、未知の回路の初手で<strong>−0.10ポイント</strong>（−0.23〜＋0.02）でした。</p>
+<details><summary>最初の矛盾以降だけを比べる</summary><p>その試行で最初に矛盾を検出した時点以降に出した未観測の予測104,313件では、61.50%から58.51%になりました。全区間の予測確率の平均二乗誤差は0.2325から0.2438へ増えました。実測で訂正した後の値は、新規予測の得点に含めていません。</p></details>
+<details><summary>初手の採点と基準値</summary><p>未知回路でどちらか一方のゲートだけが出力を変えられる3,072問を採点します。正解はゲート1が1,920問、ゲート2が1,152問です。常にゲート1を選ぶと初手は62.50%、両群を同じ重みで平均すると50%です。いずれの方式も通常の初手正答率でこの固定戦略を超えませんでした。</p></details>
+</section>
+<section><h2><small>04</small>照合機会と再学習の方法を変える</h2>
+<h3>すべての予測を検証できる場合</h3>
+<p>後半160件を、前半と同じ場面で反対側のゲートを操作する記録に入れ替えました。未確認の103,061件をすべて照合できました。未知回路の初手は従来53.65%、再構築53.70%。差は＋0.05ポイント（95%区間 −0.09〜＋0.18）です。</p>
+<p class="note">後半に新しい未観測の反応を予測する場面はありません。最後には全件が実測で固定されるので、後続の判断まで直す方式と予測規則まで直す方式は同じ初手になります。観察内容も変わるため、この試験では各方式を同じ記録の中で比較します。</p>
+<h3>初期学習の実測を含めて再構築する場合</h3>
+<p>主試験の結果を受けて追加した探索的な試験です。両方の操作を実測した組をその時点までの全記録から集め、似た場面ごとの頻度から反応確率を計算し直しました。通常の観察順序に戻し、更新時点を変えています。</p>
+<table><thead><tr><th>再学習の条件</th><th>平均回数</th><th>反応予測</th><th>初手</th></tr></thead><tbody>
+<tr><td>従来</td><td>0</td><td>61.09%</td><td>53.73%</td></tr>
+<tr><td>照合直前の予測と矛盾</td><td>3.39</td><td>59.27%</td><td>53.60%</td></tr>
+<tr><td>当初の予測と矛盾</td><td>3.33</td><td>59.24%</td><td>53.62%</td></tr>
+<tr><td>照合のたび</td><td>8.33</td><td>58.72%</td><td>53.59%</td></tr>
+<tr><td>観察のたび</td><td>320</td><td>57.96%</td><td>53.56%</td></tr>
+</tbody></table>
+<p>この頻度表では、矛盾があったときに限って再学習する方が、毎回再学習する場合よりも反応予測の正答率が1.31ポイント高くなりました。従来の予測を上回る条件はありませんでした。頻度表は元の予測式と参照範囲や重みが異なり、更新回数も異なります。</p>
+</section>
+<section><h2><small>05</small>実験の仕様と限界</h2>
+<p>4ビット入力の合成回路480個を6分割し、各分割で未知の80回路を評価します。初期状態は24ラウンド計768件の観察と自己操作です。その後の320往復では毎回、1手目で観察されなかった操作の反応を予測し、2手目でその反応を含む次の入力に対する操作を選びます。2手目の結果は生成せず、外部へ操作も送りません。</p>
+<details><summary>再構築の計算</summary><p>主試験では、他者が選んだゲート、出力変化の有無、通常出力の組で8群に分けます。照合できた同一事象の最初の予測を1件だけ使い、群ごとに「実測値 − 従来式の予測確率」の合計を件数＋1で割ります。矛盾を検出した時点で、正解例も含めてこの補正を再計算します。</p><p>未確定の予測と新しい予測に補正を足し、0から1に収めます。訂正した反応が2手目の入力を変える場合は、それに依存する後続の判断も古い順に計算し直します。過去の観察情報は当時の値で固定し、当初の予測と更新後の記憶は別に保存しました。再計算のための計算量は各方式で異なります。</p></details>
+<details><summary>追加情報を公開した場合</summary><p>入力ごとに出力の変更が可能かも公開する条件では、通常の観察で226,497件中3,141件を照合できました。従来から予測規則の再構築に変えると、反応予測は84.80%から83.52%、未知回路の初手は58.87%から58.86%でした。公開情報によって訓練候補も152回路から360回路に変わります。</p></details>
+<details><summary>検算と区間の読み方</summary><p>前回の320往復と、通常の観察全件、元の予測確率、従来方式の初手を照合しました。別の逐次実装で主試験32通りと追加試験16通りを検算しました。6分割をまとめた128抽選を同じ組のまま10,000回復元抽出し、差の2.5・97.5百分位を示しています。固定した480回路の観察履歴によるばらつきを表します。追加比較には多重比較の補正を行っていません。</p></details>
+<p class="note">結果が示すのは、今回の合成回路と予測方法で、誤りの訂正が別の場面にどう波及したかです。結果の適用範囲は、この合成回路と予測方法に限られます。</p>
+</section></main>
+<footer><span>AION–KAIROS　/　REBUILD</span><span>2026.12.29　·　合成回路実験</span></footer>
+</body></html>

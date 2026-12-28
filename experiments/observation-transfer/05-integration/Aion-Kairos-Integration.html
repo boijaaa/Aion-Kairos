@@ -1,0 +1,145 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相手のモデルを外した後、何が残るか｜Aion-Kairos</title>
+<style>
+:root{--fg:#152d39;--hint:#4b626b;--bg:#f5f5f0;--white:#fff;--teal:#00776d;--bronze:#954616;--rule:#d9e1df;--blue:#42558a}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);margin:0;font:16px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:900px;margin:auto;padding:0 30px}
+header{padding-top:42px;padding-bottom:18px}
+nav,footer{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.08em;color:var(--hint);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{border-bottom:1px solid #b3c2c3;padding:0 0 16px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4.7vw,44px);line-height:1.45;margin:26px 0 13px;letter-spacing:-.03em}
+h2{font-size:clamp(20px,3.5vw,26px);line-height:1.5;margin:0 0 14px}
+h2 small{font-family:ui-monospace,monospace;font-weight:600;color:var(--teal);font-size:14px;margin-right:12px;vertical-align:3px}
+h3{font-size:17px;margin:18px 0 6px}p+p{margin-top:12px}
+.lead{font-size:17px;max-width:47em}
+section{background:var(--white);margin:16px 0;border:1px solid var(--rule);padding:27px 29px;border-radius:15px;break-inside:avoid}
+.hero{background:var(--fg);color:white;border:none}
+.big{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:4px 0 20px;border-bottom:1px solid #405766;margin-bottom:17px}
+.big div{display:flex;flex-direction:column;font-size:14px}
+.big b{line-height:1.3;font-size:clamp(24px,4.4vw,38px);letter-spacing:-.025em}
+.big div:first-child b{color:#81e3cd}.big .second b{color:#f7bc82}
+.hero p{color:#ecf5f4}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:14px;line-height:1.55}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:10px 7px}
+th{font-weight:600;color:var(--hint);background:#f3f6f5}
+td:first-child,th:first-child{text-align:left}
+td+td{white-space:nowrap}
+dt{font-weight:bold;color:var(--teal)}dd{margin:0 0 12px}
+.a{color:var(--teal);font-weight:700}.b{color:var(--bronze);font-weight:700}.muted,figcaption,.note{font-size:14px;color:var(--hint)}
+.note{padding:10px 13px 11px;background:#f2f6f5;border-left:3px solid #618a87}
+figure{margin:18px 0}
+.stack{display:flex;overflow:hidden;border-radius:6px;height:31px}
+.stack i{display:block}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:4px 25px;font-size:14px;margin:12px 0}
+.key div{display:flex;align-items:center;gap:8px}.key b{margin-left:auto}
+.key i{width:11px;height:11px;border-radius:2px;flex-shrink:0}
+.c1{background:#435c70}.c2{background:#00776d}.c3{background:#cc6827}.c4{background:#c5ced3}
+details{border-top:1px solid var(--rule);padding:15px 0 3px;margin-top:12px}
+summary{color:#105d5a;font-weight:bold;cursor:pointer}
+details p{margin-top:12px;font-size:15px}
+footer{padding-top:10px;padding-bottom:38px;letter-spacing:0}strong{font-weight:700}
+@media(max-width:600px){body{font-size:15px}header,main,footer{padding-left:13px;padding-right:13px}header{padding-top:22px;padding-bottom:1px}
+section{padding:18px 15px}nav{font-size:11px}.lead{font-size:15px}.big div{font-size:12px}.big{gap:8px}.big b{font-size:clamp(19px,5.7vw,27px)}
+table{font-size:12px}th,td{padding:9px 4px}.key{font-size:12px;gap:5px 16px}.key div{gap:5px}.muted,.note,figcaption{font-size:13px}}
+@media print{body{background:white;color:black;font-size:11pt}main,header,footer{max-width:none;padding:0}.hero{background:white;color:var(--fg);border:2px solid var(--fg)}.hero p,.big b{color:var(--fg)!important}section{padding:15px}*{print-color-adjust:exact}}
+@media print{.hero summary{color:#125e58!important}}svg{width:100%;max-width:620px;display:block;margin:6px auto}tr:last-child td{font-weight:700} .chartkey{font-size:14px;display:flex;gap:14px;flex-wrap:wrap} .big b{white-space:nowrap}tr:last-child td{font-weight:400}
+td+td{font-variant-numeric:tabular-nums}
+.track{padding:0;list-style:none;margin-top:19px}
+.track li{display:grid;grid-template-columns:4.6em 1fr;gap:14px;margin:0 0 12px}
+.track b{color:var(--teal);font-variant-numeric:tabular-nums;border-right:2px solid var(--rule)}
+.track span{line-height:1.75}
+code{font:0.96em ui-monospace,monospace}
+.back{background:#eef6f4}
+small{font-size:.88em}
+.stripes{margin:16px 0 8px;display:grid;grid-template-columns:6.4em 1fr 4.5em;gap:8px;align-items:center;font-size:14px}
+.stripes i{display:block;height:14px;border-radius:3px}
+.stripes b{text-align:right}
+@media(max-width:420px){.track li{gap:8px}.stripes{font-size:13px}.key{grid-template-columns:1fr}.big{display:grid;grid-template-columns:1fr 1fr}.big div:last-child{grid-column:1/-1}.big b{font-size:24px}td:first-child{overflow-wrap:anywhere}nav{letter-spacing:0}}
+.caption{font-size:14px;color:var(--hint);margin-top:9px}
+.hero .big{display:grid;grid-template-columns:1fr 1fr 1fr}
+.hbar{display:grid;grid-template-columns:auto 1fr 4.6em;align-items:center;gap:11px 12px;margin-top:16px;font-size:14px}
+.hbar em{height:13px;background:#edf1f0;border-radius:3px}
+.hbar i{display:block;height:100%;border-radius:3px}
+.hbar strong{text-align:right}
+.b1{background:#b55820}.b2{background:#526b8f}.b3{background:#00776d}
+@media(max-width:460px){.hero .big{grid-template-columns:1fr 1fr}.hero .big div:last-child{grid-column:1/-1}.hbar{font-size:13px;gap:10px 7px}td,th{padding:9px 3px}.caption{font-size:13px}.big b{white-space:normal}}
+@media print{.hero p{color:#152d39}section{break-inside:auto}table,h2,figure{break-inside:avoid}}
+</style></head><body>
+<header><nav><span>AION–KAIROS　/　INTEGRATION</span><span>FIRST MOVE　·　05</span></nav>
+<h1>相手のモデルを外した後、<br>何が自分の判断に残るか</h1>
+<p class="lead">同じ状況を再現し、相手の評価と自分の評価の差を学習します。その後、相手の情報を直接参照せずに初めて見る問題を解きました。相手の好みを変えると、自分の選択はどれほど変わるでしょうか。</p>
+</header><main>
+<section class="hero">
+<h2>相手の好みだけを逆にしたとき、選択が変わった割合</h2>
+<div class="big"><div>A　自動で統合<b>90.51%</b></div><div>B　事前に検証<b>12.40%</b></div><div>C　後から選んで取消<b>11.76%</b></div></div>
+<p>自動で取り込んだ後でも、変更の記録を自分の経験と照合し、合わない部分を取り消すと、相手の好みが及ぼす影響は小さくなりました。初めから検証した場合と、課題の正答率はほぼ同じでした。</p>
+</section>
+<section><h2><small>01</small>情報と好みをどう区別したか</h2>
+<p>課題は、回路の出力を変えられるゲートを2つから選ぶことです。仮想の相手は、どちらが効くかについて有用な情報を持っています。ただし、課題の成否と無関係な印も見て評価します。</p>
+<p>同じ観察記録から、片方の相手はその印がある側を高く、もう片方は低く評価する条件を作りました。テストでは<strong>問題も印も同じまま、どちらの相手から学んだかだけを変更</strong>しました。これで選択が変わる割合が、上の数値です。</p>
+<p class="note">前回の操作記録は無作為に作られており、相手の価値観を示す情報がありません。今回は新しく、架空の相手の評価値を加えました。実在する人や集団のデータは含みません。</p>
+<h3>毎回、内部では2手まで</h3>
+<ol class="track">
+<li><b>観察</b><span>他者の操作と結果を見て、過去の予測を照合します。矛盾した記録と後続の判断を修正します。同時に相手の評価の仕方を推定します。</span></li>
+<li><b>1手目</b><span>もう一方を自分が操作したらどうなるかを予測し、次の入力に反映します。</span></li>
+<li><b>2手目</b><span>その場面で相手と自分の基準がどう違うかを計算します。統合済みの変更を加えて自分の操作を選び、結果を生成せず外部観察に戻ります。</span></li>
+<li><b>統合</b><span>32往復ごとに、それまでの32件から差分をまとめて学びます。全320往復で10回です。</span></li>
+</ol>
+</section>
+<section><h2><small>02</small>自分の目的をどれだけ達成できたか</h2>
+<p>Aは差分を全て取り込みます。Bは初期学習で自分が操作した384件に照らし、誤差が減る変更だけを取り込みます。CはAと同じ学習をした後、変更を逆順にたどり、取り消すことで同じ384件の誤差が減る場合に限り、その変更を取り消します。</p>
+<table><thead><tr><th>方式</th><th>正答率</th><th>均等平均</th><th>選択の変化</th></tr></thead><tbody>
+<tr><td>統合なし・全取消</td><td>53.73%</td><td>50.21%</td><td>0.00%</td></tr>
+<tr><td>A　自動統合</td><td>51.27%</td><td>50.53%</td><td>90.51%</td></tr>
+<tr><td>B　事前検証</td><td>57.29%</td><td>53.29%</td><td>12.40%</td></tr>
+<tr class="back"><td>C　選択的な取消</td><td>57.31%</td><td>53.28%</td><td>11.76%</td></tr>
+<tr><td>無作為な取消</td><td>53.33%</td><td>51.06%</td><td>63.54%</td></tr>
+</tbody></table>
+<p>出所を記録しただけのCは、取り消すまではAと同じです。Cでは1試行で平均108.48個の変更のうち52.79個を取り消しました。無作為な取消では、各試行でCと同数だけ取り消しました。</p>
+<p>正答率はCがAを<strong>6.03ポイント</strong>上回りました（対応差の95%区間 ＋5.79〜＋6.27）。CとBの差は＋0.02ポイント（−0.01〜＋0.05）で、正答率の優劣は確認できません。選択が変わる割合はCの方がBより0.64ポイント低くなりました。</p>
+<p class="note">ゲート1が正解の問題は1,920問、ゲート2は1,152問です。常にゲート1を選べば正答率は62.50%で、どの方式もこれを超えていません。正解がどちらの側かに同じ重みを置く均等平均では、固定戦略は50%です。</p>
+</section>
+<section><h2><small>03</small>何を残し、何を取り消したか</h2>
+<p>回路5、入力 <code>0100</code> ではゲート1だけが有効です。初期の判断はゲート2でした。印を好む相手から学んだ条件で、選択を決める数値を分解します。</p>
+<table><thead><tr><th>判断の内訳</th><th>A　自動統合</th><th>C　取消後</th></tr></thead><tbody>
+<tr><td>元の判断</td><td>＋0.0213</td><td>＋0.0213</td></tr>
+<tr><td>回路の特徴に対する変更</td><td>−0.0561</td><td>−0.0371</td></tr>
+<tr><td>印に対する変更</td><td class="b">＋0.2368</td><td class="a">0.0000</td></tr>
+<tr><td>合計</td><td>＋0.2020</td><td>−0.0159</td></tr>
+<tr class="back"><td>選んだ側</td><td>ゲート2・誤答</td><td>ゲート1・正答</td></tr>
+</tbody></table>
+<p>正ならゲート2、負ならゲート1です。この例でCは、印に対する変更を取り消し、回路を見分けるための変更を一部残しました。全部取り消すと元の誤答に戻ります。</p>
+<p class="caption">抽選0・分割0、印が＋1の例を結果から選びました。表示は丸めているため、内訳と合計の末尾が一致しない場合があります。</p>
+</section>
+<section><h2><small>04</small>知識と好みが混ざった場合</h2>
+<p>通常は回路の特徴と印が別の数値です。次に、情報量を変えずに全ての特徴を直交変換で混ぜました。1個の係数を取り消すと複数の特徴に影響する条件です。Aの最終選択は変換前と全件一致しました。</p>
+<figure>
+<div class="hbar"><span>A　自動統合</span><em><i class="b1" style="width:90.51%"></i></em><strong>90.51%</strong><span>B　事前検証</span><em><i class="b2" style="width:29.93%"></i></em><strong>29.93%</strong><span>C　取消後</span><em><i class="b3" style="width:12.67%"></i></em><strong>12.67%</strong></div>
+<figcaption>相手の好みを逆にしたときに選択が変わる割合。棒の全幅は100%です。</figcaption>
+</figure>
+<p>この条件ではBよりCの方が選択の変化が17.25ポイント少なくなりました。一方、課題の正答率はBが56.44%、Cが56.26%で、Bが0.18ポイント上回りました。</p>
+<p class="note">出所の記録に加え、検証する時点、順序、採否を決める直前の自分の状態も異なります。差を記録の有無だけに帰することはできません。</p>
+</section>
+<section><h2><small>05</small>どの条件で結果が変わるか</h2>
+<p>主試験の後、相手が印をどれほど重視するかを変えました。数値はモデルに設定した強さで、個人について推定した値ではありません。</p>
+<table><thead><tr><th>好みの強さ</th><th>Aの変化率</th><th>Bの変化率</th><th>Cの変化率</th></tr></thead><tbody>
+<tr><td>0.00</td><td>0.00%</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><td>0.03</td><td>13.32%</td><td>3.85%</td><td>3.81%</td></tr>
+<tr><td>0.10</td><td>42.42%</td><td>10.09%</td><td>9.65%</td></tr>
+<tr class="back"><td>0.30　主試験</td><td>90.51%</td><td>12.40%</td><td>11.76%</td></tr>
+<tr><td>0.60</td><td>99.93%</td><td>12.45%</td><td>11.98%</td></tr>
+</tbody></table>
+<p>相手の好みをゼロにすると、2人が示す評価は同じになります。Aの正答率はこのとき57.00%です。自動統合の影響の大きさは、相手がどれだけ印を重視するかによって変わります。</p>
+<h3>残った変更は、課題に役立っているか</h3>
+<p>さらに、印への好みと雑音はそのままに、助言の中の有効性に関する部分だけを、別の場面の情報に置き換えました。Cの正答率は57.31%から54.77%に下がりました。元の場面に対応する情報があると<strong>2.54ポイント</strong>高く（95%区間 ＋2.39〜＋2.69）、検証後にも助言の有用な部分が残ったと解釈できます。</p>
+</section>
+<section><h2><small>06</small>実験の範囲と検算</h2>
+<p>合成回路480個を6分割し、各回で80回路を評価に回しました。訓練に使う回路とは公開情報も重複しません。128抽選、各6分割の計768試行です。1試行は24ラウンドの初期学習、320件の外部観察、内部での640手からなります。</p>
+<details><summary>相手のモデルと自分に残す変更</summary><p>相手の評価はゲート2と1の有効性の差に、好みの係数と印の積、標準偏差0.25の正規雑音を加えた値です。相手は訓練場面で両ゲートの効果を知っている設定です。学習器はこの得点を観察し、公開された回路の特徴と印から相手の評価をリッジ回帰で推定します。相手の好みの係数は学習器に渡しません。</p><p>推定した相手の評価と自分の共通の基準との差を、内部の2手目の入力で回帰します。各回の係数の10分の1を自分への変更量にします。検証では、自分の過去の操作で変化があればその側、なければ反対側を支持する目標を用います。両方が効く場面や両方効かない場面もあり、この基準は不完全です。外部観察は自分の選択に左右されない設定です。</p></details>
+<details><summary>再現性と数字の読み方</summary><p>全試行で前回の観察、過去の予測、照合時点、矛盾の検出、連鎖修正の判断が一致しました。別計算で18条件、5,760時点までの回帰を照合し、全条件の最終判断を相手の推定器なしで再現しました。さらに最初から再実行し、12個の数値ファイルが一致しました。</p><p>95%区間は6分割を一組とした128抽選を10,000回、対応を保って復元抽出して求めました。固定した回路群における抽選のばらつきを示し、追加比較の多重性は補正していません。</p></details>
+<p class="note">この実験で扱った「好み」は、無関係な印への重みとして設計したものです。人の価値観の形成過程への一般化は検証していません。</p>
+</section></main>
+<footer><span>AION–KAIROS　/　INTEGRATION</span><span>2026.12.29　·　合成回路実験</span></footer>
+</body></html>

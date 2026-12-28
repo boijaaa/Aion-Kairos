@@ -1,0 +1,13 @@
+stream,setting,scope,n,gained,lost,both_right,both_wrong
+natural,clean16,issued,202661,6315,9429,114385,72532
+natural,clean16,after_first,104313,6315,9429,54723,33846
+natural,clean16,issued_unresolved,196110,6205,9229,110587,70089
+natural,clean16,final_unresolved,196110,17102,24245,95571,59192
+natural,original32,issued,226497,984,3887,188181,33445
+natural,original32,after_first,39852,984,3887,30307,4674
+natural,original32,issued_unresolved,223356,975,3867,185556,32958
+natural,original32,final_unresolved,223356,3823,12826,176597,30110
+paired,clean16,issued,103061,952,1425,60894,39790
+paired,clean16,after_first,22967,952,1425,12477,8113
+paired,original32,issued,113956,163,404,95318,18071
+paired,original32,after_first,5931,163,404,4627,737

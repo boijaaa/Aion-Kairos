@@ -1,0 +1,116 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>あの場面で、自分が動いていたら｜Aion-Kairos</title>
+<style>
+:root{--fg:#152d39;--hint:#4b626b;--bg:#f5f5f0;--white:#fff;--teal:#00776d;--bronze:#954616;--rule:#d9e1df;--blue:#42558a}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);margin:0;font:16px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:900px;margin:auto;padding:0 30px}
+header{padding-top:42px;padding-bottom:18px}
+nav,footer{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.08em;color:var(--hint);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{border-bottom:1px solid #b3c2c3;padding:0 0 16px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4.7vw,44px);line-height:1.45;margin:26px 0 13px;letter-spacing:-.03em}
+h2{font-size:clamp(20px,3.5vw,26px);line-height:1.5;margin:0 0 14px}
+h2 small{font-family:ui-monospace,monospace;font-weight:600;color:var(--teal);font-size:14px;margin-right:12px;vertical-align:3px}
+h3{font-size:17px;margin:18px 0 6px}p+p{margin-top:12px}
+.lead{font-size:17px;max-width:47em}
+section{background:var(--white);margin:16px 0;border:1px solid var(--rule);padding:27px 29px;border-radius:15px;break-inside:avoid}
+.hero{background:var(--fg);color:white;border:none}
+.big{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:4px 0 20px;border-bottom:1px solid #405766;margin-bottom:17px}
+.big div{display:flex;flex-direction:column;font-size:14px}
+.big b{line-height:1.3;font-size:clamp(24px,4.4vw,38px);letter-spacing:-.025em}
+.big div:first-child b{color:#81e3cd}.big .second b{color:#f7bc82}
+.hero p{color:#ecf5f4}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:14px;line-height:1.55}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:10px 7px}
+th{font-weight:600;color:var(--hint);background:#f3f6f5}
+td:first-child,th:first-child{text-align:left}
+td+td{white-space:nowrap}
+dt{font-weight:bold;color:var(--teal)}dd{margin:0 0 12px}
+.a{color:var(--teal);font-weight:700}.b{color:var(--bronze);font-weight:700}.muted,figcaption,.note{font-size:14px;color:var(--hint)}
+.note{padding:10px 13px 11px;background:#f2f6f5;border-left:3px solid #618a87}
+figure{margin:18px 0}
+.stack{display:flex;overflow:hidden;border-radius:6px;height:31px}
+.stack i{display:block}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:4px 25px;font-size:14px;margin:12px 0}
+.key div{display:flex;align-items:center;gap:8px}.key b{margin-left:auto}
+.key i{width:11px;height:11px;border-radius:2px;flex-shrink:0}
+.c1{background:#435c70}.c2{background:#00776d}.c3{background:#cc6827}.c4{background:#c5ced3}
+details{border-top:1px solid var(--rule);padding:15px 0 3px;margin-top:12px}
+summary{color:#105d5a;font-weight:bold;cursor:pointer}
+details p{margin-top:12px;font-size:15px}
+footer{padding-top:10px;padding-bottom:38px;letter-spacing:0}strong{font-weight:700}
+@media(max-width:600px){body{font-size:15px}header,main,footer{padding-left:13px;padding-right:13px}header{padding-top:22px;padding-bottom:1px}
+section{padding:18px 15px}nav{font-size:11px}.lead{font-size:15px}.big div{font-size:12px}.big{gap:8px}.big b{font-size:clamp(19px,5.7vw,27px)}
+table{font-size:12px}th,td{padding:9px 4px}.key{font-size:12px;gap:5px 16px}.key div{gap:5px}.muted,.note,figcaption{font-size:13px}}
+@media print{body{background:white;color:black;font-size:11pt}main,header,footer{max-width:none;padding:0}.hero{background:white;color:var(--fg);border:2px solid var(--fg)}.hero p,.big b{color:var(--fg)!important}section{padding:15px}*{print-color-adjust:exact}}
+@media print{.hero summary{color:#125e58!important}}</style></head><body>
+<header><nav><span>AION–KAIROS　/　REPLAY</span><span>FIRST MOVE　·　02</span></nav>
+<h1>あの場面で、自分が動いていたら</h1>
+<p class="lead">他者が操作する前の状態に戻し、観察者が自分で選んだ手に差し替えました。<strong>見た場面で別の結果を予測する力と、初めての場面で手を選ぶ力を分けて測りました。</strong></p>
+</header>
+<main>
+<section class="hero">
+<div class="big"><div>実際に見た手<b>ゲート2</b></div><div class="second">自分なら選ぶ手<b>ゲート1</b></div><div>元の出力<b>1</b></div></div>
+<p>入力は 0111。ゲート2を操作すると出力が1から0に変わりました。ここで操作前に戻し、ゲート1を選んでいたらどうなったでしょうか。</p>
+<details open><summary style="color:#89e7d8">内部で再現した結果を読む</summary>
+<p>回路の作り方を知るモデルには、通常の出力が全て一致する候補が二つありました。ゲート2で出力が変わった事実を加えると、一つだけ残りました。その候補でゲート1だけを操作すると、<strong>出力は1のまま</strong>です。予測後に実際の回路で確かめても1でした。</p>
+<p>前回と同じ条件、抽選0、分割0の40件目。自分の手は相手の結果を知る前の記録から決めています。</p></details>
+</section>
+<section>
+<h2><small>01</small>何を観察し、何を想像したか</h2>
+<dl><dt>観察</dt><dd>初期の24回で768件を経験し、続く10回では自分から操作せず、他者の操作と結果を320件記録しました。1回あたり32件です。</dd>
+<dt>再現</dt><dd>観察が全て終わってから各場面を1度ずつ呼び戻しました。回路と入力を保ち、操作前の状態に戻して、ゲートだけを変えました。想像した結果を次の想像には使っていません。</dd>
+<dt>照合</dt><dd>予測を確定してから、実際の回路で別の手の結果を確かめました。過去にその回路と入力で別の手の結果を見たことがある場面は、予測の採点から外しました。</dd></dl>
+<p class="note">用意したのは480個の合成論理回路です。配線で6分割し、記録の抽選を128回繰り返しました。場面数は延べ件数です。人間や言語モデルの内面を測定した結果ではありません。</p>
+</section>
+<section>
+<h2><small>02</small>記憶だけで再現した場合</h2>
+<p>主試験では「どちらかの操作なら出力が変わるか」という手がかりを最初から隠しました。過去に両方の操作を見た似た場面を集め、他者の操作結果と一致する場面に絞って、自分の手の結果を予測しました。</p>
+<table><thead><tr><th>予測方法</th><th>別の手を全て予測</th><th>自分で選んだ手</th></tr></thead><tbody>
+<tr><td>採点対象</td><td>196,110件</td><td>97,962件</td></tr>
+<tr><td>場面の結果で絞らない</td><td>58.74%</td><td>57.69%</td></tr>
+<tr><td>他者と同じ結果を答える</td><td>61.06%</td><td>60.81%</td></tr>
+<tr class="a"><td>観察した結果で絞る</td><td>61.87%</td><td>60.89%</td></tr>
+</tbody></table>
+<p>右列では、当時の記録から「どちらなら出力を変えられそうか」を判断し、他者と違う手を選んだ場合に絞りました。見た結果をそのまま答える方法との差は＋0.08ポイントで、95%区間は−0.25〜＋0.43でした。</p>
+<h3>結果が変わる場面を見抜けたか</h3>
+<p>他者と自分の手で結果が違う場合、その違いを予測できたのは<strong>28.67%</strong>です。結果が同じ場合は81.66%を正しく予測しました。全体の正答率だけを見ると、この差が隠れます。</p>
+<details><summary>確率の誤差と厳しい未観測条件</summary>
+<p>左列で、予測確率と結果の二乗誤差は、絞らない場合の0.23815から、絞った場合の0.22981に減少しました。差の95%区間は−0.00884〜−0.00784です。小さいほど正確です。</p>
+<p>公開された情報が同じ別の回路でも、その手の結果を一度も観測していない64,338件に絞ると、正答率は58.31%から61.49%に上がりました。ただし常に「変わる」と答えた場合は61.68%でした。</p></details>
+</section>
+<section>
+<h2><small>03</small>同じ場面で、手がかりを変える</h2>
+<p>前回の記録と、その時点で自分なら選んだ手を固定しました。他者と手が異なり、自分の手の結果が未観測の<strong>110,008件</strong>を比較しました。</p>
+<table><thead><tr><th>内部で使った情報</th><th>正答率</th></tr></thead><tbody>
+<tr><td>見た結果をそのまま答える</td><td>59.18%</td></tr>
+<tr><td>似た場面を検索し、再生時だけ変更可否を隠す</td><td>58.90%</td></tr>
+<tr><td>回路の生成規則と通常出力</td><td>70.07%</td></tr>
+<tr class="a"><td>生成規則と通常出力に他者の結果を加える</td><td>79.11%</td></tr>
+<tr><td>似た場面を検索し、変更可否も使う</td><td>89.55%</td></tr>
+</tbody></table>
+<p>回路の規則をあらかじめ与えた場合、観察結果を使って候補を絞る効果は<strong>＋9.05ポイント</strong>でした。95%区間は＋8.82〜＋9.27です。回路を作る規則そのものは学習器に与えています。</p>
+<p class="note">89.55%の解釈には注意が必要です。変更可否が分かると、他者の操作で変化がなかった53,546件では、反対の手の結果を論理的に決められます。残りの56,462件だけで測ると79.69%です。</p>
+<details><summary>予測が外れた場面を見る</summary>
+<p>抽選0、分割0の6件目。入力1101で、他者がゲート2に介入しても出力は1のままでした。規則から考えた21候補が14候補になりました。自分のゲート1で変化すると予測する候補は6個だけで、多数決の予測は「1のまま」。実際は0になりました。</p></details>
+</section>
+<section>
+<h2><small>04</small>想像した後、未知の回路で動けるか</h2>
+<p>観察終了時点の状態を複製し、再生した320件を学習に使う方法を変えました。未経験の配線で片方のゲートだけが効く3,072問について、結果を受け取る前に選んだ一手を採点しました。</p>
+<table><thead><tr><th>方法</th><th>主試験</th><th>前回と同じ設定</th></tr></thead><tbody>
+<tr><td>初期状態で停止</td><td>51.79%</td><td>57.48%</td></tr>
+<tr><td>観察のみ</td><td>52.31%</td><td>58.16%</td></tr>
+<tr><td>自己介入を半分継続</td><td>52.00%</td><td>58.14%</td></tr>
+<tr><td>観察した事実を再学習</td><td>52.31%</td><td>57.80%</td></tr>
+<tr><td>他者の結果で絞らず想像</td><td>52.98%</td><td>58.44%</td></tr>
+<tr class="a"><td>他者の結果で絞って想像</td><td>52.97%</td><td>58.15%</td></tr>
+<tr><td>常にゲート1を選択</td><td>62.50%</td><td>62.50%</td></tr>
+</tbody></table>
+<p>主試験では観察のみより＋0.66ポイントでしたが、他者の結果で絞らず想像する方法との差は−0.01ポイントでした。前回と同じ設定での観察のみとの差は丸める前で−0.004ポイントです。</p>
+<p><strong>過去の場面で予測を改善できても、その効果が未知の場面の初手まで続くとは確認できませんでした。</strong></p>
+<details><summary>学習と検算</summary><p>想像では予測した変化確率を重み1で記録に加えました。正解がゲート1の問題が1,920問、ゲート2の問題が1,152問です。両側を均等に数えると主試験では観察のみ50.01%、想像後50.15%でした。</p>
+<p>主試験は通常出力だけが公開され、各分割で152回路を学習候補としました。前回の設定は変更可否も公開し、360回路を候補にします。両列では学習候補と記録も変わるので、手がかり単独の比較は第3節に限ります。</p>
+<p>区間は抽選ごとに6分割を統合し、対応のある差を抽選単位で10,000回復元抽出して算出しました。評価課題は固定です。全491,520場面を検算し、前回の3群の回路別判断184,320組がすべて一致しました。</p></details>
+</section>
+</main><footer><span>AION–KAIROS / COUNTERFACTUAL REPLAY</span><span>480回路 · 128反復</span></footer></body></html>
