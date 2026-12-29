@@ -1,0 +1,16 @@
+Aion-Epistemic 08. Design note before fitting. Exploratory, not externally preregistered.
+Question: can the prior one-bit departure be dropped, and an alternative rule
+induced without switch notification, side labels, deterioration threshold or
+a pre-encoded solution? Report action, classification, mediation, and costs.
+Primary evaluation restricted to histories with identical prior responses.
+Retain previous 8 actors and task losses. Use a generic reusable search over
+a three-input output remap, two anonymous symbols and a shared Boolean vote.
+Start with no tokens and the exact old output and decision rule. All options
+available before transition. Do not reset or branch the learner on transition.
+One anonymous symbol costs 2 points. Current errors + next three problem
+errors + query cost only. Search keeps running on a stationary stream as well.
+At unknown boundary the replay becomes a live immediate copy. Test persistent
+internal state vs an external reset, and a both-sides-identical null. Ablate
+the acquired calls separately at matched cost. Also constrain arity to 3,
+keep the old policy frozen, and test with no world change. Use paired new
+held-out tests. Distinguish abandonment, new use, and self-awareness.

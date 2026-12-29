@@ -1,0 +1,6 @@
+01_feasible  unsat
+02_unrestricted  unsat
+03_two_rows  unsat
+04_formula  unsat
+05_threshold  unsat
+06_mutant_drop_last_term  sat

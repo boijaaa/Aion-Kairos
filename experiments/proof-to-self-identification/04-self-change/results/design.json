@@ -1,0 +1,17 @@
+{
+ "horizon": 48,
+ "replicates": 8,
+ "temperature": 0.5,
+ "test_per_rep": 512,
+ "train_episodes": 16000,
+ "weights": [
+  2,
+  2,
+  3,
+  3,
+  5,
+  5,
+  6,
+  6
+ ]
+}

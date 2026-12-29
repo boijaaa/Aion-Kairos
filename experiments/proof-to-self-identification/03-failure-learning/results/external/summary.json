@@ -1,0 +1,31 @@
+{
+ "distance": {
+  "distance_AB": "unsat",
+  "distance_ABC": "unsat",
+  "distance_AC": "unsat",
+  "distance_BC": "unsat",
+  "distance_goal": "unsat"
+ },
+ "forbidden_overlap": "unsat",
+ "invalid_gate": "sat",
+ "transfer": {
+  "150": {
+   "counterexample": "unsat",
+   "expression": "((x0&x4)|(x1&x5))",
+   "wires": [
+    2,
+    7
+   ]
+  },
+  "254": {
+   "counterexample": "unsat",
+   "expression": "((x0&x4)|(x1&x5))",
+   "wires": [
+    2,
+    7
+   ]
+  }
+ },
+ "trials": 32,
+ "unconstrained_difference": 92
+}

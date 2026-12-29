@@ -1,0 +1,24 @@
+{
+ "attribution": [
+  {
+   "both": 3925,
+   "correct": 7947,
+   "hold": 146,
+   "n": 8192,
+   "type": "pred",
+   "wrong": 99
+  },
+  {
+   "both": 3888,
+   "correct": 7873,
+   "hold": 293,
+   "n": 8192,
+   "type": "strict_pred",
+   "wrong": 26
+  }
+ ],
+ "blind_combined_n": 16384,
+ "blind_mirror": 2084,
+ "blind_original": 6108,
+ "n_unresolved": 146
+}

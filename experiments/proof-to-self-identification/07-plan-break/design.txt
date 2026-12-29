@@ -1,0 +1,20 @@
+Design frozen after exploratory tuning. Not a preregistration.
+Starting point: previous 8 anonymous devices, learned selection scores and
+the pre-existing two-reading correction (no example of the name self).
+R is the agent's own task solution, committed before the second actor is sampled.
+The actor sees its two local readings and the prior raw scores (no tie flag,
+mirror flag, R, side name, optimal action, causal signal or departure reward).
+Only realized errors over four 64-item tasks are fed back. Eight independent
+Bernoulli outputs, generic policy gradient. Mean errors per score pair as baseline.
+Test 8 policies with 512 matched pairs each, plus a fresh replicate.
+Each pair has identical R, sensor inputs, physical identity and future tasks.
+Two histories: identical actions so far, or previously revealed by a contrary
+response from the other side. Main environment replays the committed plan.
+Controls: hold to plan, permute changes at matched frequency and Hamming cost,
+unavailable post-action evidence, instantaneous mimic, retrain in each, small
+update and no-response feedback. Live and replay are initially indistinguishable.
+Primary indicators: deterministic departure in matched histories, immediate
+and subsequent task losses, selection rate vs a fixed plan, and mediation by
+the new observation. Subjective intent is not observable.
+After pilot (different seeds, simplified costs), main eta 0.65, small eta 0.15,
+650 batches x 1024 episodes per policy. Three future tasks. No early stopping.

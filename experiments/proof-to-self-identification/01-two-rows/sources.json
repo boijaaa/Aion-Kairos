@@ -1,0 +1,56 @@
+[
+  {
+    "file": "vendor/aion/bits.py",
+    "url": "https://github.com/boijaaa/Aion-Kairos/blob/6c34758f5102cf9b5257c1fe8448e120f89b98a3/v0.6/questions/bits.py",
+    "sha256": "fe5fe5ed81dbce5020fffe30a2a62f32c86d4ebda7b701d54802350198c3b3a7",
+    "git_blob": "b44d924fa2b9d21e52e8730fae69e8f47eb537ef"
+  },
+  {
+    "file": "vendor/epistemic/engine.py",
+    "url": "https://github.com/boijaaa/Epistemic-Exoskeleton/blob/0bc09502c77306a851601a8e7f6b88be2742b0b1/experiments/v03_operator_synthesis/engine.py",
+    "sha256": "5015aaa18709dceb28973cceedc1b046b793fb80d5e659dc999f2026f607f60b",
+    "git_blob": "a04923d91c8c485ad1402034a351006066af7ff3"
+  },
+  {
+    "file": "vendor/aion/LICENSE",
+    "url": "https://github.com/boijaaa/Aion-Kairos/blob/6c34758f5102cf9b5257c1fe8448e120f89b98a3/LICENSE",
+    "sha256": "e6fa4a295676bfd5045ab2a17c33e29226d37be85ba883e732c4bc4fb5ce5659",
+    "git_blob": "cc6d93476a8a929e4f31b23165a03eb7e2c4c4e6"
+  },
+  {
+    "file": "vendor/epistemic/LICENSE",
+    "url": "https://github.com/boijaaa/Epistemic-Exoskeleton/blob/0bc09502c77306a851601a8e7f6b88be2742b0b1/LICENSE",
+    "sha256": "e6fa4a295676bfd5045ab2a17c33e29226d37be85ba883e732c4bc4fb5ce5659",
+    "git_blob": "cc6d93476a8a929e4f31b23165a03eb7e2c4c4e6"
+  },
+  {
+    "file": "vendor/aion/run.py",
+    "url": "https://github.com/boijaaa/Aion-Kairos/blob/6c34758f5102cf9b5257c1fe8448e120f89b98a3/experiments/bit-triangle-minimum/run.py",
+    "sha256": "c317c26a5d238e3d04f7aff1c660b3236a5f8c77f6de61bf3440d643abe6c62a",
+    "git_blob": "5249277c915d0b721c2863929fd3e048849638c8"
+  },
+  {
+    "file": "vendor/aion/minimum.py",
+    "url": "https://github.com/boijaaa/Aion-Kairos/blob/6c34758f5102cf9b5257c1fe8448e120f89b98a3/experiments/bit-triangle-minimum/minimum.py",
+    "sha256": "7fedfe81fc8850c255eb8a0019307a2f37c43161d6fd95e3e5e6da449639b0b7",
+    "git_blob": "59586926ef394250af033b11ee0d79ab22f0a498"
+  },
+  {
+    "file": "vendor/aion/oracle.py",
+    "url": "https://github.com/boijaaa/Aion-Kairos/blob/6c34758f5102cf9b5257c1fe8448e120f89b98a3/experiments/bit-triangle-minimum/oracle.py",
+    "sha256": "791156294eb6c65123e9fd46f861ddcb5e7cca384832098059f00c25467188f1",
+    "git_blob": "595431ccf7628bcc42f55b754436615626872d7a"
+  },
+  {
+    "file": "vendor/aion/predecessor.py",
+    "url": "https://github.com/boijaaa/Aion-Kairos/blob/6c34758f5102cf9b5257c1fe8448e120f89b98a3/experiments/bit-triangle-minimum/predecessor.py",
+    "sha256": "c03f6cf49511d0b51b5adb032f27c8caa7f77f2e716297c76cabefa2f96eb7d4",
+    "git_blob": "a3a727600102495ed2a5480f6f138459740dd7e8"
+  },
+  {
+    "file": "vendor/aion/locks.py",
+    "url": "https://github.com/boijaaa/Aion-Kairos/blob/6c34758f5102cf9b5257c1fe8448e120f89b98a3/experiments/bit-triangle-minimum/locks.py",
+    "sha256": "9f30ff5f8a564d3ad777856605a56a53568c999febafb18f0867c07e6bd49112",
+    "git_blob": "854e243f6ca46343ac6d57530a9703b9e049f5c8"
+  }
+]

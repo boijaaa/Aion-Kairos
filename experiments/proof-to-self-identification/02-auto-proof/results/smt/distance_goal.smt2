@@ -1,0 +1,12 @@
+; Counterexample to the positive equilateral goal projection
+(set-logic QF_LIA)
+(declare-const h0 Int)
+(assert (>= h0 0))
+(declare-const h1 Int)
+(assert (>= h1 0))
+(declare-const h2 Int)
+(assert (>= h2 0))
+(declare-const h3 Int)
+(assert (>= h3 0))
+(assert (not (and (= (and (= (+ h1 h2) (+ h2 h3)) (= (+ h2 h3) (+ h1 h3)) (> (+ h1 h2) 0)) (and (> h1 0) (= h1 h2) (= h2 h3))) (=> (and (= (+ h1 h2) (+ h2 h3)) (= (+ h2 h3) (+ h1 h3)) (> (+ h1 h2) 0)) (= (+ h1 h2) (* 2 h1))))))
+(check-sat)

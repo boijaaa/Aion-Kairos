@@ -1,0 +1,99 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失敗の数だけで、使える演算は増えるか</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafbf8;color:#172f38;font:16px/1.85 system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}header{background:#132f3c;color:#fff;border-top:6px solid #39bca3;padding:40px 0 33px}
+main,.inside,nav{max-width:890px;padding:0 32px;margin:auto}h1,h2{font-family:"Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:-.025em;line-height:1.45;margin:12px 0 13px}h1{font-size:clamp(27px,4.1vw,43px)}h2{font-size:clamp(22px,3.2vw,30px)}h3{font-size:18px;margin:23px 0 6px}
+p{margin:8px 0 14px}header p{max-width:750px;color:#deecf1}.label,.number{font-size:12px;letter-spacing:.09em;font-weight:700}.label{color:#91e2d0}.number,strong,summary,a{color:#076653}.note,footer{color:#44606c;font-size:14px}.contrast{color:#96371f}nav{padding-top:12px;padding-bottom:12px;display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;border-bottom:1px solid #d4dede}a{text-underline-offset:4px;overflow-wrap:anywhere}section{border-bottom:1px solid #d4dede;padding:32px 0 28px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;line-height:1.65}th,td{padding:10px 9px;border-bottom:1px solid #d7e0df}th{background:#e5eeed;font-weight:650}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#f2f6f4}.left td,.left th{text-align:left}
+.callout,.eq{border-left:4px solid #007562;background:#e8f4f0;padding:14px 18px;margin:16px 0}.warn{border-color:#ba5d36;background:#fbefe7}.eq{font:19px/1.7 Cambria,"Times New Roman",serif;overflow-wrap:anywhere}
+.board{margin:18px 0;background:white;border:1px solid #d5e2e0;border-radius:10px;padding:19px 23px}.bar{display:grid;grid-template-columns:minmax(144px,1fr) 1.7fr 68px;align-items:center;gap:12px;font-size:14px;margin:9px 0}.bar>b{text-align:right}.rail{height:15px;border-radius:2px;background:#eef2f0}.fill{display:block;height:100%;background:#087663;border-radius:2px}.neutral{background:#80949b}.rust{background:#bc6644}
+ul,ol{padding-left:1.4em}li{margin:5px 0}summary{cursor:pointer;font-weight:650}details{padding:8px 0}footer{padding:24px 0 44px}code{font-size:.92em;overflow-wrap:anywhere}
+@media(max-width:580px){main,.inside,nav{padding-left:16px;padding-right:16px}header{padding:25px 0}body{font-size:15px}.board{padding:13px}.bar{grid-template-columns:124px 1fr 52px;gap:5px;font-size:12px}td,th{padding:8px 5px;font-size:13px}section{padding:24px 0}.eq{font-size:17px}}
+@media print{header{background:white;color:#172f38;padding:10px 0}header p,.label{color:inherit}body{font-size:10.5pt}nav{display:none}section{padding:12px 0}h2,h3{break-after:avoid}table,.board,.callout{break-inside:avoid}.scroll{overflow:visible}.fill,.rail{print-color-adjust:exact}}
+</style></head>
+<body><header><div class="inside"><div class="label">AION–KAIROS　×　EPISTEMIC EXOSKELETON　 /　実験 03</div>
+<h1>失敗の数だけで、使える演算は増えるか</h1>
+<p>正解も誤った場所も渡さず、384問のうち何問解けなかったかだけを返すと、探索器は繰り返し使える演算を3個残した。ただし、同じ探索予算で解ける問題を増やすことはできなかった。</p></div></header>
+<nav><a href="#count">失敗総数</a><a href="#scope">実験設計</a><a href="#routing">使い分け</a><a href="#transfer">数学への転用</a><a href="#retention">再学習</a><a href="#limits">結論</a></nav>
+<main><section id="count"><div class="number">01　失敗総数だけを返す追試</div><h2>384問の失敗総数に応じて、何を残したか</h2>
+<p>変更を1回試すたびに、同じ384問を採点する。探索器に届くのは失敗総数だけで、どの課題が失敗したか、個々の入出力、正しい式、必要な演算数は伝えない。次は乱数シード0の全採択履歴である。</p>
+<div class="scroll"><table><thead><tr><th>変更試行</th><th>残した8ビットの値（十進）</th><th>失敗総数</th></tr></thead><tbody>
+<tr><td>開始時</td><td>なし</td><td>288 / 384</td></tr><tr><td>13</td><td>128</td><td>192 / 384</td></tr><tr><td>151</td><td>128、254</td><td>96 / 384</td></tr><tr><td>1,123</td><td>128、150、254</td><td><strong>0 / 384</strong></td></tr></tbody></table></div>
+<p>各値は3入力の組合せ8通りに対する出力を並べたもの。採択後に読み解くと、128 は3入力 AND、150 は1の個数が奇数のときに1となる XOR、254 は3入力 OR だった。<strong>32回中31回で同じ3個が残った。</strong> 残り1回の構成は150、168、254だった。</p>
+<h3>学習した演算を固定し、内部の式を変えた256問で評価</h3>
+<div class="board">
+<div class="bar"><span>変更なし</span><div class="rail"><i class="fill neutral" style="width:25%"></i></div><b>64</b></div>
+<div class="bar"><span>全体の失敗有無だけ</span><div class="rail"><i class="fill neutral" style="width:25%"></i></div><b>64</b></div>
+<div class="bar"><span>無作為に同数追加</span><div class="rail"><i class="fill neutral" style="width:25%"></i></div><b>64</b></div>
+<div class="bar"><span>偽の失敗総数</span><div class="rail"><i class="fill neutral" style="width:25.78%"></i></div><b>66</b></div>
+<div class="bar"><span>実際の失敗総数</span><div class="rail"><i class="fill" style="width:99.62%"></i></div><b>255.03</b></div>
+<div class="bar"><span>同一予算で再学習</span><div class="rail"><i class="fill rust" style="width:25%"></i></div><b>64</b></div>
+<div class="note">各棒は256問中の正解数。乱数を変えた32回の平均。問題集合は共通であり、32個の独立した数学課題ではない。</div></div>
+<p>実際の総数を返した条件は31回で256問、1回で225問が正解だった。追加した演算を1つずつ取り除くと、シード0ではどれを取り除いても256問から192問へ低下し、失敗する問題群もそれぞれ異なった。</p>
+<div class="callout warn"><b>探索量をそろえた場合。</b> 元の候補は31,480通り。追加演算1個につき232,512通りの配線が増える。3個で合計729,016通りになる。同数の演算を無作為に追加しても平均64問だったので、どの演算を残すかは効いている。一方、配線候補の総数を31,480に固定し、既存と追加の演算に均等配分して再学習すると、全32回で追加なしの64問にとどまった。学習後に予算だけ絞った場合は平均30.34問。限られた予算の賢い配分は未達である。</div>
+<p class="note">候補数は数式と配線の組合せの数で、実測の時間や一意な関数の数ではない。新しい配線には同じ関数を返す重複がある。採点は同じ結果となる照合をまとめて計算した。</p>
+</section>
+<section id="scope"><div class="number">02　何を与えたか</div><h2>探索器に渡した仕組みと、学習した内容</h2>
+<p>前回の必須入力を数える検出器、演算上限を引き上げる規則、反例の場所を教える仕組み、証明生成器を、今回の学習経路から外した。Aion-Kairos の質問選択と Epistemic-Exoskeleton の式の列挙を再利用した。前回解いたビット列問題の答えは学習に含めていない。</p>
+<div class="scroll"><table class="left"><thead><tr><th>設計時に用意</th><th>実行中に決定</th></tr></thead><tbody>
+<tr><td>8入力、2入力 AND・OR を最大4個使う基本の式</td><td>追加する8ビット値と、残す個数</td></tr>
+<tr><td>末尾に書き換え可能な3入力の演算を置ける配線</td><td>各組合せに対する0または1の出力</td></tr>
+<tr><td>ランダムな追加・削除・置換と、失敗数が減る変更を残す規則</td><td>どの試行でどの変更を採用するか</td></tr>
+<tr><td>別実験では失敗履歴を分ける決定木の学習手順</td><td>参照する履歴、分岐の閾値、選ぶ演算</td></tr>
+</tbody></table></div>
+<p>総数だけで学ぶ条件では、初期の追加演算は空。1回につき2,048回の変更を試し、失敗総数が同じなら演算が少ない方を残す。追加後は元の式と追加した演算の配線の和集合から、対象の全入力に正しく答える式が1つでも見つかれば、その問題を解けたと採点する。これは<b>毎回の問題に最適な道具を最初から選べたか</b>とは別の指標である。</p>
+<p>3入力の配線は F(A,B,P) とした。A と B は異なる2本の入力、P は既存の演算3個以内で作れる4,152個の関数の一つ。F の内容は8ビットで自由に決められる。演算の名前や正解表は学習器には入れていないが、3入力の演算を書き込めるようにしたのは設計側である。2入力演算だけの場合と同じ計算模型ではない。</p>
+<details><summary>課題の構成と学習・評価の分離</summary>
+<p>各問は8ビットの全256入力について一致を要求する。学習384問、内部の構造を変更した評価256問、新しい演算の評価96問を用意した。最初の2群は従来の式、論理和、論理積、奇数判定の4系統。最後の群は多数決と条件選択の2系統である。</p>
+<p>学習側では (a∨b)∧c∧d や (a∧b)∨c∨d を使い、評価側では (a∧b)∨(c∧d) や (a∨b)∧(c∨d) を使った。入力名の割り当てを変えた複数問を含む。正答が1となる入力数、各変数および各変数対が同時に1となる正答の個数の多重集合を調べ、3群をまたいで単なる変数名の置き換えで一致する問題がないことを確認した。</p>
+<p>機能の種類は実験者が選んでいる。学習中の編集器は真理値表や問題群のラベルを参照せず、各変更に対する数値だけを受け取る。問題作成と採点には正解が必要であり、外部採点器だけが保持する。</p></details>
+</section>
+<section id="routing"><div class="number">03　最初に行った実験</div><h2>必要なときだけ、正しい演算を選べるか</h2>
+<p>こちらでは1問につき、基本の式の集合または追加演算1個の配線集合を一つだけ選択する。100本の試しの式の失敗履歴を観測し、どの試行のどの閾値で設定を変えるかを深さ3までの決定木に学ばせた。訓練中は各設定の成否も返す。前節の総数だけの条件とは観測量が異なる。</p>
+<div class="scroll"><table><thead><tr><th>条件</th><th>学習384問</th><th>評価256問</th><th>新演算96問</th></tr></thead><tbody>
+<tr><td>元の演算だけ</td><td>96</td><td>64</td><td>0</td></tr>
+<tr><td>各試行の失敗有無だけ</td><td>96</td><td>64</td><td>0</td></tr>
+<tr><td>各試行の失敗件数</td><td>383</td><td><strong>202</strong></td><td>0</td></tr>
+<tr><td>学習時の対応を無作為化（平均）</td><td>95.69</td><td>61.84</td><td>0</td></tr>
+<tr><td>正答中の1の割合だけを使う対照</td><td>384</td><td>192</td><td>0</td></tr>
+<tr><td>失敗件数、候補数を統一</td><td>217</td><td>48</td><td>0</td></tr>
+</tbody></table></div>
+<p>失敗の有無だけでは、100本のどれも1回以上失敗するため、課題間で信号が変わらなかった。件数を使うと、元の式で解けなかった192問のうち191問を解けたが、元から解けた64問のうち<b class="contrast">53問を落とした</b>。出力の1の割合だけでも192問正解することから、件数が構造的な限界の認識につながったとは断定できない。</p>
+<p>候補数を統一した条件では、どの設定を選んでも正しい候補が残らない問題もある。全設定を合わせた到達可能数は132問で、実際には48問正解した。全候補を使う条件なら、新演算の96問も各問ごとに正しい設定が存在する。そこで0問だったのは、設定を選ぶ能力が転用できなかったためである。</p>
+</section>
+<section id="transfer"><div class="number">04　前回の数学問題への転用</div><h2>異なる2通りの演算で、同じ答えが出た</h2>
+<p>3本のビット列の各マスを反転し、3組の距離をどれも正の指定値 2k にする。3行のどこでも変更できる場合の最短手数を D、使える2行を最適に選んだ場合を C とする。判定したいのは C−D ≥ j かどうかである。j は任意の正整数とする。</p>
+<p>前回の8比較はそのまま使った。全員一致、Aだけ違う、Bだけ違う、Cだけ違う列の個数を (u,a,b,c) とする。a,b,c を並べ替えて x ≤ m ≤ z とし、e＝3k−a−b−c とする。e、x−k、m−k、z−k のそれぞれが j 以上か、−j 以下かを順に X₀,…,X₇ とした。</p>
+<p>学習を終えてから、幅3〜12で得られる20種類の比較パターンに対し、学習済みの演算を使って式を探索した。失敗件数から設定を一つだけ選ぶ方式は3入力 AND を選び失敗した。失敗総数で演算を蓄積した方式では、32回すべてで解ける式が含まれていた。</p>
+<div class="eq">P ＝ (X₀ ∧ X₄) ∨ (X₁ ∧ X₅)<br>解 1　OR(X₂, X₇, P)<br>解 2　XOR(X₂, X₇, P)</div>
+<p><strong>OR と XOR は、一般の8ビット入力256通りのうち92通りで異なる。</strong> それでもこの問題で両方が正解なのは、3つの入力のうち同時に真になれるのが高々1つだからである。</p>
+<p>たとえば X₂ が真なら、x−k ≥ j なので、中央値と最大値も k＋j 以上となる。すると e ≤ −3j で X₀ が偽、X₅ も偽になり、P は偽となる。X₇ が真のときも符号を逆にして同じ結論になる。X₂ と X₇ が同時に真になることもない。</p>
+<div class="callout"><b>外部検証の範囲。</b> 凍結後の解を前回の距離検証器で検査した。任意の幅、許容される k、正の j に対し、両式とも正解と異なる入力は存在しなかった。入力同士の重なりもなかった。1ビットだけ壊した演算には反例が出た。この説明と全幅での証明は学習後の外部検査であり、学習器が発見した証明戦略には数えていない。</div>
+<p class="note">P は2入力演算3個を使う。3入力 OR を2入力 OR に展開すれば合計5演算になる。XOR は元の AND・OR とは異なる演算である。前回の「2入力 AND・OR のみで最小5演算」という結論と整合する。</p>
+</section>
+<section id="retention"><div class="number">05　追加学習と忘却</div><h2>新しい失敗だけを見ると、前の能力はどうなるか</h2>
+<p>未経験の多数決と条件選択では、学習済みの演算をすべて使っても0/96だった。ここからは結果を見て追加した探索的な追試である。各系統16問、合計32問を追加学習に回し、残り64問で評価した。追加例と残りの問題には同じ論理構造があり、この追試が測るのは入力の割り当てが変わった場合の成績である。</p>
+<div class="scroll"><table><thead><tr><th>追加学習時に採点したもの</th><th>新64問</th><th>旧256問</th></tr></thead><tbody>
+<tr><td>追加学習前</td><td>0</td><td>255.03</td></tr>
+<tr><td>新32問のみ、同点なら短い構成を優先</td><td>64</td><td class="contrast">64</td></tr>
+<tr><td>新32問のみ、同点なら変更しない</td><td>64</td><td>197.03</td></tr>
+<tr><td>新32問と旧学習384問の合計</td><td>62</td><td><strong>256</strong></td></tr>
+</tbody></table></div>
+<p>表は32回の平均。古い問題を再評価した条件では全32回で旧256問を維持し、新64問は30回で全正解、2回で32問正解だった。評価対象の旧256問は追加学習に使っていない。</p>
+<p>新しい問題だけを採点し、同点なら短い構成を優先すると、今の評価に寄与しない演算を消しても不利にならない。シード0では128、150、254をすべて削除し、58と232だけが残った。古い学習問題も採点すると、元の3個に58と232を追加した。<b>何を再評価するかと、同点のときに何を捨てるかの両方が、能力の保持に影響した。</b></p>
+</section>
+<section id="limits"><div class="number">06　どこまで自発的だったか</div><h2>獲得できたものと、未検証のもの</h2>
+<ul>
+<li><b>獲得できた。</b> 個別の失敗箇所や正解を示されず、失敗総数の変化から、再利用できる具体的な演算とその組合せを選び出した。学習とは異なる内部構造の問題と前回の数学問題にも使えた。</li>
+<li><b>安定しなかった。</b> 1回で適切な設定を選ぶ能力。元から解ける問題への過剰な変更が起き、候補総数を固定すると成績の向上も消えた。</li>
+<li><b>確認できなかった。</b> 変更の仕方、書き換え可能な配線、探索の採択基準、証明法そのものの発明。学習器の出力に証明を書く自由形式の経路は設けていない。自分で証明できないという結論も出せない。</li>
+</ul>
+<p>失敗有無が1ビットだけの条件では、384問すべてが解けるまで失敗の信号が変わらない。1個の演算だけでは全問を解けず、同点で長い構成を受け入れないため、今回の変更規則では最初の追加が残らない。これは1ビットの情報一般に対する不可能性の証明ではない。</p>
+<p class="note">最初の実験は設定の使い分け、追試は演算の蓄積であり、異なる探索条件を別々に評価した。訓練時の課題には AND、OR、XOR を使う系統を設計している。したがって、これらの真理値表の再獲得は新しい論理演算の数学的発見を意味しない。</p>
+</section>
+<footer>使用したコード　
+<a href="https://github.com/boijaaa/Aion-Kairos/blob/6c34758f5102cf9b5257c1fe8448e120f89b98a3/v0.6/questions/bits.py">Aion-Kairos の質問選択</a> ／
+<a href="https://github.com/boijaaa/Epistemic-Exoskeleton/blob/0bc09502c77306a851601a8e7f6b88be2742b0b1/experiments/v03_operator_synthesis/engine.py">Epistemic-Exoskeleton の候補生成</a>
+<p>再現用一式には両リポジトリの使用部分、学習器、採点器、採択履歴、全条件の集計、数学問題の外部検査を収録。空の出力先で実験をやり直し、26ファイルの一致を確認した。</p></footer>
+</main></body></html>

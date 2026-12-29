@@ -1,0 +1,5 @@
+group,n,pairs,end_both,main_both,endpred_ok,endpred_hold,endpred_wrong,pred_ok,pred_hold,pred_wrong
+all,8192,4096,4051,3974,8102,90,0,8046,146,0
+loss_changed,7660,3830,3830,3743,7660,0,0,7558,102,0
+tied_different,442,221,221,208,442,0,0,426,16,0
+tied_identical,90,45,0,23,0,90,0,62,28,0

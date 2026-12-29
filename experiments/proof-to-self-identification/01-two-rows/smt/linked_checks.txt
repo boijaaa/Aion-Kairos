@@ -1,0 +1,6 @@
+07_selected_side  unsat
+08_all_coverage  unsat
+09_all_functions  unsat
+10_opt_coverage  unsat
+11_opt_functions  unsat
+12_common_column  unsat

@@ -1,0 +1,7 @@
+{
+  "changed_operator": "rejected: bad certificate",
+  "lost_bit_witness": "rejected: unmatched bounds",
+  "missing_branch": "rejected: open counterexample to one prediction",
+  "unjustified_jump": "rejected: unjustified growth",
+  "zero_weight": "rejected: bad certificate"
+}

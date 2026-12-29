@@ -1,0 +1,142 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同じ0を足すと、なぜ2手減るのか｜3本のビット列の等距離化</title>
+<style>
+:root{--ink:#132e39;--sub:#47616b;--sea:#006959;--line:#d2dfdf;--sky:#edf6f4;--sun:#ffdda2;--paper:#fafbf8;--red:#953b20}
+*{box-sizing:border-box}body{color:var(--ink);background:var(--paper);font:16px/1.85 system-ui,"Yu Gothic",sans-serif;margin:0;font-feature-settings:"palt" 1;font-variant-numeric:tabular-nums}
+main,header>div,nav{max-width:890px;padding:0 32px;margin:auto}header{background:var(--ink);color:white;padding:42px 0 38px}
+.tag,.no{font-size:12px;font-weight:750;letter-spacing:.11em}.tag{color:#99dece}.no{color:var(--sea);display:block;margin-bottom:7px}
+h1,h2{font-family:"Yu Mincho","Noto Serif CJK JP",serif;line-height:1.45;letter-spacing:-.025em}h1{font-size:clamp(27px,4.4vw,44px);margin:20px 0 14px}h2{font-size:clamp(23px,3.3vw,30px);margin:0 0 14px}h3{font-size:19px;margin:28px 0 7px}p{margin:10px 0 16px}header p{color:#dcecee;max-width:720px;margin:0}a{color:var(--sea);text-underline-offset:4px;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:6px 24px;padding-top:12px;padding-bottom:12px;font-size:14px;border-bottom:1px solid var(--line)}
+section{padding:36px 0;border-bottom:1px solid var(--line)}strong{color:var(--sea)}.note,small,footer{font-size:14px;color:var(--sub)}footer{padding:24px 0 48px}table{width:100%;border-collapse:collapse;font-size:15px;margin:15px 0}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:right}th{background:#e6efef;font-weight:650}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(even){background:#f4f7f6}.left td,.left th{text-align:left}.alert{color:var(--red);font-weight:700}
+.box{padding:17px 21px;margin:16px 0;background:var(--sky);border-left:4px solid var(--sea)}.box>p:first-child{margin-top:0}.box>p:last-child{margin-bottom:0}.eq{font:18px/1.8 Cambria,"Times New Roman",serif;letter-spacing:.015em;overflow-wrap:anywhere;margin:10px 0 12px}code{font-family:Consolas,monospace;font-size:.89em;overflow-wrap:anywhere}
+.demo{border:1px solid var(--line);padding:20px 24px;background:white;margin:20px 0 14px;border-radius:10px}.toolbar,.control,.stat{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.toolbar{justify-content:space-between;margin-bottom:14px}button{border:1px solid #a5bdbc;background:white;color:var(--ink);border-radius:6px;padding:7px 14px;font:inherit;line-height:1.5;cursor:pointer}button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #d6901e;outline-offset:2px}
+.board{max-width:570px;margin:20px auto 18px;display:grid;gap:4px;grid-template-columns:1fr repeat(12,1fr);text-align:center}.board span{border-radius:4px;line-height:2.07;font-weight:650}.board .digit{background:#edf2f3}.board .added{box-shadow:inset 0 0 0 2px var(--sea)}.board .flip{background:var(--sun);color:#602900}.board .num{font-size:12px;color:var(--sub)}.board .hidden{visibility:hidden}.stat{justify-content:space-between;font-size:15px}.control input{flex:1;min-width:70px;accent-color:var(--sea)}.control{margin:14px 0}.legend{font-size:13px;color:var(--sub);text-align:center}.legend b{background:var(--sun);padding:1px 5px}.legend em{border:2px solid var(--sea);padding:0 4px;font-style:normal}
+.list{padding-left:1.3em}li{margin:6px 0}details{padding:12px 0}summary{font-weight:700;color:var(--sea);cursor:pointer}
+@media(max-width:580px){body{font-size:15px}main,header>div,nav{padding-left:17px;padding-right:17px}header{padding:30px 0}section{padding:26px 0}th,td{padding:7px 4px;font-size:13px}.demo{padding:14px 10px}.board{gap:2px}.board .num{font-size:10px}.board span{font-size:14px}.box{padding:13px}.eq{font-size:17px}button{font-size:14px;padding:7px 10px}nav{gap:5px 14px}}
+@media print{body{background:white;color:#111;font-size:10.5pt}header{background:white;color:var(--ink);padding:10px 0}header p,.tag{color:var(--ink)}nav,.demo{display:none}h2,h3{break-after:avoid}table,.box,.eq{break-inside:avoid}section{padding:16px 0}main,header>div{padding:0 4px}a{color:inherit;text-decoration:none}}
+</style></head>
+<body><header><div><div class="tag">AION–KAIROS　×　EPISTEMIC EXOSKELETON</div>
+<h1>同じ0を足すと、なぜ2手減るのか</h1>
+<p>3本のビット列を等距離にする問題で、1行を固定する代償は最大2手。どの行を固定するか選べるとき、この上限に達する条件を、任意の幅・任意の3本について証明しました。</p></div></header>
+<nav><a href="#example">反転を追う</a><a href="#result">定理</a><a href="#proof">証明</a><a href="#learn">探索と盲点</a><a href="#check">検証</a></nav>
+<main><section id="example"><span class="no">01　具体例</span><h2>初めの距離は同じでも、最短手数は変わる</h2>
+<p>1手で、どれか1行の1桁を反転します。目標は、どの2行を比べても異なる桁の数が同じになり、しかもその数が正になることです。ここでは A をすべて0、B を先頭だけ1、C をすべて1とします。3行の末尾に0を1桁ずつ足して比べます。</p>
+<table><thead><tr><th>初期配置</th><th>3行使用可</th><th>最大2行</th><th>追加手数</th></tr></thead><tbody>
+<tr><td>11桁</td><td>7手</td><td><b>9手</b></td><td>2手</td></tr>
+<tr><td>12桁（共通の0を追加）</td><td>7手</td><td><strong>7手</strong></td><td>0手</td></tr></tbody></table>
+<div class="demo" id="demo" hidden><div class="toolbar"><div>
+<button id="a11" aria-pressed="true">11桁</button> <button id="a12" aria-pressed="false">12桁</button></div><b id="total"></b></div>
+<div id="board" class="board" aria-label="A、B、Cの現在のビット列"></div>
+<div class="legend"><b>黄色</b> は反転済み　<em>緑枠</em> は追加した列</div>
+<div class="control"><button id="prev" aria-label="1手戻る">−</button><input id="step" type="range" min="0" max="9" value="0" aria-label="反転手数"><button id="next" aria-label="1手進む">＋</button><button id="end">最後へ</button></div>
+<div class="stat" aria-live="polite"><b id="move"></b><span id="dist"></span></div></div>
+<p>2行の例では C を固定します。11桁では最終的な共通距離が6、12桁では8です。新しい列で A を1回反転できるようになると、目標の距離そのものを変えられます。</p>
+<p class="note">元の3辺はどちらも AB＝1、BC＝10、CA＝11。共通列の追加は入力の変更なので、反転の手数には数えません。幅ごとに固定する行を最適に選び直せます。</p>
+</section>
+<section id="result"><span class="no">02　定理</span><h2>追加手数は、3つの個数の中央値で決まる</h2>
+<p>幅 n ≥ 3 の任意の3本を、列ごとに4種類に分類します。全員が一致する列を U、A だけ違う列を A 型とし、B 型、C 型も同様に定めます。各個数を順に <b>u, a, b, c</b> と置きます。</p>
+<div class="box"><p>不一致の列数を s ＝ a＋b＋c ＝ 3t＋r（r ＝ 0, 1, 2）、a, b, c を小さい順に <b>x ≤ m ≤ z</b> とします。m が中央値です。3行使用可での最小手数を D<sub>★</sub>、使える2行を最も有利に選んだ最小手数を C<sub>★</sub> とします。</p>
+<p><strong>追加手数 Δ ＝ C<sub>★</sub> − D<sub>★</sub> は次の表で決まります。</strong></p></div>
+<table class="left"><thead><tr><th>条件</th><th>Δ</th></tr></thead><tbody>
+<tr><td>s ＝ 0</td><td>1</td></tr>
+<tr><td>s &gt; 0、r ＝ 0</td><td>0</td></tr>
+<tr><td>r ＝ 1</td><td>m &lt; t なら1、ほかは0</td></tr>
+<tr><td>r ＝ 2、u ＝ 0</td><td>min(2, max(0, t − m))</td></tr>
+<tr><td>r ＝ 2、u ≥ 1</td><td>m &gt; t＋1 なら1、ほかは0</td></tr></tbody></table>
+<p><b>元の予想との関係。</b> 1の立つ位置が A ⊊ B ⊊ C なら、p ＝ |B ∖ A|、q ＝ |C ∖ B| として (a,b,c) ＝ (p,0,q)。中央値は min(p,q) で、s ＝ 0 は起こりません。上表に代入すると、Aion-Kairos の <a href="https://github.com/boijaaa/Aion-Kairos/blob/6c34758f5102cf9b5257c1fe8448e120f89b98a3/experiments/bit-triangle-minimum/run.py#L97-L106">row_penalty_rule</a> にそのまま一致します。</p>
+<p><b>系。</b> 3行に同じ1列を追加すると、最大2行での最小手数は0〜2手減ります。<strong>2手減る必要十分条件は u ＝ 0、r ＝ 2、m ≤ t − 2</strong> です。これは Δ ＝ 2 の条件とも一致します。11桁の例は (a,b,c) ＝ (1,0,10)、t ＝ 3、m ＝ 1 です。</p>
+</section>
+<section id="proof"><span class="no">03　全ての幅に対する証明</span><h2>4種類の列の過不足を数える</h2>
+<h3>1　目標を固定した場合の最小手数</h3>
+<p>3辺の距離は a＋b、b＋c、c＋a です。これらが等しく正になるのは a ＝ b ＝ c ＝ k ≥ 1 のときに限ります。共通距離は 2k で、k は 1 以上 ⌊n/3⌋ 以下の整数です。目標 (n−3k, k, k, k) に対する現在の個数の余りを次のように書きます。</p>
+<div class="eq">δ ＝ (3k − s, a − k, b − k, c − k),　Σ δᵢ ＝ 0.</div>
+<p>1列のいずれかの行を反転すると、その列をほかの3種類のうち任意の1種類へ移せます。1手で余りを1個まで減らせるので、余った列を不足先へ直接移す方法が最短です。正の部分を (v)₊ ＝ max(0,v) とすると、</p>
+<div class="eq">D(k) ＝ Σ (δᵢ)₊ ＝ ½ Σ |δᵢ|.</div>
+<p>次に、たとえば C 行を固定します。U と C 型の間、A 型と B 型の間は直接移れません。残る4本の移動は、{U,C} と {A,B} の間をすべて結ぶ辺です。各側の |δᵢ| の和を L, R とすると、1手につき各側の和は高々1しか減らないので、少なくとも max(L,R) 手必要です。</p>
+<p>反対側にある余りと不足を、直接移せる間は相殺します。1手ごとに L, R は両方とも1ずつ減ります。残りがあれば、余りと不足は同じ側にしか残りません。反対側の型を経由すると、1組を2手で相殺できます。よって下限 max(L,R) を達成できます。固定する行を選ぶことは、4種類を2組に分ける3通りを選ぶことと同じです。</p>
+<h3>2　追加手数が生じるのは、符号が1対3に分かれるとき</h3>
+<p>固定した k について、2行での最小手数を C(k)、P(k) ＝ C(k) − D(k) とします。δ に0がある場合、または正負が2個ずつなら、同符号をまとめ、必要なら0で補って、両側の絶対値の和を D(k) ずつにできます。従って P(k) ＝ 0 です。</p>
+<p>残る場合は1対3です。1個だけ異なる符号の成分の絶対値は D(k) で、その成分と何を組にするかで費用が決まります。最小の絶対値と組ませればよいので、<strong>P(k) ＝ minᵢ |δᵢ|</strong> です。</p>
+<p>これを x ≤ m ≤ z で書き直します。3k &lt; s のとき、3個の正の成分があるなら最小は x−k、3個の負の成分があるなら最小の絶対値は min(s−3k, k−m) です。3k &gt; s は符号を逆にして同様です。従って、</p>
+<div class="box">
+<div class="eq">3k ≤ s　　P(k) ＝ min(s−3k, max(0, x−k, k−m))</div>
+<div class="eq">3k ≥ s　　P(k) ＝ min(3k−s, max(0, m−k, k−z))</div></div>
+<h3>3　両条件に共通する最適な k を決める</h3>
+<p>次の k<sub>★</sub> は D(k) と C(k) の両方を最小にします。ほかの k が同点になることもあります。</p>
+<div class="eq">k<sub>★</sub> ＝ max(1, min(⌊n/3⌋, ⌊(s＋1)/3⌋)).</div>
+<p>まず s/3 をまたがずに、整数 k を平均へ1歩近づけます。左側では D(k) ＝ Σ(v−k)₊、右側では D(k) ＝ Σ(k−v)₊ です。和は v ＝ x,m,z について取ります。左側なら z の項、右側なら x の項が少なくとも1減ります。一方、上の P(k) の式で |3k−s| は減り、max の値は高々1しか増えません。従って C(k) も増えません。</p>
+<p>あとは r が1または2で、t と t＋1 がともに可能な場合です。x,m,z のうち t＋1 以上の個数を H とすると、H は1または2です。D(t) の正の余りを t＋1 で数え直すと、H 個が各1減り、U 型の余り 3−r が加わります。従って D(t＋1) − D(t) ＝ 3−r−H です。</p>
+<table class="left"><thead><tr><th>r</th><th>H</th><th>D の差</th><th>C でも選べる k と理由</th></tr></thead><tbody>
+<tr><td>1</td><td>1</td><td>＋1</td><td>t。P(t) ≤ 1</td></tr>
+<tr><td>1</td><td>2</td><td>0</td><td>t。x ≤ t、m ≥ t＋1 なので P(t) ＝ 0</td></tr>
+<tr><td>2</td><td>1</td><td>0</td><td>t＋1。m ≤ t、z ≥ t＋1 なので P(t＋1) ＝ 0</td></tr>
+<tr><td>2</td><td>2</td><td>−1</td><td>t＋1。P(t＋1) ≤ 1</td></tr></tbody></table>
+<p>平均をまたげない場合は、近い側の端点が最適です。以上から k<sub>★</sub> が両方で使えると分かりました。</p>
+<h3>4　代入と境界条件</h3>
+<p>s ≥ 3 のとき、r ＝ 0 なら 3k<sub>★</sub> ＝ s です。r ＝ 1 なら k<sub>★</sub> ＝ t で x ≤ t。r ＝ 2 なら u ＝ 0 のとき k<sub>★</sub> ＝ t、それ以外は t＋1 で z ≥ t＋1 です。これらを P(k) に代入すると定理の表を得ます。s ＝ 0,1,2 はすべて k<sub>★</sub> ＝ 1 で、順に Δ ＝ 1,0,0 です。これで境界も含めて証明できました。□</p>
+<p><b>共通列を足す場合。</b> k<sub>★</sub> が変わる可能性があるのは u ＝ 0、r ＝ 2 の場合だけです。m ≤ t なら H ＝ 1 で D は変わらず、P は min(2,t−m) から0になります。m ≥ t＋1 なら H ＝ 2 で D は1減り、P は0から高々1になります。従って2手減るのは m ≤ t−2 の場合に限ります。□</p>
+</section>
+<section id="learn"><span class="no">04　探索と盲点</span><h2>41候補がそろって間違えた1問</h2>
+<p>もとのリポジトリには、包含関係から出発する予想と、固定した k での費用の求め方がありました。ここでは一般化の見通しを立てた後、予想式を正解ラベルに使わずに、2つのリポジトリで規則を復元できるか検査しました。</p>
+<ol class="list"><li><b>距離を求める。</b> Aion-Kairos の幅優先探索を利用。幅3〜15の3,861型について、反転できる行の組ごとにグラフ上の最短手数を求めました。距離 2k ごとの探索には、始点を一つにした版を追加しました。</li>
+<li><b>共通の k を探す。</b> ⌊(αu＋βs＋b)/d⌋ を可能範囲に収める2,640候補を比較。d は1〜9、α,β は0〜d、b は0〜d−1です。生き残った6組はすべて整数上で同じ式を表し、最小の分母は3でした。</li>
+<li><b>追加手数を問う。</b> 正の整数 j に対し「P(k) ≥ j か」を質問にしました。e ＝ 3k−s と置き、e, x−k, m−k, z−k をそれぞれ j 以上か、−j 以下かで表した計8ビットを用意しました。特徴量、式の型、探索上限は今回の設計です。</li>
+<li><b>関数を絞る。</b> Epistemic-Exoskeleton の <code>engine.search</code> で2入力 AND・OR の式を列挙し、全256入力で同じ関数をまとめました。Aion-Kairos の <code>choose</code> で予測が最も半々に割れる質問を選び、<code>keep</code> で絞りました。候補全員の予測が質問集合上で一致したら止め、別工程で全問を照合しました。</li></ol>
+<table><thead><tr><th>距離の条件</th><th>演算上限</th><th>初期関数</th><th>質問</th><th>停止時</th><th>照合後</th></tr></thead><tbody>
+<tr><td>最適な 2k<sub>★</sub></td><td>4</td><td>31,480</td><td>10</td><td>5</td><td>5</td></tr>
+<tr><td>任意の 2k</td><td>4</td><td>31,480</td><td>7</td><td>41</td><td class="alert">0</td></tr>
+<tr><td>任意の 2k</td><td>5</td><td>222,272</td><td>8</td><td>13</td><td>13</td></tr></tbody></table>
+<p><b>反例。</b> A＝0000、B＝0000、C＝1111 で k＝1 とします。C 型が4個あり、目標には U、A 型、B 型を1個ずつ作る必要があります。3回の直接移動には別々の3行を使います。1行を固定すると1個だけ迂回が必要で、最低4手。ところが4演算の探索で残った41候補は全員、追加1手以上かという問いに「いいえ」と答えました。</p>
+<p>同じ入力表現で上限を5に広げて初めから探索すると、先頭に残った式は次の4条件の論理和でした。これは証明の第2段で得た P(k) ≥ j と一致します。</p>
+<div class="box"><div class="eq">x ≥ k＋j　または　z ≤ k−j<br>または　(e ≥ j かつ m ≥ k＋j)<br>または　(e ≤ −j かつ m ≤ k−j)</div></div>
+<p>k<sub>★</sub> に限れば x ≥ k<sub>★</sub>＋j は起こりません。残り3条件で十分です。式が複数残る理由は、実際のビット列からは作れない入力に対して答えが違うためです。整数式で、任意の k では20パターン、最適な k<sub>★</sub> では19パターンしか現れないことと、残存関数すべてがその範囲で正しいことを確かめました。</p>
+<h3>なぜ4演算では足りなかったか</h3>
+<p>次の表の各行は、該当する1ビットだけが違い、正解が逆になる2つの入力です。数字は8ビットを下位から順に上記の比較へ割り当てた十進番号です。全例の個数・k・j・最小手数を再現用データの <code>essential.csv</code> に収録しています。</p>
+<table class="left"><thead><tr><th>不可欠な比較</th><th>正解が「はい」</th><th>正解が「いいえ」</th></tr></thead><tbody>
+<tr><td>e ≥ j</td><td>89</td><td>88</td></tr><tr><td>e ≤ −j</td><td>106</td><td>104</td></tr><tr><td>x ≥ k＋j（任意の k のみ）</td><td>86</td><td>82</td></tr><tr><td>m ≥ k＋j</td><td>89</td><td>73</td></tr><tr><td>m ≤ k−j</td><td>106</td><td>74</td></tr><tr><td>z ≤ k−j</td><td>169</td><td>41</td></tr></tbody></table>
+<p>2入力演算を g 個使う木の葉は g＋1 個です。6種類の入力に依存するには最低5演算、5種類なら最低4演算が必要です。上の式はそれぞれこの下限に達します。これは<b>用意した8比較の上での演算数</b>です。中央値や比較を計算する費用を含みません。</p>
+<details><summary>質問の順番を変えた結果</summary>
+<p>同じ質問集合に対し、最適な k<sub>★</sub>・4演算では、能動選択10問、ビット番号昇順19問、無作為順100回の平均15.62問でした。任意の k・5演算では、それぞれ8問、20問、17.44問でした。無作為順はシード0〜99を使用しました。</p>
+<p>質問数は、候補間の不一致が消えるまでに開いたラベルの数です。幅優先探索による事前の正解作成、k の探索、全件照合、証明の計算は別です。固定順と無作為順は、既に予測が一致している質問も順番通りに読みます。この比較から一般の証明探索での効率は判断できません。</p></details>
+</section>
+<section id="check"><span class="no">05　検証範囲</span><h2>有限の検算と、幅の上限を外した検証</h2>
+<p>幅3〜32のすべての (u,a,b,c) について、元のグラフ探索と公式が一致しました。列の入れ替えや列全体の0と1の反転で同じ個数になる入力は1型として数えます。</p>
+<table><thead><tr><th>幅</th><th>型数</th><th>Δ＝0</th><th>Δ＝1</th><th>Δ＝2</th></tr></thead><tbody>
+<tr><td>3〜15　探索</td><td>3,861</td><td>3,233</td><td>586</td><td>42</td></tr>
+<tr><td>16〜32　検算</td><td>55,029</td><td>41,767</td><td>12,449</td><td>813</td></tr>
+<tr><td>計</td><td><b>58,890</b></td><td>45,000</td><td>13,035</td><td>855</td></tr></tbody></table>
+<p>このうち、元の厳密な包含関係に対応する5,455型では、元コードの予想式も直接照合しました。幅16〜32は今回の式の探索から除外しましたが、元の研究ではこの範囲の包含例も観測済みです。</p>
+<p><b>整数式の検証。</b> Z3 で整数に上限を置かず、最適性、追加手数、探索で残った関数、共通列追加の効果など11件を調べました。反例を要求した11件はすべて充足不能でした。対照として z ≤ k<sub>★</sub>−j の項を外した式には反例がありました。3行がすべて000の場合、最適な k は1で、追加1手が必要です。</p>
+<p><b>分担。</b> 問題選択、特徴量と探索範囲の設計、グラフと式の対応付け、一般証明は今回の分析で行いました。リポジトリのコードは最短手数の算出、候補式の生成、質問の選択、候補の絞り込みを担いました。Z3 の検証対象は整数式に変換した後の部分です。数学上の初出や、任意の問題の自動証明能力は調べていません。</p>
+</section>
+<footer>参照したコード　
+<a href="https://github.com/boijaaa/Aion-Kairos/tree/6c34758f5102cf9b5257c1fe8448e120f89b98a3/experiments/bit-triangle-minimum">Aion-Kairos / Bit Triangle</a> ／
+<a href="https://github.com/boijaaa/Aion-Kairos/blob/6c34758f5102cf9b5257c1fe8448e120f89b98a3/v0.6/questions/bits.py">質問選択</a> ／
+<a href="https://github.com/boijaaa/Epistemic-Exoskeleton/blob/0bc09502c77306a851601a8e7f6b88be2742b0b1/experiments/v03_operator_synthesis/engine.py">Epistemic-Exoskeleton / 式の列挙</a><br>
+再現用一式には、出典・ライセンス、探索と検算のコード、結果、整数式の検証ファイルを収録しました。</footer>
+</main>
+<script>
+const examples=[{"before": ["00000000000", "10000000000", "11111111111"], "h": [0, 1, 0, 10], "minimum": {"AB": 9, "ABC": 7, "AC": 9, "BC": 10}, "paths": {"AB": {"after": ["11111000000", "11000111000", "11111111111"], "distance": 6, "moves": ["A1", "A2", "A3", "A4", "A5", "B2", "B6", "B7", "B8"]}, "ABC": {"after": ["01110000000", "10001100000", "11111100111"], "distance": 6, "moves": ["A2", "A3", "A4", "B5", "B6", "C7", "C8"]}}}, {"before": ["000000000000", "100000000000", "111111111110"], "h": [1, 1, 0, 10], "minimum": {"AB": 7, "ABC": 7, "AC": 9, "BC": 10}, "paths": {"AB": {"after": ["011110000001", "100001100000", "111111111110"], "distance": 8, "moves": ["A2", "A3", "A4", "A5", "A12", "B6", "B7"]}, "ABC": {"after": ["011110000001", "100001100000", "111111111110"], "distance": 8, "moves": ["A2", "A3", "A4", "A5", "A12", "B6", "B7"]}}}];
+const el=id=>document.getElementById(id);
+let active=0;
+function display(){
+ const item=examples[active], moves=item.paths.AB.moves, t=+el("step").value;
+ const rows=item.before.map(row=>row.split("")), changed=new Set(moves.slice(0,t));
+ for(const move of changed){let i="ABC".indexOf(move[0]),j=Number(move.slice(1))-1;rows[i][j]=String(1-Number(rows[i][j]))}
+ const n=rows[0].length,board=el("board");board.replaceChildren();
+ function cell(txt,cl){const span=document.createElement("span");span.textContent=txt;span.className=cl;board.append(span)}
+ cell("","");for(let j=1;j<=12;j++)cell(j,j<=n?"num":"hidden");
+ rows.forEach((row,i)=>{let r="ABC"[i];cell(r,"");for(let j=1;j<=12;j++)cell(row[j-1]||"",(j>n?"hidden":"digit")+(changed.has(r+j)?" flip":"")+(j===12?" added":""))});
+ function d(i,j){return rows[i].filter((v,k)=>v!==rows[j][k]).length}
+ el("dist").textContent="AB "+d(0,1)+"　BC "+d(1,2)+"　CA "+d(2,0);
+ el("move").textContent=t===0?"初期状態":t+"手目　"+moves[t-1]+" を反転"+(t===moves.length?"　等距離":"");
+ el("prev").disabled=t===0;el("next").disabled=el("end").disabled=t===moves.length;
+}
+function choose(i){active=i;let max=examples[i].paths.AB.moves.length;el("step").max=max;el("step").value=0;el("total").textContent="C を固定　最短 "+max+" 手";el("a11").setAttribute("aria-pressed",String(i===0));el("a12").setAttribute("aria-pressed",String(i===1));display()}
+el("a11").onclick=()=>choose(0);el("a12").onclick=()=>choose(1);
+el("step").oninput=display;
+el("prev").onclick=()=>{el("step").stepDown();display()};el("next").onclick=()=>{el("step").stepUp();display()};
+el("end").onclick=()=>{el("step").value=el("step").max;display()};choose(0);el("demo").hidden=false;
+</script>
+</body></html>

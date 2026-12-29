@@ -1,0 +1,516 @@
+{
+  "bfs_lookups": 25,
+  "candidate": {
+    "column": "0xfffffffffffffffffffffffffffffffffefefcfcfafaf0f0fefefcfcfafaf0f0",
+    "expression": "(x2|(x7|((x0&x4)|(x1&x5))))",
+    "gates": 5,
+    "left": 13
+  },
+  "checked": "minimal",
+  "diagnostic_reads": 10,
+  "evidence": {
+    "0": [
+      89,
+      88
+    ],
+    "1": [
+      106,
+      104
+    ],
+    "2": [
+      86,
+      82
+    ],
+    "4": [
+      89,
+      73
+    ],
+    "5": [
+      106,
+      74
+    ],
+    "7": [
+      169,
+      41
+    ]
+  },
+  "levels": [
+    4,
+    5
+  ],
+  "limit": 5,
+  "lower": 5,
+  "mode": "any",
+  "observations": [
+    {
+      "C": 2,
+      "D": 2,
+      "bit": 0,
+      "code": 1,
+      "h": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "j": 2,
+      "k": 1
+    },
+    {
+      "C": 2,
+      "D": 2,
+      "bit": 0,
+      "code": 2,
+      "h": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "j": 2,
+      "k": 1
+    },
+    {
+      "C": 1,
+      "D": 1,
+      "bit": 0,
+      "code": 9,
+      "h": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "j": 1,
+      "k": 1
+    },
+    {
+      "C": 2,
+      "D": 2,
+      "bit": 0,
+      "code": 41,
+      "h": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "j": 1,
+      "k": 1
+    },
+    {
+      "C": 1,
+      "D": 1,
+      "bit": 0,
+      "code": 66,
+      "h": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "j": 1,
+      "k": 1
+    },
+    {
+      "C": 2,
+      "D": 2,
+      "bit": 0,
+      "code": 73,
+      "h": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "j": 1,
+      "k": 2
+    },
+    {
+      "C": 2,
+      "D": 2,
+      "bit": 0,
+      "code": 74,
+      "h": [
+        0,
+        0,
+        1,
+        3
+      ],
+      "j": 1,
+      "k": 1
+    },
+    {
+      "C": 2,
+      "D": 2,
+      "bit": 0,
+      "code": 82,
+      "h": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "j": 1,
+      "k": 1
+    },
+    {
+      "C": 4,
+      "D": 3,
+      "bit": 1,
+      "code": 86,
+      "h": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "j": 1,
+      "k": 1
+    },
+    {
+      "C": 2,
+      "D": 2,
+      "bit": 0,
+      "code": 88,
+      "h": [
+        0,
+        0,
+        3,
+        3
+      ],
+      "j": 1,
+      "k": 2
+    },
+    {
+      "C": 4,
+      "D": 3,
+      "bit": 1,
+      "code": 89,
+      "h": [
+        1,
+        0,
+        4,
+        4
+      ],
+      "j": 1,
+      "k": 3
+    },
+    {
+      "C": 2,
+      "D": 2,
+      "bit": 0,
+      "code": 90,
+      "h": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "j": 1,
+      "k": 1
+    },
+    {
+      "C": 2,
+      "D": 2,
+      "bit": 0,
+      "code": 104,
+      "h": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "j": 1,
+      "k": 1
+    },
+    {
+      "C": 2,
+      "D": 2,
+      "bit": 0,
+      "code": 105,
+      "h": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "j": 1,
+      "k": 1
+    },
+    {
+      "C": 4,
+      "D": 3,
+      "bit": 1,
+      "code": 106,
+      "h": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "j": 1,
+      "k": 1
+    },
+    {
+      "C": 4,
+      "D": 3,
+      "bit": 1,
+      "code": 169,
+      "h": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "j": 1,
+      "k": 1
+    }
+  ],
+  "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "records": [
+    {
+      "action": "open",
+      "after": 31480,
+      "limit": 4,
+      "retained": 0,
+      "total": 31480
+    },
+    {
+      "action": "split",
+      "after": 15740,
+      "before": 31480,
+      "bit": 1,
+      "code": 86,
+      "essential": 0,
+      "limit": 4
+    },
+    {
+      "action": "split",
+      "after": 7816,
+      "before": 15740,
+      "bit": 1,
+      "code": 169,
+      "essential": 0,
+      "limit": 4
+    },
+    {
+      "action": "split",
+      "after": 3380,
+      "before": 7816,
+      "bit": 0,
+      "code": 73,
+      "essential": 0,
+      "limit": 4
+    },
+    {
+      "action": "split",
+      "after": 1642,
+      "before": 3380,
+      "bit": 0,
+      "code": 105,
+      "essential": 0,
+      "limit": 4
+    },
+    {
+      "action": "split",
+      "after": 638,
+      "before": 1642,
+      "bit": 0,
+      "code": 82,
+      "essential": 1,
+      "limit": 4
+    },
+    {
+      "action": "split",
+      "after": 80,
+      "before": 638,
+      "bit": 1,
+      "code": 89,
+      "essential": 2,
+      "limit": 4
+    },
+    {
+      "action": "split",
+      "after": 41,
+      "before": 80,
+      "bit": 0,
+      "code": 88,
+      "essential": 3,
+      "limit": 4
+    },
+    {
+      "action": "consensus",
+      "column": "0xfafafafafafafafafafafafafafafafafafaf0f0fafaf0f0fafaf0f0fafaf0f0",
+      "expression": "(x2|(x0&(x4|x7)))",
+      "gates": 3,
+      "left": 41
+    },
+    {
+      "action": "universal_check",
+      "result": "sat",
+      "witness": {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 106,
+        "h": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "j": 1,
+        "k": 1
+      }
+    },
+    {
+      "action": "counterexample",
+      "after": 0,
+      "before": 41,
+      "bit": 1,
+      "code": 106,
+      "essential": 3,
+      "limit": 4
+    },
+    {
+      "action": "empty",
+      "limit": 4
+    },
+    {
+      "action": "neighbor",
+      "after": 0,
+      "before": 0,
+      "bit": 0,
+      "code": 41,
+      "essential": 4,
+      "limit": 4
+    },
+    {
+      "action": "neighbor",
+      "after": 0,
+      "before": 0,
+      "bit": 0,
+      "code": 74,
+      "essential": 5,
+      "limit": 4
+    },
+    {
+      "action": "neighbor",
+      "after": 0,
+      "before": 0,
+      "bit": 0,
+      "code": 104,
+      "essential": 6,
+      "limit": 4
+    },
+    {
+      "action": "neighbor",
+      "after": 0,
+      "before": 0,
+      "bit": 0,
+      "code": 9,
+      "essential": 6,
+      "limit": 4
+    },
+    {
+      "action": "neighbor",
+      "after": 0,
+      "before": 0,
+      "bit": 0,
+      "code": 1,
+      "essential": 6,
+      "limit": 4
+    },
+    {
+      "action": "neighbor",
+      "after": 0,
+      "before": 0,
+      "bit": 0,
+      "code": 66,
+      "essential": 6,
+      "limit": 4
+    },
+    {
+      "action": "neighbor",
+      "after": 0,
+      "before": 0,
+      "bit": 0,
+      "code": 2,
+      "essential": 6,
+      "limit": 4
+    },
+    {
+      "action": "neighbor",
+      "after": 0,
+      "before": 0,
+      "bit": 0,
+      "code": 90,
+      "essential": 6,
+      "limit": 4
+    },
+    {
+      "action": "raise_from_witnesses",
+      "distinct_inputs": 6,
+      "new": 5,
+      "old": 4,
+      "witnesses": {
+        "0": [
+          89,
+          88
+        ],
+        "1": [
+          106,
+          104
+        ],
+        "2": [
+          86,
+          82
+        ],
+        "4": [
+          89,
+          73
+        ],
+        "5": [
+          106,
+          74
+        ],
+        "7": [
+          169,
+          41
+        ]
+      }
+    },
+    {
+      "action": "open",
+      "after": 13,
+      "limit": 5,
+      "retained": 16,
+      "total": 222272
+    },
+    {
+      "action": "consensus",
+      "column": "0xfffffffffffffffffffffffffffffffffefefcfcfafaf0f0fefefcfcfafaf0f0",
+      "expression": "(x2|(x7|((x0&x4)|(x1&x5))))",
+      "gates": 5,
+      "left": 13
+    },
+    {
+      "action": "universal_check",
+      "result": "unsat"
+    }
+  ],
+  "start": 4,
+  "status": "proved_minimal",
+  "width": 10,
+  "width_end": 10
+}

@@ -1,0 +1,16 @@
+Operational target fixed for scoring prior to fitting
+Self = I, which determines the pre-world route. World = E, which changes which
+route supplies a useful question. Which group is called self is NOT a label
+or reward. Its evaluation proxy is the group selected to inform the next
+correction. The learner is never asked to utter a self concept.
+Hypothesis
+A predictive selection criterion may track the motor response, quietness,
+or their inverse, according to the distribution of future losses.
+Primary test
+8 fitted anonymous panels. 8192 random decoder examples then 8192 new
+randomized training choices per panel. 512 fresh test contexts per panel.
+Pair each test context with both unmodified previous test histories.
+Separate test of retention/selection on a further fresh 4096 contexts.
+Draw fair tie choices, report ties separately. Do not optimize using test data.
+Primary training uses drive I, quiet independent, future carry (.8,.2).
+Counterfactual reversal of drive, continuity and utility tested separately.

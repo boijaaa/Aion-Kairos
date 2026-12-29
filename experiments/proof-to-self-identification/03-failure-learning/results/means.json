@@ -1,0 +1,110 @@
+{
+ "after_new": {
+  "hi": 64,
+  "lo": 32,
+  "mean": 62,
+  "median": 64.0
+ },
+ "after_old": {
+  "hi": 256,
+  "lo": 256,
+  "mean": 256,
+  "median": 256.0
+ },
+ "all_new": {
+  "hi": 0,
+  "lo": 0,
+  "mean": 0,
+  "median": 0.0
+ },
+ "last_change": {
+  "hi": 1714,
+  "lo": 110,
+  "mean": 928.09375,
+  "median": 927.0
+ },
+ "learn_same_budget": {
+  "hi": 64,
+  "lo": 64,
+  "mean": 64,
+  "median": 64.0
+ },
+ "no_replay_new": {
+  "hi": 64,
+  "lo": 64,
+  "mean": 64,
+  "median": 64.0
+ },
+ "no_replay_old": {
+  "hi": 64,
+  "lo": 64,
+  "mean": 64,
+  "median": 64.0
+ },
+ "noise": {
+  "hi": 128,
+  "lo": 64,
+  "mean": 66,
+  "median": 64.0
+ },
+ "one_bit": {
+  "hi": 64,
+  "lo": 64,
+  "mean": 64,
+  "median": 64.0
+ },
+ "random_equal": {
+  "hi": 64,
+  "lo": 64,
+  "mean": 64,
+  "median": 64.0
+ },
+ "replay_size": {
+  "hi": 5,
+  "lo": 4,
+  "mean": 4.9375,
+  "median": 5.0
+ },
+ "size": {
+  "hi": 3,
+  "lo": 3,
+  "mean": 3,
+  "median": 3.0
+ },
+ "stable_new": {
+  "hi": 64,
+  "lo": 64,
+  "mean": 64,
+  "median": 64.0
+ },
+ "stable_old": {
+  "hi": 256,
+  "lo": 97,
+  "mean": 197.03125,
+  "median": 192.0
+ },
+ "test": {
+  "hi": 256,
+  "lo": 225,
+  "mean": 255.03125,
+  "median": 256.0
+ },
+ "train": {
+  "hi": 384,
+  "lo": 332,
+  "mean": 382.375,
+  "median": 384.0
+ },
+ "transfer_same_budget": {
+  "hi": 40,
+  "lo": 19,
+  "mean": 30.34375,
+  "median": 29.0
+ },
+ "triangle": {
+  "hi": 1,
+  "lo": 1,
+  "mean": 1,
+  "median": 1.0
+ }
+}

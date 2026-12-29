@@ -1,0 +1,9 @@
+{
+ "all_checks": "pass",
+ "epoch_witnesses": 769,
+ "fingerprints": 20,
+ "per_operator": 232512,
+ "raw_programs": 31480,
+ "replayed": 32,
+ "triangle_patterns": 20
+}

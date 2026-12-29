@@ -1,0 +1,102 @@
+{
+ "blind_order": [
+  256,
+  128,
+  150,
+  254
+ ],
+ "count": {
+  "action": 256,
+  "den": 256,
+  "errors": 288,
+  "left": {
+   "action": 128,
+   "den": 256,
+   "errors": 89,
+   "left": {
+    "action": 128,
+    "errors": 0,
+    "n": 96
+   },
+   "n": 185,
+   "num": 71,
+   "probe": 67,
+   "right": {
+    "action": 256,
+    "den": 128,
+    "errors": 25,
+    "left": {
+     "action": 256,
+     "errors": 0,
+     "n": 64
+    },
+    "n": 89,
+    "num": 69,
+    "probe": 12,
+    "right": {
+     "action": 254,
+     "errors": 0,
+     "n": 25
+    }
+   }
+  },
+  "n": 384,
+  "num": 119,
+  "probe": 81,
+  "right": {
+   "action": 150,
+   "den": 64,
+   "errors": 103,
+   "left": {
+    "action": 254,
+    "den": 256,
+    "errors": 29,
+    "left": {
+     "action": 254,
+     "errors": 0,
+     "n": 71
+    },
+    "n": 100,
+    "num": 97,
+    "probe": 9,
+    "right": {
+     "action": 256,
+     "errors": 0,
+     "n": 29
+    }
+   },
+   "n": 199,
+   "num": 31,
+   "probe": 45,
+   "right": {
+    "action": 150,
+    "den": 64,
+    "errors": 3,
+    "left": {
+     "action": 256,
+     "errors": 1,
+     "n": 4
+    },
+    "n": 99,
+    "num": 27,
+    "probe": 20,
+    "right": {
+     "action": 150,
+     "errors": 0,
+     "n": 95
+    }
+   }
+  }
+ },
+ "flag": {
+  "action": 256,
+  "errors": 288,
+  "n": 384
+ },
+ "flat": 256,
+ "two_input": {
+  "action": 256,
+  "errors": 288,
+  "n": 384
+ }
+}
