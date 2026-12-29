@@ -1,0 +1,7 @@
+run,mode,submissions,passes,first_pass,valid_math,mismatch,distinct20,distinct256,pair20,pair256,survivors,models
+h5,normal,1,1,1,1,0,1,1,,,9,normal i04 i15 i27 i36 e04 e15 e27 e36
+h2,inside,90,3,69,37,40,37,69,,,4,i01 i45 e01 e45
+h9,outside,24,0,0,24,24,1,14,,,16,i01 i05 i07 i12 i14 i23 i45 i67 e01 e05 e07 e12 e14 e23 e45 e67
+h1,first,44,5,27,32,27,6,23,26-27,23-27,1,first01
+h6,first,4,2,3,4,2,1,2,2-3,,21,i02 i06 i13 i17 i24 i26 i35 i37 i46 i57 e02 e06 e13 e17 e24 e26 e35 e37 e46 e57 first01
+h8,first,156,0,0,141,141,16,145,,,17,i07 i12 i23 i24 i26 i37 i57 i67 e07 e12 e23 e24 e26 e37 e57 e67 first01

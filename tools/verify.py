@@ -110,7 +110,10 @@ def run_checks(work, files):
         print(f'Checking {p}', flush=True)
         cwd = work / p.parent
         attempt = python(cwd, '-O', p.name, capture_output=True, text=True)
-        assert attempt.returncode and 'Checks require assertions' in attempt.stderr, p
+        # The archived Continuum checker uses a shorter assertion guard.
+        guard = ('Run without -O.' if p == Path('experiments/proof-to-self-identification/09-continuum/check.py')
+                 else 'Checks require assertions')
+        assert attempt.returncode and guard in attempt.stderr, p
         python(cwd, p.name, check=True)
     for p, expected in files.items():
         assert digest(work / p) == expected, f'Check changed saved data in {p}'

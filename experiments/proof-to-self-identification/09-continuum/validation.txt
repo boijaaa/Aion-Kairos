@@ -1,0 +1,10 @@
+Original proof and online control run
+33 proof reference files matched. 320 runs with current candidates.
+The choice experiment used the single recorded proof stream on demand.
+Verification replay used the same candidates for both configurations.
+results 8 outputs match byte for byte
+choice 9 outputs match byte for byte
+80 witnesses and 8192 batch costs verified.
+results 320 paths and 23,040 updates, 3,520 final summaries. Paired parity on 32 of 32.
+choice 320 paths and 23,040 updates, 3,520 final summaries. Paired parity on 32 of 32.
+Six independent reruns matched all proposals and decisions.

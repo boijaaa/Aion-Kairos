@@ -1,0 +1,11 @@
+{
+  "seeds": 32,
+  "first": 0,
+  "rounds": 72,
+  "n": 256,
+  "ntry": 4,
+  "nval": 256,
+  "neval": 2048,
+  "draws": 128,
+  "arms": "clean replay live null adaptive four cap3 no_handles blind constant"
+}

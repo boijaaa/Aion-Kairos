@@ -1,0 +1,25 @@
+{
+  "h2_survivors": [
+    "i01",
+    "i45",
+    "e01",
+    "e45"
+  ],
+  "both_fail": 222248,
+  "both_pass": 2,
+  "pass01only": 11,
+  "pass45only": 11,
+  "query": "(x2|((x0|x4)&(x1|(x5|x7))))",
+  "gates": 5,
+  "forecast": [
+    0,
+    1,
+    0,
+    1
+  ],
+  "result": 0,
+  "remaining": [
+    "i01",
+    "e01"
+  ]
+}

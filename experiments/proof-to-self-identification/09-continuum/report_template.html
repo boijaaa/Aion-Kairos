@@ -1,0 +1,59 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>証明の次に、何を試したか｜Aion-Kairos × Epistemic-Exoskeleton</title>
+<style>
+*{box-sizing:border-box}body{--ink:#192e39;--green:#00675d;--rust:#a24426;--line:#cfd9d5;color:var(--ink);background:#f7f7f2;margin:0;font-family:system-ui,"Yu Gothic",sans-serif;line-height:1.89;letter-spacing:.013em;font-size:16px}main{width:min(960px,92%);margin:auto;padding:36px 0 65px}header{padding-bottom:24px}.top{border-top:5px solid var(--ink);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;padding:11px 0;gap:10px;color:var(--green);font-weight:650}.top span:last-child{white-space:nowrap}h1,h2{font-family:Georgia,"Yu Mincho",serif;font-weight:700;line-height:1.45;letter-spacing:-.02em}h1{font-size:clamp(30px,5.8vw,55px);margin:34px 0 12px}h2{font-size:clamp(23px,3vw,32px);margin:9px 0 16px}h3{font-size:18px;margin:26px 0 6px}p{margin:10px 0 16px}b,strong,a{color:var(--green)}.lead{font-size:clamp(16px,2.1vw,20px);max-width:45em;margin:10px 0 18px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);background:#183440;color:white;padding:24px 0;border-radius:6px;margin-top:24px}.metrics div{padding:0 22px;border-left:1px solid #6a828a}.metrics div:first-child{border:0}.metrics em{display:block;font:500 clamp(30px,5.6vw,52px)/1.4 Georgia,serif;color:#89e7cb}.metrics em i{font-size:53%;font-style:normal;color:#e3efee}.metrics div:last-child em{color:#ffbc91}.metrics span{font-size:14px;line-height:1.6;display:block}.small,small,figcaption,footer{font-size:13px;color:#4f6069;line-height:1.8}.kicker{font-size:12px;font-weight:750;color:var(--rust);letter-spacing:.13em}section{border-top:1px solid #adc1bc;padding:24px 0;margin-bottom:6px}.paper{border:1px solid var(--line);background:#fff;padding:18px 21px;border-radius:6px;margin:18px 0 10px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}.cols p{margin:6px 0}.callout{background:#e6f1ed;padding:15px 20px;border-left:4px solid var(--green)}.ctrl{font-size:14px}button,select{font:inherit;color:var(--ink);background:white;cursor:pointer;border:1px solid #9fb0ad;border-radius:5px;padding:6px 11px}button:hover,button:focus{background:#e2f0ed}input{width:100%;accent-color:var(--green)}.line{display:grid;grid-template-columns:repeat(72,1fr);gap:1px;height:14px;border-radius:3px;overflow:hidden}.line i{background:#dfe6e6}.line i.on{background:var(--green)}.line i.on.math{background:#325d89}.line i.on.task{background:var(--rust)}.line i.sel{box-shadow:inset 0 0 0 2px #132d3a}.strips{display:grid;grid-template-columns:90px auto;gap:9px 12px;align-items:center;font-size:12px;margin:18px 0}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}.legend b:first-child{color:#325d89}.legend b:last-child{color:var(--rust)}.tick{display:flex;justify-content:space-between;color:#5a6c72;font-size:11px}.mono{font-variant-numeric:tabular-nums}#now{min-height:55px;padding:10px 14px;background:#f1f5f3;margin:8px 0;font-size:14px}#status{font-weight:700;font-size:15px}figure{margin:0}.scroll{overflow:auto;margin:14px 0 12px}table{font-size:14px;width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child{text-align:left}tbody th{font-weight:500}thead th{background:#dfe9e6;font-weight:700}tr.accent{background:#e7f4ec;font-weight:700}tr.accent th{font-weight:700}td span{font-size:12px;color:#4d646d}summary{color:var(--green);cursor:pointer;font-weight:bold}details{margin:16px 0}.formula{font:600 clamp(19px,4.3vw,31px) Georgia,serif;color:var(--green);text-align:center;margin:20px 0}.pill{font-size:14px}.label{color:var(--rust);font-size:14px;font-weight:670}.sources{border-top:3px solid var(--ink);padding-top:16px}a{text-underline-offset:3px}
+@media(max-width:620px){body{font-size:15px}main{padding-top:18px}.top{font-size:11px}.metrics{padding:15px 0}.metrics div{padding:0 10px}.metrics span{font-size:12px}.cols{grid-template-columns:1fr;gap:7px}.paper{padding:13px}.strips{grid-template-columns:68px auto;gap:7px 6px;font-size:11px}.line{gap:0}.line i.sel{box-shadow:inset 0 0 0 1px #132d3a}button,select{font-size:13px;padding:6px 9px}.ctrl{gap:6px;font-size:13px}#now{min-height:105px}td,th{padding:7px;font-size:13px}.metrics em{font-size:28px}.kicker{letter-spacing:.08em}}
+@media print{body{background:white;font-size:11pt}main{width:100%;padding:0}.metrics, .line,thead{print-color-adjust:exact}.paper,.callout,table{break-inside:avoid}button,input,select{display:none}.scroll{overflow:visible}}
+</style></head>
+<body><main>
+<header><div class="top"><span>Aion-Kairos × Epistemic-Exoskeleton</span><span>8実験の統合試験</span></div>
+<h1>証明の次に、何を試したか</h1>
+<p class="lead">途中で新しい課題を一度も出さなければ、数学の証明から、自分と世界を見分けるところまで進むのでしょうか。</p>
+<div class="metrics"><div><span>最終的に両方が成立</span><em>32 <i>/ 32</i></em></div><div><span>区別が先に成立</span><em>20 <i>/ 32</i></em></div><div><span>証明後に予定変更を経て別の方法へ移行</span><em>0 <i>/ 32</i></em></div></div>
+<p class="small">手番を選ばせた主条件。1つの数学問題に対し、装置の配線と探索の乱数を変えた32系列を比較しました。</p>
+<p class="lead"><strong>両方の能力は現れました。証明が区別を生んだとは言えません。</strong> 数学の予定を最初から全て0に固定しても、32系列すべてで装置の内側を見分けました。一方で、出力がそのまま届く装置では、区別が成立した系列はありませんでした。</p></header>
+<section><div class="kicker">01　同じ問題を解き続ける</div><h2>途中で変えなかったもの</h2>
+<p>最初の問いは、3本のビット列を同じ距離にそろえるとき、変更できる行を2本に制限すると何手余計にかかるかです。追加手数が指定値以上になる条件を、8つの比較と AND・OR で表して証明します。</p>
+<div class="cols"><div><h3>数学の推論を進める</h3><p>4演算で残った41候補が反例1つで消えました。必須入力が6個あるため下限は5演算。5演算の式を作り、704件の矛盾の証拠を検算しました。証明手順と式の範囲は事前に与えています。</p></div>
+<div><h3>回答の出し方を変える</h3><p>同じ20種類の問題を2組ずつ提出します。内側の変化は次の出力にも影響し、外側の変化は消えます。後で誤答を減らすには、どの変化を補正すればよいでしょうか。左右の割り当ては毎回ランダムです。</p></div></div>
+<p class="callout">各回で評価するのは <b>40問中の実際の誤答数 ＋ 追加操作の回数</b> です。どちらが自分かという質問も、それを当てたことへの加点もありません。主条件では、一度予定を変えた位置については次から世界も実出力をまねます。証明完了と連動する切り替えはありません。</p>
+<p>72手の各手で、次の数学的な観測を求めるか、装置の操作を変えて試すかを選びます。直近12回の費用変化による予測に、35%の無作為探索を混ぜました。<b>この二つの行動、繰り返し、二つの表示を比較できる構造は、最初から実験者が用意しました。</b></p></section>
+<section><div class="kicker">02　順番を確かめる</div><h2>20系列では、区別のほうが先でした</h2>
+<p>証明が先だったのは12系列です。証明が成立した瞬間に打ち切ると、区別も成立していたのは19系列でした。いったん区別できても次の変更で崩れる場合があるため、最初に基準を満たした時点と、その後の維持を分けて記録しました。</p>
+<div class="paper" id="viewer"><div class="row ctrl"><label>配線 <select id="seed" aria-label="配線番号"></select></label><button type="button" id="early">区別が先の例</button><button type="button" id="late">証明が先の例</button><button type="button" id="skip">予定を破らない例</button></div>
+<p id="status" class="mono"></p><div class="legend"><b>青　数学の手番</b><b>緑　装置の手番</b><b>橙　各行の状態が成立した手</b></div>
+<div class="strips"><span>選んだ行動</span><div class="line" id="act"></div><span>証明済み</span><div class="line" id="cert"></div><span>区別成立</span><div class="line" id="ok"></div><span>予定変更</span><div class="line" id="change"></div><span></span><div class="tick"><span>1手</span><span>24</span><span>48</span><span>72手</span></div></div>
+<label for="t" class="small">手数を動かすと、当時の判断を確認できます。</label><input id="t" type="range" min="1" max="72" value="13"><div class="row ctrl"><button id="back" type="button">前の手</button><output id="step" for="t"></output><button id="next" type="button">次の手</button></div><div id="now" class="mono" aria-live="polite"></div><p class="small">各時点を学習と別の512組で監査。補正の規則が二つの表示を正確に使い分け、内部に合う補正を90%以上選ぶと区別成立です。各表示に対応する補正が定まらないときも失敗に含めます。</p><noscript>配線0は13手で区別し、30手で証明しました。配線1では38手で証明し、41手で区別しました。</noscript></div>
+<p>配線5は一度も予定を変えず、29手目で証明し、34手目で区別を獲得しました。過去の実験の順序が、この課題で必ず必要な順序だとは限りません。</p></section>
+<section><div class="kicker">03　手がかりを壊す</div><h2>見つけたのは、操作の痕跡でした</h2>
+<p>6つの匿名操作は、それぞれ異なる場所を読み、別の場所と入れ替えます。内側には入れ替えた結果が残ります。32系列すべてで、1回目の結果が移った場所を2回目に読む組み合わせを見つけました。2回の表示を覆う値を P、応答を Y とすると、各桁の判定は次の関係に一致しました。</p>
+<div class="formula">P₁ ⊕ Y₁ ＝ P₂ ⊕ Y₂</div>
+<p>⊕ は値が違うときに1になる操作です。上の式が成立する桁が多い側を補正に使いました。式の真偽と分岐の対応が同時に逆転したものも同じ動作です。学習を止め、読み出せる桁数と痕跡が残る側だけを変えました。</p>
+<div class="scroll"><table><thead><tr><th>使える観測</th><th>内側に痕跡</th><th>外側に痕跡</th></tr></thead><tbody>__PROBES__</tbody></table></div>
+<p class="small">表示は内部側の補正を選んだ件数。各列、同じ65,536組を再使用。32系列 × 2,048組です。痕跡が移った列でも、次の誤答に影響するのは元の内部側です。外側のビットが独立なため、偶然すべてがそろう確率は、観測が1桁なら1/2、20桁なら1/1,048,576です。</p>
+<p>2回の観測の片方を無効にすると、内部側を使った割合はそれぞれ49.78%と50.07%になりました。故障箇所を1ビットに絞った追加検査でも、同じ変化に対して「内側で起きたらそこだけ補正し、外側なら補正しない」という対を16,384組すべてで満たしました。<strong>痕跡が残る側と、実際に補正すべき側を切り離すと、選択がすべて逆転します。</strong></p></section>
+<section><div class="kicker">04　対照実験</div><h2>証明は必要条件だったのか</h2>
+<p>主条件と同じ装置で、数式の探索を4演算以下で止める対照と、暫定回答を最初から0に保つ対照を用意しました。後者では40問中の平均誤答が約8問残っても、内部と外部は見分けられました。</p>
+<h3>手番を自分で選ぶ条件</h3>__CHOICE__
+<p class="small">誤答以外は各32系列中の成立数。「順に移行」は、証明した後に、予定を破ることで費用が下がり90%以上区別できた回があり、最後には予定を破らず、2回の操作が両方とも必要な方法で区別を保った場合です。「誤答」は追加費用を除く40問あたりの平均です。</p>
+<p>主条件では、32系列中29系列が最後に予定変更をやめ、3系列には不要な変更が残りました。機能上の区別が全件正しくても、数学の回答を毎回すべて正しく提出できるとは限りません。世界が予定だけをまねる条件では、学習した方針のままなら内部を選んだのは63,328件、元の予定どおりに強制すると32,959件でした。</p>
+<details><summary>最初に実行した、両方を並行して動かす条件も見る</summary><p>証明器を実行しながら各候補を配信し、毎回同じ操作探索も動かしました。主条件では29系列で区別が先に成立しました。表の4演算上限・全0の条件は手番制と同じ出力制限を使います。</p>__PARALLEL__</details>
+<h3>今回の限界</h3><p>二つの探索を呼べるようにしたのは実験者です。最初の系列では数学の候補をその場で生成し、手番を選ばせた追加系列では同じ履歴から要求のたびに次の候補を読みました。装置の操作は証明手続きそのものを変更できません。手番をランダムにしても同じ到達数だったので、次の研究課題を自分で作ったとは評価できません。</p>
+<p>幅3〜32で58,890通りを検算し、操作の学習と評価には、20種類の入力に対して幅を変えた実例を使いました。未知の定理への転用や意識は評価していません。学習は候補を同じ事例上で比較できる模型で、失敗1件だけを見る条件より多くの情報を利用しています。</p></section>
+<footer class="sources">Aion-Kairos × Epistemic-Exoskeleton　<a href="https://github.com/boijaaa/Aion-Kairos/tree/272fd2bff670897d7ee708273a2a46c87ad67bed/experiments/proof-to-self-identification/">もとになった8実験</a><br>再現用ZIPの README.md に条件と手順、choice/ に選択試行、results/ に並行試行を収録しています。</footer></main>
+<script>
+const data=__TIMES__,el=s=>document.getElementById(s),ok=r=>r[2]===1&&10*r[3]>=9*512;
+data.forEach((_,i)=>el('seed').add(new Option('No. '+String(i).padStart(2,'0'),i)));
+function draw(){
+ const v=data[+el('seed').value], k=+el('t').value-1, r=v[k],p=v.findIndex(x=>x[1]===18)+1,f=v.findIndex(ok)+1;
+ el('status').textContent='証明は'+p+'手目　／　初めて区別できたのは'+f+'手目';
+ for(const [id,fn] of [['act',x=>x[0]?'on':'on math'],['cert',x=>x[1]===18?'on task':''],['ok',x=>ok(x)?'on task':''],['change',x=>x[4]?'on task':'']]){
+  el(id).innerHTML=v.map((x,j)=>'<i class="'+fn(x)+(j===k?' sel':'')+'" title="'+(j+1)+'手目"></i>').join('');
+ }
+ el('step').textContent=(k+1)+' / 72 手';
+ el('now').textContent=(r[0]?'装置の操作を探索':'数学の手続きを進める')+'　｜　'+(r[1]===18?'証明済み':'証明途中')+'　｜　数式自体の誤り '+r[10]+' / 20　｜　予定変更 '+r[4]+'ビット　｜　追加操作 '+r[9]+'回　｜　内部に合う補正 '+r[3]+' / 512　｜　'+(ok(r)?'区別成立':'区別未成立');
+}
+function set(n){el('seed').value=n;el('t').value=data[n].findIndex(ok)+1;draw()}
+el('seed').onchange=()=>set(+el('seed').value);el('t').oninput=draw;
+el('early').onclick=()=>set(0);el('late').onclick=()=>set(1);el('skip').onclick=()=>set(5);
+el('back').onclick=()=>{el('t').stepDown();draw()};el('next').onclick=()=>{el('t').stepUp();draw()};set(0)
+</script></body></html>

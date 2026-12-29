@@ -1,0 +1,7 @@
+run,before_success,math_correct_pre,distinct256_pre,models_after_failures,at_first_success,models_final,models
+h1,26,24,15,44,22,14,f01 f02 f04 f06 f27 f45 f47 r01 r02 r04 r06 r27 r45 r47
+h2,68,36,50,20,4,4,i01 i45 e01 e45
+h5,0,0,0,113,11,11,normal i04 i15 i27 i36 e04 e15 e27 e36 f36 r36
+h6,2,2,1,102,64,58,i02 i06 i13 i17 i24 i26 i35 i37 i46 i57 e02 e06 e13 e17 e24 e26 e35 e37 e46 e57 f01 f02 f03 f04 f05 f06 f07 f12 f14 f16 f24 f27 f34 f35 f45 f46 f47 f56 f67 r01 r02 r03 r04 r05 r06 r07 r12 r14 r16 r24 r27 r34 r35 r45 r46 r47 r56 r67
+h8,156,141,145,44,,44,i07 i12 i23 i24 i26 i37 i57 i67 e07 e12 e23 e24 e26 e37 e57 e67 f01 f02 f04 f06 f13 f15 f17 f23 f25 f27 f45 f47 f56 f67 r01 r02 r04 r06 r13 r15 r17 r23 r25 r27 r45 r47 r56 r67
+h9,24,24,14,20,,20,i01 i05 i07 i12 i14 i23 i45 i67 e01 e05 e07 e12 e14 e23 e45 e67 f13 f15 r13 r15

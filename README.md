@@ -8,7 +8,9 @@
 
 ## [追加実験　数学の証明から、自分と世界の見分け方を変えるまで](experiments/proof-to-self-identification/)
 
-3本のビット列の証明から出発し、失敗を手がかりに演算や観測方法を変えられるかを8段階で調べました。[第7実験](experiments/proof-to-self-identification/07-plan-break/)では、過去の反応が同じときに4,096件中4,039件で予定を変えました。[第8実験](experiments/proof-to-self-identification/08-replacement/)で世界が変更後の出力まで即座にまねると、内部側を選べたのは2,051件。片側にだけ残る履歴を使う方法を学習すると4,086件になりました。[8実験の結果・対照条件・再現手順](experiments/proof-to-self-identification/)
+3本のビット列の証明から出発し、失敗を手がかりに演算や観測方法を変えられるかを最初の8実験で調べました。[第7実験](experiments/proof-to-self-identification/07-plan-break/)では、過去の反応が同じときに4,096件中4,039件で予定を変えました。[第8実験](experiments/proof-to-self-identification/08-replacement/)で世界が変更後の出力まで即座にまねると、内部側を選べたのは2,051件。片側にだけ残る履歴を使う方法を学習すると4,086件になりました。
+
+続く[第9実験 Continuum](experiments/proof-to-self-identification/09-continuum/)では、途中で課題を追加せず、32配線すべてで証明と識別が成立しました。うち20配線では識別が先でした。[第10実験 Genesis](experiments/proof-to-self-identification/10-genesis/)では探索方法の指定も外しました。判定の仕組みについて仮説を明示したのは、失敗を一度だけ示した3試行で0件、再提出できた6試行で2件でした。[全10実験の結果・対照条件・再現手順](experiments/proof-to-self-identification/)
 
 ## [追加実験　等距離にする最短の操作で、必ず変えるのはどの1マスか](experiments/bit-triangle-minimum/)
 
@@ -228,7 +230,7 @@ python -m venv .venv
 | [Logic Hybrid Engineの機能除外](experiments/lhe-bridge/) | experiments/lhe-bridge | `python check.py` で再計算と全列挙による検算 |
 | [RSSIの順序付き到達性](experiments/rssi-ordered-reachability/) | experiments/rssi-ordered-reachability | `python check.py` で再計算と独立検算 |
 | [16件の剰余分類](experiments/repository-mod/) | experiments/repository-mod | `python check.py` で一時コピーから再計算・照合 |
-| [数学の証明から、自分と世界の見分け方を変えるまで](experiments/proof-to-self-identification/) | experiments/proof-to-self-identification | `python -B check.py` で8本のZIP、主要な集計、実験間の引き継ぎを照合 |
+| [数学の証明から、自分と世界の見分け方を変えるまで](experiments/proof-to-self-identification/) | experiments/proof-to-self-identification | `python -B check.py` で10本のZIP、主要な集計、実験間の引き継ぎを照合 |
 | [Bit Triangle Minimum](experiments/bit-triangle-minimum/) | experiments/bit-triangle-minimum | `python -B check.py` で配布物と集計を照合。`python -B check.py --full` で全結果を再計算して比較 |
 | [観察から学ぶ5実験](experiments/observation-transfer/) | experiments/observation-transfer | `python -B check.py` でZIP・集計と実験間の基準を照合。再計算手順は実験一覧に掲載 |
 | [Gemini Analysis Switch](experiments/gemini-analysis-switch/) | experiments/gemini-analysis-switch | コピー先で `python -B summarize.py`、`python -B report.py` の順に実行。保存済みの判定から表とレポートを再生成 |

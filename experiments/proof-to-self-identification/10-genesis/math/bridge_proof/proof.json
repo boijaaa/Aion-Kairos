@@ -1,0 +1,2410 @@
+{
+  "codes": [
+    0,
+    1,
+    2,
+    8,
+    9,
+    41,
+    64,
+    66,
+    72,
+    73,
+    74,
+    82,
+    86,
+    88,
+    89,
+    90,
+    104,
+    105,
+    106,
+    169
+  ],
+  "comparisons": [
+    "e>=j",
+    "e<=-j",
+    "x>=k+j",
+    "x<=k-j",
+    "m>=k+j",
+    "m<=k-j",
+    "z>=k+j",
+    "z<=k-j"
+  ],
+  "essential": {
+    "0": [
+      89,
+      88
+    ],
+    "1": [
+      106,
+      104
+    ],
+    "2": [
+      86,
+      82
+    ],
+    "4": [
+      89,
+      73
+    ],
+    "5": [
+      106,
+      74
+    ],
+    "7": [
+      169,
+      41
+    ]
+  },
+  "experiment_01": {
+    "checks": {
+      "01_feasible": "unsat",
+      "02_unrestricted": "unsat",
+      "03_two_rows": "unsat",
+      "04_formula": "unsat",
+      "05_threshold": "unsat",
+      "06_mutant_drop_last_term": "sat",
+      "07_selected_side": "unsat",
+      "08_all_coverage": "unsat",
+      "09_all_functions": "unsat",
+      "10_opt_coverage": "unsat",
+      "11_opt_functions": "unsat",
+      "12_common_column": "unsat"
+    },
+    "counts": {
+      "chain": 5455,
+      "p0": 45000,
+      "p1": 13035,
+      "p2": 855,
+      "save2": 855,
+      "total": 58890
+    },
+    "side": [
+      3,
+      0,
+      1,
+      1
+    ]
+  },
+  "experiment_02": {
+    "distance_checks": {
+      "distance_AB": "unsat",
+      "distance_ABC": "unsat",
+      "distance_AC": "unsat",
+      "distance_BC": "unsat",
+      "distance_goal": "unsat"
+    },
+    "linear": {
+      "contradictions": 704,
+      "empty_regions": 61,
+      "essential": 6,
+      "gates": 5,
+      "regions": 81,
+      "summands": 1694
+    },
+    "observed": 16,
+    "physical": [
+      {
+        "goals": 48,
+        "masks": 4,
+        "matrices": 512,
+        "n": 3
+      },
+      {
+        "goals": 384,
+        "masks": 4,
+        "matrices": 4096,
+        "n": 4
+      },
+      {
+        "goals": 1920,
+        "masks": 4,
+        "matrices": 32768,
+        "n": 5
+      }
+    ],
+    "status": "proved_minimal",
+    "universal": [
+      "sat",
+      "unsat"
+    ]
+  },
+  "expression": "(x2|(x7|((x0&x4)|(x1&x5))))",
+  "gates": 5,
+  "lower": 5,
+  "reference_files": 33,
+  "target": "0xfffffffffffffffffffffffffffffffffefefcfcfafaf0f0fefefcfcfafaf0f0",
+  "trajectory": [
+    {
+      "action": "open",
+      "bit": null,
+      "code": null,
+      "column": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expression": "x0",
+      "gates": 0,
+      "limit": 4,
+      "observed": 0,
+      "remaining": 31480,
+      "step": 0
+    },
+    {
+      "action": "split",
+      "bit": 1,
+      "code": 86,
+      "column": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "expression": "x1",
+      "gates": 0,
+      "limit": 4,
+      "observed": 1,
+      "remaining": 15740,
+      "step": 1
+    },
+    {
+      "action": "split",
+      "bit": 1,
+      "code": 169,
+      "column": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "expression": "(x0|x1)",
+      "gates": 1,
+      "limit": 4,
+      "observed": 2,
+      "remaining": 7816,
+      "step": 2
+    },
+    {
+      "action": "split",
+      "bit": 0,
+      "code": 73,
+      "column": "0xffffffffccccccccffffffffccccccccffffffffccccccccffffffffcccccccc",
+      "expression": "(x1|x5)",
+      "gates": 1,
+      "limit": 4,
+      "observed": 3,
+      "remaining": 3380,
+      "step": 3
+    },
+    {
+      "action": "split",
+      "bit": 0,
+      "code": 105,
+      "column": "0xffffffffffffffffffffffffffffffffcccccccccccccccccccccccccccccccc",
+      "expression": "(x1|x7)",
+      "gates": 1,
+      "limit": 4,
+      "observed": 4,
+      "remaining": 1642,
+      "step": 4
+    },
+    {
+      "action": "split",
+      "bit": 0,
+      "code": 82,
+      "column": "0xfffffffffffffffffffffffffffffffff0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+      "expression": "(x2|x7)",
+      "gates": 1,
+      "limit": 4,
+      "observed": 5,
+      "remaining": 638,
+      "step": 5
+    },
+    {
+      "action": "split",
+      "bit": 1,
+      "code": 89,
+      "column": "0xfafafafafafafafafafafafafafafafafafaf0f0fafaf0f0fafaf0f0fafaf0f0",
+      "expression": "(x2|(x0&(x4|x7)))",
+      "gates": 3,
+      "limit": 4,
+      "observed": 6,
+      "remaining": 80,
+      "step": 6
+    },
+    {
+      "action": "split",
+      "bit": 0,
+      "code": 88,
+      "column": "0xfafafafafafafafafafafafafafafafafafaf0f0fafaf0f0fafaf0f0fafaf0f0",
+      "expression": "(x2|(x0&(x4|x7)))",
+      "gates": 3,
+      "limit": 4,
+      "observed": 7,
+      "remaining": 41,
+      "step": 7
+    },
+    {
+      "action": "counterexample",
+      "bit": 1,
+      "code": 106,
+      "column": "0xfafafafafafafafafafafafafafafafafafaf0f0fafaf0f0fafaf0f0fafaf0f0",
+      "expression": "(x2|(x0&(x4|x7)))",
+      "gates": 3,
+      "limit": 4,
+      "observed": 8,
+      "remaining": 0,
+      "step": 8
+    },
+    {
+      "action": "neighbor",
+      "bit": 0,
+      "code": 41,
+      "column": "0xfafafafafafafafafafafafafafafafafafaf0f0fafaf0f0fafaf0f0fafaf0f0",
+      "expression": "(x2|(x0&(x4|x7)))",
+      "gates": 3,
+      "limit": 4,
+      "observed": 9,
+      "remaining": 0,
+      "step": 9
+    },
+    {
+      "action": "neighbor",
+      "bit": 0,
+      "code": 74,
+      "column": "0xfafafafafafafafafafafafafafafafafafaf0f0fafaf0f0fafaf0f0fafaf0f0",
+      "expression": "(x2|(x0&(x4|x7)))",
+      "gates": 3,
+      "limit": 4,
+      "observed": 10,
+      "remaining": 0,
+      "step": 10
+    },
+    {
+      "action": "neighbor",
+      "bit": 0,
+      "code": 104,
+      "column": "0xfafafafafafafafafafafafafafafafafafaf0f0fafaf0f0fafaf0f0fafaf0f0",
+      "expression": "(x2|(x0&(x4|x7)))",
+      "gates": 3,
+      "limit": 4,
+      "observed": 11,
+      "remaining": 0,
+      "step": 11
+    },
+    {
+      "action": "neighbor",
+      "bit": 0,
+      "code": 9,
+      "column": "0xfafafafafafafafafafafafafafafafafafaf0f0fafaf0f0fafaf0f0fafaf0f0",
+      "expression": "(x2|(x0&(x4|x7)))",
+      "gates": 3,
+      "limit": 4,
+      "observed": 12,
+      "remaining": 0,
+      "step": 12
+    },
+    {
+      "action": "neighbor",
+      "bit": 0,
+      "code": 1,
+      "column": "0xfafafafafafafafafafafafafafafafafafaf0f0fafaf0f0fafaf0f0fafaf0f0",
+      "expression": "(x2|(x0&(x4|x7)))",
+      "gates": 3,
+      "limit": 4,
+      "observed": 13,
+      "remaining": 0,
+      "step": 13
+    },
+    {
+      "action": "neighbor",
+      "bit": 0,
+      "code": 66,
+      "column": "0xfafafafafafafafafafafafafafafafafafaf0f0fafaf0f0fafaf0f0fafaf0f0",
+      "expression": "(x2|(x0&(x4|x7)))",
+      "gates": 3,
+      "limit": 4,
+      "observed": 14,
+      "remaining": 0,
+      "step": 14
+    },
+    {
+      "action": "neighbor",
+      "bit": 0,
+      "code": 2,
+      "column": "0xfafafafafafafafafafafafafafafafafafaf0f0fafaf0f0fafaf0f0fafaf0f0",
+      "expression": "(x2|(x0&(x4|x7)))",
+      "gates": 3,
+      "limit": 4,
+      "observed": 15,
+      "remaining": 0,
+      "step": 15
+    },
+    {
+      "action": "neighbor",
+      "bit": 0,
+      "code": 90,
+      "column": "0xfafafafafafafafafafafafafafafafafafaf0f0fafaf0f0fafaf0f0fafaf0f0",
+      "expression": "(x2|(x0&(x4|x7)))",
+      "gates": 3,
+      "limit": 4,
+      "observed": 16,
+      "remaining": 0,
+      "step": 16
+    },
+    {
+      "action": "open",
+      "bit": null,
+      "code": null,
+      "column": "0xfffffffffffffffffffffffffffffffffefefcfcfafaf0f0fefefcfcfafaf0f0",
+      "expression": "(x2|(x7|((x0&x4)|(x1&x5))))",
+      "gates": 5,
+      "limit": 5,
+      "observed": 16,
+      "remaining": 13,
+      "step": 17
+    },
+    {
+      "action": "proved_minimal",
+      "bit": null,
+      "code": null,
+      "column": "0xfffffffffffffffffffffffffffffffffefefcfcfafaf0f0fefefcfcfafaf0f0",
+      "expression": "(x2|(x7|((x0&x4)|(x1&x5))))",
+      "gates": 5,
+      "limit": 5,
+      "observed": 16,
+      "remaining": 13,
+      "step": 18
+    }
+  ],
+  "witnesses": {
+    "0": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 0,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "j": 3,
+        "k": 1,
+        "rows": [
+          "010",
+          "010",
+          "101"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 0,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "j": 3,
+        "k": 1,
+        "rows": [
+          "1010",
+          "1010",
+          "0100"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 0,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          2,
+          0,
+          0,
+          3
+        ],
+        "j": 3,
+        "k": 1,
+        "rows": [
+          "01010",
+          "01010",
+          "10110"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 0,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          0,
+          1,
+          1,
+          4
+        ],
+        "j": 3,
+        "k": 2,
+        "rows": [
+          "101110",
+          "101000",
+          "010011"
+        ]
+      }
+    ],
+    "1": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 1,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          2,
+          0,
+          0,
+          1
+        ],
+        "j": 2,
+        "k": 1,
+        "rows": [
+          "101",
+          "101",
+          "100"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 1,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "j": 2,
+        "k": 1,
+        "rows": [
+          "0101",
+          "0101",
+          "0111"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 1,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          4,
+          0,
+          0,
+          1
+        ],
+        "j": 2,
+        "k": 1,
+        "rows": [
+          "10101",
+          "10101",
+          "10001"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 1,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "j": 2,
+        "k": 2,
+        "rows": [
+          "010100",
+          "110101",
+          "001101"
+        ]
+      }
+    ],
+    "104": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 104,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "010",
+          "010",
+          "101"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 104,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "1010",
+          "1010",
+          "0100"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 104,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          2,
+          0,
+          0,
+          3
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "01010",
+          "01010",
+          "10110"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 104,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          0,
+          1,
+          1,
+          4
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "101110",
+          "101000",
+          "010011"
+        ]
+      }
+    ],
+    "105": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 105,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 2,
+          "BC": 2
+        },
+        "h": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "101",
+          "101",
+          "110"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 105,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 2,
+          "BC": 2
+        },
+        "h": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "0101",
+          "0101",
+          "0011"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 105,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 2,
+          "BC": 2
+        },
+        "h": [
+          3,
+          0,
+          0,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "10101",
+          "10101",
+          "11001"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 105,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 2,
+          "BC": 2
+        },
+        "h": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "010111",
+          "010100",
+          "101101"
+        ]
+      }
+    ],
+    "106": [
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 106,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "0101",
+          "0101",
+          "1010"
+        ]
+      },
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 106,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          1,
+          0,
+          0,
+          4
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "10101",
+          "10101",
+          "01011"
+        ]
+      },
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 106,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          2,
+          0,
+          0,
+          4
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "010101",
+          "010101",
+          "101001"
+        ]
+      },
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 106,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          0,
+          1,
+          1,
+          5
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "1010001",
+          "1010111",
+          "0101100"
+        ]
+      }
+    ],
+    "169": [
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 169,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "101",
+          "101",
+          "101"
+        ]
+      },
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 169,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "0101",
+          "0101",
+          "0101"
+        ]
+      },
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 169,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          5,
+          0,
+          0,
+          0
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "10101",
+          "10101",
+          "10101"
+        ]
+      },
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 169,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "110101",
+          "000101",
+          "011101"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 2,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "j": 2,
+        "k": 1,
+        "rows": [
+          "11010",
+          "00110",
+          "01001"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 2,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "j": 2,
+        "k": 1,
+        "rows": [
+          "001010",
+          "110010",
+          "101100"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 2,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          2,
+          1,
+          2,
+          2
+        ],
+        "j": 2,
+        "k": 1,
+        "rows": [
+          "1101010",
+          "0011010",
+          "0100110"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 2,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          0,
+          2,
+          3,
+          3
+        ],
+        "j": 2,
+        "k": 2,
+        "rows": [
+          "10101100",
+          "01101011",
+          "10010010"
+        ]
+      }
+    ],
+    "41": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 41,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          2,
+          0,
+          0,
+          1
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "101",
+          "101",
+          "100"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 41,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "0101",
+          "0101",
+          "0111"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 41,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          4,
+          0,
+          0,
+          1
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "10101",
+          "10101",
+          "10001"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 41,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "010100",
+          "110101",
+          "001101"
+        ]
+      }
+    ],
+    "64": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 64,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "j": 2,
+        "k": 1,
+        "rows": [
+          "010",
+          "010",
+          "101"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 64,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "j": 2,
+        "k": 1,
+        "rows": [
+          "1010",
+          "1010",
+          "0100"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 64,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          2,
+          0,
+          0,
+          3
+        ],
+        "j": 2,
+        "k": 1,
+        "rows": [
+          "01010",
+          "01010",
+          "10110"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 64,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          0,
+          1,
+          1,
+          4
+        ],
+        "j": 2,
+        "k": 2,
+        "rows": [
+          "101110",
+          "101000",
+          "010011"
+        ]
+      }
+    ],
+    "66": [
+      {
+        "C": 1,
+        "D": 1,
+        "bit": 0,
+        "code": 66,
+        "distances": {
+          "AB": 2,
+          "ABC": 1,
+          "AC": 1,
+          "BC": 1
+        },
+        "h": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "1101",
+          "0001",
+          "0110"
+        ]
+      },
+      {
+        "C": 1,
+        "D": 1,
+        "bit": 0,
+        "code": 66,
+        "distances": {
+          "AB": 2,
+          "ABC": 1,
+          "AC": 1,
+          "BC": 1
+        },
+        "h": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "00101",
+          "11101",
+          "10011"
+        ]
+      },
+      {
+        "C": 1,
+        "D": 1,
+        "bit": 0,
+        "code": 66,
+        "distances": {
+          "AB": 2,
+          "ABC": 1,
+          "AC": 1,
+          "BC": 1
+        },
+        "h": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "110101",
+          "000101",
+          "011001"
+        ]
+      },
+      {
+        "C": 1,
+        "D": 1,
+        "bit": 0,
+        "code": 66,
+        "distances": {
+          "AB": 2,
+          "ABC": 1,
+          "AC": 1,
+          "BC": 1
+        },
+        "h": [
+          0,
+          2,
+          2,
+          3
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "1010011",
+          "0010100",
+          "1101101"
+        ]
+      }
+    ],
+    "72": [
+      {
+        "C": 1,
+        "D": 1,
+        "bit": 0,
+        "code": 72,
+        "distances": {
+          "AB": 1,
+          "ABC": 1,
+          "AC": 2,
+          "BC": 1
+        },
+        "h": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "010",
+          "110",
+          "001"
+        ]
+      },
+      {
+        "C": 1,
+        "D": 1,
+        "bit": 0,
+        "code": 72,
+        "distances": {
+          "AB": 1,
+          "ABC": 1,
+          "AC": 2,
+          "BC": 1
+        },
+        "h": [
+          1,
+          0,
+          1,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "1010",
+          "0010",
+          "1100"
+        ]
+      },
+      {
+        "C": 1,
+        "D": 1,
+        "bit": 0,
+        "code": 72,
+        "distances": {
+          "AB": 1,
+          "ABC": 1,
+          "AC": 2,
+          "BC": 1
+        },
+        "h": [
+          2,
+          0,
+          1,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "01010",
+          "11010",
+          "00110"
+        ]
+      },
+      {
+        "C": 1,
+        "D": 1,
+        "bit": 0,
+        "code": 72,
+        "distances": {
+          "AB": 1,
+          "ABC": 1,
+          "AC": 2,
+          "BC": 1
+        },
+        "h": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "101110",
+          "101001",
+          "010010"
+        ]
+      }
+    ],
+    "73": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 73,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "101010",
+          "110010",
+          "101101"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 73,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          2,
+          0,
+          2,
+          3
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "0101010",
+          "0011010",
+          "0100100"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 73,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          3,
+          0,
+          2,
+          3
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "10101010",
+          "11001010",
+          "10110110"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 73,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 3
+        },
+        "h": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "j": 1,
+        "k": 3,
+        "rows": [
+          "010101000",
+          "100101011",
+          "011010010"
+        ]
+      }
+    ],
+    "74": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 74,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "0101",
+          "1101",
+          "0010"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 74,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          1,
+          0,
+          1,
+          3
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "10101",
+          "00101",
+          "11011"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 74,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "010101",
+          "110101",
+          "001001"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 74,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "1010001",
+          "1010110",
+          "0101101"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 8,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "j": 2,
+        "k": 2,
+        "rows": [
+          "010101",
+          "101101",
+          "010010"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 8,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          1,
+          0,
+          3,
+          3
+        ],
+        "j": 2,
+        "k": 2,
+        "rows": [
+          "1010101",
+          "0100101",
+          "1011011"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 8,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          2,
+          0,
+          3,
+          3
+        ],
+        "j": 2,
+        "k": 2,
+        "rows": [
+          "01010101",
+          "10110101",
+          "01001001"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 8,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          0,
+          1,
+          4,
+          4
+        ],
+        "j": 2,
+        "k": 3,
+        "rows": [
+          "101010001",
+          "011010110",
+          "100101101"
+        ]
+      }
+    ],
+    "82": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 82,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "11010",
+          "00110",
+          "01001"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 82,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "001010",
+          "110010",
+          "101100"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 82,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          2,
+          1,
+          2,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "1101010",
+          "0011010",
+          "0100110"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 82,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          0,
+          2,
+          3,
+          3
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "10101100",
+          "01101011",
+          "10010010"
+        ]
+      }
+    ],
+    "86": [
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 86,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          0,
+          2,
+          2,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "100101",
+          "011001",
+          "010110"
+        ]
+      },
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 86,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "0110101",
+          "1001101",
+          "1010011"
+        ]
+      },
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 86,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "10010101",
+          "01100101",
+          "01011001"
+        ]
+      },
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 86,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "101010010",
+          "010010101",
+          "101101101"
+        ]
+      }
+    ],
+    "88": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 88,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "010101",
+          "101101",
+          "010010"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 88,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          1,
+          0,
+          3,
+          3
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "1010101",
+          "0100101",
+          "1011011"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 88,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          2,
+          0,
+          3,
+          3
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "01010101",
+          "10110101",
+          "01001001"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 88,
+        "distances": {
+          "AB": 3,
+          "ABC": 2,
+          "AC": 3,
+          "BC": 2
+        },
+        "h": [
+          0,
+          1,
+          4,
+          4
+        ],
+        "j": 1,
+        "k": 3,
+        "rows": [
+          "101010001",
+          "011010110",
+          "100101101"
+        ]
+      }
+    ],
+    "89": [
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 89,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          1,
+          0,
+          4,
+          4
+        ],
+        "j": 1,
+        "k": 3,
+        "rows": [
+          "101010101",
+          "110100101",
+          "101011010"
+        ]
+      },
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 89,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          2,
+          0,
+          4,
+          4
+        ],
+        "j": 1,
+        "k": 3,
+        "rows": [
+          "0101010101",
+          "0010110101",
+          "0101001011"
+        ]
+      },
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 89,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          3,
+          0,
+          4,
+          4
+        ],
+        "j": 1,
+        "k": 3,
+        "rows": [
+          "10101010101",
+          "11010010101",
+          "10101101001"
+        ]
+      },
+      {
+        "C": 4,
+        "D": 3,
+        "bit": 1,
+        "code": 89,
+        "distances": {
+          "AB": 4,
+          "ABC": 3,
+          "AC": 4,
+          "BC": 4
+        },
+        "h": [
+          1,
+          1,
+          5,
+          5
+        ],
+        "j": 1,
+        "k": 4,
+        "rows": [
+          "010101010111",
+          "101001010100",
+          "010110101101"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "C": 1,
+        "D": 1,
+        "bit": 0,
+        "code": 9,
+        "distances": {
+          "AB": 1,
+          "ABC": 1,
+          "AC": 1,
+          "BC": 2
+        },
+        "h": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "101",
+          "111",
+          "100"
+        ]
+      },
+      {
+        "C": 1,
+        "D": 1,
+        "bit": 0,
+        "code": 9,
+        "distances": {
+          "AB": 1,
+          "ABC": 1,
+          "AC": 1,
+          "BC": 2
+        },
+        "h": [
+          2,
+          0,
+          1,
+          1
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "0101",
+          "0001",
+          "0111"
+        ]
+      },
+      {
+        "C": 1,
+        "D": 1,
+        "bit": 0,
+        "code": 9,
+        "distances": {
+          "AB": 1,
+          "ABC": 1,
+          "AC": 1,
+          "BC": 2
+        },
+        "h": [
+          3,
+          0,
+          1,
+          1
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "10101",
+          "11101",
+          "10001"
+        ]
+      },
+      {
+        "C": 1,
+        "D": 1,
+        "bit": 0,
+        "code": 9,
+        "distances": {
+          "AB": 1,
+          "ABC": 1,
+          "AC": 1,
+          "BC": 2
+        },
+        "h": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "010111",
+          "110100",
+          "001101"
+        ]
+      }
+    ],
+    "90": [
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 90,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 2,
+          "BC": 2
+        },
+        "h": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "0101",
+          "1001",
+          "0110"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 90,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 2,
+          "BC": 2
+        },
+        "h": [
+          1,
+          0,
+          2,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "10101",
+          "01101",
+          "10011"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 90,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 2,
+          "BC": 2
+        },
+        "h": [
+          2,
+          0,
+          2,
+          2
+        ],
+        "j": 1,
+        "k": 1,
+        "rows": [
+          "010101",
+          "100101",
+          "011001"
+        ]
+      },
+      {
+        "C": 2,
+        "D": 2,
+        "bit": 0,
+        "code": 90,
+        "distances": {
+          "AB": 2,
+          "ABC": 2,
+          "AC": 2,
+          "BC": 2
+        },
+        "h": [
+          0,
+          1,
+          3,
+          3
+        ],
+        "j": 1,
+        "k": 2,
+        "rows": [
+          "1010001",
+          "0010110",
+          "1101101"
+        ]
+      }
+    ]
+  }
+}

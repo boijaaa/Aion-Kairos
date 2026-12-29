@@ -1,0 +1,7 @@
+gates,total,normal_pass,internal_pass,external_pass,first_pass,twin_disagreement,local_vs_global,local_vs_clean
+0,8,0,0,0,0,0,0,0
+1,56,0,0,0,0,0,0,0
+2,448,0,0,0,0,0,0,0
+3,3640,0,0,0,0,0,0,0
+4,27328,0,0,0,0,0,0,0
+5,190792,13,13,13,3,0,16,16

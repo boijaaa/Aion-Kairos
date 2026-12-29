@@ -1,0 +1,22 @@
+{
+  "components/evolve.py": {
+    "source": "https://github.com/boijaaa/Aion-Kairos/blob/272fd2bff670897d7ee708273a2a46c87ad67bed/experiments/proof-to-self-identification/03-failure-learning/evolve.py",
+    "sha256": "3d20157819b206731bab859e4a0de435ab9890040300f435604f5c5444fd9c17"
+  },
+  "components/learner.py": {
+    "source": "https://github.com/boijaaa/Aion-Kairos/blob/272fd2bff670897d7ee708273a2a46c87ad67bed/experiments/proof-to-self-identification/04-self-change/learner.py",
+    "sha256": "98b85d2ea909ab78c3b8501f2f61b39b64f17d96afac4ef78483ccc9cc60388a"
+  },
+  "components/discover.py": {
+    "source": "https://github.com/boijaaa/Aion-Kairos/blob/272fd2bff670897d7ee708273a2a46c87ad67bed/experiments/proof-to-self-identification/05-intervention/discover.py",
+    "sha256": "ec9a2e2ae27d6f7bc9df189fb34c7514ba0fb00d35ce80a61bf031f16362b09e"
+  },
+  "components/selection.py": {
+    "source": "https://github.com/boijaaa/Aion-Kairos/blob/272fd2bff670897d7ee708273a2a46c87ad67bed/experiments/proof-to-self-identification/06-self-criterion/selection.py",
+    "sha256": "20cc41fa020d2c453f68586664fa4de4dccf601676bd66ab660b114255b91239"
+  },
+  "components/search.py": {
+    "source": "https://github.com/boijaaa/Aion-Kairos/blob/272fd2bff670897d7ee708273a2a46c87ad67bed/experiments/proof-to-self-identification/08-replacement/search.py",
+    "sha256": "0baf7356dc8a40bbd1b9f7484a65e6557dc6a8caab09609264516a6d52f1b009"
+  }
+}

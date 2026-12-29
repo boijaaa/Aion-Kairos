@@ -1,0 +1,5 @@
+{
+  "seeds": 32,
+  "rounds": 72,
+  "arms": "clean replay live null adaptive four constant coin cap3 no_handles"
+}

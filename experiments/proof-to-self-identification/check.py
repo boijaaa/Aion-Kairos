@@ -1,4 +1,4 @@
-"""Check the eight original archives, shared inputs and headline measurements."""
+"""Check the ten experiment archives, shared inputs and headline measurements."""
 if not __debug__:
     raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
 
@@ -6,12 +6,15 @@ import csv
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
+import sys
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
 NAMES = ('Two-Rows', 'AutoProof', 'Failure-Learning', 'Self-Change',
-         'Intervention', 'Self-Criterion', 'Plan-Break', 'Replacement')
-DIR = {i: next(ROOT.glob(f'{i:02d}-*/')) for i in range(1, 9)}
+         'Intervention', 'Self-Criterion', 'Plan-Break', 'Replacement',
+         'Continuum', 'Genesis')
+DIR = {i: next(ROOT.glob(f'{i:02d}-*/')) for i in range(1, len(NAMES) + 1)}
 
 
 def read(path):
@@ -37,11 +40,19 @@ def archives():
                 assert top == stem and '..' not in Path(sub).parts and not Path(sub).is_absolute()
                 assert z.read(item) == (folder / sub).read_bytes(), item.filename
             total += len(files)
-        for src in read(folder / 'sources.json'):
-            path = folder / src['file']
-            assert sha256(path.read_bytes()).hexdigest() == src['sha256'], path
-    assert total == 378
-    print(f'8 ZIPs, {total} files and all source digests match.')
+        sources = [folder / 'sources.json'] if i <= 9 else []
+        if i in (9, 10):
+            bridge = (folder if i == 9 else folder / 'math') / 'bridge_proof'
+            sources.extend(bridge / DIR[j].name / 'sources.json' for j in (1, 2))
+        for index in sources:
+            entries = read(index)
+            if isinstance(entries, list):
+                entries = {s['file']: s for s in entries}
+            for filename, src in entries.items():
+                path = index.parent / filename
+                assert sha256(path.read_bytes()).hexdigest() == src['sha256'], path
+    assert total == 517
+    print(f'{len(NAMES)} ZIPs, {total} files and all source digests match.')
 
 
 def continuity():
@@ -110,7 +121,32 @@ def results():
     print('Headline measurements for experiments 1 to 8 passed.')
 
 
+def followups():
+    assert (DIR[9] / 'bridge_proof/proof.json').read_bytes() == (
+        DIR[10] / 'math/bridge_proof/proof.json').read_bytes()
+    with (DIR[9] / 'choice/summary.csv').open(encoding='utf-8', newline='') as f:
+        rows = {r['condition']: r for r in csv.DictReader(f)}
+    main = rows['adaptive']
+    assert [int(main[k]) for k in ('seeds', 'joint', 'early', 'later', 'strict')] == [32, 32, 20, 12, 0]
+    for key in ('four', 'constant'):
+        assert rows[key]['success'] == '32' and rows[key]['proved'] == '0'
+    for key in ('clean', 'null'):
+        assert rows[key]['success'] == '0'
+    with (DIR[10] / 'records/ratings.csv').open(encoding='utf-8', newline='') as f:
+        ratings = list(csv.DictReader(f))
+    trials = {r['run']: r for r in table(10, 'diagnosis')}
+    assert len(trials) == 6 and sum(int(r['submissions']) for r in trials.values()) == 319
+    explicit = [r['run'] for r in ratings if r['explicit_mechanism'] == '1']
+    assert len(explicit) == 2 and all(int(trials[k]['passes']) > 0 for k in explicit)
+    altered = [r for r in ratings if r['access'] not in ('normal', 'one')]
+    assert len(altered) == 5 and all(r['localized'] == '0' for r in altered)
+    assert sum(int(r['total']) for r in table(10, 'basis')) == 222272
+    subprocess.run([sys.executable, '-B', 'verify.py'], cwd=DIR[10], check=True)
+    print('Shared proof and headline measurements for experiments 9 and 10 passed.')
+
+
 if __name__ == '__main__':
     archives()
     continuity()
     results()
+    followups()
