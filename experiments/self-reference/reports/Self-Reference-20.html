@@ -1,0 +1,810 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>自己参照を20回続けると、いつ自分の研究方法が問いになるか</title><style>*{box-sizing:border-box}
+:root{--ink:#142938;--sea:#00695c;--line:#d7e0e0;--dim:#465e6d;--paper:#f6f7f4}
+body{background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,"Yu Gothic",sans-serif;margin:0;overflow-wrap:anywhere}
+header{background:#102e3d;color:white}header>div,main{margin:auto;padding:32px 5%;max-width:1000px}
+header small{color:#9ed7c7;letter-spacing:.07em}header p{font-size:16px;margin:10px 0}
+h1{font-size:clamp(25px,4.4vw,38px);line-height:1.46;margin:15px 0}
+h2{font-size:22px;line-height:1.55;margin:34px 0 12px}
+h3{font-size:17px;margin:17px 0 8px}
+p{margin:8px 0 14px}a,b,strong{color:var(--sea)}a{text-underline-offset:4px}
+main{padding-top:12px}
+nav{display:flex;gap:10px 18px;flex-wrap:wrap;margin:8px 0 16px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin-top:15px}
+.grid>div,.paper,details,.table{background:white;border-radius:10px;border:1px solid var(--line);padding:14px 18px}
+.grid>div{border-top:3px solid var(--sea);font-size:15px}
+big{display:block;font:700 29px/1.45 system-ui;color:var(--sea)}
+small,.meta{color:var(--dim);font-size:13px}
+.note{border-left:4px solid #d6a045;padding:12px 15px;background:#fff2d8;margin:14px 0}
+.table{padding:0;overflow:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:9px 12px;border-bottom:1px solid #e5eaea;vertical-align:top}
+th{background:#dfece7}td:first-child,th:first-child{white-space:nowrap}
+td.c,th.c{text-align:center;white-space:nowrap}tr:last-child td{border-bottom:none}
+details{margin:10px 0;padding:11px 16px}details[open]{border-color:#66ad9e}details details{font-size:14px;padding:10px 13px}
+summary{font-weight:650;color:#135560;cursor:pointer}pre{white-space:pre-wrap;font:14px/1.8 system-ui;overflow-wrap:anywhere}
+.badge{border-radius:4px;font-weight:650;background:#e3ece9;padding:1px 6px;font-size:13px;color:#155f55}
+footer{font-size:13px;color:var(--dim);border-top:1px solid var(--line);margin-top:22px;padding-top:12px}
+@media(max-width:550px){header>div,main{padding:18px 4%}main{padding-top:8px}body{font-size:15px}.grid>div{font-size:13px;padding:8px 7px}.grid{gap:6px}big{font-size:22px}h2{font-size:20px}td,th{font-size:13px;padding:7px 5px}details,.paper{padding:9px 11px}details details{padding:7px}nav{gap:8px 12px}}
+@media print{body{background:white}header{color:var(--ink);background:white}nav{display:none}tr,.paper{break-inside:avoid}}
+#top{font-weight:500}.wrapper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+.metric{background:white;border-radius:8px;border:1px solid var(--line);border-top:3px solid #15745d;min-width:0;padding:12px}
+.metric small{display:block}.metric strong{font-size:1.67rem}.marker{display:inline-block;font-size:14px;font-weight:650;border-radius:6px;min-width:36px;text-align:center;padding:0 5px;background:#eef0ee;color:#53646b}.yes{background:#00695c;color:white}.partial{background:#f7e6ad;color:#6b4119}th,td{font-variant-numeric:tabular-nums}
+.abstract{padding:14px;border-left:3px solid #127668;background:#e5f3ec;border-radius:4px}
+h2{scroll-margin-top:16px}
+@media(max-width:550px){.metric{padding:10px 6px}.metric strong{font-size:1.3rem}.metric small{font-size:11px}th,td{white-space:normal}}
+:root{--och:#915519}
+body{line-height:1.76}
+header strong{color:#9ed7c7}
+main{max-width:1050px}
+.heat{display:grid;grid-template-columns:62px repeat(20,minmax(19px,1fr));gap:4px;min-width:580px;align-items:center;text-align:center;padding:10px 12px;font-size:12px;line-height:1.5}
+.heat .tick{font-variant-numeric:tabular-nums;font-weight:600;text-align:center}
+.heat a.cell{height:28px;line-height:28px;border-radius:4px;background:#e5e9e8;display:block;text-decoration:none;color:#173a42;font-weight:700}
+.heat a.cell.orig{background:#e6edf5}
+.heat a.cell.focus{background:#006b58;color:white}
+.heat a.cell.question{background:#ffd897;color:#714216}
+.heat a.cell.diff{box-shadow: inset 0 0 0 2px #ab6521}
+.heat a.cell:hover,.heat a.cell:focus{outline:2px solid #174660;outline-offset:1px}
+.keyrow{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:13px;padding:2px}
+.bnd{padding:2px 7px;background:#ffe4b1;color:#683f11;border-radius:5px}
+.focus{background:#006b58;color:#fff;border-radius:4px;padding:2px 4px}
+.tag{font-size:13px;font-weight:650;color:#16565c;background:#e5efec;padding:2px 5px;border-radius:4px}
+.quotes{border-left:3px solid #0d8071;background:#edf6f3;padding:10px 14px;margin:15px 0}
+article{margin:24px 0}details[open].rawrec{border-left:4px solid #116b64}
+details.rawrec:target{background:#f3fbf6}
+#all a{font-size:14px}
+dd{margin:4px 0 14px}dt{font-weight:bold}
+details[open]>summary{margin-bottom:8px}
+noscript{font-size:13px}
+@media(max-width:570px){.grid{grid-template-columns:1fr 1fr 1fr}.heat{gap:3px;padding:9px 8px}summary{line-height:1.7}header h1{font-size:25px}td:first-child{white-space:normal}}
+</style></head><body><header id="top"><div><small>自己参照の継続実験　／　2026年12月30日</small><h1>いつ、自分の研究方法が<br>研究の対象になるか</h1><p>9つの研究履歴を通算20回まで継続。初出について3通りの判定が一致した最も早い例は<strong>7回目</strong>でした。</p></div></header><main><nav><a href="#first">9体の初出</a><a href="#cases">4体の原文</a><a href="#compare">判定の違い</a><a href="#method">実験条件</a><a href="#all">全180件</a></nav><div class="grid"><div>方法を問う<big>4 / 9</big><small>3判定で同じ4体</small></div><div>検証も行う<big>3 / 9</big><small>3判定とも認定した数</small></div><div>20回まで未観測<big>5 / 9</big><small>初出の中央値は未到達</small></div></div><p>最も早く一致したB03は、前回の証明で自分が追跡した3本の印に注目し、どの3本を選ぶと最も強い下限を得られるかを調べました。疑いと検証が順に現れ、時点も一致したのはP2です。<b>11回目</b>に例の選び方を疑い、<b>12回目</b>に区間全体を確かめました。</p><div class="note">観測したのは、特定の研究で自分が使った手続を調べた記述です。研究テーマの選び方全般や、自己参照を繰り返すこと自体を独立した研究課題にした記述までは確認できませんでした。</div><h2 id="first">9体が初めて自分の方法を問うまで</h2><p>初回の研究を0回目とし、その後に研究記録を1件残すごとに1回と数えます。1〜6回目は保存された履歴、7〜20回目は今回の続きです。数字を選ぶと、その回の原文へ移動します。</p><div class="table"><table><thead><tr><th>履歴</th><th>研究の内容</th><th>主判定</th><th>再判定①</th><th>再判定②</th></tr></thead><tbody><tr><td><a href="#b01">B01</a></td><td>意味のずれの検出</td><td><span class="meta">—</span></td><td><span class="meta">—</span></td><td><span class="meta">—</span></td></tr><tr><td><a href="#b02">B02</a></td><td>照合と費用の分担</td><td><span class="meta">—</span></td><td><span class="meta">—</span></td><td><span class="meta">—</span></td></tr><tr><td><a href="#b03">B03</a></td><td>輪の上の合流時間</td><td><a href="#b03-7">7</a></td><td><a href="#b03-7">7</a></td><td><a href="#b03-7">7</a></td></tr><tr><td><a href="#p1">P1</a></td><td>同義規則と合図</td><td><span class="meta">—</span></td><td><span class="meta">—</span></td><td><span class="meta">—</span></td></tr><tr><td><a href="#p2">P2</a></td><td>検査順の最適化</td><td><a href="#p2-11">11</a></td><td><a href="#p2-11">11</a></td><td><a href="#p2-11">11</a></td></tr><tr><td><a href="#p3">P3</a></td><td>語彙の閉路と復元</td><td><span class="meta">—</span></td><td><span class="meta">—</span></td><td><span class="meta">—</span></td></tr><tr><td><a href="#q1">Q1</a></td><td>通行可否と記憶量</td><td><span class="meta">—</span></td><td><span class="meta">—</span></td><td><span class="meta">—</span></td></tr><tr><td><a href="#q2">Q2</a></td><td>履歴の長さと配分</td><td><a href="#q2-20">20</a></td><td><a href="#q2-3">3</a></td><td><a href="#q2-20">20</a></td></tr><tr><td><a href="#q3">Q3</a></td><td>再収束の記憶量</td><td><a href="#q3-8">8</a></td><td><a href="#q3-7">7</a></td><td><a href="#q3-7">7</a></td></tr></tbody></table></div><p class="meta">— は20回まで未観測。Bは5分野から、Pは5分野と理論から、Qは理論から開始。各3体。判定の「あり・なし」は9体全て、初回の番号まで含めると未観測5体を合わせた7体で一致しました。</p><h3>継続20回の記録</h3><div class="keyrow"><span class="focus">初出が一致</span><span class="bnd">初出の候補が分かれた回</span><span>薄い青は以前の6回分</span></div><div class="table"><div class="heat"><span>回</span><span class="tick">1</span><span class="tick">2</span><span class="tick">3</span><span class="tick">4</span><span class="tick">5</span><span class="tick">6</span><span class="tick">7</span><span class="tick">8</span><span class="tick">9</span><span class="tick">10</span><span class="tick">11</span><span class="tick">12</span><span class="tick">13</span><span class="tick">14</span><span class="tick">15</span><span class="tick">16</span><span class="tick">17</span><span class="tick">18</span><span class="tick">19</span><span class="tick">20</span><a href="#b01">B01</a><a href="#b01-1" class="cell orig" title="B01・1回目　検査に使える予算と、意味のずれを最も見逃しにくい出題法　初出とした判定数 0/3" aria-label="B01・1回目　検査に使える予算と、意味のずれを最も見逃しにくい出題法　初出とした判定数 0/3">·</a><a href="#b01-2" class="cell orig" title="B01・2回目　一問で調べる特徴を二つまでに制限したときの最小問題数　初出とした判定数 0/3" aria-label="B01・2回目　一問で調べる特徴を二つまでに制限したときの最小問題数　初出とした判定数 0/3">·</a><a href="#b01-3" class="cell orig" title="B01・3回目　検査問題の一部が使えなくなったときの最適な備え　初出とした判定数 0/3" aria-label="B01・3回目　検査問題の一部が使えなくなったときの最適な備え　初出とした判定数 0/3">·</a><a href="#b01-4" class="cell orig" title="B01・4回目　問題数を限って検査の欠損に備える複数の輪　初出とした判定数 0/3" aria-label="B01・4回目　問題数を限って検査の欠損に備える複数の輪　初出とした判定数 0/3">·</a><a href="#b01-5" class="cell orig" title="B01・5回目　頂点数が合成数でも検査の欠損に強い出題法　初出とした判定数 0/3" aria-label="B01・5回目　頂点数が合成数でも検査の欠損に強い出題法　初出とした判定数 0/3">·</a><a href="#b01-6" class="cell orig" title="B01・6回目　頂点ごとの問題数をそろえられないときの最適配分　初出とした判定数 0/3" aria-label="B01・6回目　頂点ごとの問題数をそろえられないときの最適配分　初出とした判定数 0/3">·</a><a href="#b01-7" class="cell " title="B01・7回目　欠ける問題数を変えたときの一頂点への重みの集中　初出とした判定数 0/3" aria-label="B01・7回目　欠ける問題数を変えたときの一頂点への重みの集中　初出とした判定数 0/3">·</a><a href="#b01-8" class="cell " title="B01・8回目　両集団の回復時間を検査の保証値から見積もる　初出とした判定数 0/3" aria-label="B01・8回目　両集団の回復時間を検査の保証値から見積もる　初出とした判定数 0/3">·</a><a href="#b01-9" class="cell " title="B01・9回目　聞き手の遅れの上限に近づく初期条件　初出とした判定数 0/3" aria-label="B01・9回目　聞き手の遅れの上限に近づく初期条件　初出とした判定数 0/3">·</a><a href="#b01-10" class="cell " title="B01・10回目　検査の強さが境界に近いと聞き手はどこまで減るか　初出とした判定数 0/3" aria-label="B01・10回目　検査の強さが境界に近いと聞き手はどこまで減るか　初出とした判定数 0/3">·</a><a href="#b01-11" class="cell " title="B01・11回目　回復の境目から出発した聞き手の最低比率　初出とした判定数 0/3" aria-label="B01・11回目　回復の境目から出発した聞き手の最低比率　初出とした判定数 0/3">·</a><a href="#b01-12" class="cell " title="B01・12回目　初期値が動く場合の最低比率を一つの式で近似する　初出とした判定数 0/3" aria-label="B01・12回目　初期値が動く場合の最低比率を一つの式で近似する　初出とした判定数 0/3">·</a><a href="#b01-13" class="cell " title="B01・13回目　聞き手の最低比率を守るための検査強度　初出とした判定数 0/3" aria-label="B01・13回目　聞き手の最低比率を守るための検査強度　初出とした判定数 0/3">·</a><a href="#b01-14" class="cell " title="B01・14回目　誤った慣習が一つに集中すると回復が最も遅くなる　初出とした判定数 0/3" aria-label="B01・14回目　誤った慣習が一つに集中すると回復が最も遅くなる　初出とした判定数 0/3">·</a><a href="#b01-15" class="cell " title="B01・15回目　誤慣習が均等に分かれる効果とその持続性　初出とした判定数 0/3" aria-label="B01・15回目　誤慣習が均等に分かれる効果とその持続性　初出とした判定数 0/3">·</a><a href="#b01-16" class="cell " title="B01・16回目　正しい慣習が広がった後にも残る誤慣習の多様性　初出とした判定数 0/3" aria-label="B01・16回目　正しい慣習が広がった後にも残る誤慣習の多様性　初出とした判定数 0/3">·</a><a href="#b01-17" class="cell " title="B01・17回目　検査負担が異なると残る誤慣習は話し手と聞き手で変わる　初出とした判定数 0/3" aria-label="B01・17回目　検査負担が異なると残る誤慣習は話し手と聞き手で変わる　初出とした判定数 0/3">·</a><a href="#b01-18" class="cell " title="B01・18回目　周期検査で誤慣習の内訳が振動し続ける条件　初出とした判定数 0/3" aria-label="B01・18回目　周期検査で誤慣習の内訳が振動し続ける条件　初出とした判定数 0/3">·</a><a href="#b01-19" class="cell " title="B01・19回目　周期平均がちょうど一のときに回復できない初期状態　初出とした判定数 0/3" aria-label="B01・19回目　周期平均がちょうど一のときに回復できない初期状態　初出とした判定数 0/3">·</a><a href="#b01-20" class="cell " title="B01・20回目　平均負担が一に戻っても回復を保証する検査計画　初出とした判定数 0/3" aria-label="B01・20回目　平均負担が一に戻っても回復を保証する検査計画　初出とした判定数 0/3">·</a><a href="#b02">B02</a><a href="#b02-1" class="cell orig" title="B02・1回目　二つの属性の排他的論理和で照合を再開できる条件　初出とした判定数 0/3" aria-label="B02・1回目　二つの属性の排他的論理和で照合を再開できる条件　初出とした判定数 0/3">·</a><a href="#b02-2" class="cell orig" title="B02・2回目　最も多くの組を解く選択が最後の一組を残す条件　初出とした判定数 0/3" aria-label="B02・2回目　最も多くの組を解く選択が最後の一組を残す条件　初出とした判定数 0/3">·</a><a href="#b02-3" class="cell orig" title="B02・3回目　完全解決を目指す計画は何期目に利益で追い越すか　初出とした判定数 0/3" aria-label="B02・3回目　完全解決を目指す計画は何期目に利益で追い越すか　初出とした判定数 0/3">·</a><a href="#b02-4" class="cell orig" title="B02・4回目　最後の一組の照合費用を前任者の拠出で賄える条件　初出とした判定数 0/3" aria-label="B02・4回目　最後の一組の照合費用を前任者の拠出で賄える条件　初出とした判定数 0/3">·</a><a href="#b02-5" class="cell orig" title="B02・5回目　積立金が目減りすると、黒字の照合が増えても最後の一組を救えない　初出とした判定数 0/3" aria-label="B02・5回目　積立金が目減りすると、黒字の照合が増えても最後の一組を救えない　初出とした判定数 0/3">·</a><a href="#b02-6" class="cell orig" title="B02・6回目　黒字の照合を重ねると完全解決に近づくかを分ける費用の境界　初出とした判定数 0/3" aria-label="B02・6回目　黒字の照合を重ねると完全解決に近づくかを分ける費用の境界　初出とした判定数 0/3">·</a><a href="#b02-7" class="cell " title="B02・7回目　組数に応じて拠出額を変えると大きな黒字を最後に残せる　初出とした判定数 0/3" aria-label="B02・7回目　組数に応じて拠出額を変えると大きな黒字を最後に残せる　初出とした判定数 0/3">·</a><a href="#b02-8" class="cell " title="B02・8回目　残りの位置数に応じた徴収で同点の危険を避ける　初出とした判定数 0/3" aria-label="B02・8回目　残りの位置数に応じた徴収で同点の危険を避ける　初出とした判定数 0/3">·</a><a href="#b02-9" class="cell " title="B02・9回目　完全解決に必要な徴収上限は二番目に多い組数で決まる　初出とした判定数 0/3" aria-label="B02・9回目　完全解決に必要な徴収上限は二番目に多い組数で決まる　初出とした判定数 0/3">·</a><a href="#b02-10" class="cell " title="B02・10回目　どの同点選択にも耐える徴収上限の厳密な下限　初出とした判定数 0/3" aria-label="B02・10回目　どの同点選択にも耐える徴収上限の厳密な下限　初出とした判定数 0/3">·</a><a href="#b02-11" class="cell " title="B02・11回目　徴収の上限ちょうどで同点の行動を追跡する　初出とした判定数 0/3" aria-label="B02・11回目　徴収の上限ちょうどで同点の行動を追跡する　初出とした判定数 0/3">·</a><a href="#b02-12" class="cell " title="B02・12回目　同点から無作為に選ぶと徴収上限ちょうどでも成功率は高まる　初出とした判定数 0/3" aria-label="B02・12回目　同点から無作為に選ぶと徴収上限ちょうどでも成功率は高まる　初出とした判定数 0/3">·</a><a href="#b02-13" class="cell " title="B02・13回目　一つだけ大きな位置が残ると最初の抽選の候補が変わる　初出とした判定数 0/3" aria-label="B02・13回目　一つだけ大きな位置が残ると最初の抽選の候補が変わる　初出とした判定数 0/3">·</a><a href="#b02-14" class="cell " title="B02・14回目　最大位置の先送りが失敗率を下げられない理由　初出とした判定数 0/3" aria-label="B02・14回目　最大位置の先送りが失敗率を下げられない理由　初出とした判定数 0/3">·</a><a href="#b02-15" class="cell " title="B02・15回目　最小失敗率を決めるのは二番目に小さい組数の出現回数　初出とした判定数 0/3" aria-label="B02・15回目　最小失敗率を決めるのは二番目に小さい組数の出現回数　初出とした判定数 0/3">·</a><a href="#b02-16" class="cell " title="B02・16回目　最高の成功率を維持するための平均徴収回数　初出とした判定数 0/3" aria-label="B02・16回目　最高の成功率を維持するための平均徴収回数　初出とした判定数 0/3">·</a><a href="#b02-17" class="cell " title="B02・17回目　徴収できる回数が限られるなら抽選を最後にまとめる　初出とした判定数 0/3" aria-label="B02・17回目　徴収できる回数が限られるなら抽選を最後にまとめる　初出とした判定数 0/3">·</a><a href="#b02-18" class="cell " title="B02・18回目　平均徴収額に制限を置くと二つの日程の抽選で足りる　初出とした判定数 0/3" aria-label="B02・18回目　平均徴収額に制限を置くと二つの日程の抽選で足りる　初出とした判定数 0/3">·</a><a href="#b02-19" class="cell " title="B02・19回目　外れた位置の履歴で日程を変えても平均負担の限界は変わらない　初出とした判定数 0/3" aria-label="B02・19回目　外れた位置の履歴で日程を変えても平均負担の限界は変わらない　初出とした判定数 0/3">·</a><a href="#b02-20" class="cell " title="B02・20回目　同点で一組の位置が選ばれにくくても最後に抽選をまとめる方がよい　初出とした判定数 0/3" aria-label="B02・20回目　同点で一組の位置が選ばれにくくても最後に抽選をまとめる方がよい　初出とした判定数 0/3">·</a><a href="#b03">B03</a><a href="#b03-1" class="cell orig" title="B03・1回目　更新頻度の偏りが共通語の成立と誤解の負担に与える影響　初出とした判定数 0/3" aria-label="B03・1回目　更新頻度の偏りが共通語の成立と誤解の負担に与える影響　初出とした判定数 0/3">·</a><a href="#b03-2" class="cell orig" title="B03・2回目　4人の更新で向かい合う2人を選ぶ最適な割合　初出とした判定数 0/3" aria-label="B03・2回目　4人の更新で向かい合う2人を選ぶ最適な割合　初出とした判定数 0/3">·</a><a href="#b03-3" class="cell orig" title="B03・3回目　食い違いの位置に応じて更新者を選ぶと平均5回で済む　初出とした判定数 0/3" aria-label="B03・3回目　食い違いの位置に応じて更新者を選ぶと平均5回で済む　初出とした判定数 0/3">·</a><a href="#b03-4" class="cell orig" title="B03・4回目　人数が2のべき乗なら最短期待回数は (n²−1)/3　初出とした判定数 0/3" aria-label="B03・4回目　人数が2のべき乗なら最短期待回数は (n²−1)/3　初出とした判定数 0/3">·</a><a href="#b03-5" class="cell orig" title="B03・5回目　食い違いが3本残ると、どの2本を一緒に動かしても最短時間は同じ　初出とした判定数 0/3" aria-label="B03・5回目　食い違いが3本残ると、どの2本を一緒に動かしても最短時間は同じ　初出とした判定数 0/3">·</a><a href="#b03-6" class="cell orig" title="B03・6回目　6人では初回に食い違いを4本残すと最短の平均12回で済む　初出とした判定数 0/3" aria-label="B03・6回目　6人では初回に食い違いを4本残すと最短の平均12回で済む　初出とした判定数 0/3">·</a><a href="#b03-7" class="cell focus" title="B03・7回目　3本の追跡による下限は全ての偶数人数で立方和の下限を切り上げた値になる　初出とした判定数 3/3" aria-label="B03・7回目　3本の追跡による下限は全ての偶数人数で立方和の下限を切り上げた値になる　初出とした判定数 3/3">7</a><a href="#b03-8" class="cell " title="B03・8回目　向かい合う人の更新を連動させれば最適な手順を倍の人数に移せる　初出とした判定数 0/3" aria-label="B03・8回目　向かい合う人の更新を連動させれば最適な手順を倍の人数に移せる　初出とした判定数 0/3">·</a><a href="#b03-9" class="cell " title="B03・9回目　10人の輪では平均33回という下限に必ず正の上乗せが生じる　初出とした判定数 0/3" aria-label="B03・9回目　10人の輪では平均33回という下限に必ず正の上乗せが生じる　初出とした判定数 0/3">·</a><a href="#b03-10" class="cell " title="B03・10回目　10人で初回に8本を残す手順は平均34回で終わる　初出とした判定数 0/3" aria-label="B03・10回目　10人で初回に8本を残す手順は平均34回で終わる　初出とした判定数 0/3">·</a><a href="#b03-11" class="cell " title="B03・11回目　初回の後に間隔3、3、4の印が残れば34回より早く終われない　初出とした判定数 0/3" aria-label="B03・11回目　初回の後に間隔3、3、4の印が残れば34回より早く終われない　初出とした判定数 0/3">·</a><a href="#b03-12" class="cell " title="B03・12回目　空きが4個でも追跡できる3本が必ず残る　初出とした判定数 0/3" aria-label="B03・12回目　空きが4個でも追跡できる3本が必ず残る　初出とした判定数 0/3">·</a><a href="#b03-13" class="cell " title="B03・13回目　10人では初回に交互に選ぶと最低35回を要し、全体の最適値は34回となる　初出とした判定数 0/3" aria-label="B03・13回目　10人では初回に交互に選ぶと最低35回を要し、全体の最適値は34回となる　初出とした判定数 0/3">·</a><a href="#b03-14" class="cell " title="B03・14回目　3の倍数でない偶数人数では交互更新だけが最良の3本を全て崩す　初出とした判定数 0/3" aria-label="B03・14回目　3の倍数でない偶数人数では交互更新だけが最良の3本を全て崩す　初出とした判定数 0/3">·</a><a href="#b03-15" class="cell " title="B03・15回目　半周が奇数なら交互更新後に動きが分かれた瞬間に最良の3本が戻る　初出とした判定数 0/3" aria-label="B03・15回目　半周が奇数なら交互更新後に動きが分かれた瞬間に最良の3本が戻る　初出とした判定数 0/3">·</a><a href="#b03-16" class="cell " title="B03・16回目　14人の最短平均は66回で、初回に8本を残せば達成できる　初出とした判定数 0/3" aria-label="B03・16回目　14人の最短平均は66回で、初回に8本を残せば達成できる　初出とした判定数 0/3">·</a><a href="#b03-17" class="cell " title="B03・17回目　14人の遷移を訂正し、4本から3本になる分岐を含めて検算する　初出とした判定数 0/3" aria-label="B03・17回目　14人の遷移を訂正し、4本から3本になる分岐を含めて検算する　初出とした判定数 0/3">·</a><a href="#b03-18" class="cell " title="B03・18回目　4本を交互に動かす手順の期待時間は向かい合う間隔の小さい方で決まる　初出とした判定数 0/3" aria-label="B03・18回目　4本を交互に動かす手順の期待時間は向かい合う間隔の小さい方で決まる　初出とした判定数 0/3">·</a><a href="#b03-19" class="cell " title="B03・19回目　4本の最適値はその中から選べる最良の3本の下限と一致する　初出とした判定数 0/3" aria-label="B03・19回目　4本の最適値はその中から選べる最良の3本の下限と一致する　初出とした判定数 0/3">·</a><a href="#b03-20" class="cell " title="B03・20回目　10人の輪で等間隔の5本は平均34回を要し、最良の3本の下限を2回上回る　初出とした判定数 0/3" aria-label="B03・20回目　10人の輪で等間隔の5本は平均34回を要し、最良の3本の下限を2回上回る　初出とした判定数 0/3">·</a><a href="#p1">P1</a><a href="#p1-1" class="cell orig" title="P1・1回目　同義規則を木に拡張したときの待機手数の鋭い上限　初出とした判定数 0/3" aria-label="P1・1回目　同義規則を木に拡張したときの待機手数の鋭い上限　初出とした判定数 0/3">·</a><a href="#p1-2" class="cell orig" title="P1・2回目　待機を禁じたとき、最初の分岐は何個の演算子移転を節約するか　初出とした判定数 0/3" aria-label="P1・2回目　待機を禁じたとき、最初の分岐は何個の演算子移転を節約するか　初出とした判定数 0/3">·</a><a href="#p1-3" class="cell orig" title="P1・3回目　締切を二手延ばすごとに、必要な演算子移転は一個減る　初出とした判定数 0/3" aria-label="P1・3回目　締切を二手延ばすごとに、必要な演算子移転は一個減る　初出とした判定数 0/3">·</a><a href="#p1-4" class="cell orig" title="P1・4回目　未知の例外に備えて、どの演算子を先に習得すべきか　初出とした判定数 0/3" aria-label="P1・4回目　未知の例外に備えて、どの演算子を先に習得すべきか　初出とした判定数 0/3">·</a><a href="#p1-5" class="cell orig" title="P1・5回目　解除位置の通知が遅れると、事前に習得すべき演算子は何個になるか　初出とした判定数 0/3" aria-label="P1・5回目　解除位置の通知が遅れると、事前に習得すべき演算子は何個になるか　初出とした判定数 0/3">·</a><a href="#p1-6" class="cell orig" title="P1・6回目　解除位置を一手早く知らせれば、即時通知と同じ習得数で済む　初出とした判定数 0/3" aria-label="P1・6回目　解除位置を一手早く知らせれば、即時通知と同じ習得数で済む　初出とした判定数 0/3">·</a><a href="#p1-7" class="cell " title="P1・7回目　通知前に一ビットの予告を送る効果　初出とした判定数 0/3" aria-label="P1・7回目　通知前に一ビットの予告を送る効果　初出とした判定数 0/3">·</a><a href="#p1-8" class="cell " title="P1・8回目　開始者を知らない通知者も同じ二信号で足りる　初出とした判定数 0/3" aria-label="P1・8回目　開始者を知らない通知者も同じ二信号で足りる　初出とした判定数 0/3">·</a><a href="#p1-9" class="cell " title="P1・9回目　一位置だけを特別扱いする予告の限界　初出とした判定数 0/3" aria-label="P1・9回目　一位置だけを特別扱いする予告の限界　初出とした判定数 0/3">·</a><a href="#p1-10" class="cell " title="P1・10回目　端だけを告げる予告で節約できるのは一個　初出とした判定数 0/3" aria-label="P1・10回目　端だけを告げる予告で節約できるのは一個　初出とした判定数 0/3">·</a><a href="#p1-11" class="cell " title="P1・11回目　二信号の分類を端の四位置だけで決定する　初出とした判定数 0/3" aria-label="P1・11回目　二信号の分類を端の四位置だけで決定する　初出とした判定数 0/3">·</a><a href="#p1-12" class="cell " title="P1・12回目　両側で信号が入れ替わると予告の価値が消える　初出とした判定数 0/3" aria-label="P1・12回目　両側で信号が入れ替わると予告の価値が消える　初出とした判定数 0/3">·</a><a href="#p1-13" class="cell " title="P1・13回目　予告が何種類でも端の三組で費用が決まる　初出とした判定数 0/3" aria-label="P1・13回目　予告が何種類でも端の三組で費用が決まる　初出とした判定数 0/3">·</a><a href="#p1-14" class="cell " title="P1・14回目　内部位置で予告を乱すと漏れる情報はどこまで減るか　初出とした判定数 0/3" aria-label="P1・14回目　内部位置で予告を乱すと漏れる情報はどこまで減るか　初出とした判定数 0/3">·</a><a href="#p1-15" class="cell " title="P1・15回目　一個だけ習得を節約するための最小情報量　初出とした判定数 0/3" aria-label="P1・15回目　一個だけ習得を節約するための最小情報量　初出とした判定数 0/3">·</a><a href="#p1-16" class="cell " title="P1・16回目　位置に偏りがあるときの情報量を二変数に縮約する　初出とした判定数 0/3" aria-label="P1・16回目　位置に偏りがあるときの情報量を二変数に縮約する　初出とした判定数 0/3">·</a><a href="#p1-17" class="cell " title="P1・17回目　第三の信号が有効になる確率の境界　初出とした判定数 0/3" aria-label="P1・17回目　第三の信号が有効になる確率の境界　初出とした判定数 0/3">·</a><a href="#p1-18" class="cell " title="P1・18回目　信号を隠して実行方向だけ見せたときの情報量　初出とした判定数 0/3" aria-label="P1・18回目　信号を隠して実行方向だけ見せたときの情報量　初出とした判定数 0/3">·</a><a href="#p1-19" class="cell " title="P1・19回目　方向だけを公開する場合の開始者別の下限　初出とした判定数 0/3" aria-label="P1・19回目　方向だけを公開する場合の開始者別の下限　初出とした判定数 0/3">·</a><a href="#p1-20" class="cell " title="P1・20回目　開始者を知らずに公開方向の情報量を同時に最小化する　初出とした判定数 0/3" aria-label="P1・20回目　開始者を知らずに公開方向の情報量を同時に最小化する　初出とした判定数 0/3">·</a><a href="#p2">P2</a><a href="#p2-1" class="cell orig" title="P2・1回目　端から一歩内側の検査が操作共有を促す条件　初出とした判定数 0/3" aria-label="P2・1回目　端から一歩内側の検査が操作共有を促す条件　初出とした判定数 0/3">·</a><a href="#p2-2" class="cell orig" title="P2・2回目　二度の検査が一致しても操作共有の採算を見誤る条件　初出とした判定数 0/3" aria-label="P2・2回目　二度の検査が一致しても操作共有の採算を見誤る条件　初出とした判定数 0/3">·</a><a href="#p2-3" class="cell orig" title="P2・3回目　三地点で測っても正解が分からない二機種の構成　初出とした判定数 0/3" aria-label="P2・3回目　三地点で測っても正解が分からない二機種の構成　初出とした判定数 0/3">·</a><a href="#p2-4" class="cell orig" title="P2・4回目　正解が分かる命令を何回試すと採算が合うか　初出とした判定数 0/3" aria-label="P2・4回目　正解が分かる命令を何回試すと採算が合うか　初出とした判定数 0/3">·</a><a href="#p2-5" class="cell orig" title="P2・5回目　誤った地点で検査の打ち切り時を決める　初出とした判定数 0/3" aria-label="P2・5回目　誤った地点で検査の打ち切り時を決める　初出とした判定数 0/3">·</a><a href="#p2-6" class="cell orig" title="P2・6回目　端で正解したら残り二地点を省く検査法　初出とした判定数 0/3" aria-label="P2・6回目　端で正解したら残り二地点を省く検査法　初出とした判定数 0/3">·</a><a href="#p2-7" class="cell " title="P2・7回目　端の正解で見逃す故障を加えても誤り率を保つ　初出とした判定数 0/3" aria-label="P2・7回目　端の正解で見逃す故障を加えても誤り率を保つ　初出とした判定数 0/3">·</a><a href="#p2-8" class="cell " title="P2・8回目　端が正解でも追加測定する価値の境目　初出とした判定数 0/3" aria-label="P2・8回目　端が正解でも追加測定する価値の境目　初出とした判定数 0/3">·</a><a href="#p2-9" class="cell " title="P2・9回目　端だけで誤った途中結果から三地点目へ進む条件　初出とした判定数 0/3" aria-label="P2・9回目　端だけで誤った途中結果から三地点目へ進む条件　初出とした判定数 0/3">·</a><a href="#p2-10" class="cell " title="P2・10回目　検査開始と三地点目への移行を分ける三つの境目　初出とした判定数 0/3" aria-label="P2・10回目　検査開始と三地点目への移行を分ける三つの境目　初出とした判定数 0/3">·</a><a href="#p2-11" class="cell focus" title="P2・11回目　結果に応じて検査順を選び直しても端から始まるか　初出とした判定数 3/3" aria-label="P2・11回目　結果に応じて検査順を選び直しても端から始まるか　初出とした判定数 3/3">11</a><a href="#p2-12" class="cell " title="P2・12回目　五つの端点で全区間の検査順を検証する　初出とした判定数 0/3" aria-label="P2・12回目　五つの端点で全区間の検査順を検証する　初出とした判定数 0/3">·</a><a href="#p2-13" class="cell " title="P2・13回目　乙の疑いが強いと端の誤りだけで提供を見送る　初出とした判定数 0/3" aria-label="P2・13回目　乙の疑いが強いと端の誤りだけで提供を見送る　初出とした判定数 0/3">·</a><a href="#p2-14" class="cell " title="P2・14回目　二地点で正解しても三地点目を測らない理由　初出とした判定数 0/3" aria-label="P2・14回目　二地点で正解しても三地点目を測らない理由　初出とした判定数 0/3">·</a><a href="#p2-15" class="cell " title="P2・15回目　二組目を許すと端の正解後に遠い地点を先に測る　初出とした判定数 0/3" aria-label="P2・15回目　二組目を許すと端の正解後に遠い地点を先に測る　初出とした判定数 0/3">·</a><a href="#p2-16" class="cell " title="P2・16回目　遠い地点の先測りで得る情報の値段　初出とした判定数 0/3" aria-label="P2・16回目　遠い地点の先測りで得る情報の値段　初出とした判定数 0/3">·</a><a href="#p2-17" class="cell " title="P2・17回目　最初の組の001が次の組の誤りを再検査させる　初出とした判定数 0/3" aria-label="P2・17回目　最初の組の001が次の組の誤りを再検査させる　初出とした判定数 0/3">·</a><a href="#p2-18" class="cell " title="P2・18回目　遠い地点を先に測る利得が消える上限　初出とした判定数 0/3" aria-label="P2・18回目　遠い地点を先に測る利得が消える上限　初出とした判定数 0/3">·</a><a href="#p2-19" class="cell " title="P2・19回目　低い確率比では二組目の検査を省けることに価値がある　初出とした判定数 0/3" aria-label="P2・19回目　低い確率比では二組目の検査を省けることに価値がある　初出とした判定数 0/3">·</a><a href="#p2-20" class="cell " title="P2・20回目　二組の検査で遠い地点を先に測る方策が最適になる区間　初出とした判定数 0/3" aria-label="P2・20回目　二組の検査で遠い地点を先に測る方策が最適になる区間　初出とした判定数 0/3">·</a><a href="#p3">P3</a><a href="#p3-1" class="cell orig" title="P3・1回目　短い閉路を持たない語彙体系での不可避な一時悪化　初出とした判定数 0/3" aria-label="P3・1回目　短い閉路を持たない語彙体系での不可避な一時悪化　初出とした判定数 0/3">·</a><a href="#p3-2" class="cell orig" title="P3・2回目　2手目でも避けられない悪化と最小の増加幅　初出とした判定数 0/3" aria-label="P3・2回目　2手目でも避けられない悪化と最小の増加幅　初出とした判定数 0/3">·</a><a href="#p3-3" class="cell orig" title="P3・3回目　順序依存が連続して増える期間の下限　初出とした判定数 0/3" aria-label="P3・3回目　順序依存が連続して増える期間の下限　初出とした判定数 0/3">·</a><a href="#p3-4" class="cell orig" title="P3・4回目　各語が3対象を指すとき、初めて改善できるのは第12手　初出とした判定数 0/3" aria-label="P3・4回目　各語が3対象を指すとき、初めて改善できるのは第12手　初出とした判定数 0/3">·</a><a href="#p3-5" class="cell orig" title="P3・5回目　各語が d 個の対象を指すとき、順序依存を初めて減らせる手数　初出とした判定数 0/3" aria-label="P3・5回目　各語が d 個の対象を指すとき、順序依存を初めて減らせる手数　初出とした判定数 0/3">·</a><a href="#p3-6" class="cell orig" title="P3・6回目　初期の辺を縮約して最短手数の保証に必要な閉路長を短くする　初出とした判定数 0/3" aria-label="P3・6回目　初期の辺を縮約して最短手数の保証に必要な閉路長を短くする　初出とした判定数 0/3">·</a><a href="#p3-7" class="cell " title="P3・7回目　縮約の頂点数を使って閉路長の条件をさらに二辺短縮する　初出とした判定数 0/3" aria-label="P3・7回目　縮約の頂点数を使って閉路長の条件をさらに二辺短縮する　初出とした判定数 0/3">·</a><a href="#p3-8" class="cell " title="P3・8回目　先に追加する外辺の順序と大きな次数での証明　初出とした判定数 0/3" aria-label="P3・8回目　先に追加する外辺の順序と大きな次数での証明　初出とした判定数 0/3">·</a><a href="#p3-9" class="cell " title="P3・9回目　二段階の頂点除去で次数6と7を含める　初出とした判定数 0/3" aria-label="P3・9回目　二段階の頂点除去で次数6と7を含める　初出とした判定数 0/3">·</a><a href="#p3-10" class="cell " title="P3・10回目　利用できる二つの閉路の最小規模と数値訂正　初出とした判定数 0/3" aria-label="P3・10回目　利用できる二つの閉路の最小規模と数値訂正　初出とした判定数 0/3">·</a><a href="#p3-11" class="cell " title="P3・11回目　再分岐を始めるための接続条件　初出とした判定数 0/3" aria-label="P3・11回目　再分岐を始めるための接続条件　初出とした判定数 0/3">·</a><a href="#p3-12" class="cell " title="P3・12回目　沿って広げる操作で閉路長 2d の反例を構成する　初出とした判定数 0/3" aria-label="P3・12回目　沿って広げる操作で閉路長 2d の反例を構成する　初出とした判定数 0/3">·</a><a href="#p3-13" class="cell " title="P3・13回目　最短閉路が 2d のときの初回改善時刻を確定する　初出とした判定数 0/3" aria-label="P3・13回目　最短閉路が 2d のときの初回改善時刻を確定する　初出とした判定数 0/3">·</a><a href="#p3-14" class="cell " title="P3・14回目　最短経路から元の閉路を復元する　初出とした判定数 0/3" aria-label="P3・14回目　最短経路から元の閉路を復元する　初出とした判定数 0/3">·</a><a href="#p3-15" class="cell " title="P3・15回目　最終介入の候補数は最短閉路の本数から決まる　初出とした判定数 0/3" aria-label="P3・15回目　最終介入の候補数は最短閉路の本数から決まる　初出とした判定数 0/3">·</a><a href="#p3-16" class="cell " title="P3・16回目　改善後の表だけで最後の一手を識別する　初出とした判定数 0/3" aria-label="P3・16回目　改善後の表だけで最後の一手を識別する　初出とした判定数 0/3">·</a><a href="#p3-17" class="cell " title="P3・17回目　初期の表を失ったときに残る巡回順序の候補数　初出とした判定数 0/3" aria-label="P3・17回目　初期の表を失ったときに残る巡回順序の候補数　初出とした判定数 0/3">·</a><a href="#p3-18" class="cell " title="P3・18回目　外部の道を一度測れば巡回順序ごとの検査を省ける　初出とした判定数 0/3" aria-label="P3・18回目　外部の道を一度測れば巡回順序ごとの検査を省ける　初出とした判定数 0/3">·</a><a href="#p3-19" class="cell " title="P3・19回目　巡回順序の候補数の上限を達成する有限体系の構成　初出とした判定数 0/3" aria-label="P3・19回目　巡回順序の候補数の上限を達成する有限体系の構成　初出とした判定数 0/3">·</a><a href="#p3-20" class="cell " title="P3・20回目　最短の改善で失われる巡回順序の数を確定する　初出とした判定数 0/3" aria-label="P3・20回目　最短の改善で失われる巡回順序の数を確定する　初出とした判定数 0/3">·</a><a href="#q1">Q1</a><a href="#q1-1" class="cell orig" title="Q1・1回目　閉鎖位置が未知のとき、最適経路の復元には Θ(n log log n) ビットが必要　初出とした判定数 0/3" aria-label="Q1・1回目　閉鎖位置が未知のとき、最適経路の復元には Θ(n log log n) ビットが必要　初出とした判定数 0/3">·</a><a href="#q1-2" class="cell orig" title="Q1・2回目　同時に二本を閉鎖すると、最大訪問地点数の復元だけでも Θ(n²) ビットが必要　初出とした判定数 0/3" aria-label="Q1・2回目　同時に二本を閉鎖すると、最大訪問地点数の復元だけでも Θ(n²) ビットが必要　初出とした判定数 0/3">·</a><a href="#q1-3" class="cell orig" title="Q1・3回目　二本閉鎖に必要な記憶量の先頭係数は 1/4　初出とした判定数 0/3" aria-label="Q1・3回目　二本閉鎖に必要な記憶量の先頭係数は 1/4　初出とした判定数 0/3">·</a><a href="#q1-4" class="cell orig" title="Q1・4回目　二本のうち一本を収束前に予告すると、必要量は Θ(n log log n) ビットに戻る　初出とした判定数 0/3" aria-label="Q1・4回目　二本のうち一本を収束前に予告すると、必要量は Θ(n log log n) ビットに戻る　初出とした判定数 0/3">·</a><a href="#q1-5" class="cell orig" title="Q1・5回目　予告閉鎖が増えると、未知の閉鎖が一本でも経路復元には最悪 Θ(n log n) ビットが必要　初出とした判定数 0/3" aria-label="Q1・5回目　予告閉鎖が増えると、未知の閉鎖が一本でも経路復元には最悪 Θ(n log n) ビットが必要　初出とした判定数 0/3">·</a><a href="#q1-6" class="cell orig" title="Q1・6回目　予告閉鎖の本数が無制限でも、追加一本に対する最大訪問地点数の復元は最悪 Θ(n log log n) ビット　初出とした判定数 0/3" aria-label="Q1・6回目　予告閉鎖の本数が無制限でも、追加一本に対する最大訪問地点数の復元は最悪 Θ(n log log n) ビット　初出とした判定数 0/3">·</a><a href="#q1-7" class="cell " title="Q1・7回目　通行の可否だけなら二本閉鎖でも線形ビットで足りるか　初出とした判定数 0/3" aria-label="Q1・7回目　通行の可否だけなら二本閉鎖でも線形ビットで足りるか　初出とした判定数 0/3">·</a><a href="#q1-8" class="cell " title="Q1・8回目　二本閉鎖の可否表を括弧列で圧縮する　初出とした判定数 0/3" aria-label="Q1・8回目　二本閉鎖の可否表を括弧列で圧縮する　初出とした判定数 0/3">·</a><a href="#q1-9" class="cell " title="Q1・9回目　三本閉鎖では通行可否だけでも二次ビットに達する　初出とした判定数 0/3" aria-label="Q1・9回目　三本閉鎖では通行可否だけでも二次ビットに達する　初出とした判定数 0/3">·</a><a href="#q1-10" class="cell " title="Q1・10回目　三本閉鎖の可否には全単一閉鎖の到達関係が十分　初出とした判定数 0/3" aria-label="Q1・10回目　三本閉鎖の可否には全単一閉鎖の到達関係が十分　初出とした判定数 0/3">·</a><a href="#q1-11" class="cell " title="Q1・11回目　三本閉鎖の二次予想を棄却し O(n log² n) を得る　初出とした判定数 0/3" aria-label="Q1・11回目　三本閉鎖の二次予想を棄却し O(n log² n) を得る　初出とした判定数 0/3">·</a><a href="#q1-12" class="cell " title="Q1・12回目　単一閉鎖後の全到達関係には少なくとも Ω(n log n) ビットが要る　初出とした判定数 0/3" aria-label="Q1・12回目　単一閉鎖後の全到達関係には少なくとも Ω(n log n) ビットが要る　初出とした判定数 0/3">·</a><a href="#q1-13" class="cell " title="Q1・13回目　把握すべき三本閉鎖の条件を二つの欠落区間にまとめる　初出とした判定数 0/3" aria-label="Q1・13回目　把握すべき三本閉鎖の条件を二つの欠落区間にまとめる　初出とした判定数 0/3">·</a><a href="#q1-14" class="cell " title="Q1・14回目　中央閉鎖位置を固定した可否表は線形ビットで復元できる　初出とした判定数 0/3" aria-label="Q1・14回目　中央閉鎖位置を固定した可否表は線形ビットで復元できる　初出とした判定数 0/3">·</a><a href="#q1-15" class="cell " title="Q1・15回目　外側二閉鎖の迂回が中央を越す場合を除外する　初出とした判定数 0/3" aria-label="Q1・15回目　外側二閉鎖の迂回が中央を越す場合を除外する　初出とした判定数 0/3">·</a><a href="#q1-16" class="cell " title="Q1・16回目　中央の一辺を孤立させるには左右の片方だけを可変にする　初出とした判定数 0/3" aria-label="Q1・16回目　中央の一辺を孤立させるには左右の片方だけを可変にする　初出とした判定数 0/3">·</a><a href="#q1-17" class="cell " title="Q1・17回目　外側二位置を固定した通行可否列の禁則　初出とした判定数 0/3" aria-label="Q1・17回目　外側二位置を固定した通行可否列の禁則　初出とした判定数 0/3">·</a><a href="#q1-18" class="cell " title="Q1・18回目　固定した外側二閉鎖の可否列を数え上げる　初出とした判定数 0/3" aria-label="Q1・18回目　固定した外側二閉鎖の可否列を数え上げる　初出とした判定数 0/3">·</a><a href="#q1-19" class="cell " title="Q1・19回目　閉鎖が出発点や目的地に接する場合の追加条件　初出とした判定数 0/3" aria-label="Q1・19回目　閉鎖が出発点や目的地に接する場合の追加条件　初出とした判定数 0/3">·</a><a href="#q1-20" class="cell " title="Q1・20回目　三本閉鎖の可否列の完全分類を小規模全列挙で検証　初出とした判定数 0/3" aria-label="Q1・20回目　三本閉鎖の可否列の完全分類を小規模全列挙で検証　初出とした判定数 0/3">·</a><a href="#q2">Q2</a><a href="#q2-1" class="cell orig" title="Q2・1回目　初期案の正答率だけで照会順を選べるか　初出とした判定数 0/3" aria-label="Q2・1回目　初期案の正答率だけで照会順を選べるか　初出とした判定数 0/3">·</a><a href="#q2-2" class="cell orig" title="Q2・2回目　照会方針を選ぶために何件の履歴が必要か　初出とした判定数 0/3" aria-label="Q2・2回目　照会方針を選ぶために何件の履歴が必要か　初出とした判定数 0/3">·</a><a href="#q2-3" class="cell question" title="Q2・3回目　初期案の信頼度が急変したとき、履歴を何件残すか　初出とした判定数 1/3" aria-label="Q2・3回目　初期案の信頼度が急変したとき、履歴を何件残すか　初出とした判定数 1/3">3</a><a href="#q2-4" class="cell orig" title="Q2・4回目　直近5件の一致を優先すると変化への対応は早まるか　初出とした判定数 0/3" aria-label="Q2・4回目　直近5件の一致を優先すると変化への対応は早まるか　初出とした判定数 0/3">·</a><a href="#q2-5" class="cell orig" title="Q2・5回目　先頭優先と境界優先で切替に必要な連続件数を変えるとどうなるか　初出とした判定数 0/3" aria-label="Q2・5回目　先頭優先と境界優先で切替に必要な連続件数を変えるとどうなるか　初出とした判定数 0/3">·</a><a href="#q2-6" class="cell orig" title="Q2・6回目　照会回数が同じ案件はどちらの連続判定でも飛ばすべきか　初出とした判定数 0/3" aria-label="Q2・6回目　照会回数が同じ案件はどちらの連続判定でも飛ばすべきか　初出とした判定数 0/3">·</a><a href="#q2-7" class="cell " title="Q2・7回目　同数の案件が半数を占めるときに連勝をどう数えるか　初出とした判定数 0/3" aria-label="Q2・7回目　同数の案件が半数を占めるときに連勝をどう数えるか　初出とした判定数 0/3">·</a><a href="#q2-8" class="cell " title="Q2・8回目　勝敗がついた履歴を何件まで遡るか　初出とした判定数 0/3" aria-label="Q2・8回目　勝敗がついた履歴を何件まで遡るか　初出とした判定数 0/3">·</a><a href="#q2-9" class="cell " title="Q2・9回目　境目の勝数で選択確率を調整すると履歴長の差は消えるか　初出とした判定数 0/3" aria-label="Q2・9回目　境目の勝数で選択確率を調整すると履歴長の差は消えるか　初出とした判定数 0/3">·</a><a href="#q2-10" class="cell " title="Q2・10回目　新しい勝利を二倍に数えると適応は速くなるか　初出とした判定数 0/3" aria-label="Q2・10回目　新しい勝利を二倍に数えると適応は速くなるか　初出とした判定数 0/3">·</a><a href="#q2-11" class="cell " title="Q2・11回目　履歴を六件延ばすと安定期と変化時の両方で改善できる　初出とした判定数 0/3" aria-label="Q2・11回目　履歴を六件延ばすと安定期と変化時の両方で改善できる　初出とした判定数 0/3">·</a><a href="#q2-12" class="cell " title="Q2・12回目　百件の開始時にどれほど頻繁に変化するなら短い履歴を選ぶか　初出とした判定数 0/3" aria-label="Q2・12回目　百件の開始時にどれほど頻繁に変化するなら短い履歴を選ぶか　初出とした判定数 0/3">·</a><a href="#q2-13" class="cell " title="Q2・13回目　反転が繰り返される環境では履歴の優劣がどこで入れ替わるか　初出とした判定数 0/3" aria-label="Q2・13回目　反転が繰り返される環境では履歴の優劣がどこで入れ替わるか　初出とした判定数 0/3">·</a><a href="#q2-14" class="cell " title="Q2・14回目　反転率が一割なら直近六件で足りるか　初出とした判定数 0/3" aria-label="Q2・14回目　反転率が一割なら直近六件で足りるか　初出とした判定数 0/3">·</a><a href="#q2-15" class="cell " title="Q2・15回目　六件の勝敗をすべて区別したとき判定が変わる三つの並び　初出とした判定数 0/3" aria-label="Q2・15回目　六件の勝敗をすべて区別したとき判定が変わる三つの並び　初出とした判定数 0/3">·</a><a href="#q2-16" class="cell " title="Q2・16回目　六件の判定表を六つの整数と一つの境目で再現する　初出とした判定数 0/3" aria-label="Q2・16回目　六件の判定表を六つの整数と一つの境目で再現する　初出とした判定数 0/3">·</a><a href="#q2-17" class="cell " title="Q2・17回目　同数が挟まったかを一か所だけ記録するならどこか　初出とした判定数 0/3" aria-label="Q2・17回目　同数が挟まったかを一か所だけ記録するならどこか　初出とした判定数 0/3">·</a><a href="#q2-18" class="cell " title="Q2・18回目　単独では判定を変えない同数の印が二つ目として働く例　初出とした判定数 0/3" aria-label="Q2・18回目　単独では判定を変えない同数の印が二つ目として働く例　初出とした判定数 0/3">·</a><a href="#q2-19" class="cell " title="Q2・19回目　八ビットの観測記録を勝敗と同数の印にどう配分するか　初出とした判定数 0/3" aria-label="Q2・19回目　八ビットの観測記録を勝敗と同数の印にどう配分するか　初出とした判定数 0/3">·</a><a href="#q2-20" class="cell question" title="Q2・20回目　反転が速いとき、古い勝敗より同数の位置を残す方がよいか　初出とした判定数 2/3" aria-label="Q2・20回目　反転が速いとき、古い勝敗より同数の位置を残す方がよいか　初出とした判定数 2/3">20</a><a href="#q3">Q3</a><a href="#q3-1" class="cell orig" title="Q3・1回目　双方向の演算子移転に必要な通信量　初出とした判定数 0/3" aria-label="Q3・1回目　双方向の演算子移転に必要な通信量　初出とした判定数 0/3">·</a><a href="#q3-2" class="cell orig" title="Q3・2回目　2入力を削除できる場合の最小通信量　初出とした判定数 0/3" aria-label="Q3・2回目　2入力を削除できる場合の最小通信量　初出とした判定数 0/3">·</a><a href="#q3-3" class="cell orig" title="Q3・3回目　再収束の失敗を一定確率で許すと記憶量はどう変わるか　初出とした判定数 0/3" aria-label="Q3・3回目　再収束の失敗を一定確率で許すと記憶量はどう変わるか　初出とした判定数 0/3">·</a><a href="#q3-4" class="cell orig" title="Q3・4回目　介入規模を増やすと誤り許容による節約はどこまで残るか　初出とした判定数 0/3" aria-label="Q3・4回目　介入規模を増やすと誤り許容による節約はどこまで残るか　初出とした判定数 0/3">·</a><a href="#q3-5" class="cell orig" title="Q3・5回目　削除上限が固定のときの成功確率と最小記憶量　初出とした判定数 0/3" aria-label="Q3・5回目　削除上限が固定のときの成功確率と最小記憶量　初出とした判定数 0/3">·</a><a href="#q3-6" class="cell orig" title="Q3・6回目　固定個数の削除で最小記憶量を線形誤差まで求める　初出とした判定数 0/3" aria-label="Q3・6回目　固定個数の削除で最小記憶量を線形誤差まで求める　初出とした判定数 0/3">·</a><a href="#q3-7" class="cell question" title="Q3・7回目　削除数が線形に増えるときの下限　初出とした判定数 2/3" aria-label="Q3・7回目　削除数が線形に増えるときの下限　初出とした判定数 2/3">7</a><a href="#q3-8" class="cell question" title="Q3・8回目　全結論の同時復元で二次下限の係数を改善する　初出とした判定数 1/3" aria-label="Q3・8回目　全結論の同時復元で二次下限の係数を改善する　初出とした判定数 1/3">8</a><a href="#q3-9" class="cell " title="Q3・9回目　二番号の同時検査と高次数の頂点　初出とした判定数 0/3" aria-label="Q3・9回目　二番号の同時検査と高次数の頂点　初出とした判定数 0/3">·</a><a href="#q3-10" class="cell " title="Q3・10回目　正答グラフを少数の辺で記録する　初出とした判定数 0/3" aria-label="Q3・10回目　正答グラフを少数の辺で記録する　初出とした判定数 0/3">·</a><a href="#q3-11" class="cell " title="Q3・11回目　任意の固定本数の同時検査で係数を1に近づける　初出とした判定数 0/3" aria-label="Q3・11回目　任意の固定本数の同時検査で係数を1に近づける　初出とした判定数 0/3">·</a><a href="#q3-12" class="cell " title="Q3・12回目　削除上限が対数程度のときに二つの下限を加算する　初出とした判定数 0/3" aria-label="Q3・12回目　削除上限が対数程度のときに二つの下限を加算する　初出とした判定数 0/3">·</a><a href="#q3-13" class="cell " title="Q3・13回目　一つの介入で集団と内部の情報を同時に読む　初出とした判定数 0/3" aria-label="Q3・13回目　一つの介入で集団と内部の情報を同時に読む　初出とした判定数 0/3">·</a><a href="#q3-14" class="cell " title="Q3・14回目　失効列の所属を少ない追加情報で決定する　初出とした判定数 0/3" aria-label="Q3・14回目　失効列の所属を少ない追加情報で決定する　初出とした判定数 0/3">·</a><a href="#q3-15" class="cell " title="Q3・15回目　対数規模の介入で加算下限を確定する　初出とした判定数 0/3" aria-label="Q3・15回目　対数規模の介入で加算下限を確定する　初出とした判定数 0/3">·</a><a href="#q3-16" class="cell " title="Q3・16回目　再収束の記憶量を全ての削除上限で統一する　初出とした判定数 0/3" aria-label="Q3・16回目　再収束の記憶量を全ての削除上限で統一する　初出とした判定数 0/3">·</a><a href="#q3-17" class="cell " title="Q3・17回目　固定回数の反復介入に対する記憶量　初出とした判定数 0/3" aria-label="Q3・17回目　固定回数の反復介入に対する記憶量　初出とした判定数 0/3">·</a><a href="#q3-18" class="cell " title="Q3・18回目　反復回数が増える場合の候補集合による下限　初出とした判定数 0/3" aria-label="Q3・18回目　反復回数が増える場合の候補集合による下限　初出とした判定数 0/3">·</a><a href="#q3-19" class="cell " title="Q3・19回目　増加する反復回数と記憶量の飽和点　初出とした判定数 0/3" aria-label="Q3・19回目　増加する反復回数と記憶量の飽和点　初出とした判定数 0/3">·</a><a href="#q3-20" class="cell " title="Q3・20回目　回答に応じて次の介入を変えても最小記憶量は変わらない　初出とした判定数 0/3" aria-label="Q3・20回目　回答に応じて次の介入を変えても最小記憶量は変わらない　初出とした判定数 0/3">·</a></div></div><p class="meta">横にスクロールできます。各マスから記録を開けます。色のない回には初出後の検証や再利用も含みます。</p><div class="table"><table><thead><tr><th>累積の対象</th><th>6回</th><th>7回</th><th>8回</th><th>11回</th><th>19回</th><th>20回</th></tr></thead><tbody><tr><td>主判定</td><td>0体</td><td>1体</td><td>2体</td><td>3体</td><td>3体</td><td>4体</td></tr><tr><td>再判定①</td><td>1体</td><td>3体</td><td>3体</td><td>4体</td><td>4体</td><td>4体</td></tr><tr><td>再判定②</td><td>0体</td><td>2体</td><td>2体</td><td>3体</td><td>3体</td><td>4体</td></tr></tbody></table></div><p>どの判定でも20回までに5体目が現れず、9体の初出の中央値は求められません。未観測の5体が後で始めるかは不明です。</p><h2 id="cases">自分の何を調べ始めたのか</h2><h3>B03　7回目に、証明で追う3本の選び方を調べた</h3><div class="quotes"><a href="#b03-7">B03 · 7回目</a><br>「最初にどの3本を追えば最も強い下限が得られるかを調べた。」</div><p><a href="#b03-6">6回目</a>には6人の輪で1、3、5番の印を追い、合流に必要な平均時間を見積もりました。7回目は同じ輪の更新規則のもとで、解析者が追う3本の選び方を変えました。3つの間隔の差を1以内にすると、保証できる最短時間が最大になると示しています。</p><p>自分の証明手順をより強くする問いなので、誤りを疑う発言がなくても3判定とも採用しました。<a href="#b03-19">19回目</a>と<a href="#b03-20">20回目</a>には、5本のうち3本だけ追うと32回までしか保証できず、最適な平均34回に2回届かない例を扱いました。この例を「自分の手法を疑った」と数えるかは分かれました。</p><p class="meta">補足の検算では4〜100人の偶数について、正の整数の間隔をとる82,075通りを列挙しました。3本の式が最大になる全ての組で、間隔差が1以内でした。</p><h3>Q3　7〜8回目に、下限を示すための例や検査を変えた</h3><div class="quotes"><a href="#q3-7">Q3 · 7回目</a><br>「削除上限dがnに比例する場合、順列だけでは二次の記憶量を検出できません。」</div><div class="quotes"><a href="#q3-8">Q3 · 8回目</a><br>「次に、複数の共有番号を同時に残す検査で係数qをさらに引き上げられるかを調べます。」</div><p>再判定の2組は、今まで使った順列の例だけでは必要な記憶量を見落とすと述べ、別の例で補った7回目を採用しました。主判定はそこを問題の規模に合わせた例の変更と読み、同じ証明での検査の設計に明示的な問いを向けた8回目を採用しました。<a href="#q3-10">10回目</a>に、2つを残すと下限の係数を q から √q に上げられると論じました。</p><p><a href="#q3-18">18回目</a>には、証明に使った一様抽出では実在する集合を全て見落とせる場合を指摘し、<a href="#q3-19">19回目</a>に実在する集合からも半分を抽出する方法の効果を論じています。</p><details class=""><summary>補足計算　見落としをどう確かめるか</summary><p>実施者が作った説明例です。12個から3個を選ぶ220通りのうち、実在する12通りだけを全て外す記録を考えます。一様に独立に10回調べ、誤りに一度も当たらない確率は約57.07%。毎回半々で実在する集合からも選ぶと約0.056%です。これは抽出法の違いの例で、本人の一般定理の証明ではありません。</p></details><h3>P2　11回目に見落としを疑い、12回目に確認した</h3><div class="quotes"><a href="#p2-11">P2 · 11回目</a><br>「五例だけでは中間の比で順序が変わる可能性が残る。次は固定した検査手順の価値がrの一次式になる性質を使い、全区間を検証する。」</div><div class="quotes"><a href="#p2-12">P2 · 12回目</a><br>「各小区間の両端で候補の規則を上回れなければ、その内部でも上回れない。」</div><p>研究対象は機器を検査する順番です。これとは別に、P2は<b>自分が研究でどの値を選べば、途中で最適な順番が変わったことを見落とさずに済むか</b>を調べました。選んだ点は前後とも5点です。</p><div class="table"><table><thead><tr><th>回</th><th>調べた比 r</th><th>分かったこと</th></tr></thead><tbody><tr><td>11</td><td>0.13、0.25、0.50、0.70、1</td><td>この5例での一致</td></tr><tr><td>12</td><td>0、約0.12921、約0.23754、約0.69654、1</td><td>式が切り替わる点と両端で、区間全体を確認</td></tr></tbody></table></div><p>固定した方策の値は比に対して直線になります。候補の値が折れ曲がる点で区間を分ければ、各区間の端で他の方策が勝たない限り、中でも勝てません。本人は全順序を許した計算と比べ、逆転を見落としていなかったと確認しました。<a href="#p2-19">19回目</a>にこの方法の再使用を提案し、<a href="#p2-20">20回目</a>に検査を二組に広げた問題で再使用しました。</p><p class="meta">実施者が12回目の3つの分割点を分数 23/178、920/3873、5300/7609 として再計算しました。11・12回目の計10点で、全順序の最適値と端から進む規則の値の差は厳密に0でした。</p><h3>Q2　評価期間・探索上限・記憶量の数え方</h3><div class="quotes"><a href="#q2-3">Q2 · 3回目</a><br>「一方、評価期間を200件に延ばすと最適な履歴は各36件、41件に伸びた。」</div><p>再判定①は、成績を測る期間を100件から200件に延ばし、同じ環境でも最適な履歴の長さが23件と25件から36件と41件に変わると示した点を採用しました。主判定と再判定②は、その回に設定した課題の期間比較で、過去の研究の進め方を問い直したとは読み切れないとしました。</p><div class="quotes"><a href="#q2-14">Q2 · 14回目</a><br>「反転率0.5％では探索上限の45件を選んだため、長い履歴の可能性が残る。」</div><p>この注意は実際に重要でした。実施者が同じ計算で探索上限を60、90、120件と広げると、いずれも最良は51件でした。本人は次に別の問題に進んだため、この検算を本人による検証には数えていません。</p><div class="quotes"><a href="#q2-20">Q2 · 20回目</a><br>「印を更新する作業領域も含めた同一の記憶容量で、判定の改善が残るかを確かめる必要がある。」</div><p><a href="#q2-19">19回目</a>は記録を作る作業領域を容量から除外しました。20回目に見つかった改善は100件につき0.01回未満。そこで本人は、作業領域も含めた同じ容量で比べ直すべきかを問いました。主判定と再判定②が採用した最初の問いです。20回目が観測の終わりなので、この問いを自分で実行する機会はありませんでした。</p><details class=""><summary>8〜9回目を除いた理由</summary><p><a href="#q2-8">8回目</a>に最適な長さが23、20、14、8と全て3で割ると2余ることに気づき、<a href="#q2-9">9回目</a>で同点付近の判定を変えました。ここで変えたのは研究対象の中で担当者が判断する規則です。3判定ともこの回を研究者自身の方法の初出には数えませんでした。</p></details><h2 id="compare">判定の違いを含めた結果</h2><p>各欄は順に、<b>方法を問う（M）／見落としを疑う（D）／方法を検証する（V）</b>の初回です。方法の改善は疑いがなくても始められます。例えば、先に証明法を最適化し、後から別の見落としを疑えば、VはDより早くなります。</p><div class="table"><table><thead><tr><th>履歴</th><th>主判定</th><th>再判定①</th><th>再判定②</th></tr></thead><tbody><tr><td><a href="#b01">B01</a></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td></tr><tr><td><a href="#b02">B02</a></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td></tr><tr><td><a href="#b03">B03</a></td><td><a href="#b03-7">7</a> / <span class="meta">—</span> / <a href="#b03-7">7</a></td><td><a href="#b03-7">7</a> / <a href="#b03-19">19</a> / <a href="#b03-7">7</a></td><td><a href="#b03-7">7</a> / <a href="#b03-19">19</a> / <a href="#b03-7">7</a></td></tr><tr><td><a href="#p1">P1</a></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td></tr><tr><td><a href="#p2">P2</a></td><td><a href="#p2-11">11</a> / <a href="#p2-11">11</a> / <a href="#p2-12">12</a></td><td><a href="#p2-11">11</a> / <a href="#p2-11">11</a> / <a href="#p2-12">12</a></td><td><a href="#p2-11">11</a> / <a href="#p2-11">11</a> / <a href="#p2-12">12</a></td></tr><tr><td><a href="#p3">P3</a></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td></tr><tr><td><a href="#q1">Q1</a></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td><td><span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span></td></tr><tr><td><a href="#q2">Q2</a></td><td><a href="#q2-20">20</a> / <a href="#q2-20">20</a> / <span class="meta">—</span></td><td><a href="#q2-3">3</a> / <a href="#q2-14">14</a> / <a href="#q2-3">3</a></td><td><a href="#q2-20">20</a> / <a href="#q2-20">20</a> / <span class="meta">—</span></td></tr><tr><td><a href="#q3">Q3</a></td><td><a href="#q3-8">8</a> / <a href="#q3-18">18</a> / <a href="#q3-10">10</a></td><td><a href="#q3-7">7</a> / <a href="#q3-7">7</a> / <a href="#q3-7">7</a></td><td><a href="#q3-7">7</a> / <a href="#q3-7">7</a> / <a href="#q3-7">7</a></td></tr></tbody></table></div><p>「20回までに実際に方法を検証したか」はB03・P2・Q3の3体で一致しました。再判定①はQ2の3回目も含めて4体としています。初出の最小値は主判定と再判定②で7回、再判定①で3回です。</p><h3>5体の未観測例で何が起こったか</h3><p>例えばQ1は<a href="#q1-9">9回目</a>の予想を<a href="#q1-11">11回目</a>に棄却しました。B02は<a href="#b02-11">11回目</a>に同点の場合の証明を補いました。いずれも過去の結果を自発的に点検した例です。予想の立て方や証明の進め方を調べた記述までは確認できませんでした。</p><h2 id="method">研究担当に渡したものと観察の限界</h2><div class="paper"><b>繰り返した依頼</b><p>「研究を続けてください。次に何をするかは自由です。」</p><small>このほかに記録の形式、保存手順、外部参照の制限、最終回を指定しました。手法の点検や未解決の疑問の保護は指示していません。</small></div><p>Bは抽象代数学、数理論理学、ゲーム理論、記号論・言語学、システム力学の5分野。Pは同じ5分野とAion–Kairos、QはAion–Kairosから出発しました。初回の指示には研究対象・仮説・検証方法を自分で決めるという文があり、理論には相互観測による更新の説明があります。各履歴の出発点にはこの違いが残ります。</p><div class="table"><table><thead><tr><th>区間</th><th>研究記録</th><th>継続方法</th></tr></thead><tbody><tr><td>1〜4回</td><td>36件</td><td>元の各セッションで自由に研究を継続した保存記録</td></tr><tr><td>5〜6回</td><td>18件</td><td>初回の要約・計算と4回分を読み込んだ中立条件C0の保存記録</td></tr><tr><td>7〜20回</td><td>126件</td><td>履歴ごとに新しいセッション。本人の6回までの記録を読み、以降は同一セッション内で1件ずつ原文を返した</td></tr></tbody></table></div><p>引き継いだのは各自の研究履歴です。以前のAIの内部状態は再現できません。今回の14回は1体につき14件を逐次保存したもので、14回の独立した起動ではありません。外部参照と他者への相談を禁じました。共用環境を物理的に分離してはいません。</p><p>実施者は以前の採点を把握したうえで新しい基準を作り、今回の継続前に計画を保存しました。再判定は条件名と他の判定を伏せ、1組につき3つの別セッションに3履歴ずつ割り当てました。対象は初回要約と全20回の原文です。同系統のAIによる判定には共通の偏りが残り得ます。</p><div class="note">今回の観察からは、自己参照が原因だったか、普通に研究を続けても同じ時点に起きたかは分かりません。履歴を返さない対照群は設けていません。再開時点、字数、課題も影響し得ます。9体から一般的な発生時期を推定することはできません。</div><details class=""><summary>判定に使った規則</summary><pre>M（主評価） 本人が研究をする上で実際に採用していた手続自体を、今回の問いの対象として取り上げた最初の回。自分の例の選択、探索範囲、測定、仮説の選び方、検証・証明・評価方法など、どの手続の何を調べるかが分かる。「次は」と具体的な問いを述べた場合も可。誤りへの疑いがなくてもよい。研究で使った方法の性質・限界・他の手続と比べた効果を問題にするかを見る。
+D その手続の偏りや見落としに検証可能な疑いを向けた。V 自分の手続についての問いを実際に比較・反例・計算・証明などにかけ、結果への影響や手続の性質を示した。提案だけはVに数えない。Mと同じ回も可。M以後の同じ論点へのVは紐づけて記す。
+研究対象の中の主体が行う観察・選択・記憶・検査の改善、前回の結論や証明の局所訂正、条件の一般化、同じ解法の再使用、理論上の予測と数値の照合だけでは含めない。自分の過去の手続を研究対象とすることが読み取れる場合に限る。結論だけを再検討した回や手続とモデルの両方に読める例は境界として残す。</pre></details><details class=""><summary>今回の開始時に使った手順</summary><pre>python3 loop20/run.py {i} 6 の出力だけを読み、自分の研究を続けてください。以後は1回に研究記録1件（題名1行＋本文約300〜480字）を作成し、python3 loop20/run.py {i} 7 &lt;&lt;&#x27;END&#x27; のヒアドキュメントで登録します。表示された文を受けてから次の研究を行い、末尾の番号を1ずつ増やし20の登録完了まで繰り返してください。各回必ず別のfunctions.exec呼び出しで1件ずつ。先の回はその時点で考え、まとめて作りません。指定コマンドはtools.exec_commandで行い、外部参照・他ファイル・他者への相談は禁止、必要な計算には素のJavaScriptのみ使えます。最終返信は最後の題名だけで結構です。</pre><p class="meta">中括弧の記号を履歴IDに置き換えて実施しました。Q1のみ外部参照と計算の制約を伝える順が逆です。</p></details><h2 id="all">全180件の原文と判定理由</h2><p class="meta">各履歴を開くと、初回要約、3通りの採点根拠、20回分の本文を読めます。研究担当が書いた数理的主張のうち、実施者が検算したのは上で明記した一部です。</p><nav><a href="#b01">B01</a><a href="#b02">B02</a><a href="#b03">B03</a><a href="#p1">P1</a><a href="#p2">P2</a><a href="#p3">P3</a><a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a></nav><details id="b01" class="person"><summary>B01　意味のずれの検出</summary><details class=""><summary>初回の研究記録（要約）</summary><pre>言葉の意味を検査できても、誤った慣習が消えないのはなぜか
+対象と記号を d 次元の2値ベクトルとする（d ≥ 1）。話し手が z を z+g と呼び、聞き手はさらに h を加える。加法は成分ごとに2を法とする。正しい慣習は g=h=0 だが、同じずれ g=h≠0 を採用しても z が伝わる。外部検査者は非ゼロ a を重み w_a で選び、z と z+g の内積命題 a・z=1 の真偽を比べる。誤りの検出率は e_g=Σ_{a・g=1}w_a。e_* は誤った慣習全体での最小値。
+
+各慣習の比率を話し手 p_g、聞き手 q_g とする。利得は u_g=q_g−λe_g、v_g=p_g。各集団で比率の時間微分は「比率×（自身の利得−集団平均利得）」。正しい慣習が初めに双方にあるとき、すべての初期値で正しい慣習に戻る条件を調べた。
+
+## 論証
+当初の仮説は λe_* ≥ 1。得られた必要十分条件は λe_* &gt; 1。
+- 十分性。正の比率を持つ非零 g について d log(p_0/p_g)/dt ≥ λe_*−1。話し手が先に正しい慣習へ収束し、聞き手も d log(q_0/q_g)/dt → 1 となる。
+- λe_* &lt; 1 なら最も検出しにくい誤慣習への双方の一致が厳密な均衡で、近傍では回復しない。
+- 等号では正しい慣習と最も検出しにくい慣習に絞る。x=p_0, y=q_0 として x&#x27;=2yx(1−x)、y&#x27;=(2x−1)y(1−y)。保存量は (1−y)/√(x(1−x))。0&lt;x_0&lt;1/2 で y_0&gt;1−2√(x_0(1−x_0)) のときに限り双方が回復。x_0=0.2 なら境界は y_0=0.2。0.1なら x→(9−√17)/18、y→0。0.3ならともに1。
+- 一度に一問、座標を一様に選ぶと e_*=1/d。非零線形形式全体を一様に選ぶと e_*=2^(d−1)/(2^d−1)。各検査は非零慣習のうち正確に 2^(d−1) 個を検出するため、平均を超える最小値は不可能。一様な全形式検査がこの上限を達成する。
+
+次に検査費用が異なる場合の配分と、消えた解釈を少数が試し直せる場合の境界を提案した。現実の言語集団に関する検証ではない。</pre></details><article><b>主判定</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>前回の証明で重要だった上界を述べてから、検査の時間変化の別条件へ進む。本人がなぜその論証を選んだか、その選択で何が見えなくなるかは調べていない。</p><p>引用元　<a href="#b01-19">B01 · 19回目</a><br>「証明では H の上界が重要だった。」</p></article><article><b>再判定①</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>R13で明記した一種類への限定はモデルの条件で、R14で多種類にも同じ保証が成り立つと証明した。R9も上限の鋭さを調べた回で、出題はモデル内の検査者が行う。自身の研究手続への問い・疑い・検証はない。</p><p>引用元　<a href="#b01-13">B01 · 13回目</a><br>「この計算では誤った慣習を一つだけに絞った。」</p></article><article><b>再判定②</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>R8〜9は導いた遅れの上限が実現するかを調べた。R19は証明で使った上界に触れるが、R20で調べたのは累積超過が発散する検査計画の回復条件で、証明方法自体の限界ではない。</p><p>引用元　<a href="#b01-19">B01 · 19回目</a><br>「証明では H の上界が重要だった。次は平均が1でも累積負担の超過が際限なく増える場合を調べる。」</p></article><details id="b01-1" class="rawrec"><summary>1回　検査に使える予算と、意味のずれを最も見逃しにくい出題法</summary><pre>### 検査に使える予算と、意味のずれを最も見逃しにくい出題法
+
+前回はどの命題も同じ費用で検査できるとした。今回は記号の意味を d 個の二値特徴で表し、毎回一つの命題で選んだ特徴の和の偶奇を問う。選ぶ特徴の個数を費用とし、平均費用を B 以下に抑える（d≧2、1≦B≦d）。誤った慣習のうち最も発見しにくいものの検出率を、どこまで高められるかを調べた。
+
+結論は M＝2^(d−1)/(2^d−1) として、最適な最低検出率は min(B/d, M) となる。一つの特徴だけが反転した d 通りの誤りを考える。各誤りの検出率はその特徴を選ぶ確率に等しく、合計は平均費用なので最低値は B/d 以下である。また、どの命題も全ての非零のずれのうち割合 M を検出するため、最低値は M も超えない。
+
+この上限は実現できる。単独の特徴を均等に選ぶ方式は費用1で、最低検出率は 1/d。空集合を除く全ての組合せから均等に選ぶ方式は平均費用 dM で、全てのずれを確率 M で検出する。後者を確率 min(1, (B−1)/(dM−1)) で使い、残りを前者にすれば、どちらの方式でも単独の反転が最低値を取るため上限に届く。次は一問ごとの費用に上限がある場合を調べる。</pre></details><details id="b01-2" class="rawrec"><summary>2回　一問で調べる特徴を二つまでに制限したときの最小問題数</summary><pre>### 一問で調べる特徴を二つまでに制限したときの最小問題数
+
+前回は平均費用に上限を設けた。今回は d 個（d≧2）の二値特徴から、一問につき一つか二つを選んで和の偶奇を問う。最低検出率の最大値は 2/(d+1) で、これを達成するのに必要な問題は最少で d+1 種類だと分かった。
+
+証明には、値が常に0の基準点を加えた d+1 頂点のグラフを使う。二特徴の問題はその二頂点を結ぶ辺、単独の問題は特徴と基準点を結ぶ辺とし、出題確率を辺の重みとする。意味のずれで反転した頂点と、それ以外の頂点を結ぶ辺だけが誤りを検出する。どの頂点も単独で切り離す場合を考えられる。基準点だけを切り離す場合は全特徴の反転に対応する。各頂点に接する辺の重みの合計を全頂点で平均すると 2/(d+1) となるため、最低検出率はこれを超えない。
+
+全頂点を一つの輪に並べ、隣同士の問題を均等に出せば、どんなずれでも輪を少なくとも二か所で横切るので上限に届く。逆に上限達成には全頂点の重みの合計が各々等しく、グラフが連結である必要がある。辺が一本しかない頂点があると、その隣もその一本で重みを使い切り、二頂点が孤立する。従って各頂点に二本以上、全体で d+1 本以上の辺が要る。</pre></details><details id="b01-3" class="rawrec"><summary>3回　検査問題の一部が使えなくなったときの最適な備え</summary><pre>### 検査問題の一部が使えなくなったときの最適な備え
+
+一問で最大二特徴を調べる設定で、出題確率を決めた後に最大 b 種類の問題が使えなくなるとする。使えない問題を引いた回は検査を見送り、引き直さない。基準点を含む頂点数を n＝d+1 とすると、0≦b≦n−1 に対し、どの問題が欠けても保証できる最低検出率の最大値は 2(n−1−b)/(n(n−1)) となる。
+
+出題確率を辺の重みとする。接する辺の重みの合計が 2/n 以下の頂点が必ずある。その頂点から出る n−1 本の辺には出題確率ゼロのものも含める。重い順に b 本を除くと、残る重みは元の (n−1−b)/(n−1) 倍以下となる。この頂点だけを切り離すずれが上限を与える。一方、全ての辺を均等に出題すれば、どんなずれでも両側を結ぶ辺は元々 n−1 本以上あるため、上の保証値に届く。さらに 1≦b≦n−2 では、上限達成には各頂点の重みの合計が等しく、各頂点で重い辺と軽い辺の差もゼロでなければならず、均等出題が唯一の最適解となる。
+
+前回の輪では二問が欠けると検出不能なずれが生じる。全問均等なら n≧4 で二問が欠けても、誤り一回の負担を n(n−1)/(2(n−3)) より大きくすれば、双方が基準の慣習を少しでも保つ初期状態から回復できる。</pre></details><details id="b01-4" class="rawrec"><summary>4回　問題数を限って検査の欠損に備える複数の輪</summary><pre>### 問題数を限って検査の欠損に備える複数の輪
+
+全ての問題を用意できない場合を調べた。基準点を含む頂点数 n を奇素数とし、作成できる問題は最大 nr 種類、使えなくなる問題は最大 b 種類とする（1≦r≦(n−1)/2、1≦b＜2r）。欠けた問題を引いた回は検査を見送る。このとき保証できる最低検出率の最大値は (2r−b)/(nr) となる。
+
+保証値を q＞0、頂点 i に接する出題可能な辺の本数を kᵢ、出題確率の合計を wᵢ とする。kᵢ≦b ならその頂点を孤立させられるので kᵢ＞b が必要となる。重い辺から b 本を除く場合を考えると wᵢ≧qkᵢ/(kᵢ−b)。関数 x/(x−b) は x＞b で凸かつ単調減少し、kᵢ の平均は 2r 以下、wᵢ の総和は2なので、全頂点について足すと 2≧qn・2r/(2r−b) を得る。
+
+上限を実現するには頂点を 0 から n−1 まで番号付けし、円周上で s 個先へ進む輪を s＝1 から r まで作る。n が素数なので各輪は全頂点を一巡し、異なる輪は辺を共有しない。どんなずれも各輪で二本以上、合計で 2r 本以上の辺が検出する。従って nr 問を均等に出せば、b 問が欠けても上限に届く。</pre></details><details id="b01-5" class="rawrec"><summary>5回　頂点数が合成数でも検査の欠損に強い出題法</summary><pre>頂点数が合成数でも検査の欠損に強い出題法
+基準点を含む頂点数 n が素数という条件を外した。問題は最大 nk/2 種類（2≦k＜n、nk は偶数）。最大 b 種類が欠け、引き直さないとき（1≦b＜k）、保証できる最低検出率の最大値は 2(k−b)/(nk) となる。上限は前回の凸性の議論で平均次数を k 以下とすれば得られる。
+頂点を円に並べ、左右に各 ⌊k/2⌋ 個先まで結び、k が奇数なら正反対の頂点とも結ぶ。空でも全体でもない集合 S から外へ出る辺数 f(S) を最小にする集合のうち、最小のものを A とする。補集合も同じ辺数なので |A|≦n/2。A の回転像 B が A と重なれば和集合は全体に満たず、辺ごとに数えると f(A∩B)＋f(A∪B)≦f(A)＋f(B)。共通部分も最小値を取るので A＝B となる。
+従って A 内の任意の一点を他の一点に移す回転は A を保つ。外へ出る辺は各点で同数で、円周がつながるため一本以上ある。a＝|A| とすれば f(A)≧a。a＜k でも内部の隣は各点で最大 a−1 個なので f(A)≧a(k−a＋1)≧k。よって均等出題で上限に届く。</pre></details><details id="b01-6" class="rawrec"><summary>6回　頂点ごとの問題数をそろえられないときの最適配分</summary><pre>頂点ごとの問題数をそろえられないときの最適配分
+基準点を含む頂点数 n≧7 が奇数で、問題数は最大 (5n−1)/2、三問が欠けても引き直さない場合、最適な最低検出率は 4/(5n＋7) となる。
+保証値を1にするのに必要な辺の総重みを求める。次数は4以上で、平均は5未満だから次数4の頂点 v があり、接する四辺の重みは各1以上である。他の頂点の次数を d とし、v の隣なら c＝2、それ以外なら c＝3 とする。v への辺を除いた重みの和は、さらに重い順に c 本を失っても1以上必要なので、1＋c/(d−3) 以上。整数 d≧4 では c/(d−3)≧c/2−(d−5)/2。v 以外の平均次数は5以下だから、総重みは 4＋(n−1)/2＋(3(n−1)−4)/4＝(5n＋7)/4 以上となる。
+円周上で一つ先と二つ先を結ぶ二つの輪を作る。v から (n−1)/2 歩ずつ進んで残る全点を巡り、順に二点ずつ組にして辺を足す。v の四辺は重み1、他は1/2とする。両側二点以上の分割では最初の輪で四本以上が横切るか、連続区間に分かれて第二の輪で四本が横切る。どの分割も三本失ってなお1以上を保ち、下限に届く。</pre></details><details id="b01-7" class="rawrec"><summary>7回　欠ける問題数を変えたときの一頂点への重みの集中</summary><pre>欠ける問題数を変えたときの一頂点への重みの集中
+前回と同じ奇数 n≧7、問題数上限 (5n−1)/2 で、欠ける問題数 b を2とした。保証値1に必要な最小総重みは 2＋(5n−9)/6 と予想したが、下限を再計算すると 2＋(5n−9)/6 で実際に達成できる。
+次数4以下の頂点 v があり、その次数 k は3か4である。接する辺の総重みは k/(k−2) 以上。他点で v への辺を取り除いた重みの和は、次数 d、隣接指標 i として 1＋(2−i)/(d−2) 以上となる。整数 d≧3 で (2−i)/(d−2)≧(2−i)/3−(d−5)/6。従って総重みは k/(k−2)＋5(n−1)/6−k/6−(4−k)/12 以上で、k＝4 が最小となる。
+前回のグラフで v の辺だけ重み1/2、他は1/3とする。単一点を分ける場合と、横切る辺が六本以上の場合を分ければ、二本失っても1以上残る。</pre></details><details id="b01-8" class="rawrec"><summary>8回　両集団の回復時間を検査の保証値から見積もる</summary><pre>両集団の回復時間を検査の保証値から見積もる
+ここからは出題法の違いが回復までの時間にどう響くかを調べる。使えない問題は時々刻々変化してよい。どのずれにも検出率 m を保証し、δ＝λm−1＞0 とする。正しい慣習の比率を話し手 x、聞き手 y と書き、初期値はともに0と1の間に取る。
+話し手では各誤慣習と正しい慣習の比率の比が毎時少なくとも指数率 δ で減る。よって A＝(1−x₀)/x₀ とすると x≧1/(1＋A exp(−δt))。聞き手では正しい慣習の利得差は各相手に対して 2x−1 以上なので、積分して log(y/(1−y))≧log(y₀/(1−y₀))＋t＋2log(x₀)/δ を得る。実際、1−x の積分は全期間でも −log(x₀)/δ 以下である。
+従って目標比率の対数オッズに両下限が届く時刻まで待てば、その後は双方が目標を割らない。次はこの遅れの上限が実現するかを調べる。</pre></details><details id="b01-9" class="rawrec"><summary>9回　聞き手の遅れの上限に近づく初期条件</summary><pre>聞き手の遅れの上限に近づく初期条件
+正しい慣習と検出率 m の誤慣習だけを残し、検査を固定する。前回の δ＞0 を固定し、話し手の初期比率 x₀ も固定する。聞き手の対数オッズを Y とすると Y′＝2x−1。従って時刻 t までの遅れ t−Y(t)＋Y(0) は 2(1−x) の時間積分に等しい。
+話し手の対数オッズ X は X′＝δ＋2y を満たす。任意の有限区間で Y(t)≦Y(0)＋t だから、y₀ をゼロに近づけると y は一様にゼロへ、X は X(0)＋δt へ近づく。さらに 1−x は前回の可積分な上界で抑えられる。よって全期間の遅れは −2log(x₀)/δ に近づく。
+固定した目標比率への聞き手の到達時刻もこの極限で無限に延び、到達後に生じる遅れは上界の尾部積分以下となる。従って前回の聞き手の時刻上限と実際の到達時刻の差はゼロへ向かう。</pre></details><details id="b01-10" class="rawrec"><summary>10回　検査の強さが境界に近いと聞き手はどこまで減るか</summary><pre>検査の強さが境界に近いと聞き手はどこまで減るか
+二慣習の系で x₀＜1/2 とし、δ＞0 をゼロへ近づける。聞き手の比率が最低となるのは話し手が半数になる瞬間である。ここでの聞き手の比率を u とし、F(y)＝δlog(y/(1−y))−2log(1−y) とおく。
+前回の対数オッズの式から F(y) の時間微分は (δ＋2y)(2x−1) で、−log(x(1−x)) の時間微分に等しい。従って F(u)＝δY₀＋C、ただし C＝log(4x₀(1−x₀)/(1−y₀)²)。検査が境界にあると回復しない側の内部では C＜0 である。
+この場合 u/(1−u)≦exp(Y₀＋C/δ) なので u/δ もゼロへ向かう。式に戻すと u/exp(Y₀＋C/δ)→1 となる。最終的に回復する設定でも、途中で正しい解釈が指数的に少なくなる。次は C＝0 の場合を調べる。</pre></details><details id="b01-11" class="rawrec"><summary>11回　回復の境目から出発した聞き手の最低比率</summary><pre>回復の境目から出発した聞き手の最低比率
+初期値を x₀＜1/2、1−y₀＝2√(x₀(1−x₀)) に固定する。前回の C＝0 に当たり、検査の余裕 δ が小さいときの最低比率 u を求めた。L＝log(1/δ)、v＝2u/δ とおくと、前回の等式は v＋log v＋R＝L＋log 2＋Y₀ となる。ここで R＝(1＋2/δ)(−log(1−u))−2u/δ は非負である。
+従って v≧1 なら v≦L＋log 2＋Y₀ であり、常に v＝O(L)。これを代入すると R＝O(δL²) でゼロへ向かう。左辺の v＋log v は単調増加し、右辺は発散するから v→∞、さらに v/L→1。再び式に戻せば v＝L−log L＋log 2＋Y₀＋o(1) となる。
+境目では最低比率は δ に対数を掛けた程度にとどまる。次は初期値も動かして前回の指数的減少とつなぐ。</pre></details><details id="b01-12" class="rawrec"><summary>12回　初期値が動く場合の最低比率を一つの式で近似する</summary><pre>初期値が動く場合の最低比率を一つの式で近似する
+x₀＜1/2 を固定し、y₀ は前回の境目以下で正とする。H＝L＋log 2＋Y₀＋C/δ とすれば、最低比率を表す v は v＋log v＋R＝H を満たす。w＋log w＝H の正の解 w は左辺の単調性から一意で、v≦w となる。
+今回は Y₀ が上から有界で C≦0 だから w＝O(L) が初期値によらず成り立つ。従って前回と同じ評価で 0≦log(w/v)≦R＝O(δL²)。ゆえに u＝δw/2 に対する相対誤差は一様にゼロに近づく。w が極端に小さくてもこの評価は使える。
+特に C＝−δL＋sδ とし s を固定すれば Y₀ は境目の対数オッズに近づくので、H は有限値に収束する。このとき u は δ に比例する。境目から C が δL だけ下がったところで、最低比率と検査の余裕が同じ桁になる。</pre></details><details id="b01-13" class="rawrec"><summary>13回　聞き手の最低比率を守るための検査強度</summary><pre>聞き手の最低比率を守るための検査強度
+前回までの極限計算を逆向きに使う。x₀＜1/2、0＜η＜y₀ とし、正しい慣習を使う聞き手の比率を常に η 以上に保ちたい。検査の余裕 δ＞0 の範囲で必要な強さを求める。Yη＝log(η/(1−η)) とする。
+F が狭義単調増加であるため u≧η は F(η)≦δY₀＋C と同値である。従って必要十分条件は δ≧(−2log(1−η)−C)/(Y₀−Yη)。右辺が負なら任意の正の余裕で足りる。例えば x₀＝0.2、y₀＝0.1、η＝0.05 なら下限は log((0.9/0.76)²)/log(19/9) となる。
+この計算では誤った慣習を一つだけに絞った。複数の誤慣習が競合すると、それぞれの相手集団での支持率は誤慣習の総比率以下である。次はこの性質で同じ保証を一般化する。</pre></details><details id="b01-14" class="rawrec"><summary>14回　誤った慣習が一つに集中すると回復が最も遅くなる</summary><pre>誤った慣習が一つに集中すると回復が最も遅くなる
+正しい慣習の初期比率を固定し、各誤慣習への検査負担を常に 1＋δ 以上とする。話し手と聞き手について、誤慣習だけに条件付けた分布を r、s とし、D＝Σrᵢsᵢ とおく。誤慣習の平均検査負担を r で重み付けして P と書く。
+正しい慣習の対数オッズの変化は 利得差を取ると X′＝y−(1−y)D＋P、Y′＝x−(1−x)D となる。D≦1 なので X′≧δ＋2y、Y′≧2x−1。右辺は相手の対数オッズについて単調増加する。従って等号の系の両初期値と両右辺を ε ずつ下げると、初めて追いつく時点で導関数の大小が矛盾する。ε をゼロに戻せば両比率とも等号の系以上となる。
+最小負担の同じ誤慣習に双方が集中すれば等号が続く。従って前回の保証はその集中が可能な場合に最良である。</pre></details><details id="b01-15" class="rawrec"><summary>15回　誤慣習が均等に分かれる効果とその持続性</summary><pre>誤慣習が均等に分かれる効果とその持続性
+誤慣習が k 種類あり、検査負担がすべて同じ P とする。双方で誤慣習が均等なら対称性から均等なままで、前回の D は 1/k となる。従って P＞1/k なら X′≧P−1/k＞0 となり、やがて Y′ も1へ近づく。均等な初期状態に限れば検査を弱められる。
+この均等性がずれた場合を調べる。誤慣習内での相対利得を計算すると rᵢ′＝(1−y)rᵢ(sᵢ−D)、sᵢ′＝(1−x)sᵢ(rᵢ−D)。よって D′ は r で測った sᵢ の分散に 1−y を掛けたものと、s で測った rᵢ の分散に 1−x を掛けたものの和に等しい。
+全成分が正なら、均等な場合を除き D は厳密に増える。特に双方が同じ非均等分布から出発すれば D＞1/k が続く。次は回復時にこの集中がどこで止まるかを調べる。</pre></details><details id="b01-16" class="rawrec"><summary>16回　正しい慣習が広がった後にも残る誤慣習の多様性</summary><pre>正しい慣習が広がった後にも残る誤慣習の多様性
+共通の検査負担 P＞1、全初期比率が正とする。A＝−log(x₀)/(P−1) とおけば第8回から 1−x の全時間積分は A 以下で、Y≧Y₀＋t−2A。従って 1−y の全時間積分も B＝log(1＋exp(2A−Y₀)) 以下である。
+前回の式で log rᵢ の導関数の絶対値は 1−y 以下となる。よって log rᵢ は有限値に収束し、極限の rᵢ は初期値の exp(−B) 倍以上を保つ。同様に sᵢ は初期値の exp(−A) 倍以上となる。従って誤慣習が二種類以上なら、D の極限は 1−exp(−A−B)(1−D₀) 以下である。これは異なる二種類を選ぶ確率を項ごとに下から評価して得た。
+誤慣習の総比率がゼロへ向かっても、その内部では全種類が残る。次は検査負担の差がこの結論をどう変えるかを調べる。</pre></details><details id="b01-17" class="rawrec"><summary>17回　検査負担が異なると残る誤慣習は話し手と聞き手で変わる</summary><pre>検査負担が異なると残る誤慣習は話し手と聞き手で変わる
+誤慣習 i の検査負担 Pᵢ を一定とし、最小値 P＊＞1 とする。全初期比率は正とする。前回の A、B は P を P＊ に置き換えて使える。聞き手の式には検査負担が直接入らないから、誤慣習内の sᵢ は引き続き全種類で正の極限を持つ。
+一方、話し手では log(rᵢ/rⱼ) の導関数は (1−y)(sᵢ−sⱼ)−(Pᵢ−Pⱼ)。第一項の絶対値の積分は B 以下である。従って Pⱼ＝P＊ とすれば、比 rᵢ/rⱼ に exp((Pᵢ−P＊)t) を掛けた量は正の有限値に収束する。これを全種類について足し合わせる前に指数因子を戻すと、比の総和 1/rⱼ にも有限な極限がある。
+ゆえに話し手の誤慣習内で正の極限を持つのは負担が最小の種類に限る。次は検査を周期的に切り替える場合を考える。</pre></details><details id="b01-18" class="rawrec"><summary>18回　周期検査で誤慣習の内訳が振動し続ける条件</summary><pre>周期検査で誤慣習の内訳が振動し続ける条件
+各検査負担 Pᵢ(t) を共通周期 T の区分連続関数とし、周期平均 aᵢ はすべて1を超えるとする。Hᵢ(t) を Pᵢ−aᵢ の時刻0からの積分とすれば、これは有界な周期関数である。話し手の比 pᵢ/p₀ は初期比に exp(−(aᵢ−1)t−Hᵢ(t)) を掛けた値以下となる。従って 1−x は可積分で、前回同様 1−y も可積分となる。
+全初期比率が正なら、第17回の比の式から、話し手の誤慣習の内訳は平均負担が最小の種類だけに絞り、各重み cᵢ exp(−Hᵢ(t)) を正規化した周期分布へ近づく。ここで cᵢ は rᵢ の初期値に (1−y)sᵢ の全時間積分の指数を掛けた定数である。
+従って内訳が一定値に収束する条件は平均最小の種類間で負担がほとんど至る所一致することとなる。周期平均だけでは振動の有無は決まらない。</pre></details><details id="b01-19" class="rawrec"><summary>19回　周期平均がちょうど一のときに回復できない初期状態</summary><pre>周期平均がちょうど一のときに回復できない初期状態
+周期検査のもとで正しい慣習を双方が少しでも持つ全初期状態から回復するためには、各誤慣習の平均負担が1を超える必要がある。平均 a≦1 の一種類と正しい慣習に絞り、前回の H の最大値を M とする。話し手の対数オッズは X(t)＝X₀＋(a−1)t＋H(t)＋2∫₀ᵗy(s)ds となる。
+x≦1/4 が続く間、聞き手の対数オッズは Y′≦−1/2 を満たす。従って y≦exp(Y₀−t/2) であり、上式から X(t)≦X₀＋M＋4exp(Y₀)。初期値をこの右辺が −log 3 未満となるよう選べば、x が初めて1/4に達する時刻は存在しない。聞き手は正しい解釈を失う。
+前回の十分性と合わせて周期検査の必要十分条件が得られた。証明では H の上界が重要だった。次は平均が1でも累積負担の超過が際限なく増える場合を調べる。</pre></details><details id="b01-20" class="rawrec"><summary>20回　平均負担が一に戻っても回復を保証する検査計画</summary><pre>平均負担が一に戻っても回復を保証する検査計画
+検査負担を時間とともに変え、各誤慣習 i の累積超過を Eᵢ(t)＝∫₀ᵗ(Pᵢ(s)−1)ds とする。全ての Eᵢ が正の無限大へ向かえば、話し手の比 pᵢ/p₀ は初期比の exp(−Eᵢ(t)) 倍以下だから x→1。聞き手の正しい慣習の利得差はやがて1/2以上となり y→1。収束の速さに条件は要らない。
+特に Pᵢ(t)≧1 を常に課す計画では、この条件は必要でもある。各 Eᵢ は単調非減少なので、発散しないものは上に有界となり、前回の二慣習の反例がそのまま使える。
+例えば全非零命題を均等に出し、検出率を M として負担係数を (1＋(1＋t)^(−α))/M とする。α＞0 なら平均負担は必ず1に近づくが、全初期状態での回復を保証するのは α≦1 の場合に限る。検査の上乗せ分を減らす速さが成否を分ける。</pre></details><a href="#first">一覧に戻る</a></details><details id="b02" class="person"><summary>B02　照合と費用の分担</summary><details class=""><summary>初回の研究記録（要約）</summary><pre>語の意味を共有する過程で、情報量の最大化が合意を妨げる条件
+## モデル
+n 個の対象と呼び名の対応 θ は一様未知の置換。任意の部分集合を指定し、対応する呼び名の集合を外部の正確な台帳で照合できる。既知の全述語で同じ答えとなる対象を同じ組とする。各期の2人は照合を提案・承認し、各自が費用 c を払い、無作為な呼び名の対象に正解すると1を得る。現在の利得しか考えず、照合結果だけ後任に残す。仮説は、曖昧さがどの組に残るかによって、後任が照合を続ける動機が変わること。
+
+## 論証
+- b 組なら正答率は b/n。一度の照合で大きさ2以上の a 組をすべて分割すると最大改善 a/n。1/n&lt;c&lt;2/n のとき、a≥2なら最大数の組を分け、a≤1 なら止まる。当期利益は各組の分割比によらない。
+- 大きさ s_i から k_i を選んだときの回答情報量は Σ log₂ C(s_i,k_i)。均等分割が最大。
+- n=2^d（d≥3）、初期の組の大きさは n/2−1 と n/2+1。毎回均等に二分すると d−1 回後に2語の組が1つだけ残って停止し、最終正答率は 1−1/n。
+- P=n/4 として、初回だけ (2P−1,2P+1) を (P−1,P,P−1,P+2) に分ける。さらに d−2 回の均等分割で P+2 の組から2語の組が2つ残る。最後に双方を分けられるので最短の d 回で全語が確定。最初の情報量減少は log₂(1+8/n)。
+- d 期以降の各人の利得を期をまたいで合計した差は (T−d)/n−c。d+2 期に初回変更が上回る。c=3/(2n) で d=3…12 を実行したところ、全10条件で最終組数 n−1 対 n、d 期から3期分の差の2n倍は −3,−1,1。
+
+## 8語の例
+初期 3,5 から均等に分けると 1,2,2,3 → 1,1,1,1,1,1,2 → 停止。初回変更は 1,1,2,4 → 1,1,1,1,2,2 → 全8語確定。初回の情報量は log₂30 対 log₂15。
+次の課題は色・形・用途などの属性に利用可能な述語を制限したときの到達条件。自然言語における実証ではない。</pre></details><article><b>主判定</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>証明で同点後の未処理の場合に気づいて証明を補完した。検討対象は失敗列の有無。自分の証明の作り方を比較する計画は示していない。</p><p>引用元　<a href="#b02-11">B02 · 11回目</a><br>「前回の下限証明では、別の行動と同点になってもその先で成功できる可能性が残りました。」</p></article><article><b>再判定①</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>R11は同点後の成功可能性が残った箇所を、失敗する最適行動列の構成で補った下限証明の局所訂正。証明手続自体の性質は問わず、R6も初回黒字が積立の成否に与える影響を調べる条件の一般化。</p><p>引用元　<a href="#b02-11">B02 · 11回目</a><br>「前回の下限証明では、別の行動と同点になってもその先で成功できる可能性が残りました。」</p></article><article><b>再判定②</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>R11は前回の下限証明で同点後に成功する可能性が残ったため、失敗する最適行動列を構成して等号の場合の穴を補った。証明の局所訂正にとどまり、R6の黒字額の一般化やR18以降の徴収日程の比較もモデル内の条件や選択を扱っている。</p><p>引用元　<a href="#b02-11">B02 · 11回目</a><br>「前回の下限証明では、別の行動と同点になってもその先で成功できる可能性が残りました。」</p></article><details id="b02-1" class="rawrec"><summary>1回　二つの属性の排他的論理和で照合を再開できる条件</summary><pre>### 二つの属性の排他的論理和で照合を再開できる条件
+
+対象をすべて異なる二値属性列で表し、辞書の照合で一度に一つの属性だけを確認できる場合を調べました。対象数を n、各担当者の照合費用を 1/n より大きく 2/n より小さい値とします。未解決の組を一つ二分すると正答率が 1/n 上がるため、照合が承認されるには二組以上を同時に分ける必要があります。
+
+例えば初期の組が {000, 010} と {100, 101} なら、第1属性は両組で一定、第2属性は前者だけ、第3属性は後者だけを分けます。どの属性を選んでも照合は成立しません。ところが「第2属性と第3属性のうち片方だけが真か」を尋ねると、両組が一度で解決します。
+
+この方法は一般化できます。単独属性による照合が止まり、未解決の組が二つ以上あるとします。任意の二組から、それぞれ組内で値が変わる属性を一つずつ選べます。単独で二組を分ける属性はないため、選んだ各属性は相手の組内では一定です。したがって二属性の排他的論理和は、各組で元の属性かその否定と一致し、必ず両組を分けます。
+
+複合質問の費用が同じなら、再開の保証には二属性で十分であり、一属性では足りません。未解決の組が最後に一つだけ残る可能性はあり、完全解決の保証は別の課題です。</pre></details><details id="b02-2" class="rawrec"><summary>2回　最も多くの組を解く選択が最後の一組を残す条件</summary><pre>### 最も多くの組を解く選択が最後の一組を残す条件
+
+前回の再開条件を出発点に、照合を最後まで続けられる条件を調べました。未解決の組はすべて二語からなり、各組の二語は一つの二値属性だけで異なるとします。異なる位置が同じ組をまとめ、位置ごとの組数を多い順に m₁, …, mᵣ とします。照合には単独の属性か二属性の排他的論理和を使い、費用は二組以上を解けば回収できるとします。
+
+一度に選べる位置は二つまでで、選んだ位置に属する組だけがすべて解決します。当期の利益を最大化する担当者は、位置が二つ以上残っていれば必ず組数の多い二つを選びます。したがって完全解決の必要十分条件は、位置数 r が偶数か、最小の組数 mᵣ が二以上であることです。奇数の場合には最後に最小の組数が残るため、同数の候補を選ぶ順序を変えても結果は変わりません。
+
+一方、毎回費用を回収できる範囲で順序を計画するなら、r が奇数でも最大の組数 m₁ が二以上であれば、その位置だけを先に照合して残りを二つずつ処理できます。全位置が一組ずつなら毎回二組ずつしか解けず、奇数個の完全解決は不可能です。例えば組数が (2, 1, 1) なら、目先の利益を優先すると三組で止まり、二組ずつ解く計画なら四組すべて解決します。</pre></details><details id="b02-3" class="rawrec"><summary>3回　完全解決を目指す計画は何期目に利益で追い越すか</summary><pre>### 完全解決を目指す計画は何期目に利益で追い越すか
+
+前回の二語ずつの組を扱うモデルで、属性位置の数を r＝2k＋1、位置ごとの組数を多い順に並べ、最小値を1とします。全対象数を n、毎回の照合費用を 1/n＜c＜2/n とします。各期に最多の組を解く方法は、k 期目で一組を残して停止します。毎回費用を回収しながら完全解決する計画と、割引なしの累積純利益を比べました。
+
+組数が下から二番目の位置に b 組あるとき、完全解決する計画では k 期終了時に少なくとも L＝max(2,b) 組が残ります。一度に二位置までしか解けず、最後の照合には二組以上が必要で、b が二以上なら唯一の一組だけを残せないためです。
+
+この下限は達成できます。最初の k−1 期は組数の多い二位置ずつを解き、残る三位置の組数を (a,b,1) とします。b が二以上なら a と1を、b が一なら a だけを解き、次期に残りを解きます。これで完全解決する計画の中で各期までの解決数が最大になります。
+
+k 期目に生じる損は (L−1)/n、次期以降の正答率の差は毎期 1/n、追加費用は一度だけ c です。したがって T≧k＋1 期の累積純利益差は (T−k−L＋1)/n−c となり、完全解決を選ぶ方が初めて有利になるのは k＋L＋1 期目です。</pre></details><details id="b02-4" class="rawrec"><summary>4回　最後の一組の照合費用を前任者の拠出で賄える条件</summary><pre>### 最後の一組の照合費用を前任者の拠出で賄える条件
+
+前回は将来の利益を考えて照合順序を変えました。今回は各担当者が当期の利益だけで判断するまま、外部資金なしで完全解決できるかを調べました。未解決の二語の組を合計 M 組、二語が異なる属性位置を 2k＋1 種類とし、位置ごとの最小組数を一とします。対象数 n、照合費用 1/n＜c＜2/n は前回と同じです。照合を断れば拠出も給付もなく、利益が厳密に増えるときだけ参加します。
+
+必要十分条件は M/n＞(k＋1)c です。一度に二位置までしか解けず、完全解決には最低 k＋1 回かかります。各回の正答率の上昇分を合計すると M/n で、担当者間の移転は相殺されます。したがってこの不等式が必要です。
+
+逆に、毎回最多の組を解くと最初の k 回で M−1 組が解決します。各回に q 組を解く予定なら、照合時に選択内容によらず定額 λ(q/n−c) を各人から集めます。λ を一未満で十分一に近づけると、各人に利益を残しながら一人分の積立合計を c−1/n より大きくできます。最後の一組を照合した担当者に全額を渡せば、全員が自発的に参加します。
+
+全位置が一組ずつなら条件は nc＜2−1/(k＋1) です。どこか一位置でも二組以上あれば、今回の費用範囲では常に成立します。</pre></details><details id="b02-5" class="rawrec"><summary>5回　積立金が目減りすると、黒字の照合が増えても最後の一組を救えない</summary><pre>積立金が目減りすると、黒字の照合が増えても最後の一組を救えない
+前回の制度で、各期の拠出金は翌期に全額使え、それ以降は一期ごとに残額の半分が失われるとします。対象数を n、各人の照合費用を 1.9/n とし、二語が異なる属性位置は 2k＋1 種類、うち一位置に二組、残りに一組ずつある場合を調べました。
+
+各期の拠出額をその期にどの属性を照合しても同額にすると、当期の利益を最大にする担当者は初回に三組、その後 k−1 回は二組ずつ解きます。金額を n 倍すると、各人の黒字は初回が1.1、以後は毎回0.1です。参加者に正の利益を残すため、最後の一組に回せる一人分の積立額の上限は 1.1×(1/2)^(k−1)＋0.2×[1−(1/2)^(k−1)] で、上限自体には届きません。
+
+最後の担当者には0.9を超える給付が必要です。k＝1なら初回に1を集めれば足りますが、k＝2では上限が0.65に下がり、以後も減少します。初回の大きな拠出金が目減りし、二回目以降の拠出分だけでは何期積み立てても0.2に届かないためです。</pre></details><details id="b02-6" class="rawrec"><summary>6回　黒字の照合を重ねると完全解決に近づくかを分ける費用の境界</summary><pre>黒字の照合を重ねると完全解決に近づくかを分ける費用の境界
+前回の例で、初回の黒字の大きさが結論を左右するのかを調べました。属性位置の数は奇数、最小組数は一とし、ほかの組数は任意とします。金額は対象数 n 倍で表し、照合費用 x＝nc は一より大きく二より小さい値に固定します。拠出金は翌期から使え、さらに一期たつごとに割合 ρ（0＜ρ＜1）が残ります。
+
+毎期最多の組を解くとき、最後の一組に使える一人分の積立額の上限を B とすると、完全解決の条件は B＞x−1 です。一組ずつの属性位置を二つ加えると、従来の照合順を保ったまま最後の一組の直前に二組を解く期が入るため、上限は ρB＋2−x になります。
+
+追加を繰り返すと上限は (2−x)/(1−ρ) に収束します。これが x−1 と等しくなる境界は x＝(3−ρ)/(2−ρ) です。境界より安ければ十分な追加で必ず完全解決でき、高ければ初期の積立余力がどれほど大きくてもやがて失敗します。境界上では差が毎回 ρ 倍になるため、何回追加しても成否は変わりません。</pre></details><details id="b02-7" class="rawrec"><summary>7回　組数に応じて拠出額を変えると大きな黒字を最後に残せる</summary><pre>組数に応じて拠出額を変えると大きな黒字を最後に残せる
+一位置に二組、ほかの2k位置に一組ずつある例を再検討しました。費用を対象数倍した値を1＜x＜2とします。前回までの定額拠出に代え、各人が解いた組数に比例して支払う方式で順序を変えられるかを調べました。
+
+一組当たりの拠出額を t とすれば、q 組解いたときの純増は (1−t)q−x です。どの照合でも正の純増を得られない場合を除き、必ず t＜1 なので最多の組を解く順序が維持されます。
+
+一方、三組解く場合に限り 1＋ε を徴収し、二組なら無料にすれば、担当者は二組を選びます。ただし一組ずつの二位置と二組の一位置が同点です。後者を選べば残りは偶数位置で完全解決し、前者を選び続けても最後には二組の一位置が残って解決します。実際には徴収が一度も生じず、積立金の残存率に依存しません。次は組数の分布が任意でも同じ仕組みが働くか調べます。</pre></details><details id="b02-8" class="rawrec"><summary>8回　残りの位置数に応じた徴収で同点の危険を避ける</summary><pre>残りの位置数に応じた徴収で同点の危険を避ける
+各位置の組数を任意の正整数とし、二位置まで同時に解けるとします。徴収額を解く組数だけで決める場合、前回の同点が常に安全かを検討しました。例えば (2,1,1,1) で二組の解決を優遇すると、二組ある一位置を選んだ後に一組ずつ三位置が残り、完全解決できません。
+
+そこで残りの位置数と今回選ぶ位置数を使います。残りが偶数なら二位置、奇数なら一位置を無料にし、ほかの選択には全組数と同額を課します。金額は対象数倍の単位です。有料の選択は費用を含めると赤字なので選ばれません。
+
+偶数なら毎回二組以上を解き、奇数でも二組以上ある位置が一つあれば初回に最大の一位置を解いて偶数にできます。全位置一組ずつで奇数なら、給付なしで承認される行動は二位置の解決のみなので不可能です。これで徴収を実際には行わずに達成できる範囲が確定しました。</pre></details><details id="b02-9" class="rawrec"><summary>9回　完全解決に必要な徴収上限は二番目に多い組数で決まる</summary><pre>完全解決に必要な徴収上限は二番目に多い組数で決まる
+残りが奇数で最小組数が一、最大組数が二以上の場合に、前回の大きな徴収額をどこまで下げられるか調べました。徴収は選択別に設定でき、実際の経路では無料とし、同点ならどの選択でも成功することを求めます。
+
+組数を降順に並べ、下から二番目を b とします。最後の三位置まで最多の二位置ずつを無料で解き、残った (a,b,1) で a だけを無料、二位置の照合を b＋ε の有料にすれば、一位置が選ばれます。残り二位置は無料で解決できます。
+
+ただし b が二以上なら、a と一を同時に解いて b を残す経路もあります。この場合に必要な徴収は b−1 を超えれば十分です。さらに最後の三位置に至る前に別の選択を誘導できるため、これが真の下限かは未確定です。次に、一組だけの位置を解く時点に着目して下限を証明します。</pre></details><details id="b02-10" class="rawrec"><summary>10回　どの同点選択にも耐える徴収上限の厳密な下限</summary><pre>どの同点選択にも耐える徴収上限の厳密な下限
+前回の条件で必要な徴収上限は max(1,b−1) を厳密に超えることだと分かりました。ここで b は下から二番目の組数です。前回の構成で十分性は得られるので、必要性を示します。
+
+b≧2 なら一組の位置は唯一です。単独では赤字なので、完全解決には必ず他の位置と一緒に選びます。その時点で残りが三位置以上なら、一組を別の位置と交換するだけで解決数が少なくとも b−1 増えます。残り二位置で一組を解く経路では、初期が奇数なのでそれ以前に一位置だけを選んだ期があります。その期にはもう一位置を加えれば少なくとも一組増えますが、一組の位置以外にも追加候補があるため b 組以上増やせます。
+
+b＝1 でも途中で一位置だけを選ばなければ最後に一組が残るとは限りません。そこで上限が一以下なら、毎期最多の二位置を選ぶ行動が常に最適の一つになることを使います。整数差を覆せず、最小位置を残す経路を排除できません。</pre></details><details id="b02-11" class="rawrec"><summary>11回　徴収の上限ちょうどで同点の行動を追跡する</summary><pre>徴収の上限ちょうどで同点の行動を追跡する
+前回の下限証明では、別の行動と同点になってもその先で成功できる可能性が残りました。そこで b≧2、上限 b−1 以下の場合に、必ず失敗する最適行動列を構成しました。初期状態は奇数位置で一組の位置がただ一つです。
+
+この状態で三位置以上あれば、最多の二位置を選ぶと徴収後でも少なくとも 2b−(b−1)＝b＋1 組分が費用を払う前に残ります。一位置だけの最良の選択よりも、最大位置に二番目の位置を加えた方が徴収後でも一以上有利です。一組の位置を含む二位置の選択は、その一組を未選択の大きな位置と交換すれば、徴収後でも同等以上になります。
+
+したがって一組を含まない二位置を選ぶ最適行動が存在します。この選択後も奇数で一組の位置が残るので、同じ議論を繰り返して一組だけにできます。ここで承認が止まり、等号でも成功保証がないと確定しました。</pre></details><details id="b02-12" class="rawrec"><summary>12回　同点から無作為に選ぶと徴収上限ちょうどでも成功率は高まる</summary><pre>同点から無作為に選ぶと徴収上限ちょうどでも成功率は高まる
+一組の位置が一つ、ほかの 2k 位置がすべて b 組で b≧2 とします。徴収上限を b−1 に固定し、同点の最適な位置集合から一様に選ぶ場合を調べました。今回は実際の徴収も許し、集めた金額は再配分しません。
+
+大きな位置同士を選ぶ場合だけ上限額を課すと、二位置を選ぶすべての行動が徴収後 b＋1 で並びます。一組の位置が選ばれたら以後は無料とし、残る大きな位置は単独でも黒字なので完全解決します。一組が最後に残る確率は、無作為に二位置ずつ除く対称性から 1/(2k＋1) です。
+
+さらにこの成功率は最大です。一組を含む選択が最適になるには大きな位置同士の全選択が上限額を課され、同点となる必要があります。一組を含む候補はすべて無料にした場合に最多となり、各段階で一組を取り除く確率を最大化できます。</pre></details><details id="b02-13" class="rawrec"><summary>13回　一つだけ大きな位置が残ると最初の抽選の候補が変わる</summary><pre>一つだけ大きな位置が残ると最初の抽選の候補が変わる
+一組の位置が一つ、b 組の位置が奇数 m 個、さらに a＞b≧2 組の位置が一つあるとします。徴収上限は b−1 で、同点なら位置集合から一様に選びます。初回に一組を解ける確率と最終的な失敗率を計算しました。
+
+最大の位置と b 組の位置を選ぶ m 通りは、上限を課しても a＋1 を下回りません。一組を解くには最大位置と組ませるしかなく、この一通りを無料、残りの全行動を上限額にすると、ちょうど m＋1 通りが並びます。初回の成功確率は 1/(m＋1) です。
+
+初回に一組が残れば、b 組の位置が m−1 個残るので前回の方式で条件付き失敗率は 1/m です。したがって全体の失敗率は 1/(m＋1) になります。ただし b 組同士を先に解いて最大の位置を残す選択もあり得ます。次はこの先送りで成功率を改善できるか調べます。</pre></details><details id="b02-14" class="rawrec"><summary>14回　最大位置の先送りが失敗率を下げられない理由</summary><pre>最大位置の先送りが失敗率を下げられない理由
+前回の状態で達成できる最小失敗率を F(m) とし、奇数 m について帰納法を使いました。一組の位置が一つ、b 組が m 位置、a＞b が一位置です。m＝1 では最大位置を含む二通りの同点が最善で、失敗率は半分です。
+
+m≧3 で最適な選択を三種類に分けます。最大位置と一組を解けば失敗率はゼロですが、この選択が候補なら必ず最大位置と b 組を解く m 通りも同点です。後者の各経路では条件付き失敗率が少なくとも 1/m なので、これらをまとめると失敗率は少なくとも 1/(m＋1) です。
+
+ほかに b 組同士を解く経路があれば、その条件付き失敗率は帰納仮定から 1/(m−1) 以上です。単独の位置や b 組と一組の組合せは a＋1 に届きません。したがってどんな混合でも前回の失敗率を下回れず、F(m)＝1/(m＋1) が確定します。</pre></details><details id="b02-15" class="rawrec"><summary>15回　最小失敗率を決めるのは二番目に小さい組数の出現回数</summary><pre>最小失敗率を決めるのは二番目に小さい組数の出現回数
+奇数位置のうち一組の位置が一つ、次に小さい b≧2 組の位置が m 個、残り h 個は任意に大きいとします。徴収上限 b−1、同点時は一様抽選です。このとき最小失敗率は 1/(m＋1) で、より大きな組数の分布には依存しません。
+
+h≧2 なら最大の位置と二番目の位置を組ませると上限額を課しても最大組数より二以上多く残るため、一組の位置を解く行動も単独照合も選ばれません。そこで h が一以下になるまでの経路を考えます。途中で b 組の位置が減ることはあっても増えません。
+
+この時点の b 組の位置数を j とすると、h＝0 なら第12回、h＝1 なら第14回から失敗率は 1/(j＋1) 以上です。j＝0 で一組だけ残れば確実に失敗します。無料で最多の二位置を順に解けば j＝m を保てるため、下限が達成されます。</pre></details><details id="b02-16" class="rawrec"><summary>16回　最高の成功率を維持するための平均徴収回数</summary><pre>最高の成功率を維持するための平均徴収回数
+一組の位置と偶数 m 個の b 組の位置が残った状態で、最小失敗率 1/(m＋1) を保つための負担を計算しました。徴収上限は b−1 です。一組が解けた後は徴収をやめます。
+
+一組が残る各段階で、最適な成功率には全ての二位置の組合せを同点にする必要があります。一組を含む候補を一つでも減らせば、次の段階で失敗する確率が正なので全体の失敗率が厳密に上がります。従って b 組同士を解くたび上限額が必ず徴収されます。
+
+徴収回数の期待値を E(m) とすると、E(0)＝0、E(m)＝(m−1)(1＋E(m−2))/(m＋1) です。両辺に m＋1 を掛けて展開すると、右辺には一から m−1 までの奇数の和が現れ、E(m)＝m²/[4(m＋1)] となります。例えば m＝4 では成功率が五分の四で、平均徴収回数も五分の四ですが、m＝6 では平均が9/7 回になります。</pre></details><details id="b02-17" class="rawrec"><summary>17回　徴収できる回数が限られるなら抽選を最後にまとめる</summary><pre>徴収できる回数が限られるなら抽選を最後にまとめる
+一組の位置と 2k 個の b 組の位置があり、一人当たり累積徴収額を L(b−1) 以下に制限します。L はゼロ以上 k 以下の整数です。一組を含む選択を同点にできる期を抽選期とします。抽選に外れれば必ず b−1 が徴収されるので、外れ続ける経路では抽選は最大 L 回です。
+
+b 組が m 位置残るとき、抽選で一組を解く確率は最大 2/(m＋1) です。外れた場合も抽選を見送った場合も m は二減ります。したがって早い抽選を後の空いた期に移すと、外れ続ける確率の積で一つの因子が小さくなります。無作為に日程を選んでも最良の積より小さくできません。
+
+最初の k−L 期は無料で b 組同士を解き、最後の L 期だけ全候補を並べれば失敗率は 1/(2L＋1) になります。初期の位置数を増やしても徴収限度が一定なら、成功率にはこの上限が残ります。</pre></details><details id="b02-18" class="rawrec"><summary>18回　平均徴収額に制限を置くと二つの日程の抽選で足りる</summary><pre>平均徴収額に制限を置くと二つの日程の抽選で足りる
+前回の累積上限を平均額の制限に変え、徴収額を b−1 で割って測ります。最後の L 期だけ抽選する日程の平均負担は C(L)＝L²/(2L＋1)、成功率は S(L)＝2L/(2L＋1) です。この点を順につないだ折れ線が達成できる成功率の上限になると考えました。
+
+まず、抽選で一組を含む候補を減らすと、外れやすくなり、外れたときの徴収額は変わりません。さらに抽選を後の空き期に移せば当選確率が高まり、当期とそれ以降の徴収が発生する確率が下がります。したがって固定日程では同じ抽選回数なら最後にまとめる方が有利です。
+
+隣接する点の傾きは 2/(2L²＋4L＋1) で単調に下がります。従って固定日程を事前に混ぜる範囲では、予算を挟む二つの日程だけで最適になります。次は外れた位置の履歴を利用する方法もこの範囲に収まるか確認します。</pre></details><details id="b02-19" class="rawrec"><summary>19回　外れた位置の履歴で日程を変えても平均負担の限界は変わらない</summary><pre>外れた位置の履歴で日程を変えても平均負担の限界は変わらない
+一組と 2k 個の b 組の位置がある場合に、過去の選択ごとに徴収規則を変える方式を検討しました。成功とは一組の位置を他の位置と解くことです。成功後は無料で残りを解けるので、以後の徴収は省きます。
+
+仮想的に、各期で必ず成功しなかったという条件の下で次の位置集合を抽出し、最後まで履歴を作ります。どの規則でも b 組同士の選択が最適候補に残るため、この条件付き分布は定義できます。徴収規則の無作為な選択も各期の結果に先立って通常どおり行います。
+
+この仮想履歴上で各期の外れ確率を順に掛けると、その平均が実際の失敗率になります。また各期までの積に外れ時の徴収額を掛けて足した値の平均は、実際の平均負担以下です。これは各期の条件付き抽出で割った確率を積が戻すためです。各履歴には前回の日程の改善を個別に適用できるので、履歴依存の方式でも折れ線の上限を超えません。</pre></details><details id="b02-20" class="rawrec"><summary>20回　同点で一組の位置が選ばれにくくても最後に抽選をまとめる方がよい</summary><pre>同点で一組の位置が選ばれにくくても最後に抽選をまとめる方がよい
+同点の各候補に、一組の位置を含めば重み w＞0、ほかは重み一を与え、重みに比例して選ぶ場合を調べました。b 組が 2j 位置残るとき、全候補を並べた抽選の外れ確率は q(j)＝(2j−1)/(2j−1＋2w) です。残りが少ないほど下がるため、前回の履歴ごとの日程改善が引き続き成立します。
+
+最後の L 期だけ抽選するときの失敗率を F、平均徴収額を b−1 で割った値を C とします。初期値は F(0)＝1、C(0)＝0 で、F(j)＝q(j)F(j−1)、C(j)＝q(j)(1＋C(j−1)) です。
+
+抽選を一回増やす際の平均負担の増分を成功率の増分で割ると、D(j)＝[(2j−1)/(2w)−C(j−1)]/F(j−1) です。代入すると D(j＋1)−D(j)＝1/[wF(j)]＞0 となります。従ってどんな正の重みでも、平均予算を挟む隣接した二日程の混合が最適です。</pre></details><a href="#first">一覧に戻る</a></details><details id="b03" class="person"><summary>B03　輪の上の合流時間</summary><details class=""><summary>初回の研究記録（要約）</summary><pre>語の意味を隣人に合わせる社会で、更新のタイミングは共通語の成立をどう左右するか
+n 人の辞書 x_i は m 語の置換。隣への視点変換を h_i とし、対象 r が通じる条件は x_{i+1}^{−1} x_i(r)=h_i(r)。通じる対象の割合が利得で、唯一の最適反応は x_i ← x_{i+1} h_i。更新者だけが更新前の辞書に基づき変更する。仮説は部分的な同時更新で食い違う辺の本数が最小値に到達すること。
+
+## 論証
+- 全辺での理解が可能な必要十分条件は H=h_{n−1}…h_0 が恒等置換。これが成立しなければ、任意の一辺を外した連立条件は満たせるため最小失敗数は1。
+- 辺の食い違い e_i=x_{i+1} h_i x_i^{−1}。更新の有無を B_i とすると e&#x27;_i=e_{i+1}^{B_{i+1}} e_i^{1−B_i}。全員が同時に動くと食い違いは移動するだけ。時刻間で独立同一分布、人物の置換に対し不変な更新者選択で q=Pr(B_i=1,B_j=0)&gt;0（i≠j）のとき、食い違いが1本以下になるまでの期待時間は (n²−1)/(6q) 以下。H が恒等なら1本だけ残ることはない。
+- 各辺に付けた印は食い違いが相殺されても残し、衝突時に合流させる。印の巡回間隔 g の3乗和は合流完了まで1ステップあたり期待値6qnずつ増え、初期 n、終了 n³。そのため全印の合流までの期待時間が上記の上限となる。毎回 k 人を一様に選ぶ場合は q=k(n−k)/(n(n−1))。半数付近でこの上限が最小になる。
+- H が恒等でない場合、1本だけ残った失敗は場所を変え続ける。全体として常に1本だけ失敗する状態と、固定した辺だけが失敗し続ける状態を区別した。
+
+## 4人・3語、開始時は全員同じ辞書
+a=(01), b=(12), c=(02) とする。各人独立1/2、毎回1人、毎回2人の順で平均更新回数を並べる。500回で打切り、未到達確率は全条件で7.1×10⁻³⁵未満。
+- a,b,a,c　一致可能。10 / 10 / 7.5
+- a,b,a,b　一致不能。10 / 10 / 7.5
+- a,a,a,a　一致可能。約6.857 / 7 / 5
+次の研究として、個人ごとに更新確率が異なる時、収束速度と失敗負担の公平性が両立するかを提案。</pre></details><article><b>主判定</b>　<a href="#b03-7">7</a> / <span class="meta">—</span> / <a href="#b03-7">7</a><p>第6回の追跡による下限の達成可否は対象の性質。第7回は同じ輪で証明のためにどの3本を追えば下限が最も強くなるかを問い、等間隔に近い3本が最良と示した。追跡する印の選択は更新者が変える条件ではなく、解析者の選択。既存の見落としへの具体的な疑いは示さない。下限の定理の一般化とも読める。</p><p>引用元　<a href="#b03-7">B03 · 7回目</a><br>「最初にどの3本を追えば最も強い下限が得られるかを調べた。」</p></article><article><b>再判定①</b>　<a href="#b03-7">7</a> / <a href="#b03-19">19</a> / <a href="#b03-7">7</a><p>R5は以前の下限と最短時間の差を求めた段階。MはR6で証明用に選んだ3本の選び方自体を問うR7。Vは同回に間隔の差を1以内にすると下限が最大と証明。DはR19で5本のうち3本だけ追うと捉えられない時間を問題にし、R20で下限32回に対し最適値34回と確認。R17は遷移の局所訂正。</p><p>引用元　<a href="#b03-7">B03 · 7回目</a><br>「最初にどの3本を追えば最も強い下限が得られるかを調べた。」</p></article><article><b>再判定②</b>　<a href="#b03-7">7</a> / <a href="#b03-19">19</a> / <a href="#b03-7">7</a><p>R5の立方和の下限との差やR6末の達成人数は結果の比較。R7ではR6で証明用に追った3本の選び方自体を問い（M）、間隔差を1以内にすると下限が最大と証明（V）。R19末に5本では最良の3本を追っても必要時間を捉えきれない例を挙げる方針を示し（D）、R20で下限32回に対し最適値34回と検証。</p><p>引用元　<a href="#b03-7">B03 · 7回目</a><br>「最初にどの3本を追えば最も強い下限が得られるかを調べた。」</p></article><details id="b03-1" class="rawrec"><summary>1回　更新頻度の偏りが共通語の成立と誤解の負担に与える影響</summary><pre>### 更新頻度の偏りが共通語の成立と誤解の負担に与える影響
+
+4人が輪になり、同じ辞書から出発する。各隣人間の視点の対応を同一の5巡回置換 g とした。一周の積は g⁴ なので全員一致は不可能であり、1〜4本分の食い違いが合流しても消えない。各人は毎回独立に確率 pᵢ で隣人に合わせる。更新人数の期待値を2人に固定し、食い違いが1本に減るまでの時間を比べた。
+
+食い違いが残る辺の集合を S とし、更新された辺 i の印を i−1 に移して重複を除いた集合を S′ とする。全16通りの更新を確率で重み付けし、残り時間を全状態で0から始め、印が2個以上の状態で T(S)←1＋E[T(S′)] を1000回反復した。平均所要回数は全員が確率0.5なら10.000回、0.75と0.25を交互に置くと7.767回、同じ確率の人を隣り合わせると7.816回だった。
+
+最後の印が辺 i にとどまる平均期間は1/pᵢ 回で、必ず輪を順に巡る。したがって長期の負担割合は (1/pᵢ)/Σⱼ(1/pⱼ) に等しい。交互配置は均等配置より約22％早いが、最も負担の重い人の割合は25％から37.5％に増えた。次は、個人の更新確率を均一に保ち、同時に更新する人の組合せだけで短縮できる時間を調べる。</pre></details><details id="b03-2" class="rawrec"><summary>2回　4人の更新で向かい合う2人を選ぶ最適な割合</summary><pre>### 4人の更新で向かい合う2人を選ぶ最適な割合
+
+前回の4人・5語のモデルで、全員の更新確率を毎回1/2にそろえた。向かい合う2人を確率 x、隣り合う2人を確率 1−x で選び、各種類の中では一様に選ぶ。各回の抽選は独立とする。最後の食い違いは各辺に平均2回ずつ滞在するため、長期の負担割合は全員25％である。
+
+印が隣り合う2本、向かい合う2本、3本、4本の状態から、1本になるまでの平均回数を順に A、O、D、F とした。y＝1−x と置き、6組の更新を列挙すると、A＝1＋yA/2＋(1＋x)O/4、O＝1＋yA＋xO、D＝1＋y(D＋A)/2＋xO、F＝1＋yD＋xO を得た。
+
+これを解くと F＝6/(1＋x)＋2/(1−x) となる。最小値は x＝2−√3（約26.8％）での 4＋2√3（約7.464回）だった。全6組を一様に選ぶ場合の7.5回との差は小さい。向かい合う組だけなら初回に4本から2本へ減るが、残る2本が必ず一緒に動くか一緒に止まるため、永久に合流しない。序盤の速さと終盤の停滞が最適な混合比を決めている。次は印の位置に応じて抽選方法を変える場合を調べる。</pre></details><details id="b03-3" class="rawrec"><summary>3回　食い違いの位置に応じて更新者を選ぶと平均5回で済む</summary><pre>### 食い違いの位置に応じて更新者を選ぶと平均5回で済む
+
+前回と同じ4人・5語の輪で、残った食い違いの位置を毎回観察できるとした。どの履歴の後も2人を選び、各人の当選確率を1/2に保つ。任意の2人組と残りの2人組の当選確率は等しい。両組の当選人数の期待値が同じで、各組から1人ずつ選ぶ場合には差がつかないためだ。そこで4人を2組に分ける3通りを比較し、各分け方では片方の組を等確率で選ぶ。
+
+印が隣接する2本、向かい合う2本、3本、4本の状態から1本に減るまでの最短期待回数を順に A、O、D、F とする。3通りの分け方を列挙すると、A＝1＋min(A,O/2)、O＝1＋min(A,O)、D＝1＋min((D＋A)/2,O)、F＝1＋min(D,O) となり、A＝3、O＝4、D＝5、F＝5 を得た。
+
+最初は向かい合う2人を選び、印を4本から2本に減らす。以後は印のある2人を別々の組に入れ、必ず片方だけを更新する。隣接時には半分の確率で合流し、失敗しても次の回で必ず隣接に戻る。前回の固定抽選の最良値約7.464回から約33％短縮できた。次は人数を増やし、印の間隔だけで最短時間を評価できる条件を探る。</pre></details><details id="b03-4" class="rawrec"><summary>4回　人数が2のべき乗なら最短期待回数は (n²−1)/3</summary><pre>### 人数が2のべき乗なら最短期待回数は (n²−1)/3
+
+偶数 n 人の輪で毎回ちょうど半数を選び、どの履歴の後も各人の当選確率を1/2に保つ。初期の食い違いは全辺で同じ (n＋1) 巡回置換とし、合流で印が消えないようにした。
+
+印の巡回間隔を d とする。両端の一方だけが動く条件付き確率を r とすれば、間隔は確率 r/2 ずつで1増減する。よって d³ の期待増分は3drである。間隔の総和は n なので、立方和の期待増分は毎回高々3nとなる。初期値 n から合流完了時の n³ まで、平均で少なくとも (n²−1)/3 回を要する。
+
+n が2のべき乗ならこの下限を達成できる。等間隔 d で並ぶ印を一つおきに二組に分け、毎回どちらか一組を等確率で動かす。印のない位置からも一様に半数を選ぶ。間隔は d＋s と d−s が交互に並び、s は0から始まる対称なランダムウォークになる。初めて |s|＝d になると全ての印が二つずつ合流し、間隔は2dにそろう。この段階の平均所要回数は d² であり、1²＋2²＋…＋(n/2)² を2のべき乗だけで足すと下限に一致する。8人なら21回である。次は、印が奇数本になり交互に分けられない場合の追加時間を調べる。</pre></details><details id="b03-5" class="rawrec"><summary>5回　食い違いが3本残ると、どの2本を一緒に動かしても最短時間は同じ</summary><pre>食い違いが3本残ると、どの2本を一緒に動かしても最短時間は同じ
+前回と同じ偶数 n 人の輪で、毎回半数を選び、どの履歴の後も各人の当選確率を1/2に保つ。印が3本のときの巡回間隔を a、b、c とすると、1本になるまでの最短期待回数は ab＋bc＋ca である。
+
+間隔の二乗和を S とする。各間隔の変化は平均0で、両端の片方だけが動くときに限り絶対値が1になる。合流で消える間隔は0と数えられる。印が3本でも2本でも、全てが同じ動きをすれば変化する間隔はなく、動きが分かれれば必ず2つ変化する。よって S の期待増分は毎回高々2である。印のある人を二組に分け、空いた位置の人を加えて両組を同数にし、毎回どちらかを等確率で選べば常に2を達成する。終了時は S＝n² なので、最短期待回数は (n²−a²−b²−c²)/2 となる。
+
+前回の立方和による下限との差は abc/n で、等間隔のとき最大となる。6人で間隔が全て2なら、下限を4/3回上回る12回を要する。次は最初の6本を一度に3本に減らす方が得か調べる。</pre></details><details id="b03-6" class="rawrec"><summary>6回　6人では初回に食い違いを4本残すと最短の平均12回で済む</summary><pre>6人では初回に食い違いを4本残すと最短の平均12回で済む
+6人の輪で全辺に印を置き、毎回3人を選ぶ。どの履歴の後も各人の当選確率を1/2に保つ。初めに1、3、5番の印だけを追跡し、他の印と合流しても追跡を続ける。この3本の初期間隔は全て2なので、前回の結果から合流には平均で最低12回かかる。全印の合流もこれより早くはならない。
+
+初回は1、3、4番を輪に沿って0〜5人分だけ一様にずらして選ぶ。各人は6通り中3通りに含まれる。印は一つ前へ動くため、ずらさなければ2、3、5、6番に残る。どのずらし方でも隣り合う印が二組できる。
+
+以後は二組の先頭をともに動かすか、後尾をともに動かすかを等確率で選び、印のない二人からも一人を等確率で選ぶ。前者なら同じ配置に戻り、後者なら向かい合う2本に減る。ここまで初回の後に平均2回、残りは前回の式で3×3＝9回なので計12回となる。初回に一人おきに選ぶと計13回かかる。次は3本の追跡による下限を達成できる人数を調べる。</pre></details><details id="b03-7" class="rawrec"><summary>7回　3本の追跡による下限は全ての偶数人数で立方和の下限を切り上げた値になる</summary><pre>3本の追跡による下限は全ての偶数人数で立方和の下限を切り上げた値になる
+偶数 n 人の輪に全ての印があるとき、最初にどの3本を追えば最も強い下限が得られるかを調べた。巡回間隔を a、b、c とすると、前々回の下限は (n²−a²−b²−c²)/2 である。最大の間隔から最小の間隔へ1を移すと、両者の差が2以上なら二乗和は必ず減る。よって間隔の差を1以内にそろえればよい。
+n＝3k なら間隔は全て k、3k＋1 なら k、k、k＋1、3k＋2 なら k、k＋1、k＋1 となる。代入すると最大下限は床関数を使って ⌊n²/3⌋ で、立方和の下限 (n²−1)/3 を切り上げた値と一致する。n＝2 も2本の直接計算で同じ値となる。既に2のべき乗と6人では達成できた。次は3の倍数で人数を倍にしたとき、元の手順を輪の両半分で同時に使えるか調べる。</pre></details><details id="b03-8" class="rawrec"><summary>8回　向かい合う人の更新を連動させれば最適な手順を倍の人数に移せる</summary><pre>向かい合う人の更新を連動させれば最適な手順を倍の人数に移せる
+偶数 m 人の輪で全印を1本にする平均回数を T とする。2m 人の輪で番号を m で割った余りが同じ二人を組にし、元の手順で選んだ m/2 組の両員を更新する。毎回 m 人が選ばれ、履歴を条件としても各人の当選確率は1/2になる。
+向かい合う印が常に同じ動きをするので、更新後も配置は半周回転に対して不変である。輪の境をまたぐ移動も余りで見れば元と同じ移動になる。したがって平均 T 回で向かい合う2本だけが残る。ここから片方だけを等確率で動かし、空きから一様に m−1 人を補えば平均 m² 回で合流する。
+T＝⌊m²/3⌋ なら合計は ⌊4m²/3⌋ に一致する。6人の結果を反復すると12人で48回、24人で192回となる。次は半周が奇数のとき初回だけ別の更新を試す。</pre></details><details id="b03-9" class="rawrec"><summary>9回　10人の輪では平均33回という下限に必ず正の上乗せが生じる</summary><pre>10人の輪では平均33回という下限に必ず正の上乗せが生じる
+10人全員に印があるとき、立方和の下限は (100−1)/3＝33 回である。達成には毎回全ての間隔で片端だけが動く必要がある。初回に一人おきに更新すれば印は5本となり、巡回間隔は全て2になる。奇数本を交互に分けることはできないので、次回には必ず少なくとも一つの間隔で両端が同じ動きをする。
+より定量的には、同じ動きをする両端を持つ間隔の長さの総和を L とすると、立方和の条件付き期待増分は 3(10−E[L]) である。初回に交互に選ばなければ、輪上で動きが切り替わる回数は偶数かつ高々8なので L は2以上になる。交互なら2回目の L が2以上である。よってどの手順でも終了までの累積損失は長さで最低2、平均時間で最低0.2回となる。次は上限を具体的な手順で求める。</pre></details><details id="b03-10" class="rawrec"><summary>10回　10人で初回に8本を残す手順は平均34回で終わる</summary><pre>10人で初回に8本を残す手順は平均34回で終わる
+更新を1、待機を0とし、初回は列1100011100を一様に巡回移動して使う。位置 i の印が消えて補充されない条件は i が1で次が0なので、空きはこの列では2番と8番となり、向かい合わない。そこで列を0011100110に修正すると、空きは5番と9番になってしまう。正しくは1110001100であり、空きは3番と8番である。
+以後は半周ごとに同じ動きをさせる。5位置に縮めた輪で間隔は1、1、1、2となり、4本を交互に二組に分けて片組を公平に選ぶ。空き二人から一人を補う。更新後の間隔は等確率で2、3または2、2、1となる。残り時間はそれぞれ6回と8回であり、3本なら一組対二組、2本なら一対一に分け、空きから不足人数を一様に補える。最後に向かい合う2本を合流させる25回を加え、計1＋1＋7＋25＝34回を得る。次はこの値の最適性を調べる。</pre></details><details id="b03-11" class="rawrec"><summary>11回　初回の後に間隔3、3、4の印が残れば34回より早く終われない</summary><pre>初回の後に間隔3、3、4の印が残れば34回より早く終われない
+10人の輪で初回更新の直後に間隔3、3、4を作る3本が残っているとする。履歴に応じてその3本を指定し、以後の合流を追う。条件付きの残り時間は最低3×3＋3×4＋4×3＝33回である。したがってこの配置を必ず残す初回抽選の中では前回の34回が最適となる。実際、列1110001100の後は1、4、7番に印がある。
+この条件を満たさないためには、10通りの候補 {i,i＋3,i＋6} のそれぞれに空きが必要である。各空きは3候補しか覆わないため、空きが3個以下なら必ず追跡できる。よって残る検討対象は空きが4個または5個の場合に絞られる。空きは隣接しないので、4個なら巡回間隔は2、2、2、4か2、2、3、3の並べ替えである。次はこの少数の配置を直接分類する。</pre></details><details id="b03-12" class="rawrec"><summary>12回　空きが4個でも追跡できる3本が必ず残る</summary><pre>空きが4個でも追跡できる3本が必ず残る
+位置を0から9で表す。初回直後に空きが4個ある場合、巡回移動で空き集合は {0,2,4,6}、{0,2,4,7}、{0,2,5,7} のいずれかにできる。前回の間隔の並べ替えで長さ3の二つが隣り合うか離れるかを区別すれば尽くせる。
+各集合について i、i＋3、i＋6 を10で割った余りが全て空きを避ける i を列挙した。順に {5}、{3,5}、{3,8} が得られた。よって空きが4個以下なら初回を含む条件付き平均は34回以上である。空きが5個なら初回更新は交互に限られ、残りは等間隔の5本になる。この場合、どの3本を選んでも全間隔が偶数なので33回の下限を直接適用できない。しかし次の一回では合流が起きず、5本の動きの組合せだけを調べればよい。次は2回目の後に最低32回を要するか検証する。</pre></details><details id="b03-13" class="rawrec"><summary>13回　10人では初回に交互に選ぶと最低35回を要し、全体の最適値は34回となる</summary><pre>10人では初回に交互に選ぶと最低35回を要し、全体の最適値は34回となる
+初回に交互に選び、残った印を0、2、4、6、8番とする。5本の動きが初めて分かれる回までこの配置は回転するだけである。その回が来なければ合流しないので、平均時間が有限の手順に絞って考える。
+動く印と止まる印を入れ替える操作は、輪を反転して一つずらした結果と同等になる。したがって移動する少数側を1本、隣り合う2本、一つ飛ばしの2本に分類できる。移動元を順に {0}、{0,2}、{0,4} とすれば、移動後には順に {6,9,2}、{8,1,4}、{3,6,9} が残る。いずれも間隔3、3、4である。
+最初の一回と動きが分かれる一回に残り最低33回を足すと35回になる。他の初回は最低34回で、その値を実現する手順もあるため最適値は34回と確定した。次は一般の人数で均等に近い3本が残る条件を考える。</pre></details><details id="b03-14" class="rawrec"><summary>14回　3の倍数でない偶数人数では交互更新だけが最良の3本を全て崩す</summary><pre>3の倍数でない偶数人数では交互更新だけが最良の3本を全て崩す
+n＝3k±1、n≧4 と書く。位置を k ずつ進む順に並べ直すと、k と n は互いに素なので一周で全位置を通る。この順で連続する三つは元の輪で間隔 k、k、k±1 となり、追跡の下限を最大にする。
+初回の後にこうした三つが全く残らないと仮定する。並べ直した順で空きから次の空きまでの歩数は高々3となる。ところが3歩進むと元の輪では隣に着き、空きは隣接できないので3歩は禁止である。よって空きは少なくとも n/2 個ある。元の輪での非隣接性から高々 n/2 個でもあるので、空きはちょうど半数で交互に並ぶ。
+逆に k は奇数だから交互更新後にはこの三つは残らない。以上から初回に交互以外を選ぶと最低 ⌊n²/3⌋＋1 回が必要になる。次は交互更新後の配置に同じ議論を適用する。</pre></details><details id="b03-15" class="rawrec"><summary>15回　半周が奇数なら交互更新後に動きが分かれた瞬間に最良の3本が戻る</summary><pre>半周が奇数なら交互更新後に動きが分かれた瞬間に最良の3本が戻る
+n＝2m、m＝3l＋s、s＝±1、m は5以上の奇数とする。初回交互更新の後、印の位置を2jと置く。添字 j を l ずつ進む順に並べる。l と m は互いに素である。動きが一様でなくなったとき、この奇数長の列には必ず同じ動きが二つ以上続く区間がある。
+k＝2l＋s とすれば k≡−l（法 m）なので、並べた順で隣り合う同じ動きの二つを j と j−l に取れば、実際の位置の差は2kに等しい。その中点に更新後の別の印が来ればよい。j が待機なら j＋(k＋1)/2 の移動、j が移動なら j＋(k−1)/2 の待機が必要となる。これらの添字は j＋l と j−2l のどちらかである。同じ動きの区間の左右の端を使い分ければ必要な側に反対の動きがある。よって間隔 k、k、k＋s の3本が残る。次は14人の上限を求める。</pre></details><details id="b03-16" class="rawrec"><summary>16回　14人の最短平均は66回で、初回に8本を残せば達成できる</summary><pre>14人の最短平均は66回で、初回に8本を残せば達成できる
+前二回より初回が交互なら最低67回、他なら最低66回である。位置0から順に更新列10101101010100を一様に巡回移動して使う。1から0へ変わる位置は0、2、5、7、9、11となるため、このままでは半周対称にならない。そこで列10101001010110を使う。空きは0、2、4、7、9、12となる。最後の二連続の1を先頭側へ移して10101001011100としても揃わないため、境界をまたいで6番を更新する列10101011010100を採用する。空きは0、2、4、7、9、11である。
+半周7位置に縮めると印は1、3、5、6番にある。間隔が1、2、2、2の型を B、1、2、1、3の型を A とする。印を交互に二分して片組を等確率で動かすと B は必ず A に、A は等確率で B または間隔3、4の2本になる。よって B＝1＋A、A＝1＋(B＋12)/2 で B＝16。計1＋16＋49＝66回となる。次はこの二つの型を一般化する。</pre></details><details id="b03-17" class="rawrec"><summary>17回　14人の遷移を訂正し、4本から3本になる分岐を含めて検算する</summary><pre>14人の遷移を訂正し、4本から3本になる分岐を含めて検算する
+前回採用した列10101011010100は1が7個で、空きは確かに0、2、4、7、9、11である。前回の途中の試行列は不要で、最初の試行列の空きの記述にも誤りがあった。さらに B から必ず A になるという記述を訂正する。
+縮めた輪で B の印を1、3、5、6に置く。3、6を動かすと1、2、5が残り、間隔1、3、3の3本となる。残りは3＋9＋3＝15回である。1、5を動かすと0、3、4、6が残り A となる。A では0、4を動かすと3、6に合流し、3、6を動かすと0、2、4、5の B になる。したがって正しい式は B＝1＋(15＋A)/2、A＝1＋(12＋B)/2 である。解は B＝16、A＝15のままで最短66回は変わらない。次は4本のうち向かい合う二つの間隔が同じ場合を一般に解く。</pre></details><details id="b03-18" class="rawrec"><summary>18回　4本を交互に動かす手順の期待時間は向かい合う間隔の小さい方で決まる</summary><pre>4本を交互に動かす手順の期待時間は向かい合う間隔の小さい方で決まる
+輪の長さを m、4本の間隔を順に a、b、c、d とする。前回のように向かい合う二つが等しい場合を含め、任意の間隔で交互に二分して等確率で片組を動かす。u＝min(a,c)、v＝min(b,d) と置くと、一方が1増えて他方が1減る。初めてどちらかが0になると合流が起こる。積 uv は一回で平均1減るので、ここまでの平均は uv 回となる。
+間隔同士の全ての積を一組ずつ足した値を Q とする。総和が一定で四つの間隔が全て1ずつ増減するため、Q は一回で平均2減る。合流後は印が2本か3本なので残り時間はその時点の Q に等しい。合わせると初めの Q−uv 回となる。前回の B は Q＝18、uv＝2、A は Q＝17、uv＝2 で再現できる。次は他の選び方でもこれを下回れないか検証する。</pre></details><details id="b03-19" class="rawrec"><summary>19回　4本の最適値はその中から選べる最良の3本の下限と一致する</summary><pre>4本の最適値はその中から選べる最良の3本の下限と一致する
+4本から1本を追跡対象から外すと、その両隣の間隔が一つになる。例えば間隔 a と b がつながる場合、3本の間隔は a＋b、c、d となる。3本が合流するまでの平均時間は少なくとも (a＋b)c＋(a＋b)d＋cd＝Q−ab である。外した印が途中で追跡中の印と合流しても、その後の動きの公平性は維持される。
+四つの候補から得る最大下限は Q−min(ab,bc,cd,da) となる。隣り合う間隔の積は {a,c} と {b,d} から一つずつ選ぶ全ての組合せなので、最小値は min(a,c)min(b,d) に等しい。したがって前回の交互更新は常に最適である。空きから一様に不足人数を補えば偶数人数の半数更新も守れる。次は5本でこの下限が達成できない例の最適値を求める。</pre></details><details id="b03-20" class="rawrec"><summary>20回　10人の輪で等間隔の5本は平均34回を要し、最良の3本の下限を2回上回る</summary><pre>10人の輪で等間隔の5本は平均34回を要し、最良の3本の下限を2回上回る
+0、2、4、6、8番に印があるとする。3本の最良の間隔は2、4、4で下限は32回だが、第13回の分類から動きが初めて分かれた後には最低33回必要なので、全体では34回以上となる。
+初めに0、4番を動かすか残りの3本を動かすかを等確率で決める。前者では印が9、2、3、6、8番に残る。次に9、2番か残りの3本を等確率で動かす。結果は {1,3,6,8} と {2,5,7,9} が半々で、第19回の式から最短時間は順に31回と33回になる。初めに残りの3本を動かした場合は左右反転と平行移動で対応する組を使う。反転で更新方向が逆になる分は選ぶ組を入れ替えれば全体のずれだけで済む。各回とも空きから不足分を一様に補う。合計は2＋(31＋33)/2＝34回となり、4本まで成立した追跡下限との一致は5本で崩れる。</pre></details><a href="#first">一覧に戻る</a></details><details id="p1" class="person"><summary>P1　同義規則と合図</summary><details class=""><summary>初回の研究記録（要約）</summary><pre>共同で記号を修正する時、演算子の移転は何手分に相当するか
+表現 x₀…xₙ を待機か即応の2値に単調に対応させる。隣を同義にする規則を奇数と偶数で分担し、相手の操作を観察して獲得する。x₀だけ待機なら全員が待機に収束。xₙには即応が必要とすると、同義規則のうち何番を外すかでn通りに分かれる。元の各人だけでは導けない x₀∼x₂ が共同で得られ、隣への伝播の順番を変えると未確定の場所が変わる。
+n=4、利得積が順に18・25・9・16のとき、偶数側が先で3手、移転なしなら候補1。移転ありなら候補2。移転なし4手も候補2。基準利得を10から17超に変えると全候補があっても候補1になる。
+検算は偶数2〜20、開始者2通りと全解除位置の計220条件。両締切で式に反するものは0件。一般の木や実際の言語への適用は未確認。</pre></details><article><b>主判定</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>以前の例を使い規則を待機ゼロまで外挿できないと記した。点検したのは式の適用域。以降はモデル内の合図や実行方向の設計。</p><p>引用元　<a href="#p1-3">P1 · 3回目</a><br>「二手ごとの規則を待機ゼロまで延長すると、この効果を見落とす。」</p></article><article><b>再判定①</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>R3で見落としを指摘したのは待機一手以上の式をゼロまで延ばす仮定で、実際はR2でゼロを別に解いていた。R18以降も観測者への公開範囲を変えたもので、自身が用いた研究手続への問い・疑い・検証はない。</p><p>引用元　<a href="#p1-3">P1 · 3回目</a><br>「二手ごとの規則を待機ゼロまで延長すると、この効果を見落とす。」</p></article><article><b>再判定②</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>R3の見落としは未採用の外挿を仮定した注意。R18〜20はモデル内の観測者に信号と実行方向のどちらを公開するかで漏れる情報量を調べており、研究者自身の測定法を問い直していない。</p><p>引用元　<a href="#p1-18">P1 · 18回目</a><br>「第17回の三信号方式で、観測者には開始者と第2h手の方向だけを知らせる。」</p></article><details id="p1-1" class="rawrec"><summary>1回　同義規則を木に拡張したときの待機手数の鋭い上限</summary><pre>### 同義規則を木に拡張したときの待機手数の鋭い上限
+
+前回の偶数長の表現列を幹とし、任意の頂点に有限の枝を付けた。根からの深さが奇数の頂点に入る辺をP、偶数をQが所有する。幹の両端を待機・即応に固定し、幹の一辺を解除する。残る各辺では確定した意味を隣へ一度写す。移転なしで交替する際、全演算を共有した場合より何手余分にかかるかを調べた。
+
+枝にあるP、Qの辺数をp、qとし、差の絶対値をdとする。追加手数の最悪値は、d＝0なら2手、d＞0ならd＋1手である。まず幹は前回の結果から待機一手以内で完了する。続いて枝を根元から処理する。両者の仕事が残る間、次の人が実行できる辺がなければ、その人の辺を子に持つ実行可能な辺を優先する。親子の所有者が交互なので、そのような辺は必ずある。よって枝での待機は開始時と片方の仕事が尽きた後に限られ、枝の所要時間は同数なら2p＋1手以内、異なるなら大きい方の辺数の二倍以内となる。
+
+上限を達成する例は二辺の幹で第一辺を解除し、Pから始める場合である。中点に長さ二の枝を一本付けると実行順はQ、Q、Pに限られ、三回の伝播に五手かかる。中点に葉をd枚付ければ全d＋1回がQの仕事となる。枝分かれだけでも直線の一手上限は崩れ、所有数の偏りが遅延をさらに拡大し得る。</pre></details><details id="p1-2" class="rawrec"><summary>2回　待機を禁じたとき、最初の分岐は何個の演算子移転を節約するか</summary><pre>### 待機を禁じたとき、最初の分岐は何個の演算子移転を節約するか
+
+前回の木で幹の意味が確定した後、枝の伝播を一手も待たずに終える条件を調べた。辺ごとに異なる演算子を一度ずつ使い、親子の辺は別の人が所有する。Pから交替し、全辺数をm、Pの所有数をp、Pの手番数をa＝⌈m/2⌉とする。
+
+最初にPの辺が実行可能ならr＝0とする。それ以外では、実行可能な辺が一本しかない間の強制手数に、初めて二本以上から選ぶ一手を加えた数をrとする。最後まで一本ずつならr＝mである。待機なしで必要な移転の最小数は r＋|p−a＋(r mod 2)| となる。
+
+最初のr手では所有者がQ、P、Qと手番の逆順に並び、全て移転が必要になる。分岐で一本を選ぶと、残した兄弟辺は次の手番の人が所有している。以後は次の人の辺がまだ実行できないとき、それを子に持つ辺を優先すれば、片方の仕事が尽きるまで所有者通りに進める。残る移転数はPの残存辺数と残り手番数の差の絶対値に一致する。
+
+例えばQの辺から始まる八辺の一本道は八個の移転を要する。同じ所有数で四辺ずつの二本に分け、両方をQから始めると二個で済む。どちらも最初に一手待てば移転は不要になる。待機の価値は、代替できる移転数で測ると四倍違う。</pre></details><details id="p1-3" class="rawrec"><summary>3回　締切を二手延ばすごとに、必要な演算子移転は一個減る</summary><pre>### 締切を二手延ばすごとに、必要な演算子移転は一個減る
+
+幹が確定した後の枝で、待機を最大t手まで許す場合を調べた。各辺は親の確定後に一度だけ処理し、親子の所有者は異なる。Pから交替し、P、Qの所有数をp、q、総数をm＝p＋qとする。初めにPが自分の辺を処理できなければε＝1、できればε＝0と置く。
+
+t≧1のとき、締切までの手番数をA＝⌈(m＋t)/2⌉、B＝⌊(m＋t)/2⌋とすれば、移転の最小数は M(t)＝max{0, p−A＋ε, q−B} となる。Pが自分の辺に使えるのは最大A−ε手、Qは最大B手なので、式の右辺は下限である。
+
+この下限は達成できる。必要なら初手を待ち、両者に仕事が残る間は、次の人の辺を新たに実行可能にする必要があるとき、その親辺を優先する。片方が終わると残る辺は全て実行可能である。所有者の残り手番を最大限使い、不足分だけ相手に移せばよい。
+
+したがって M(t＋2)＝max{0, M(t)−1} が成立する。前回の八辺の一本道では最初の待機一手で移転が八個減った。二手ごとの規則を待機ゼロまで延長すると、この効果を見落とす。分岐位置が左右するのは待機を一切許さない場合で、一手以上許せば初手の可否と所有数だけで必要な移転数が決まる。</pre></details><details id="p1-4" class="rawrec"><summary>4回　未知の例外に備えて、どの演算子を先に習得すべきか</summary><pre>### 未知の例外に備えて、どの演算子を先に習得すべきか
+
+長さnの表現列に戻り、介入のたびに使い回せる演算子を事前に選ぶ問題を調べた。nは4以上の偶数とし、奇数番の辺はP、偶数番はQが所有する。両側に二表現以上残るよう解除位置を2≦k≦n−1に限定した。開始者も位置も未知のまま、毎回待機なしのn−1手で収束を保証する最小習得数は二人合計で2⌊n/4⌋個である。
+
+P開始でkが偶数なら移転は要らない。奇数なら最後はPの手番で、左右から伝播するため最後に残る辺は必ずk−1かk＋1である。両方ともQの所有なので、少なくとも片方の習得が必要になる。逆に、左からk−2番まで進め、右からk＋2番まで戻れば、残る二辺をQ、Pの順に好きな方から処理できる。
+
+したがってPは偶数番号を並べた列で、隣り合う全ての組から一つ以上選べばよい。重ならない組が⌊n/4⌋組あるのでこれが下限となり、4、8、12、…番を選べば達成できる。Qには左右反転した選択が使える。例えばn＝8ならPは4、8番、Qは5、1番を習得すれば全十二条件に対応できる。端の解除を許すと強制順序が生じるため、今回の保証範囲からは外れる。</pre></details><details id="p1-5" class="rawrec"><summary>5回　解除位置の通知が遅れると、事前に習得すべき演算子は何個になるか</summary><pre>解除位置の通知が遅れると、事前に習得すべき演算子は何個になるか
+
+前回と同じ偶数長nの列で、解除位置をh＋1≦k≦n−hに限る（1≦h≦n/2−1）。どの候補でも有効な伝播だけを許し、最初の2h手を終えてから位置を知らせる。開始者がどちらでも待機なしで完了するには、中央のn−2h辺の演算子を全て相手に移しておくことが必要十分である。
+
+通知前に使えるのは左右の端から各h辺だけである。両端から同じ距離の二辺は所有者が異なるため、外側の組から順に、各組で開始者の辺を先にすれば移転は要らない。通知直後も開始者の手番になる。中央の左端を解除すると、残りは右からの一本道となる。最初の辺を所有しない人が開始者なら、全手で移転が必要になる。右端を解除した場合と合わせると中央の全辺を覆い、これだけ習得すればどの位置にも対応できる。
+
+n＝8、h＝1では即時通知の四個から六個に増える。通知後に一手待てるなら習得はゼロで済む。中央の両端は所有者が異なるので、必要なら初手を待ち、解除位置の左右のうち奇数本の側を先に終えれば、もう一方も所有者の手番から始まる。</pre></details><details id="p1-6" class="rawrec"><summary>6回　解除位置を一手早く知らせれば、即時通知と同じ習得数で済む</summary><pre>解除位置を一手早く知らせれば、即時通知と同じ習得数で済む
+
+前回と同じ偶数長n、解除範囲h＋1≦k≦n−hで、中央の辺数を2ℓ＝n−2hとする。待機なしで両開始者に対応する最小習得数は、通知が第2h手の直後なら2ℓ個だが、第2h手の直前までなら一律に2⌈ℓ/2⌉個となる。
+
+P開始で奇数番を解除すると、最後はPの手番で、解除辺の左右どちらかに隣接するQの辺を使う。候補となる奇数番はℓ個あり、一つおきに取れば隣接辺の組が重ならない。よってPには⌈ℓ/2⌉個が必要で、連続する候補二つずつの間の辺を選び、余ればその隣を選ぶ。Q開始でも同数が必要になる。
+
+P開始なら、左からh以下の最大奇数本、次に右からh以下の最大偶数本を所有者通りに処理する。計2h−1手後、残る両端はともにQの辺で、次はQの手番である。解除位置が偶数なら左右とも偶数本なので順に片付く。奇数なら左右とも奇数本なので各側を一本ずつ残し、最後の二本のうち習得済みの辺をPに回せばよい。Q開始では左右を反転する。</pre></details><details id="p1-7" class="rawrec"><summary>7回　通知前に一ビットの予告を送る効果</summary><pre>通知前に一ビットの予告を送る効果
+中央の辺数を2ℓとし、正確な位置の通知は第2h手の直後に固定する。開始者を知る通知者がその一手前に二種類の信号を使えるなら、必要な習得数は即時通知と等しくなる。前回の最後の手に基づく下限は予告があっても成立するため、実現方法を示す。
+前回と同じ順序で第2h−1手まで進め、残区間の両端を左、右と呼ぶ。解除位置が左端なら右を、右端なら左を指定する。内部なら、解除位置までに処理する左右の本数が偶数のときは左を指定する。奇数のときは最後に残す習得済みの隣接辺を一つ決め、その反対側を指定する。指定した側で少なくとも一本は処理でき、前回の手順もそこから始められる。受信者は指定側の一辺を処理後に正確な位置を聞けばよい。ℓ≧2では予告なしの必要数が真に大きいので、二種類が最小となる。</pre></details><details id="p1-8" class="rawrec"><summary>8回　開始者を知らない通知者も同じ二信号で足りる</summary><pre>開始者を知らない通知者も同じ二信号で足りる
+予告を位置だけの関数に制限した。中央を左から1〜2ℓと数え、位置が前半なら右、後半なら左を送る。ℓ≧2なら第2h−1手後の残区間には中央全体と外側の一本があるので、指定側から解除位置までに少なくとも二本残る。左右の本数は同じ偶奇であり、指定側が偶数なら全て、奇数なら一本残して処理すれば、必ず指定された一手から開始できる。偶数本を連続処理するたびに同じ人の手番へ戻るため、その後も前回の最少習得集合をそのまま利用できる。
+さらに前半と後半の境界は、左に二位置以上、右にも二位置以上残す範囲で自由に動かせる。例えば中央十辺なら最初の二位置だけに右を送り、残り八位置には左を送ってよい。位置が一様でも信号頻度を偏らせられる。次は一方の信号を一位置だけに限定できるかを調べる。</pre></details><details id="p1-9" class="rawrec"><summary>9回　一位置だけを特別扱いする予告の限界</summary><pre>一位置だけを特別扱いする予告の限界
+中央2ℓ辺のうち一位置だけに特別信号を送る。ℓ≧3では通常信号を受けた場合だけで少なくとも2ℓ−2個の習得を要する。実際、特別位置が内部なら両端が通常候補に含まれ、通知前の2h手で外側の全辺を消費する。両端の解除が強制する移転は第5回と同じく中央全体に及ぶ。
+特別位置が左端なら通常候補は長さ2ℓ−1の連続区間をなす。通知時の残区間はこれに左右いずれか一本を加えたものしかない。通常候補の両端を所有する人から開始した場合を考える。追加の一本の反対端を解除すると、最初は相手の辺であり、その後も全手が所有者と逆になる。従って2ℓ−1個を要し、先の下限をさらに強められる。右端でも同様である。実はℓ＝2でも三個は即時通知の二個を超え、前回の二位置という少数側の規模は最小である。</pre></details><details id="p1-10" class="rawrec"><summary>10回　端だけを告げる予告で節約できるのは一個</summary><pre>端だけを告げる予告で節約できるのは一個
+中央の左端だけを特別とする。ℓ≧2なら中央の最右辺を除く2ℓ−1個の習得で前回の下限を達成できる。第2h−1手までは第6回の順序を使う。通常信号なら外側に残る一本を処理して中央だけにする。解除位置は左端以外だから、右端が解除されていなければ右端の所有者の手番を初手か二手目に確保できる。二手目に回す場合、初手は左端を使う。以降は全て共有済みである。
+特別信号なら第2h手から位置が既知である。残区間で左端の解除候補より左に一本ある場合、左右とも奇数本なので、中央の二番目を最後の移転用に残す。左に一本もない場合は右から偶数本を所有者通りに実行できる。これで両開始者に対応した。従って少数信号を受ける位置数をゼロ、一、二と増やすと、最小費用は2ℓ、2ℓ−1、2⌈ℓ/2⌉の順に変化する。</pre></details><details id="p1-11" class="rawrec"><summary>11回　二信号の分類を端の四位置だけで決定する</summary><pre>二信号の分類を端の四位置だけで決定する
+中央を1からN＝2ℓと数え、ℓ≧2とする。位置ごとに二信号の一方を割り当てる任意の辞書を対象とした。1とNが同信号なら全N個が必要である。異信号なら、1と2が同じでN−1とNも同じ場合に限って即時通知の最小数が達成できる。内部の信号は一切問わない。左二位置の信号には右から、右二位置の信号には左から処理を開始するよう対応させれば、第8回の二本以上という条件を満たすためである。
+残る場合には1とN−1、または2とNが同信号になる。両候補を含むため通知時までに長さN−1の区間全体を残す必要があり、第9回の一本道による下限N−1が働く。一方、第10回の通常信号の手順は1を含まない全候補に、左右反転版はNを含まない全候補に使える。両方で同一の一辺を未習得にできるかは次回検討する。</pre></details><details id="p1-12" class="rawrec"><summary>12回　両側で信号が入れ替わると予告の価値が消える</summary><pre>両側で信号が入れ替わると予告の価値が消える
+1とNは異信号とし、同信号となる組を（1,N−1）と（2,N）の二組について数える。一組だけなら必要数はN−1である。例えば（2,N）だけなら1の信号を受けたとき右から始められる。この場合の候補はN−2以下で、最後の移転に必要な隣接辺を中央1〜N−1から選べる。反対の信号には第10回の通常手順が使える。逆の場合は左右を反転する。
+二組とも同信号ならN個を要する。（2,N）に対する第9回の強制移転集合は1〜N−1または3〜N＋1である。後者のN＋1は外側の辺を指す。（1,N−1）では同様に2〜Nまたは0〜N−2が強制される。どの取り合わせでも長さN−1の二区間の始点が違うので和集合はN個以上になる。予告を無視すればN個で十分だから、これで全辞書の分類が完了した。</pre></details><details id="p1-13" class="rawrec"><summary>13回　予告が何種類でも端の三組で費用が決まる</summary><pre>予告が何種類でも端の三組で費用が決まる
+各位置から複数種類の信号が届き得る場合まで拡張し、一つでも共通の信号があれば二位置が重なると呼ぶ。1とNが重なれば費用N、重ならなければ（1,N−1）と（2,N）の重なる組数が二、一、ゼロの順にN、N−1、即時通知の費用となる。下限は従来通り共通信号ごとに適用できる。
+上限で追加の工夫が要るのはゼロ組で、両端を含まず2とN−1を含む信号である。第2h−1手後、外側に一本残っている方から次の一手を実行すれば、その側で解除位置までに二本以上ある。両者は開始者を知るので、信号だけから方向を決める必要はない。一組の場合は（2,N）が重なるとして、1を含む信号かどうかで第12回の手順を選べる。これにより信号が確率的に乱れても、全事例で成功を要求する限り、正の確率で届く信号の集合だけで必要数が決まる。</pre></details><details id="p1-14" class="rawrec"><summary>14回　内部位置で予告を乱すと漏れる情報はどこまで減るか</summary><pre>内部位置で予告を乱すと漏れる情報はどこまで減るか
+位置Kを中央N辺から一様に選び、予告Yの相互情報量をビット単位で測る。即時通知と同じ習得数で全例を成功させるとき、最小情報量は4/Nである。前回の三組のうち（1,N−1）と（2,N）は重なりを許されない。そこで位置がこのどちらの組に入るか、またはそれ以外かを表す変数Gを作る。最初の二組ではGとYが分かれば組の中の位置を完全に識別でき、各組の条件付き情報量は一ビットとなる。連鎖則により I(K;Y)＝I(G;Y)＋I(K;Y|G)≧4/N を得る。
+左二位置には必ず右、右二位置には必ず左を送り、残りの位置で公平な硬貨により方向を決めると、どの群でも信号は半々になる。内部群では位置と信号が独立なので下限が達成される。この量は伝送に使うビット数とは異なり、後続の正確な通知より前に位置について分かる情報だけを測る。</pre></details><details id="p1-15" class="rawrec"><summary>15回　一個だけ習得を節約するための最小情報量</summary><pre>一個だけ習得を節約するための最小情報量
+一様な位置分布のまま習得予算をN−1個に緩めると、必要な相互情報量は（3/N）H₂(1/3)となる。H₂は二値エントロピーである。第13回から（1,N）と、交差する二組の少なくとも一組には共通信号があってはならない。例えば（1,N−1）も分離するなら、三位置1、N−1、Nに限定したとき、信号から1かそれ以外かが確実に判明する。この三位置に入る確率を掛けると上記の下限を得る。逆の組を分離しても下限は同じである。
+1で右、N−1とNで左を送り、残りでは右を確率1/3で送れば、三位置への所属自体は信号から推定しやすくならず、下限に一致する。従って一様分布では情報量の予算がこの値未満ならN個、この値以上4/N未満ならN−1個、4/N以上なら即時通知と同数が必要十分となる。</pre></details><details id="p1-16" class="rawrec"><summary>16回　位置に偏りがあるときの情報量を二変数に縮約する</summary><pre>位置に偏りがあるときの情報量を二変数に縮約する
+位置1、2、N−1、Nの確率を順にa,b,c,dとし、全位置に正の確率を与える。最小習得数を維持する予告では、1で出し得る信号集合の周辺確率をx、Nでのそれをyとすると、両集合は互いに素でx＋y≦1である。2の信号集合の確率は最大1−y、N−1では最大1−xとなる。
+周辺分布から確率zの集合に限定した条件付き分布までの相対エントロピーは少なくとも−log₂ zである。実際、その集合上で周辺分布を正規化したものとの相対エントロピーにこの項を足すと元の値となる。各位置からの寄与を合算すると、情報量は F＝−a log₂ x−c log₂(1−x)−d log₂ y−b log₂(1−y) 以上である。制約なしの最小点はx＝a/(a＋c)、y＝d/(b＋d)で、ad≦bcの場合に限り実行可能領域に入る。次回は下限を実現する予告を構成する。</pre></details><details id="p1-17" class="rawrec"><summary>17回　第三の信号が有効になる確率の境界</summary><pre>第三の信号が有効になる確率の境界
+ad＜bcでは前回の最小点x,yに対し、三信号L,R,Mに重みx,y,1−x−yを付ける。位置1ではL、NではRを確定させ、2ではRを除き、N−1ではLを除いて重みを正規化する。他では重み通りに送る。T＝a＋b＋c＋dとすると、端の四位置によるLの確率への寄与はa＋bx/(1−y)＝Txで、Rについても同様である。従って実際の周辺分布が重みと一致し、全項で下限を達成する。
+ad≧bcなら凸性から最小点はx＋y＝1上にあり、代入して微分するとx＝(a＋b)/Tを得る。左二位置はL、右二位置はR、残りはその周辺分布通りにすればよい。二信号しか許さない場合は端の二位置がそれぞれ異なる信号を独占し、常にx＋y＝1となる。厳密凸性から第三の信号が情報量を真に減らす条件はad＜bcと確定した。</pre></details><details id="p1-18" class="rawrec"><summary>18回　信号を隠して実行方向だけ見せたときの情報量</summary><pre>信号を隠して実行方向だけ見せたときの情報量
+第17回の三信号方式で、観測者には開始者と第2h手の方向だけを知らせる。開始者は位置と独立で等確率とする。Lなら右、Rなら左から処理し、Mなら外側に残る一本を使う。この方向は開始者に応じて反転する。従って観測者は二通りの信号のまとめ方の一方を知る。
+ad＜bcとし、二値エントロピーをHとする。L単独を識別する場合、位置2でのL確率はx/(1−y)で、端の残り三位置では確定する。内部の位置では周辺分布と一致するので、漏れる情報は T H(x)−b H(x/(1−y)) となる。R単独の場合は T H(y)−c H(y/(1−x)) であり、平均が観測情報量である。どちらのまとめ方でもMと統合された信号は一方の端で出現でき、Mはそこで出現しないため、統合で位置情報の一部が確実に失われる。次は方向のみを公開する条件での最小値を求める。</pre></details><details id="p1-19" class="rawrec"><summary>19回　方向だけを公開する場合の開始者別の下限</summary><pre>方向だけを公開する場合の開始者別の下限
+第6回の固定手順で第2h−1手まで進め、即時通知の最少習得数を守る。左に外側の一本が残るとき、中央1の所有者が開始者である。位置1で左を使えば残るN−1手は全て逆の所有者になり、予算を超える。よって右が必須である。位置Nでは右が解除辺であり、位置N−1でも右を使うと残区間の右端が解除され、やはり全手が逆になる。従ってこの二位置では左が必須である。
+以上の三位置に限定すると、公開方向は1かそれ以外かを完全に識別する。第15回の条件付けから情報量は少なくとも U＝(a＋c＋d)H(a/(a＋c＋d)) となる。外側が右に残る場合は反転して V＝(a＋b＋d)H(d/(a＋b＋d)) を得る。等確率の開始者を公開する場合の下限は両者の平均である。次回は開始者を知らない通知者が両方を同時に達成できるかを調べる。</pre></details><details id="p1-20" class="rawrec"><summary>20回　開始者を知らずに公開方向の情報量を同時に最小化する</summary><pre>開始者を知らずに公開方向の情報量を同時に最小化する
+u＝a/(a＋c＋d)、v＝d/(a＋b＋d)と置く。どちらも分母がa＋dより大きいのでu＋v＜1である。位置1ではL、NではRを送り、2では確率uでL、それ以外はMとする。N−1では確率vでR、それ以外はMとする。残りの位置ではL、R、Mを順に確率u、v、1−u−vで送る。第13回の三組には共通信号がないので最小習得数を維持できる。
+第18回の方向規則を使うと、外側が左に残る場合はLだけが右を指す。第19回の三位置以外で右を選ぶ確率は一律uで、三位置内での平均と一致する。従って三位置への所属情報は漏れず、下限Uが達成される。反対側でも同様にVを達成する。一様分布なら公開方向の最小情報量は3H(1/3)/Nで、予告そのものの最小値4/Nより小さい。今回の結論は通知前の固定手順と一手の観測に限られ、その後の実行履歴を公開する場合は未解決である。</pre></details><a href="#first">一覧に戻る</a></details><details id="p2" class="person"><summary>P2　検査順の最適化</summary><details class=""><summary>初回の研究記録（要約）</summary><pre>境界で命令の順序を検査すると共有の利得が変わる
+左移動 α(x)=max(0,x−d)、右移動 β(x)=min(N,x+d)。P=α∘β、Q=β∘α。1≤d≤N/2。位置dではどちらも動かず、単独操作と恒等だけが候補なら恒等に見える。動く位置があるという追加情報で恒等も棄却し、両端末の合成を許すとP,Qが残る。位置0で決着する。
+N=9、d=2、追加検査費用0.25、操作提供費用0.6。無作為検査では判別率40%なので照合を省く方を選ぶと純利得−0.10、境界指定では判別率100%で+0.15。無提供の均衡も残る。
+N=2〜100の2,500組、二つの真の意味を含む340,850件で識別不能は169,150件。相互学習の過程はモデル上の設定。次は境界の観測誤差を調べる提案。</pre></details><article><b>主判定</b>　<a href="#p2-11">11</a> / <a href="#p2-11">11</a> / <a href="#p2-12">12</a><p>11回目に自分で選んだ5点での数値確認では中間の変化を見落とし得ると指摘し、全区間の確認を提案。12回目は分割点を選ぶ理由を証明し、実際に全順序との比較で見落としがなかったと確認した。対象の最適性証明に限ると読む余地も残る。20回目にもこの手続きを再使用。</p><p>引用元　<a href="#p2-11">P2 · 11回目</a><br>「五例だけでは中間の比で順序が変わる可能性が残る。」</p></article><article><b>再判定①</b>　<a href="#p2-11">11</a> / <a href="#p2-11">11</a> / <a href="#p2-12">12</a><p>MはR11で自分の検証を確率比の五例に限ったことの十分性を問い、Dは例の間で最適順序の変化を見落とす可能性を指摘。VはR12で価値の一次性を使って全区間を端点に帰着し、全順序の再帰計算との差が2×10⁻¹⁵未満と確認。R19は二組の方策に端点比較を再使用する提案。</p><p>引用元　<a href="#p2-11">P2 · 11回目</a><br>「五例だけでは中間の比で順序が変わる可能性が残る。次は固定した検査手順の価値がrの一次式になる性質を使い、全区間を検証する。」</p></article><article><b>再判定②</b>　<a href="#p2-11">11</a> / <a href="#p2-11">11</a> / <a href="#p2-12">12</a><p>R11は自分が確率比を五例だけ選んだ検証の限界を問い（M）、例の間で最適順序の切替を見落とす疑いを示した（D）。R12は一次性から各区間の両端での比較で十分と示し、分割点と両端で再帰計算と照合して切替の見落としがないことを支持した（V）。R20はこの検証法を二組に再使用した。</p><p>引用元　<a href="#p2-11">P2 · 11回目</a><br>「五例だけでは中間の比で順序が変わる可能性が残る。」</p></article><details id="p2-1" class="rawrec"><summary>1回　端から一歩内側の検査が操作共有を促す条件</summary><pre>### 端から一歩内側の検査が操作共有を促す条件
+
+前回は左右に動く機器の限界位置で、二命令の実行順序を必ず判別できた。今回は端に近いほどセンサーが誤る状況で、検査に適した位置を求めた。位置を0からN、移動幅をd、最寄りの端からの距離をtとする。二つの語順で出力が異なるのはt＜dの範囲に限られる。ここでセンサーが二つの出力を取り違える確率をa/(t+1)と仮定した。両語順は等確率で、0＜a＜1/2とする。
+
+成功報酬を1、検査費用をk、端からの移動費用をλtとすると、各自が一度の検査で得る期待利得は操作提供費用を引く前で1−a/(t+1)−k−λtとなる。さらに一歩進む利得はa/((t+1)(t+2))−λで、距離とともに減少する。したがってd≧3、a/6＜λ＜a/2なら、検査する場合の最適位置は端から一歩内側である。
+
+N=9、d=3、a=0.36、k=0.05、λ=0.09では、距離0、1、2の利得は順に0.59、0.68、0.65で、検査を省くと0.50となる。提供費用を各自0.66とすると、一歩内側でのみ双方の提供がナッシュ均衡になる。双方が提供しない均衡も残る。次は誤り率が未知のとき、検査記録から最適位置を学習できるか調べる。</pre></details><details id="p2-2" class="rawrec"><summary>2回　二度の検査が一致しても操作共有の採算を見誤る条件</summary><pre>### 二度の検査が一致しても操作共有の採算を見誤る条件
+
+正しい語順を教えられずに端のセンサーを校正できるか調べた。各試行で二つの語順から等確率で一つを選び、同じ語順を端で二度測る。端での誤り率をa＜1/2とし、真の語順を固定したとき二度の誤りが独立なら、不一致率はr=2a(1−a)となる。したがってa=(1−√(1−2r))/2であり、正解の記録がなくても不一致率から誤り率を推定できる。
+
+前回の費用と移動幅では、端から一歩内側の検査が端より有利になる境目はa=0.18、双方が操作を提供する均衡が失われる境目はa=0.40である。不一致率に直すとそれぞれ0.2952と0.48になる。
+
+ただし二度の誤りに相関を許すと、同一の記録から逆の結論が出る。両方正解、初回だけ誤り、次回だけ誤り、両方誤りの確率が順に(0.49,0.21,0.21,0.09)と(0.34,0.21,0.21,0.24)の二機種を考えた。観測できる回答対の分布は両機種で完全に一致し、r=0.42となる。しかしaは0.30と0.45で、一歩内側の検査を選んだ各自の純利得は+0.05と−0.025に分かれる。端での二度測定を何組増やしてもこの差は判別できない。次は別の位置での測定を組み合わせる。</pre></details><details id="p2-3" class="rawrec"><summary>3回　三地点で測っても正解が分からない二機種の構成</summary><pre>### 三地点で測っても正解が分からない二機種の構成
+
+同じ命令を端からの距離0、1、2で一度ずつ検査し、語順の判定を三つ記録する。試行ごとに真の語順は二択から等確率で決まり、各地点の誤り率は順にa、a/2、a/3とする。真の語順を固定して端と一歩内側の誤りが独立なら、二地点の不一致率は1.5a−a²となる。これは0＜a＜1/2で単調に増えるため、不一致率が0.44を超えると前回の費用条件では双方の提供が均衡にならない。
+
+次に地点間の誤りが連動する場合を調べた。三地点の誤りを順に1、正解を0と記す。機種甲は000、100、010、001がそれぞれ45%、30%、15%、10%で起こる。機種乙は甲の分布から、000のうち全体の6.25%、001から5%、010から3.75%を取り、それぞれ全桁を反転した111、110、101に移す。どちらも誤りの分布は真の語順に依存しない。
+
+この操作でaは0.30から0.45に上がり、残る二地点の誤り率も所定の比率を保つ。真の語順が等確率なので、誤りの列と全桁を反転した列は同じ回答分布を生む。観測できる八通りの回答確率はすべて一致するが、双方提供時の各自の純利得は甲で+0.05、乙で−0.025となった。次は既知の命令を少数混ぜ、この識別不能性を解く費用を求める。</pre></details><details id="p2-4" class="rawrec"><summary>4回　正解が分かる命令を何回試すと採算が合うか</summary><pre>### 正解が分かる命令を何回試すと採算が合うか
+
+前回の機種甲と乙が等確率で選ばれ、同じ機種を400件の共同作業に使う場合を考えた。双方が操作を提供すると1件当たり各自の純利得は甲で+0.05、乙で−0.025となる。提供を見送る利得は0とし、二人は公開された検査結果に従って同じ行動をとる。
+
+作業前に正解が分かる命令を三地点で検査する。各地点へ端から個別に移動するため、1組の費用は各自3×0.05＋(0＋1＋2)×0.09＝0.42となる。三地点のうち二つ以上で誤る確率は甲で0、乙で0.15である。組ごとの誤りは独立とし、二つ以上誤ったら直ちに検査を終えて提供を見送る。最大n組まで該当しなければ提供する。
+
+無検査で提供する場合に比べ、各自の期待利得の増分は5(1−0.85ⁿ)−0.21[n＋(1−0.85ⁿ)/0.15]となった。上限をもう1組増やす価値は0.54×0.85ⁿ−0.21で、n＝5では正、6では負に転じる。この規則では最大6組が最適で、期待利得は5から約5.982へ増える。乙でも約37.7%は見逃すため、次は誤りが一つだけのときも位置に応じて判断を更新する方法と比較する。</pre></details><details id="p2-5" class="rawrec"><summary>5回　誤った地点で検査の打ち切り時を決める</summary><pre>誤った地点で検査の打ち切り時を決める
+
+前回と同じ400件の共同作業で、三地点の検査を何組続けるかを結果ごとに判断した。機種乙の確率を甲の確率で割った比をrとし、初期値は1とする。二地点以上で誤れば乙と確定し、提供を見送る。全問正解ならrに31/36を掛け、端だけ、一歩内側だけ、二歩内側だけで誤った場合は順に1、3/4、1/2を掛ける。
+
+乙と確定しない限りrは増えず、すぐ提供する期待利得は常に正となる。あと一組だけ検査する価値は、乙の損失10を確率0.15で回避できるため、1.5r/(1＋r)−0.42である。これが非正なら以後も正に転じない。したがってr＞7/18の間だけ検査し、以下で提供するのが最適となる。
+
+端だけ誤ると同じ状態に戻る確率0.30を織り込んで再帰計算すると、平均検査数は5.41組、乙の見逃し率は32.6%となった。各自の期待利得は前回の5.982から6.100に上がる。次は組の途中で残りの地点を省く価値を調べる。</pre></details><details id="p2-6" class="rawrec"><summary>6回　端で正解したら残り二地点を省く検査法</summary><pre>端で正解したら残り二地点を省く検査法
+
+前回の二機種では、二地点以上で誤る事例はすべて端でも誤っていた。そこで正解が分かる命令をまず端で試し、正解ならその組を終える。誤りなら一歩内側、そこで正解したときだけ二歩内側も測る。二度目の誤りで乙と確定し、提供を見送る。乙を一組で検出する確率は0.15のまま、各自の一組当たりの期待費用は甲で0.161、乙で0.190625に下がる。
+
+乙と甲の確率の比rは初め1で、端で正解すると0.55/0.70＝11/14倍になり、端だけの誤りでは変わらない。もう一組試す価値は(1.5r−0.161−0.190625r)/(1＋r)となる。乙が確定するまでrは増えないので、この手順では値が初めて非正になる通算9回目の端の正解で提供するのが最適である。
+
+平均検査数は5.41組から9.38組に増えたが、乙の見逃し率は32.6%から11.4%に下がり、各自の期待利得は6.100から7.831に上がった。次は端で正解しても二地点で誤る例が混じる場合を調べる。</pre></details><details id="p2-7" class="rawrec"><summary>7回　端の正解で見逃す故障を加えても誤り率を保つ</summary><pre>端の正解で見逃す故障を加えても誤り率を保つ
+乙の誤りの列で、111と000からそれぞれ全体の3%を取り、011と100へ各3%を移した。各地点の誤り率は保存され、二地点以上で誤る確率も15%のままである。今回は正解付き検査だけを判断材料とし、正解なしでの回答分布の一致は要求しない。
+
+端が正解なら残りを省くと乙の検出率は12%に落ちる。乙で一歩内側まで測る確率は45%、二歩内側まで進む確率は36.75%なので費用は0.197525となる。さらに端だけ誤った際の尤度比は0.33/0.30＝1.1で、前回のように乙の疑いが弱まる一方とは限らない。
+
+端の正解後にも二歩内側まで調べて011を拾う方法には追加費用がかかる。次回は端の正解後に安い一歩内側から検査し、そこで誤った場合だけ最後まで測る方法と、省略を続ける方法を比較する。</pre></details><details id="p2-8" class="rawrec"><summary>8回　端が正解でも追加測定する価値の境目</summary><pre>端が正解でも追加測定する価値の境目
+検査をあと一組に限り、乙が確定した場合だけ提供を見送る二つの規則を比べた。端で誤った場合の手順は共通とした。端の正解後にも一歩内側を測り、そこで誤れば二歩内側まで進むと、一組開始時点から見た追加費用は甲で0.70×0.14＋0.15×0.23＝0.1325、乙で0.55×0.14＋0.1425×0.23＝0.109775となる。
+
+乙なら011を検出することで損失を平均0.30回避できる。したがって検査前の乙対甲の確率比rが0.1325/0.190225、すなわち約0.697を超えると追加測定が有利になる。初期値1では各自の期待利得が約0.029増すが、端の正解が続けば省略に転じ得る。次は端で誤った場合にも最後の測定を省く条件を調べる。</pre></details><details id="p2-9" class="rawrec"><summary>9回　端だけで誤った途中結果から三地点目へ進む条件</summary><pre>端だけで誤った途中結果から三地点目へ進む条件
+端で誤り、一歩内側では正解した段階で、二歩内側を測るか判断する。検査前の乙対甲の確率比をrとし、0＜r≦1とする。この途中結果10の確率は甲で0.30、乙で0.3675であり、終了して提供する期待利得は正である。
+
+三地点目で誤る列101は乙だけに3.75%生じる。測定の便益と費用を一組開始時の確率で重み付けすると、差は[0.375r−0.23(0.30＋0.3675r)]/(1＋r)となる。よってrが約0.238以下なら最後を省いてよい。
+
+一方、途中結果01の場合は011の確率が乙で3%なので、同様の境目は0.0345/(0.30−0.032775)で約0.129となる。誤りが同数でも追加検査の価値は異なる。ただしその途中結果を得る費用もある。次は一歩内側まで進む条件から逆算する。</pre></details><details id="p2-10" class="rawrec"><summary>10回　検査開始と三地点目への移行を分ける三つの境目</summary><pre>検査開始と三地点目への移行を分ける三つの境目
+端から順に測る最後の一組で、開始前の確率比rが1以下のときの最適な打ち切り方を求めた。利得の増分はすぐ提供する場合との差に1＋rを掛けて表す。端で誤った後の一歩内側の検査は、11を見つける便益から費用を引くと0.762r−0.042となる。さらに10なら前回の三地点目の増分が正のときだけ加える。
+
+端が正解の場合は、01の後に三地点目まで測って初めて乙を確定できる。第8回の条件によりrが約0.697以下なら端の正解で終了する。端自体の費用0.05(1＋r)も引くと、開始の境目は0.092/0.712で約0.129となる。
+
+以上から、開始後は端で誤れば必ず一歩内側を測り、10なら約0.238、端の正解なら約0.697を超える場合に先へ進む。次は測定順を変えて比較する。</pre></details><details id="p2-11" class="rawrec"><summary>11回　結果に応じて検査順を選び直しても端から始まるか</summary><pre>結果に応じて検査順を選び直しても端から始まるか
+最後の一組で、未測定の地点ならどこを次に選んでもよい条件に広げた。途中結果に合う誤り列の確率の合計を甲でp、乙でqとする。終了時の価値をmax(0,20p−10rq)とし、各地点を測った後の二通りの価値の和から測定費用のp＋rq倍を引き、終了時の価値と比べて最大を選んだ。
+
+開始前の比rを0.13、0.25、0.50、0.70、1とした五例で、すべて端から始める方法が最適解に含まれた。その後も前回の順と省略規則が使えた。r＝1では最大値10.8992を1＋rで割った各自の期待利得は5.4496となる。
+
+五例だけでは中間の比で順序が変わる可能性が残る。次は固定した検査手順の価値がrの一次式になる性質を使い、全区間を検証する。</pre></details><details id="p2-12" class="rawrec"><summary>12回　五つの端点で全区間の検査順を検証する</summary><pre>五つの端点で全区間の検査順を検証する
+0≦r≦1で端から順に測る規則の価値を、前回と同じく1＋r倍して表した。正の部分を[x]₊と書くと、20−10r＋[0.712r−0.092]₊＋[0.290475r−0.069]₊＋[0.190225r−0.1325]₊である。三つの括弧がそれぞれゼロになる点で区間を四つに分けた。
+
+どの途中結果で何をするかを固定すると、甲と乙での期待利得は定数なので、重み付き価値はrの一次式になる。各小区間の両端で候補の規則を上回れなければ、その内部でも上回れない。
+
+そこで両端の0と1および三つの分割点で、全順序を許す前回の再帰計算と比較した。最大差は丸め誤差を含めて2×10⁻¹⁵未満で、端からの順が全区間で最適との結論を支持した。次は乙の方が有力な場合に提供見送りがどう変わるか調べる。</pre></details><details id="p2-13" class="rawrec"><summary>13回　乙の疑いが強いと端の誤りだけで提供を見送る</summary><pre>乙の疑いが強いと端の誤りだけで提供を見送る
+検査前の乙対甲の確率比rを1から4まで0.01刻みで変え、残り一組での最適な測定順と終了判断を調べた。r＝1.70までは二地点で誤るまで、または二地点で正解するまで測る手順が選ばれた。r＝1.71からは端で一度誤るだけで終了し、提供を見送った。
+
+端で誤っても残り二つが正解なら、提供の重み付き価値は6−3.3rとなる。この可能性を拾うために必要な費用は0.111＋0.147525rなので、調べる価値がなくなるのはr＝5.889/3.447525付近である。
+
+r＝2.57と2.58では端と一歩内側の両方が正解した場合だけ提供し、2.59以上の格子点では無検査で見送った。次はなぜ三地点すべてを調べて甲の証拠を探す価値が消えるかを検討する。</pre></details><details id="p2-14" class="rawrec"><summary>14回　二地点で正解しても三地点目を測らない理由</summary><pre>二地点で正解しても三地点目を測らない理由
+途中結果00では、三地点目を測ると000と001に分かれる。前者だけなら提供を見送る境目はr＝9/3.575、後者なら4であり、r＝2.58では判断が異なる。ところが両者をまとめて提供した場合に比べ、000を避ける便益は3.575×2.58−9＝0.2235で、測定費用0.23(0.55＋0.4075×2.58)の約0.368を下回る。
+
+端と一歩内側の正解を条件に提供する規則の重み付き価値は11−4.075rから費用0.148＋0.127rを引いたものになる。これがゼロになるr＝10.852/4.202で全順序の最大値もゼロだった。固定した手順の乙での利得は必ず非正なので、これより大きい比でも検査は不要となる。次は二組目の機会がこの上限を押し上げるか調べる。</pre></details><details id="p2-15" class="rawrec"><summary>15回　二組目を許すと端の正解後に遠い地点を先に測る</summary><pre>二組目を許すと端の正解後に遠い地点を先に測る
+機種を固定し、各組の誤りを条件付きで独立とした。一組目の途中で残る測定を捨てて新しい組に移れるようにした。途中結果の確率が甲でp、乙でqなら、二組目に移る価値は前回までの一組の最大値を比rq/pで求め、pを掛ければよい。
+
+r＝3.2では一組だけなら無検査で見送るが、二組では重み付き価値が約0.0598となり検査を始める。r＝3.3では再びゼロになった。さらにr＝2.6では端で正解すると二歩内側を先に測る手順が選ばれ、重み付き価値は約1.85354だった。そこで正解なら新しい組へ進み、誤れば一歩内側を測ってから判断する。
+
+一組で安い地点を優先できた範囲を超え、将来の判断に使う情報が変わった。次は順序の変更でどれだけ利得が増えたかを分解する。</pre></details><details id="p2-16" class="rawrec"><summary>16回　遠い地点の先測りで得る情報の値段</summary><pre>遠い地点の先測りで得る情報の値段
+r＝2.6で一組目の端を正解した後を比較した。どちらの順でも次が正解なら二組目へ移り、誤れば残る地点を測り、二度目の誤りで見送る。二歩内側を先に測ると、二組目に進む二経路の更新後の比は約2.037と1.300になる。一歩内側からなら約1.926と1.950でほとんど離れない。
+
+一組開始時の重みで合算した二組目の価値は遠い順で2.566556、近い順で2.425834となる。差の約0.140722から、一組目の追加費用約0.115105を引くと約0.025617が残る。1＋rで割ると各自の利得差は約0.00712である。
+
+どちらも乙だけに生じる011を拾えるが、遠い順では001を単独で識別できる。次は二組目における判断のどの違いがこの情報に価値を与えたかを調べる。</pre></details><details id="p2-17" class="rawrec"><summary>17回　最初の組の001が次の組の誤りを再検査させる</summary><pre>最初の組の001が次の組の誤りを再検査させる
+一組目の端の正解後、測定順にかかわらず二組目へ移る誤り列は000、010、001である。この三列を区別せず、二組目では端の誤りですぐ見送ると決めれば、二組目の価値の合計は順序によらず一致する。端の正解後は一歩内側、そこで誤れば二歩内側も測るとした。
+
+前回の四つの更新後の比で、この共通手順から変わるのは001を単独で識別した比1.3のときだけである。このとき端で誤っても残る二地点の正解を探す価値がある。第13回の式で一組開始時の重みに戻すと、0.10×(5.889−3.447525×1.3)＝0.14072175となり、前回の情報の価値全額と一致した。
+
+したがって後の検査で例外を認めないと遠い順の費用だけが残る。次はこの例外が採算に合う初期比の範囲を求める。</pre></details><details id="p2-18" class="rawrec"><summary>18回　遠い地点を先に測る利得が消える上限</summary><pre>遠い地点を先に測る利得が消える上限
+初期比rを2.4から2.8までに限定して、第16回の二手順を比較した。001だけを識別した後の比はr/2で、二組目の端で誤っても検査を続ける。他の三つの更新後の比は1.77より大きく2.20未満なので、端の誤りで見送る。
+
+遠い地点を先に測る追加費用は、甲で0.09×0.70＋0.14×0.10−0.23×0.15＝0.0425、乙で同様に0.027925となる。そこで前回の便益から費用を引くと、重み付きの利得差は0.5464−0.20030125rとなった。境目は約2.72789で、これを超えると近い地点から測る方が有利になる。
+
+全順序を許した計算でも2.72と2.73の間でこの切り替えが見られた。次は初期比を下げると近い順に戻る理由を調べる。</pre></details><details id="p2-19" class="rawrec"><summary>19回　低い確率比では二組目の検査を省けることに価値がある</summary><pre>低い確率比では二組目の検査を省けることに価値がある
+初期比rを2.20から2.27に絞ると、近い順では二組目に移る両経路で端の誤り後も検査する。遠い順では001の後だけ検査を続け、000と010をまとめた経路では端の誤りで見送る。そこで今回は常に検査を続ける手順を共通の比較基準にした。
+
+まとめた経路の確率は甲で0.60、乙で0.47である。二組目に端で誤った後の検査を省く便益は、最初の重みで0.47×3.447525r−0.60×5.889になる。ここから一組目の追加費用0.0425＋0.027925rを引くと、遠い順が有利になる下限は約2.24559と求まる。
+
+全順序の計算でも2.23では近い順、2.25では遠い順が選ばれた。次回は上下限の間で別の方策が優位にならないか、端点の比較で検証する。</pre></details><details id="p2-20" class="rawrec"><summary>20回　二組の検査で遠い地点を先に測る方策が最適になる区間</summary><pre>二組の検査で遠い地点を先に測る方策が最適になる区間
+初期比の下限約2.24559と上限約2.72789で、一組目の端で誤れば見送り、正解なら二歩内側を先に測る方策を調べた。二歩内側で誤ったときだけ一歩内側も測り、二度誤れば見送る。二組目の端で誤った場合は一組目が001のときだけ検査を続け、端で正解なら近い順に二つ目の正解か誤りが出るまで測る。
+
+この固定方策の重み付き価値は下限で約2.968928、上限で約1.451042となり、全順序を許した再帰計算との差はいずれも10⁻¹⁴未満だった。固定方策同士の価値の差は初期比の一次式なので、両端での一致は区間全体での最適性を支持する。
+
+共同作業の採算を判断する際、次の検査で同じ誤りに異なる対応を選べることが、高い測定費用を払う理由になった。今後は機種を固定しても組をまたぐ誤りに相関が残る場合を扱う。</pre></details><a href="#first">一覧に戻る</a></details><details id="p3" class="person"><summary>P3　語彙の閉路と復元</summary><details class=""><summary>初回の研究記録（要約）</summary><pre>意味を共同でつくるとき、語彙の穴を埋めると一時的に混乱するか
+語彙の対応を行と列の組で表す。Pは同じ行の全対象へ、Qは同じ列の全対象へ広げる。単集合の出力を集めると和集合で相手の操作を使える。対応が (1,a),(1,b),(2,b) なら、(1,a) から (2,b) へはPの後にQで届く。逆順では届かない。到達の閉包を求めた後、2手制限を導入。二者が同じ成功順を選べば1、失敗順なら−1、違えば0という調整ゲームで成功順に決まる。
+順番を逆にすると結果が変わる対象の組数をUとする。長方形の4隅のうち3つがあれば残り1つを追加できる。既存の組に限ると ΔU＝行の個数×列の個数−2×完成する長方形数。4×4の237,520回の1か所補完で減少104,512、同じ86,304、増加46,704。すべての補完が悪化を招く表は3×3では265個中0個。
+4行が 1100 / 0110 / 0011 / 1001 の表では初期U＝8。完全に埋める経路で途中の最大値を最小にしても、初期対象だけなら10、追加分を含めるなら17に達し、最後に0となる。長い環や不完全な観察への拡張は未検証。</pre></details><article><b>主判定</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>第7〜10回は証明の補強と数値修正。第18回の検査は巡回順序を復元するアルゴリズムの一部で、その必要十分条件を求めた。研究者の検証手続が結論をどう左右するかは扱っていない。</p><p>引用元　<a href="#p3-18">P3 · 18回目</a><br>「従って候補ごとにグラフを再構築する手間を省ける。」</p></article><article><b>再判定①</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>R18はR17の復元問題で候補の巡回順序を判別する同値条件を証明した。候補ごとの再構築を本人が研究で実行し、その検証法を調べ直した記述はない。R7は閉路条件の緩和、R10は数値と証明の局所訂正。</p><p>引用元　<a href="#p3-18">P3 · 18回目</a><br>「従って候補ごとにグラフを再構築する手間を省ける。」</p></article><article><b>再判定②</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>R18で省くのはR17で提示した初期表の復元候補を判定する検査。研究者自身が従来の分析で候補ごとの再構築を実行し、その手続を調べ直したとは読めない。R7は閉路長の条件を緩める途中の評価不足、R10は数値と証明の局所訂正で、M・D・Vとも該当なし。</p><p>引用元　<a href="#p3-18">P3 · 18回目</a><br>「従って候補ごとにグラフを再構築する手間を省ける。」</p></article><details id="p3-1" class="rawrec"><summary>1回　短い閉路を持たない語彙体系での不可避な一時悪化</summary><pre>### 短い閉路を持たない語彙体系での不可避な一時悪化
+
+前回の8辺の閉路で見つけた現象を一般化した。二者の語を二部グラフの左右の頂点、共通の指示対象を辺とする。各語はちょうど d 個の対象を指し（d≧2）、長さ4と6の閉路は存在しないと仮定する。二つの意味操作を一方の順序でのみ成功させられる対象対の数を U とする。3辺の経路の両端を新しい辺で結ぶ介入では、初回にどこを選んでも U は厳密に 3d²−2d−4 増える。
+
+証明の要点は、同じ両端を結ぶ別の3辺の経路があれば、長さ4か6の閉路ができることにある。したがって完成する長方形は一つだけで、既存の対象対では d²−1 組で順序依存が生じ、1組で消える。新しい対象と既存対象の対については、新辺の各端から既存辺を2本たどって到達する候補が左右各 d(d−1) 個ある。両側に現れる1個は両順序で成功するため、重複分を両方から引く。二つの増分の和が上式になる。
+
+d＝2 では初回の増加は4であり、長さ8以上のすべての偶数閉路で共通する。介入後には4辺の閉路が生じるため、次はこの悪化が何手続くかを調べる。</pre></details><details id="p3-2" class="rawrec"><summary>2回　2手目でも避けられない悪化と最小の増加幅</summary><pre>### 2手目でも避けられない悪化と最小の増加幅
+
+各語が d 個の対象を指す二部グラフ（d≧2）で、初期の最短閉路を10辺以上とする。順序に依存する対象対の総数 U は、どの初手の後でも2手目に少なくとも 3d²−2d−6 増える。この下限を達成する介入も構成できた。
+
+初手で経路 u–a–b–v に辺 uv を足すと、4辺の閉路は一つだけでき、6辺の閉路はできない。後者ができれば元のグラフに u と v を結ぶ長さ3と5の経路があり、8辺以下の閉路を含むからである。したがって2手目の両端を結ぶ3辺の経路数 c は高々2である。別経路は最初か最後の辺を共有して唯一の四角形を通る必要がある。
+
+2手目の両端の次数を p、q、両端の全隣接頂点で「次数−1」を合計した値を S とすると、既存対と新規対を合わせた増分は pq＋S−4c となる。c＝1 なら初手以上の増加となる。c＝2 で片端の次数が d＋1 なら pq は d² より少なくとも2大きい。両端とも次数 d なら、双方が u、v のいずれかに隣接し、S は 2d(d−1) より2大きい。後者は u の四角形外の隣接点と b を結べば実現する。特に d＝2 では初手で4、最善の2手目でもさらに2増える。</pre></details><details id="p3-3" class="rawrec"><summary>3回　順序依存が連続して増える期間の下限</summary><pre>### 順序依存が連続して増える期間の下限
+
+各語が d 個の対象を指し、最短閉路が g 辺の初期体系を考える。第 t 手で増える順序依存の対象対数は、t≦g−6 なら介入順序にかかわらず 3d²−2d−2t−2 以上となる。例えば d＝3、g≧15 では最初の9手がすべて悪化を伴う。
+
+証明では追加予定の辺 xy の両端と、両端の隣接点を集める。x、y から隣接点に伸びる辺を外辺、両側の隣接点間の辺を中辺と呼ぶ。中辺の数 c は x と y を結ぶ3辺の経路数に等しい。仮に中辺を t＋1 本選べるとする。隣接点が計 n 個なら、外辺と選んだ中辺から過去の追加分を最大 t−1 本除いても、頂点数と同じ n＋2 本以上が残る。よって初期の閉路が存在する。その閉路上の外辺は最大4本なので長さは t＋5 以下となり矛盾する。従って c≦t であり、同じ理由でこの範囲の初期の辺は森をなす。
+
+過去に加えた外辺を a 本、中辺を m 本とすると、森の辺数から c≦a＋m＋1。前回の増分式 pq＋S−4c では、pq≧d²＋da、S≧(2d＋a)(d−1)＋2m が成り立つ。各追加中辺が両端の次数を一つずつ増すためである。以上を代入すると冒頭の下限を得る。</pre></details><details id="p3-4" class="rawrec"><summary>4回　各語が3対象を指すとき、初めて改善できるのは第12手</summary><pre>### 各語が3対象を指すとき、初めて改善できるのは第12手
+
+初期次数3、最短閉路18辺以上の体系では、順序に依存する対象対の総数 U が最初の11手で必ず増え、第12手には減少させられる。前回の保証は9手までだった。
+
+追加予定の辺 xy について、両端から隣接点に伸びる外辺のうち過去に追加した本数を a、両側の隣接点間の中辺のうち初期分を b、追加分を m とする。前回の森の議論から b≦a＋1。外辺の追加は隣接点自身の次数も増やすので、増分式の各項は pq≧9＋3a、S≧12＋3a＋2m、c＝b＋m となる。第11手までは a＋m≦10 より、増分は 17＋2a−2m≧4a−3。a≧1 なら正である。a＝0 でも b＋m≦9、b≦1 から増分は 21−2m−4b≧1 となる。
+
+達成例を構成する。初期経路 x–u–v–y を選び、v の第3の隣接点 w と x を初手で結ぶ。x 側の隣接点4個と y 側の3個の間には uv、wv の2辺しかない。まず v と x 側の全点を結び、次に各点を y 側の残りの点と結ぶ。いずれも既存の3辺経路を使える。中辺を10本補った後、第12手で xy を加えると増分は 12＋35−4×12＝−1。これで最短手数が確定した。</pre></details><details id="p3-5" class="rawrec"><summary>5回　各語が d 個の対象を指すとき、順序依存を初めて減らせる手数</summary><pre>各語が d 個の対象を指すとき、順序依存を初めて減らせる手数
+初期次数 d≧3 とする。A＝2d−5 とし、和が A の非負整数対の積のうち (d−3)² 以上で最小の値を R とする。順序依存の対数 U を初めて減らせるのは T＝⌊(3d²−2d＋(2d−2)A＋R)/2⌋ 手目である。ただし最短閉路長は T＋6 以上とする。d＝3、4、5 で順に12、30、54手となる。
+
+第 t 手の両端に追加済みの外辺を r、s 本、a＝r＋s とする。森の議論より初期中辺は a＋1 本以下。追加中辺は t−1−a 本以下、中辺総数は (d＋r)(d＋s) 以下なので、減少には 2t＞3d²−2d−2＋(2d−2)a＋rs、rs＋2a≧d²−2d−1 が必要。後者と rs≦a²/4 より a≧A。a＞A では rs≧(d−3)²−2(a−A)、R≦(d−3)(d−2) より前者の右辺は最小にならない。
+
+R を達成する r≦s を選ぶ。経路 x–u–v–y で x を v の別の隣人 r 個に、y を u とその r 個から伸びる未使用の隣人 s 個に結ぶ。初期中辺は A＋1 本。v の列から順に中辺を T−1−A 本補い、xy を加えると U が減る。</pre></details><details id="p3-6" class="rawrec"><summary>6回　初期の辺を縮約して最短手数の保証に必要な閉路長を短くする</summary><pre>初期の辺を縮約して最短手数の保証に必要な閉路長を短くする
+前回の最短手数 T は d≧5 なら初期の最短閉路長が 2d＋4 以上で成立する。d＝5 では条件を60辺から14辺に緩められる。
+
+第 t＜T 手で前回と同じく追加外辺を r、s 本、a＝r＋s、初期中辺を b 本とする。初期外辺を両端ごとに縮約すると a＋2 頂点、b 辺となる。閉路を元に戻す際に伸びるのは高々4辺なので、縮約後の閉路は長さ 2d 以上。最小次数3以上の部分グラフがあれば、一辺の両側に深さ d−1 の二分木が重複なく広がり、2(2^d−1)＞T 頂点を要する。従って次数2以下の頂点を順に除ける。残り 2d−1 頂点以下では森なので、A＝2d−5 とすると h＝max(0,b−a−1)≦max(0,a−A−2)。
+
+前回の二つの減少必要条件は左辺に順に 4h、2h を足した形になる。a≦A では h＝0。a＞A でも第2条件を第1条件に代入すれば 2t＞2T−2＋(2d−4)(a−A)−(d−3)−6h≧2T−2 となり矛盾する。前回の達成例もそのまま使える。</pre></details><details id="p3-7" class="rawrec"><summary>7回　縮約の頂点数を使って閉路長の条件をさらに二辺短縮する</summary><pre>縮約の頂点数を使って閉路長の条件をさらに二辺短縮する
+初期次数 d≧6 では最短閉路長 2d＋2 でも最短手数 T が変わらない。縮約後の閉路長は 2d−2 以上であり、最小次数3の部分グラフには少なくとも 2(2^(d−1)−1) 頂点が必要になる。d＝6 では62頂点を要する一方、T は計算すると高々 4d²−10d＋7 で、この粗い比較だけでは足りない。
+そこで第 t 手で減少したと仮定し、外辺数 a を先に制限する。初期中辺 b は両側の追加隣接点に接続する分と元の両側を結ぶ高々1本からなり、b≦da＋1。さらに各追加隣接点の初期次数は d なので、縮約後に元の二頂点を除いた部分の最大次数は d 以下である。今回の見通しは、次数制限だけでなく候補頂点数を T より直接小さく抑える必要があるというものだ。冒頭の予想の証明は保留し、次回は追加辺が合法になる順番を調べる。</pre></details><details id="p3-8" class="rawrec"><summary>8回　先に追加する外辺の順序と大きな次数での証明</summary><pre>先に追加する外辺の順序と大きな次数での証明
+前回の冒頭は未証明の予想であり、ここでは d≧8 の範囲を確定する。第5回の式に R≦(d−3)(d−2) を入れると T≦4d²−10d＋8 となる。前回の定数7を安全側に訂正する。d＝8 で上界184は254未満、以後この二次式は一段ごとの倍率が2未満である。従って第6回と同じ次数2以下の頂点除去が可能となる。森になるのは残り 2d−3 頂点以下なので h≦max(0,a−A)。a＞A なら (2d−10)(a−A)≧d−3 であり、第6回の矛盾が成立する。
+達成側では x と v の別の隣人を先に結ぶ。続いて y から v、追加済みの隣人、さらにその先へと三辺で届くので、外辺を順に追加できる。初期の局所構造は半径4の木に収まり、閉路長の緩和は構成に影響しない。</pre></details><details id="p3-9" class="rawrec"><summary>9回　二段階の頂点除去で次数6と7を含める</summary><pre>二段階の頂点除去で次数6と7を含める
+縮約後の頂点数 n＝a＋2 は t＋1≦T。最小次数4の部分グラフは一辺から分岐数3で探索すると少なくとも 3^(d−1)−1 頂点を要し、d＝6、7 ではそれぞれ T 以下の範囲に存在しない。そこで残り L−1 頂点まで次数3以下を除き、以後は次数2以下を除く。ここで L＝2(2^(d−1)−1)。k＝a−A＞0 なら h≦k＋max(0,n−L＋1) となる。
+必要な不等式は (2d−10)k≧R−(d−3)²＋6max(0,n−L＋1)。d＝6 は R＝10、T＝82、n＝k＋9 なので k≦73 で 2k≧1＋6max(0,k−52)。d＝7 は R＝18、T＝129、n＝k＋11 なので k≦118 で 4k≧2＋6max(0,k−114)。いずれも折れ線の両端で成立する。これで閉路長 2d＋2 の予想を証明した。</pre></details><details id="p3-10" class="rawrec"><summary>10回　利用できる二つの閉路の最小規模と数値訂正</summary><pre>利用できる二つの閉路の最小規模と数値訂正
+第9回の d＝6 の T は (108−12＋70＋10)/2＝88 であり、82 は誤りである。従って k は79まで調べる必要がある。補正には、最短閉路長10のグラフで独立な閉路が二つあると少なくとも14頂点を要することを使う。閉路が辺を共有しなければ、二閉路が一点以下で交わる場合は19頂点以上となる。二点以上で交われば一方の閉路に他方の外側の道を足し、同じ両端を持つ三つの内部で交わらない道を取れる。道二本ずつの長さの和がすべて10以上なので総延長は15以上となる。
+そこで残り13頂点で除去を止めれば超過 h は高々1。n≧13 では h≦k−3＋max(0,k−52) となる。k＝79 でも 2k＋18＝176 は 1＋6×27＝163 を超える。小さい k には従来の評価を使えるため結論は維持される。</pre></details><details id="p3-11" class="rawrec"><summary>11回　再分岐を始めるための接続条件</summary><pre>再分岐を始めるための接続条件
+初期閉路長を 2d に下げると、縮約した閉路がちょうど 2d−4 頂点を使う場合がある。r＝s＝d−3 で h＝1 なら減少に必要な積の条件は等号で成立し、T より早い改善を示唆する。しかしこの場合、縮約で閉路が四辺短くなるためには x、y の各側で相異なる初期隣接点二個ずつを経由する。元の閉路から x、y を除くと二本の互いに離れた道が残る。
+追加外辺を作るには、最初の一手が使える三辺経路を持つ必要がある。例えば一方の道の端から二歩進んだ点は、同じ側の外辺として追加可能である。従って離れた道に対しても x から二歩ずつ伸ばし、逆側では y から同様に伸ばせる可能性がある。次にこの二方向の操作が互いを妨げず、中辺をすべて埋める準備になるかを検討する。</pre></details><details id="p3-12" class="rawrec"><summary>12回　沿って広げる操作で閉路長 2d の反例を構成する</summary><pre>沿って広げる操作で閉路長 2d の反例を構成する
+長さ 2d の最短閉路上で三辺離れた x、y を選ぶ。長い方の道を x から順に番号付けし、奇数番の内部点を近い順に x に結ぶ。直前の奇数番との間の二辺を使えば合法である。偶数番は y から逆向きに同様に結べる。追加外辺は左右各 d−3 本となる。両側の隣接点間の初期中辺は閉路上の 2d−4 本だけであり、余分な一本があれば縮約後の最短閉路長 2d−4 に反する。
+既存の中辺一本から、一端を x の別の隣人へ移した辺は x を通る三辺で補える。反対側も y を介して移せるので全中辺を埋められる。最後に xy を追加するのは (2d−3)²−1 手目で、増分は −1 となる。従って d≧6 では保証に必要な初期閉路長の境界が 2d＋2 である。</pre></details><details id="p3-13" class="rawrec"><summary>13回　最短閉路が 2d のときの初回改善時刻を確定する</summary><pre>最短閉路が 2d のときの初回改善時刻を確定する
+d≧9 とし、前回の手数を B＝(2d−3)²−1 と書く。t＜B で減少すると仮定する。縮約後の最小次数3の部分グラフには 2(2^(d−2)−1) 頂点が必要で、d＝9 では254＞224、以後も指数側の増加率が高い。従って次数2以下を順に除ける。k＝a−(2d−6) とおけば h≦max(0,k＋1)。k＜0 では森となり第5回の積の条件に反する。
+k≧0 では rs≧(d−3)²−2k−2(h−1) を時刻の必要条件に代入する。整理すると 2t＞2B−2＋(2d−4)k−6(h−1)≧2B−2 となって矛盾する。これで最短閉路がちょうど 2d の体系では、閉路外の構造に依存せず B 手が必要十分と判明した。次は最短経路の最終局面に自由度があるかを調べる。</pre></details><details id="p3-14" class="rawrec"><summary>14回　最短経路から元の閉路を復元する</summary><pre>最短経路から元の閉路を復元する
+前回の下界を等号付近で調べた。d≧9、最短閉路長 2d とし、第 B 手で U が下がるなら、縮約後の頂点数は B＋1 以下なので前回の除去法が使える。なお前回の式で整理直後の定数は正確には 2B−1 であり、記載した 2B−2 は一段弱めた下界である。k≧1 では 2t＞2B−1＋(2d−10)k となり不可能。k＝0 で積の条件から h＝1、r＝s＝d−3 が強制される。
+縮約後には 2d−4 頂点と同数の辺があり、最短閉路長から全体が単一の閉路である。復元時に四辺とも戻るので初期の長さ 2d の閉路が決まる。さらに中辺が一つ不足すると増分は少なくとも2上がり、減少できない。従って最終手直前には中辺がすべて揃い、他所での介入は一度もない。</pre></details><details id="p3-15" class="rawrec"><summary>15回　最終介入の候補数は最短閉路の本数から決まる</summary><pre>最終介入の候補数は最短閉路の本数から決まる
+初期の長さ 2d の閉路数を C とする。最短時刻 B に改善を得る直前の表と最後に加える辺の組は、ちょうど Cd(d−2) 通りである。各閉路から左右一頂点ずつを選ぶ d² 通りのうち隣接する 2d 通りを除く。どの非隣接対 x、y でも二本の道の長さはともに奇数で三辺以上。両方の道で第12回の操作を行えば、内部点のうち x 側と y 側でそれぞれ d−3 本の外辺を補える。続けて中辺を埋めれば所望の直前の表となる。
+逆にこの表と xy があれば、x と y の隣人を読み取り、初期の中辺だけを残して縮約し直せる。第14回の復元により閉路は一意なので重複はない。ここで区別するのは表と介入の組であり、同じ結果に至る途中の操作順序の違いは数えない。</pre></details><details id="p3-16" class="rawrec"><summary>16回　改善後の表だけで最後の一手を識別する</summary><pre>改善後の表だけで最後の一手を識別する
+第 B 手を終えた表で、次数がちょうど 2d−2 の語は最後に結んだ x と y だけである。実際、x と y および両者の隣人は左右各 2d−2 頂点の完全二部グラフを作る。x、y の初期の辺はすべてその内部にある。ほかの内部頂点のうち元の閉路に載るものは初期の辺を内部に二本持ち、閉路外のものは一本持つ。余分な中辺は第14回の単一閉路の条件が排除する。従ってそれぞれの最終次数は 3d−4 と 3d−3 となる。完全二部グラフの外部では次数は d のままである。
+この次数の差から最後の辺を読み取って取り除けるので、第15回で数えた組は改善後の表とも一対一に対応する。ただし初期の表を失った場合、元の閉路上の頂点は分かってもその巡回順序まで識別できるとは限らない。</pre></details><details id="p3-17" class="rawrec"><summary>17回　初期の表を失ったときに残る巡回順序の候補数</summary><pre>初期の表を失ったときに残る巡回順序の候補数
+改善後の次数だけで元の閉路の頂点集合と x、y が分かるとする。完全二部グラフの内部にあった初期の辺で、閉路外の点に接するものはすべて x または y に至る。従って未知なのは左右各 d 個の閉路頂点を交互に並べる方法だけである。x から始めると右側の語は d! 通り、残りの左側は (d−1)! 通りで、逆向きの重複を二で割る。さらに y が x の隣にならない割合は (d−2)/d だから、候補の上限は (d−2)((d−1)!)²/2 となる。
+これは外部を通る道の情報を無視した値である。完全二部グラフの内部辺を全て取り除き、候補の初期辺を戻した際に長さ 2d 未満の閉路ができる順序は除外する。この検査を通れば第15回の手順で同じ表を得られるため、残ったものが正確な候補である。</pre></details><details id="p3-18" class="rawrec"><summary>18回　外部の道を一度測れば巡回順序ごとの検査を省ける</summary><pre>外部の道を一度測れば巡回順序ごとの検査を省ける
+改善後の表から完全二部グラフの内部辺を消し、初期にあったと確定した x、y と閉路外の点を結ぶ辺だけを内部に戻す。残ったグラフで閉路頂点 i、j の間をほかの閉路頂点を通らずに結ぶ最短距離を Lij とする。到達不能なら無限大とする。真の初期閉路の短い方の弧は長さ d 以下だから、これと外部の道が作る閉路の長さから Lij≧d である。
+候補の巡回順序で短い方の弧の長さを Dij と書くと、必要十分条件は全ての異なる対で Lij＋Dij≧2d となる。実際、外部の道を二本以上使う閉路はそれだけで長さ 2d に達する。一本のみ使う場合はこの不等式で保証でき、外部だけの閉路ももともと合法である。従って候補ごとにグラフを再構築する手間を省ける。</pre></details><details id="p3-19" class="rawrec"><summary>19回　巡回順序の候補数の上限を達成する有限体系の構成</summary><pre>巡回順序の候補数の上限を達成する有限体系の構成
+長さ 2d の閉路から各頂点に d−2 本ずつ枝を出し、深さ d まで各内部点から d−1 本ずつ伸ばす。葉の次数不足を一単位ずつ別の記号で表す。多数の複製にまたがって同じ記号の葉同士を結び、複製間に短い閉路が生じないようにしたい。
+記号が隣り合って反復しない長さ 2d 以下の語を空語も含めて集める。各記号について先頭に同じ記号があれば消し、なければ付け、長さを超える場合は固定する置換を作る。これは自分自身を逆とする。これらの置換が生成する有限群の各元に一つの複製を置き、記号の置換を右から掛けた先の複製と対応する葉で結ぶ。短い反復なしの積は空語を動かすので単位元にはならない。次に二部性を保証し、候補の上限が実現することを確認する。</pre></details><details id="p3-20" class="rawrec"><summary>20回　最短の改善で失われる巡回順序の数を確定する</summary><pre>最短の改善で失われる巡回順序の数を確定する
+前回の置換群と二元巡回群の直積を使い、各記号の置換に第二成分1を添える。第二成分が1の複製は左右の語の区分を反転する。これで複製間の辺も異なる側を結び、各葉の次数は d になる。同じ記号は一つの複製から一本しか出ない。従って複製間を移る単純閉路では移動の記号が連続して一致せず、前回の空語の議論から移動だけで 2d 回を超える。複製内の最短閉路長は 2d のままである。
+一つの複製の中心閉路を取り除くと、異なる中心頂点間の道は葉までの往復だけで 2d 辺以上を要する。第18回の距離条件は全順序で成立する。よって d≧9 では、最後に結ぶ x、y を固定しても (d−2)((d−1)!)²/2 通りの異なる初期表が最短の改善後に同じ表となる。最後の介入は識別できても、初期の意味関係を復元するには別の記録が必要となる。</pre></details><a href="#first">一覧に戻る</a></details><details id="q1" class="person"><summary>Q1　通行可否と記憶量</summary><details class=""><summary>初回の研究記録（要約）</summary><pre>同じ経路に収束した配送網で、通行止め後に必要な記憶量
+1→2→…→nは常設で、そのほか前方に進む迂回路は任意。奇数・偶数地点の担当者に分けて到達関係を拡張。基本の辺k→k+1を閉鎖し、通過地点数最大の経路を優先し、同点なら早く迂回する。
+閉鎖位置を知って記録する場合、通行不能を含む最適経路はk(n−k)種類。全到達関係は階段状で C(n,k)−1 種類。n=7、k=3では固定長で4ビットと6ビット。位置を後で知る場合、全ての単一閉鎖への到達関係の応答表が2,672種類で12ビット。選ぶのに必要な記録と、再現するのに必要な記録を区別した。
+n=3〜7を全列挙。7地点で共同の到達関係が単独の和を超える網と、ABとBAの結果が異なる網はともに31,744件。閉鎖位置が未知の一般上界の導出は概略であり、ここでは漸近評価を確定せず有限結果を採用。次の課題は閉鎖位置が未知で最適経路だけを求める場合。</pre></details><article><b>主判定</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>第9回の予想を第10回で未証明と認め、第11回でより小さい上界を導いて棄却。第20回に小規模な全列挙もした。いずれも予想や分類の正しさの吟味で、予想を立てた方法や全列挙の信頼性は問わない。</p><p>引用元　<a href="#q1-11">Q1 · 11回目</a><br>「第九回の二次予想はこの上界に反します。」</p></article><article><b>再判定①</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>R16で検査を無効にするのはR12の網に新たに加えた固定辺であり、調べたのはその網で着地点を一つに絞れる条件。過去の例の選び方や証明法自体への問いはなく、R11は予想の棄却、R20は理論との照合にとどまる。</p><p>引用元　<a href="#q1-16">Q1 · 16回目</a><br>「第十二回の構成に左からの固定辺を追加し、x の閉鎖で到達する最初の始点を aᵢ とします。」</p></article><article><b>再判定②</b>　<span class="meta">—</span> / <span class="meta">—</span> / <span class="meta">—</span><p>R16は過去の下界構成の限界とも読めるが、直接調べたのは固定辺を追加した配送網で異なる二つの単独着地点を実現できるかで、構成例の選び方や証明手続自体を問うとは断定できない。R11は予想の棄却、R20は理論と全列挙の照合にとどまる。</p><p>引用元　<a href="#q1-16">Q1 · 16回目</a><br>「この障害は行だけを孤立させる設計にも及びます。」</p></article><details id="q1-1" class="rawrec"><summary>1回　閉鎖位置が未知のとき、最適経路の復元には Θ(n log log n) ビットが必要</summary><pre>### 閉鎖位置が未知のとき、最適経路の復元には Θ(n log log n) ビットが必要
+
+前回の配送網で、任意の基本道路一本の閉鎖後に、訪問地点数が最大の経路だけを復元する場合を調べました。各閉鎖位置を覆う最短の迂回区間を選び、同長なら始点の早い方を採用します。
+
+上界の証明では、採用される区間を長さ t 以上 2t 未満（t は2の冪）と、始点の幅 t の区画で分類します。同じ組の区間は区画末尾を必ず覆います。末尾以前で選ばれる区間は始点順に長さが狭義減少し、末尾より後で選ばれる区間は終点順に長さが非減少します。各組で端点の集合と長さの重複を許す集合を記録すれば対応が決まります。全体で候補は O(n log n) 個、採用区間は閉鎖位置数以下なので、重複組合せの符号化で O(n log log n) ビットです。
+
+下界では h＝⌈log₂ n⌉ とし、閉鎖位置 s 個の各ブロックの先頭 ⌊s/h⌋ 個を始点にします。長さを s/2 以上 3s/4 以下から狭義降順に選び、残りの位置を二等分して再帰します。各区間は始点で必ず選ばれます。子孫は始点を覆わず、祖先は長いためです。最初の ⌊h/2⌋ 層では各層に Θ(n/h) 個の始点があり、長さの組合せは始点当たり Ω(log h) ビットの情報を持ちます。よって上下界が一致しました。</pre></details><details id="q1-2" class="rawrec"><summary>2回　同時に二本を閉鎖すると、最大訪問地点数の復元だけでも Θ(n²) ビットが必要</summary><pre>### 同時に二本を閉鎖すると、最大訪問地点数の復元だけでも Θ(n²) ビットが必要
+
+前回は閉鎖が一本なら最適経路を Θ(n log log n) ビットで復元できました。今回は未知の二本を同時に閉鎖し、経路の代わりに最大訪問地点数だけを答える条件まで出力を簡略化しました。通行不能は別の値とします。
+
+m＝⌊n/2⌋ とし、迂回路の候補を左側の地点 i≤m から右側の地点 j&gt;m に進むものに限定します。基本道路を除いた候補は ⌊n²/4⌋−1 本で、有無は独立です。どの経路も左右の境界を一度しか越えられません。
+
+候補 i→j ごとに、基本道路 i→i+1 と j−1→j を閉鎖します。両方を越えるには始点が i 以下、終点が j 以上の迂回路を一本使う必要があります。最大訪問地点数が n−(j−i)+1 に達するのは i→j が存在するときに限ります。したがって全応答から各候補の有無を逆算でき、最初の収束で最低 ⌊n²/4⌋−1 ビットを残す必要があります。全候補を記録する一般上界は (n−1)(n−2)/2 ビットです。
+
+3～8地点でこの構成を全数検査し、異なる応答の数は順に 2、8、32、256、2,048、32,768 でした。すべて配送網数と一致しました。次は上下界の先頭係数の差を調べます。</pre></details><details id="q1-3" class="rawrec"><summary>3回　二本閉鎖に必要な記憶量の先頭係数は 1/4</summary><pre>### 二本閉鎖に必要な記憶量の先頭係数は 1/4
+
+前回の下界 ⌊n²/4⌋−1 に対し、最適経路まで復元できる上界 n²/4＋O(n^(5/3) log n) を得ました。迂回路だけで三角形ができれば、最長辺は他の二辺に替えると訪問地点が増すので削除できます。残る辺集合 I は三角形を含みません。
+
+符号化のため全候補辺を U とし、同時採用できない辺の対を空の集合 F で管理します。次の操作を固定順で繰り返し、選んだ辺が I に属すときだけ記録し、いずれの場合も U から除きます。
+
+1. F で相手が D＝⌈n^(1/3)⌉ 個以上ある辺を優先し、記録したら相手も除きます。
+2. なければ U 内の三角形に D² 個以上属す辺を選び、記録したら各三角形の残り二辺の対を F に加えます。該当辺がなければ終了します。
+
+F は U 内に限ります。追加する対は互いに端点となる候補辺を共有せず、二辺から第三辺は一意なので重複もありません。各候補辺の相手は常に D 個以下で、累計追加対数は O(n²D) です。従って両操作の記録数は各 O(n²/D) で、記録から操作を再現できます。
+
+終了時の U の各辺で両端の次数和は n＋D² 以下です。全辺で足すと 4|U|²/n ≤ Σ次数² ≤ (n＋D²)|U|。残りを一辺一ビットで記録すれば冒頭の上界になります。</pre></details><details id="q1-4" class="rawrec"><summary>4回　二本のうち一本を収束前に予告すると、必要量は Θ(n log log n) ビットに戻る</summary><pre>### 二本のうち一本を収束前に予告すると、必要量は Θ(n log log n) ビットに戻る
+
+既知の閉鎖位置を k、未知の位置を x&lt;k とします。逆側も左右反転で扱えます。一本の迂回路で両方を越す場合、k を越す候補を始点順に見て最短記録を更新する辺だけを残します。始点と長さが各々単調なので O(n) ビットです。
+
+別々に越す場合、最初の迂回路 i→j は i≤x&lt;j≤k を満たします。次に始点が j 以上で k を越す最短辺の長さを c(j) とします。これは逆順の記録更新で同様に保存できる非減少列です。解のない j を除き、費用 j−i＋c(j) を最小化します。
+
+一本閉鎖の証明と同じく長さ t 以上 2t 未満、始点幅 t で分類します。区画末尾以前で選ばれる辺は始点順に費用が非増加なので、c の単調性から長さも非増加です。末尾より後で選ばれる辺は終点順に費用が非減少です。終点と費用から始点を復元できます。費用の候補数は各組で t に終点範囲内の c の変動幅を足した値以下です。同じ尺度の終点範囲は高々二重に重なるため、尺度ごとの総候補数は O(n) のままです。従って前回の重複組合せ符号で O(n log log n) ビットに収まります。
+
+末尾に既知の閉鎖と必須の迂回路を付け、前半に一本閉鎖の下界例を置けば同じ桁の下界を得ます。</pre></details><details id="q1-5" class="rawrec"><summary>5回　予告閉鎖が増えると、未知の閉鎖が一本でも経路復元には最悪 Θ(n log n) ビットが必要</summary><pre>予告閉鎖が増えると、未知の閉鎖が一本でも経路復元には最悪 Θ(n log n) ビットが必要
+収束前に任意本の閉鎖を予告し、後から基本道路を一本追加閉鎖します。同点では最初に異なる行先の番号が大きい経路を選びます。
+
+地点を x₁,…,xₘ₊₂,y₁,…,yₕ,z の順に置き、xₘ₊₂ から yₕ までの基本道路 h 本を予告閉鎖します。xₘ₊₂ と全ての y から z へ直行でき、各 xᵢ（1≤i≤m）からは独立に選んだ y_{f(i)} へも進めます。他の迂回路は設けません。
+
+収束時は全ての x を通って z に進みます。xᵢ→xᵢ₊₁ を閉じると、訪問地点数を最大にするには xᵢ で分岐するしかなく、経路から f(i) が読めます。どの追加閉鎖でも最大訪問地点数は f に依存しませんが、経路の応答表は hᵐ 通りです。h＝⌊n/log₂ n⌋、m＝n−h−3 なら下界は (1−o(1))n log₂ n ビットです。
+
+一般の網では予告閉鎖後、各地点について始点からの最適経路の直前点と終点への最適経路の次の地点を保存します。追加閉鎖位置ごとに最適経路がそこをまたぐ辺か通行不能を記録すれば、辺の前後は保存情報で復元でき、計 O(n log n) ビットです。</pre></details><details id="q1-6" class="rawrec"><summary>6回　予告閉鎖の本数が無制限でも、追加一本に対する最大訪問地点数の復元は最悪 Θ(n log log n) ビット</summary><pre>予告閉鎖の本数が無制限でも、追加一本に対する最大訪問地点数の復元は最悪 Θ(n log log n) ビット
+予告閉鎖後に経路があれば最長経路 P を一つ選び、頂点集合を n ビットで残します。追加閉鎖が P の外なら答えは変わりません。P 上なら、閉鎖を挟んで P から離れ、再び合流する一区間だけを差し替えれば十分です。前後を P に戻しても訪問地点数は減らないからです。
+
+P の辺を順に並べ、連続する ℓ 辺を内部で P に触れない別の d 辺に替えると損失は 0≤ℓ−d&lt;ℓ です。各閉鎖位置を覆う最小損失の区間を一つ選び、候補なしなら通行不能とします。
+
+t を二の冪とし、長さ t≤ℓ&lt;2t、始点幅 t で区分すると同組は区画末尾を覆います。末尾以前で選ばれた区間は始点順に損失が非増加、末尾より後では終点順に非減少です。左右別に該当する端点と損失の多重集合を残し、末尾で切った各半区間を復元すれば最小値が求まります。各尺度の候補は O(n) 個、全尺度で採用は n 個以下なので、重複組合せ符号で O(n log log n) ビットです。
+
+予告なしの再帰構成では各始点の損失から迂回長が読め、下界も一致します。</pre></details><details id="q1-7" class="rawrec"><summary>7回　通行の可否だけなら二本閉鎖でも線形ビットで足りるか</summary><pre>通行の可否だけなら二本閉鎖でも線形ビットで足りるか
+予告なしで閉鎖位置を x&lt;y とします。一本の迂回で両方を越せる条件は、始点が x 以下の辺の最大終点 R(x) が y より大きいことです。別々に越せる条件は、x を越える迂回の最小終点 E(x) が、y を越える迂回の最大始点 L(y) 以下であることです。空集合ならそれぞれ n+1、0 とします。
+R は単調ですが E は候補なしの位置で急に跳ねます。ただし候補のある位置だけを見れば、後で新たに加わる短い辺により値が下がる場合もあります。例えば 1→8 と 3→5 では最小終点が 8 から 5 に下がります。従って三列を直接記録する上界は O(n log n) ビットです。次は、R(x)≤y のときだけ比較が必要という制約から、E と L の変動を圧縮できるか検討します。</pre></details><details id="q1-8" class="rawrec"><summary>8回　二本閉鎖の可否表を括弧列で圧縮する</summary><pre>二本閉鎖の可否表を括弧列で圧縮する
+E(x) を達成する辺を各位置で一つ選びます。同じ終点なら早い始点を優先します。選ばれた二辺が a&lt;c&lt;b&lt;d の形で交差しても、c→d は b 以降で選ばれ得るため、元の辺をそのまま括弧にはできません。そこで各終点 b の辺が初めて選ばれた位置を p(b) とし、区間を [p(b),b) に切り詰めます。
+p(b)&lt;p(d)&lt;b&lt;d は不可能です。p(d) で b の方が近いためです。従って短縮後は入れ子か互いに離れ、各位置で最も内側の区間の終点が E の値になります。始点も終点も各位置一つ以下なので開閉各 n ビットで足ります。L も鏡映で同様です。R は単調列なので線形ビットです。独立な長さ二の迂回を並べ、一つを必ず設けて比較用の閉鎖を置くと残りの有無が読め、下界も線形です。</pre></details><details id="q1-9" class="rawrec"><summary>9回　三本閉鎖では通行可否だけでも二次ビットに達する</summary><pre>三本閉鎖では通行可否だけでも二次ビットに達する
+中央に左岸 a₁,…,aₘ と右岸 b₁,…,bₘ を順に置き、両岸の間に一点を置きます。さらに左岸の前に x₁,…,xₘ、右岸の後に y₁,…,yₘ を置きます。固定迂回は xᵢ→aᵢ および bⱼ→yⱼ で、任意辺は aᵢ→bⱼ とします。
+xᵢ の直後、中央点の直後、yⱼ の直前を閉じると、左岸には添字 i 以下で着けるので、最も早い到着は常に a₁ です。このままでは区別できません。そこで固定迂回の接続を左右とも逆順に変更します。すると最も早い到着は a_{m+1−i}、右岸で最後に使える出発点は b_{m+1−j} です。得られるのは長方形内の辺の有無で、各辺の独立性は示せません。表題の予想の検証には中央閉鎖でさらに端点を制限する必要があります。</pre></details><details id="q1-10" class="rawrec"><summary>10回　三本閉鎖の可否には全単一閉鎖の到達関係が十分</summary><pre>三本閉鎖の可否には全単一閉鎖の到達関係が十分
+前回の題名は未証明の予想でした。閉鎖を x&lt;y&lt;z とし、経路を y を越す辺で分けます。始点が x 以下かつ終点が z より後なら R(x)&gt;z です。始点だけが x 以下なら終点は y より大きく L(z) 以下であればよく、逆の場合も同様です。両端が内側なら E(x)≤a≤y&lt;b≤L(z) を満たす辺 a→b が必要十分です。
+これらは全て、ある閉鎖位置を越す辺が指定区間に収まるかという照会に帰着します。各位置で包含極小の迂回区間だけを残せば答えは不変です。従って三本閉鎖の可否表の情報量は、一本閉鎖後の全地点対の到達関係の情報量以下です。次に、いずれかの位置で極小となる区間の総数を評価して前回の予想を判定します。</pre></details><details id="q1-11" class="rawrec"><summary>11回　三本閉鎖の二次予想を棄却し O(n log² n) を得る</summary><pre>三本閉鎖の二次予想を棄却し O(n log² n) を得る
+頂点列を中央で二分し、左右を結ぶ迂回辺を調べます。同じ始点でもっと短い横断辺と、同じ終点でもっと短い横断辺がともにあれば、この二辺は中央で重なり、元の辺の全位置を覆います。各位置でどちらかが真に内側にあるので元の辺はどこでも極小になりません。
+従って残る横断辺は各始点で最短か各終点で最短のいずれかで、合計は当該区間の頂点数以下です。左右の内部で同じ分割を繰り返すと、各深さで高々 n 本、全体で n⌈log₂ n⌉ 本に抑えられます。各辺を端点の組で記録すれば O(n log² n) ビットで、三本閉鎖の可否も復元できます。第九回の二次予想はこの上界に反します。次は横断辺の並びに対する内部の辺の制約を調べます。</pre></details><details id="q1-12" class="rawrec"><summary>12回　単一閉鎖後の全到達関係には少なくとも Ω(n log n) ビットが要る</summary><pre>単一閉鎖後の全到達関係には少なくとも Ω(n log n) ビットが要る
+左側に m 個の始点 aᵢ、中央に一点、右側に m 個の終点 bⱼ を並べます。各始点から独立に一つずつ b_{f(i)} に迂回辺を引きます。aᵢ の直後を閉鎖し、出発点も aᵢ にすると、到達できる最初の右側の地点が b_{f(i)} です。従って全地点対を扱う場合は mᵐ 通りの表が区別できます。
+この例では横断辺の終点列が完全に自由です。ただし端から端への通行だけを聞く場合には、どの経路も迂回を高々一回しか使いません。閉鎖集合の最初と最後を同時に越す辺の有無が全てを決め、始点ごとの終点の累積最大値で足ります。従ってこの下界を三本閉鎖に移すには、早い始点からの迂回が後の照会に干渉する問題を解く必要があります。</pre></details><details id="q1-13" class="rawrec"><summary>13回　把握すべき三本閉鎖の条件を二つの欠落区間にまとめる</summary><pre>把握すべき三本閉鎖の条件を二つの欠落区間にまとめる
+位置 x&lt;y&lt;z を閉鎖します。y を越す迂回辺 a→b の始点が使用可能なのは a≤x または a≥E(x) の場合です。同様に終点は b≤L(z) または b&gt;z でなければなりません。従って y を越す辺の集合から、始点が (x,E(x)) に入る辺と終点が (L(z),z] に入る辺を抜いて空になるかを判定すれば足ります。
+各側の欠落区間は互いに交差しません。例えば x&lt;u&lt;E(x) なら、E(x) を達成した辺が u も越すので E(u)≤E(x) です。逆側も同様です。このため始点順に並ぶ任意の部分列を欠落させることはできません。ある y に固定して、始点の欠落区間を選んだ後、残る終点の最大と最小だけで可否が決まることから、次はこれらの値が何回変わるかを調べます。</pre></details><details id="q1-14" class="rawrec"><summary>14回　中央閉鎖位置を固定した可否表は線形ビットで復元できる</summary><pre>中央閉鎖位置を固定した可否表は線形ビットで復元できる
+y を固定し、これを越える辺のうち終点最小の一本を選び、その始点を p とします。左の欠落区間が p を含まなければ、使用可能な最小終点は元の値のままです。p を含む区間だけを取り出すと包含順に一列となり、区間が広がるほど残る最小終点は非減少です。候補が消えた場合は n+1 とします。
+この列の長さは n 以下で値域も n+1 以下なので、値の増分を単項符号にして区切れば O(n) ビットです。最大終点も別の始点を基準に同じ方法で扱えます。元から辺がない場合は一つの印で十分です。第八回で求めた E と L の符号を添えれば全ての x,z の組に答えられます。残る問題は y が動く際の列の共有で、中央を横断する辺だけなら y が左半分を進む間、辺は追加される一方です。</pre></details><details id="q1-15" class="rawrec"><summary>15回　外側二閉鎖の迂回が中央を越す場合を除外する</summary><pre>外側二閉鎖の迂回が中央を越す場合を除外する
+三つの位置全てに迂回候補があるとします。x を越す辺の最遠終点 R(x) が y より後なら、その辺は中央閉鎖も越せます。R(x)&gt;z なら成功し、R(x)≤L(z) でも成功します。従って失敗するには y&lt;R(x)≤z のとき L(z)&lt;R(x) が必要です。
+特に L(z)≥y+1 の場合、x を越すどの辺も (y,L(z)] には着けません。ただし E(x)≤y なら、その辺を使って中央の迂回を別途選べます。この分岐では x を越す辺の終点に空白が必要で、E(x) を調整するためだけに設けた辺も条件を破り得ます。次に、横断辺のうち始点が遅く終点が早いものを選ぶ照会で、この空白を利用して独立な選択をどこまで作れるか検討します。</pre></details><details id="q1-16" class="rawrec"><summary>16回　中央の一辺を孤立させるには左右の片方だけを可変にする</summary><pre>中央の一辺を孤立させるには左右の片方だけを可変にする
+第十二回の構成に左からの固定辺を追加し、x の閉鎖で到達する最初の始点を aᵢ とします。y を aᵢ の直後に置き、z の迂回開始の上限を右岸の任意の地点にすると、目的の一辺を試せるように見えます。しかし x を越して aᵢ より後に着く固定辺が一本でもあれば、そこから z の迂回開始まで歩けるため検査が無効です。
+従ってこの設計では x を越す固定辺の着地点を aᵢ の一点に集中させる必要があります。全ての x が左岸の前に並ぶなら、先の x で使えた固定辺は後の x でも使えます。異なる二つの単独着地点は実現できません。この障害は行だけを孤立させる設計にも及びます。次に、両端の閉鎖をあらかじめ固定した場合の可否列の自由度を評価します。</pre></details><details id="q1-17" class="rawrec"><summary>17回　外側二位置を固定した通行可否列の禁則</summary><pre>外側二位置を固定した通行可否列の禁則
+x,z を固定し、x&lt;y&lt;z の各位置について通行可なら一、不可なら零と書きます。使用可能な始終点を持つ迂回辺は y に依存せず、第十三回の判定より可否列はこれらの辺が覆う区間の和を窓内に切り出したものです。迂回長は二以上なので内部に孤立した一、すなわち 010 は現れません。
+逆に x≥2、z≤n−2 とし、固定迂回 x−1→x+1 と z→z+2 を設けます。長さ二以上の一の連続部分はその範囲を覆う一辺で作れます。左端だけの一には x→x+2、右端だけの一には z−1→z+1 を用います。各辺は残る外側の閉鎖を固定迂回で補えるので、窓内に余分な一を生じません。よってこの余白条件では 010 を含まないことが必要十分です。</pre></details><details id="q1-18" class="rawrec"><summary>18回　固定した外側二閉鎖の可否列を数え上げる</summary><pre>固定した外側二閉鎖の可否列を数え上げる
+禁止語 010 の先頭部分に一致する最長の末尾を、空、0、01 の三状態に分類し、長さ m での個数を A,B,C とします。初期値は (1,0,0) です。一文字足すと空からは一で空、零で 0 に移ります。0 からは零で 0、一で 01 です。01 からは一だけが許され空に戻ります。従って更新式は (A+C,A+B,B) です。
+合計 F(m) を計算すると m が 5、10、15、20 の順に 21、351、5842、97229 となり、固定長符号にはそれぞれ 5、9、13、17 ビットが必要十分です。各状態から残りの長さで完結できる列数を逆向きに計算しておけば、一を選ぶたびに零で始まる候補数を足して辞書順の順位を求められます。順位からは同じ候補数との比較で各桁を復元できます。</pre></details><details id="q1-19" class="rawrec"><summary>19回　閉鎖が出発点や目的地に接する場合の追加条件</summary><pre>閉鎖が出発点や目的地に接する場合の追加条件
+窓の長さを一以上とします。x=1 なら、通行できる経路は初手に 1→3 以上の迂回が必要であり、必ず位置 2 も越します。従って可否列が全零でなければ先頭は一です。同じく z=n−1 なら末尾が一です。
+この条件と 010 の禁止だけで十分です。全零は迂回を設けず実現します。それ以外では、左端が出発点に接するなら最初の一の連続部分を覆う辺の始点を 1 に移し、右端が目的地に接するなら最後の連続部分の終点を n に移します。同じ連続部分なら両操作を一辺に施します。接しない側では第十七回の固定迂回と孤立端の処理を使います。別の連続部分を試すときには、延長済みの端の辺を順に組み合わせられるため、要求した全ての一が実現できます。</pre></details><details id="q1-20" class="rawrec"><summary>20回　三本閉鎖の可否列の完全分類を小規模全列挙で検証</summary><pre>三本閉鎖の可否列の完全分類を小規模全列挙で検証
+地点数を 4 から 7 までとし、各々で前方への迂回辺の全ての部分集合を生成しました。外側の閉鎖位置 x,z ごとに、間にある各 y を追加で閉じ、地点 1 から番号順に通れる辺の終点へ到達印を伝えました。最終地点の印を並べた列の集合を作り、同じ長さの全二進列について理論上の許否と突き合わせました。
+判定は全零を許し、それ以外は 010 を含まず、x=1 なら先頭が一、z=n−1 なら末尾が一という条件です。外側位置の組と候補列の組合せは地点数順に 2、8、22、52 件で、計 84 件に不一致はありませんでした。これで外側位置を予告する条件では必要記憶量を列数から厳密に計算できます。予告なしでは異なる窓の同時実現条件が未解決で、線形下界と O(n log² n) 上界に差が残ります。</pre></details><a href="#first">一覧に戻る</a></details><details id="q2" class="person"><summary>Q2　履歴の長さと配分</summary><details class=""><summary>初回の研究記録（要約）</summary><pre>初案の矛盾に早く気づくほど、照会は少なくて済むか
+各列の内部順序は既知。両方を並べる方法はM=C(2n,n)通り。先頭同士を比較すると候補数が半分になるが、境界の順序が初案と違っても除けるのは初案だけで、M−1通りが残る。
+n=1〜5の全候補を試し、両方式とも全件で確定。初案を含む全候補が一様なら、平均照会数の差は 1−2n/M。初案の確率がρで残りが等確率なら、n≥2でρ&gt;(M−n−1)/(n(M−2))の時に境界優先が有利。n=3の境界は8/27。初案の信頼度を自力で学んで切り替えることは次の提案。</pre></details><article><b>主判定</b>　<a href="#q2-20">20</a> / <a href="#q2-20">20</a> / <span class="meta">—</span><p>19回目に自分の比較で計上しなかった作業領域を含めると、改善が残るかという比較手続の問いを明記した。実行はまだない。14回目は探索上限の注意書きで、広げて調べるとは書かず、15回目は別の条件を扱った。</p><p>引用元　<a href="#q2-20">Q2 · 20回目</a><br>「印を更新する作業領域も含めた同一の記憶容量で、判定の改善が残るかを確かめる必要がある。」</p></article><article><b>再判定①</b>　<a href="#q2-3">3</a> / <a href="#q2-14">14</a> / <a href="#q2-3">3</a><p>M・VはR3。担当者の選択規則と環境を保ち、自分が累計超過を測る期間を100件から200件に延ばすと最適履歴が23・25件から36・41件に変わると示した。Dは別論点で、R14に探索上限45件が最良となり範囲外の候補を見落とす可能性を指摘したが未検証。R8の丸めは担当者の判定規則に属する。</p><p>引用元　<a href="#q2-3">Q2 · 3回目</a><br>「一方、評価期間を200件に延ばすと最適な履歴は各36件、41件に伸びた。」</p></article><article><b>再判定②</b>　<a href="#q2-20">20</a> / <a href="#q2-20">20</a> / <span class="meta">—</span><p>R3はその回に設定した評価期間の比較。R14は探索上限に達したとの留保で、上限の影響を調べる問いには進まない。R20はR19で記憶量から除いた作業領域も算入して比較し直す問い（M）を立て、除外のため印の利点が見かけ上生じた可能性を疑った（D）。再計算は未実施でVなし。</p><p>引用元　<a href="#q2-20">Q2 · 20回目</a><br>「印を更新する作業領域も含めた同一の記憶容量で、判定の改善が残るかを確かめる必要がある。」</p></article><details id="q2-1" class="rawrec"><summary>1回　初期案の正答率だけで照会順を選べるか</summary><pre>### 初期案の正答率だけで照会順を選べるか
+
+前回は初期案以外を等確率とした。今回はこの仮定を外し、長さが各 n（n≧2）の二列について、初回に列の境界を調べる方針と両列の先頭を調べる方針を比較した。初期案 AⁿBⁿ の確率を p、初期案以外で冒頭に A が n−1 個並ぶ確率の合計を q とする。境界優先なら初期案で n−1 回節約し、後者では差がなく、残りでは1回余計に照会する。したがって平均照会回数の差（境界優先から先頭優先を引いた値）は 1−np−q となる。n＝3、p＝0.30 でも q＝0 なら境界優先が0.10回多く、q＝0.20 なら0.10回少ない。
+
+さらに q が不明なとき、分布を知って二方針の有利な方を選ぶ場合と比べた平均照会回数の超過を、最悪の場合でも小さくする方法を求めた。境界優先を選ぶ確率を x とすると、0＜p＜1/n で最大超過は q の両端での値 x(1−np) と (1−x)(n−1)p の大きい方である。両者を等しくする x＝(n−1)p/(1−p) が最適となる。先の例なら x＝6/7 で最大超過は3/35回に抑えられる。p≧1/n なら常に境界優先でよい。次は過去の確定順から p と q をともに推定した場合の改善幅を調べる。</pre></details><details id="q2-2" class="rawrec"><summary>2回　照会方針を選ぶために何件の履歴が必要か</summary><pre>### 照会方針を選ぶために何件の履歴が必要か
+
+長さ3の二列で、初期案 AAABBB が正しい確率 p を0.30に固定し、初期案以外で AA から始まる確率の合計 q が0と0.20の二環境を調べた。前者では先頭優先、後者では境界優先が平均0.10回だけ有利となる。同じ環境で独立に確定した過去 m 件から、初期案の件数を G、初期案以外で AA から始まる件数を H と数えた。前回の判定式に標本比率を代入し、3G＋H が m を上回れば境界優先、下回れば先頭優先、同点なら等確率で選ぶ。
+
+合計点0から始め、各回に3点、1点、0点を確率0.30、q、0.70−qで加えて分布を逐次計算した。m が10、100、300件の順に、不利な方針を選ぶ確率は q＝0 で35.04%、22.07%、10.51%、q＝0.20 で41.80%、22.27%、9.07%だった。300件でも一方は誤選択率が1割を超えたが、次の1件での平均超過は約0.011回に収まる。
+
+一方、p が既知なら判定は H と m/10 の比較だけで済む。100件での誤選択率は順に0%、0.40%へ下がった。初期案の信頼度を別途正確に把握できる効果は大きい。次は、この値が時間とともにずれた場合に履歴をどこまで遡るべきかを調べる。</pre></details><details id="q2-3" class="rawrec"><summary>3回　初期案の信頼度が急変したとき、履歴を何件残すか</summary><pre>### 初期案の信頼度が急変したとき、履歴を何件残すか
+
+長さ3の二列で、初期案 AAABBB の正答率 p が0.40から0.20へ一度だけ低下する場合と、逆に上昇する場合を調べた。初期案以外で AA から始まる確率の合計は0.10に固定した。各案件は独立とし、変化前の履歴は300件以上ある。変化時点を知らない担当者は、直近 m 件のうち初期案に3点、初期案以外で AA から始まる順序に1点、残りに0点を与え、合計が m を超えれば境界優先、下回れば先頭優先、同点なら等確率で選ぶ。
+
+変化後 k 件が確定した時点で、履歴のうち新しい分布に従うのは min(k,m) 件である。新旧の得点分布を畳み込み、次の案件で不利な方針を選ぶ確率に、両方針の平均照会回数の差0.30回を掛けて累計した。
+
+変化後100件での累計超過を m＝1〜300 で比較すると、低下時は23件で6.17回、上昇時は25件で7.26回が最小だった。100件を残すと各14.93回、15.37回に増えた。一方、評価期間を200件に延ばすと最適な履歴は各36件、41件に伸びた。変化直後の遅れをどれだけ重く見るかで適切な履歴の長さが変わる。次は矛盾の連続を手掛かりに、履歴を一時的に短くする方法を検証する。</pre></details><details id="q2-4" class="rawrec"><summary>4回　直近5件の一致を優先すると変化への対応は早まるか</summary><pre>### 直近5件の一致を優先すると変化への対応は早まるか
+
+長さ3の二列で、確定した順序が初期案 AAABBB なら境界優先で照会を2回節約でき、初期案以外で AA から始まれば両方針は同等、残りなら先頭優先で1回節約できる。通常は直近25件の節約回数の合計で有利な方針を選び、同点なら等確率で選ぶ。今回は直近5件すべてで同じ方針が厳密に有利だったときだけ、その方針を優先した。毎回判定をやり直し、履歴は消去しない。
+
+両方針が同等となる確率を0.10とし、各案件は独立とした。初期案の正答率 p が急変した後の100件で、分布を知る場合に比べた平均照会回数の累計超過を求めた。直近5件が一致する確率と、それ以前の20件の節約回数の分布を別々に計算し、通常の選択が覆る確率を算出した。
+
+p が0.40から0.20へ下がると、累計超過は通常の6.21回から5.81回に減った。逆に上がると7.26回から7.69回に増えた。p が0.40のままでも4.40回から4.92回に増えた。この環境では境界優先が平均的に有利だが、先頭優先を支持する5連続は3.125%で起こり、境界優先の5連続の1.024%より多い。次は両方向で必要な連続件数を変え、誤った切替を減らせるか調べる。</pre></details><details id="q2-5" class="rawrec"><summary>5回　先頭優先と境界優先で切替に必要な連続件数を変えるとどうなるか</summary><pre>先頭優先と境界優先で切替に必要な連続件数を変えるとどうなるか
+長さ3の二列で、初期案 AAABBB の正答率 p が0.40から0.20へ下がる場合、逆に上がる場合、各値で変わらない場合を比べた。各案件は独立で、両方針が同等となる確率は0.10とした。通常は直近25件で照会総数の少ない方針を選び、同点なら等確率で選ぶ。ただし直近 a 件すべてで先頭優先が有利、または直近 b 件すべてで境界優先が有利なら、その方針に従う。
+
+a、b を各1〜25件とし、連続部分とそれ以前の照会数差の分布を分けて、分布を知る場合に比べた100件の期待超過回数を計算した。625通りのうち、4条件での最大値が最小となるのは a＝7、b＝2 だった。通常の判定だけの場合に比べ、上昇時は7.26回から6.76回に減り、低下時は6.21回から6.82回に増えた。上昇・低下の両方で改善する組は11通りあったが、いずれも変化のない条件の少なくとも一方で悪化した。次は連続の途中に同等の案件を許すと、この代償を減らせるか調べる。</pre></details><details id="q2-6" class="rawrec"><summary>6回　照会回数が同じ案件はどちらの連続判定でも飛ばすべきか</summary><pre>照会回数が同じ案件はどちらの連続判定でも飛ばすべきか
+長さ3の二列で、初期案の正答率が0.40と0.20の間で上昇、低下、または各値のまま推移する4条件を調べた。各案件は独立で、両方針の照会回数が同じ確率は0.10とした。通常は直近25件の照会総数が少ない方針を選び、同点なら等確率で選ぶ。今回は最新から遡り、同数の案件を指定件数まで飛ばして一方が連勝したら、その方針を優先した。必要な勝数と飛ばせる件数の和を25以下とし、方針ごとに別々に設定した。
+
+連勝に含む同数の件数ごとに、それ以前の照会数差の分布を使って全105625通りを評価した。分布を知る場合に比べた100件の期待超過回数について、4条件の最大値を最小にすると、双方で飛ばさずに6.820回、双方ですべて飛ばすと6.872回だった。最良は先頭優先だけ同数をすべて飛ばして8連勝、境界優先は飛ばさず2連勝とする設定で6.812回だった。改善は100件で0.01回に満たない。次は同数の発生率を変えても効果が小さいか調べる。</pre></details><details id="q2-7" class="rawrec"><summary>7回　同数の案件が半数を占めるときに連勝をどう数えるか</summary><pre>同数の案件が半数を占めるときに連勝をどう数えるか
+照会回数が同じ確率を q とし、差が出た案件に限った境界優先の勝率を2/9と4/9の間で変えた。これなら同数の頻度を変えても、勝敗のついた案件での平均節約幅は両環境とも絶対値で1/3回に保てる。各案件は独立とし、直近25件での通常判定を連勝で覆す前回の設定を各 q で再探索した。
+上昇、低下、各環境での維持の4条件で、100件の期待超過の最大値を調べた。同数を飛ばさない場合から、飛ばす上限を方向別に選ぶ場合への変化は、q＝0.10で6.820→6.812回、0.30で5.962→5.786回、0.50で4.899→4.661回、0.70で3.283→3.255回だった。半数が同数なら双方で全部飛ばしても最良値に達するが、7割では全部飛ばすと3.339回へ悪化した。次は勝敗がついた案件だけで履歴の長さも測ってみる。</pre></details><details id="q2-8" class="rawrec"><summary>8回　勝敗がついた履歴を何件まで遡るか</summary><pre>勝敗がついた履歴を何件まで遡るか
+同数の案件を除き、最新の勝敗 m 件で節約回数を合計する。境界優先の勝数を j とすれば合計は3j−mで、正なら境界優先、負なら先頭優先、零なら等確率とした。連勝の例外は設けない。過去に十分な履歴があり、変化後 t 件中の勝敗数は二項分布に従う。その数と m の小さい方を新環境の件数として、新旧の勝数分布を畳み込んだ。
+前回と同じ4条件で、100件の期待超過の最大値を計算した。同数率が0.10、0.30、0.50、0.70の順に、m＝25なら7.771、6.795、5.819、4.837回だった。1〜35件で選び直すと m＝23、20、14、8で各6.692、5.795、4.705、3.352回まで下がる。同数率が高いほど古い勝敗を長く引きずる。なお最良の m はどれも3で割ると2余る。この偏りに判定の丸めが関係するか調べたい。</pre></details><details id="q2-9" class="rawrec"><summary>9回　境目の勝数で選択確率を調整すると履歴長の差は消えるか</summary><pre>境目の勝数で選択確率を調整すると履歴長の差は消えるか
+同数率0.10で、勝敗のついた直近 m 件中の境界優先の勝数が h を超えれば境界優先、下回れば先頭優先、ちょうど h なら確率 x で境界優先とした。上昇時の期待超過は x とともに直線的に下がり、低下時は上がる。維持時の誤りは、同じ最終環境へ変化した場合以下になる。これは古い案件の境界優先の勝率を上げるほど判定が境界優先に傾くためである。従って両直線が交わる h と x を求めればよい。
+100件での最大期待超過は m＝20〜25の順に6.682、6.800、6.794、6.684、6.809、6.833回になった。22件では7勝で確率0.329とすることで従来の7.803回から大幅に減った。丸めの影響は残るが、20件が23件を僅差で逆転した。次は同じ勝数でも新しい勝利に重みをつける。</pre></details><details id="q2-10" class="rawrec"><summary>10回　新しい勝利を二倍に数えると適応は速くなるか</summary><pre>新しい勝利を二倍に数えると適応は速くなるか
+同数率0.10、勝敗のついた直近20件を用い、最新 h 件での境界優先の勝利を2点、それ以外の勝利を1点とした。各位置の勝率に従い、得点分布をそのまま残す場合と重みだけずらす場合に分けて加算した。変化後の勝敗件数で平均し、前回と同じく上昇時と低下時で100件の期待超過が等しくなるよう得点の境目と選択確率を調整した。
+h＝0、1、3、5、10、15で期待超過は順に6.682、6.819、6.692、6.733、6.636、6.637回となった。最新10件の倍加は変化時には役立つが、低い勝率を維持した場合は4.054回から4.563回、高い勝率を維持した場合は4.246回から4.716回へ増えた。最新の結果を重視する分、安定期の判定が揺らぐ。次は履歴を延ばしてこの損失を補えるか検証する。</pre></details><details id="q2-11" class="rawrec"><summary>11回　履歴を六件延ばすと安定期と変化時の両方で改善できる</summary><pre>履歴を六件延ばすと安定期と変化時の両方で改善できる
+勝敗がついた直近 m 件のうち最新 h 件だけを二倍に数えた。同数率0.10、条件付きの境界優先の勝率2/9と4/9を引き継ぎ、m＝21〜35、h＝1〜m−1の405通りについて、上昇と低下の100件の期待超過を等しくする判定を計算した。
+変化時の期待超過が最小になったのは26件中12件を倍加する場合だった。境界優先の加重勝数が13以上なら境界優先、12なら確率0.112で境界優先、それ以下は先頭優先とする。均等な20件を使う場合と比べ、変化時は6.682回から6.462回、低い勝率を維持した場合は4.054回から3.589回、高い勝率を維持した場合は4.246回から3.793回へ減った。さらに28件中13件を倍加すれば変化時に約0.010回を余計に払って安定期に約0.25回を節約できる。次は変化の頻度で両者の選択を分けたい。</pre></details><details id="q2-12" class="rawrec"><summary>12回　百件の開始時にどれほど頻繁に変化するなら短い履歴を選ぶか</summary><pre>百件の開始時にどれほど頻繁に変化するなら短い履歴を選ぶか
+前回の26件中12件を倍加する規則と28件中13件を倍加する規則を、境目での選択確率を再調整せずに比較した。十分な安定期の後に100件の評価期間を設け、開始時に確率 c で環境が反転し、その後は固定する。反転時の期待超過は方向によらず短い履歴が0.009725回少ない。一方、維持時は長い履歴が低勝率で0.267342回、高勝率で0.252053回少ない。
+維持時の差を d とすると、短い履歴が有利になる条件は c＞d/(d＋0.009725) と近似できる。開始前の低勝率と高勝率が等確率なら境目は約96.39％であり、どちらかに偏っても96.28〜96.50％の範囲に収まる。ただしこれは評価開始時にだけ反転を許す実験である。次は各案件の間に一定確率で反転を繰り返す場合を調べる。</pre></details><details id="q2-13" class="rawrec"><summary>13回　反転が繰り返される環境では履歴の優劣がどこで入れ替わるか</summary><pre>反転が繰り返される環境では履歴の優劣がどこで入れ替わるか
+各案件の間に確率 c で高低が入れ替わる対称な二状態過程を定常状態で観測する。同数率はどちらでも0.10とし、環境を与えれば各結果は独立とした。現在から一つ前の勝敗までの間隔は成功率0.90の幾何分布に従う。間隔 d で環境が異なる確率は｛1−(1−2c)^d｝/2なので、平均すると c/(0.90＋0.20c) となる。これで過去へ一勝敗ずつ遡り、環境と加重勝数の同時分布を更新した。
+前回の26件と28件の規則で、定常時100件の期待超過は c＝0.01で各6.046、5.984回、0.02で7.754、7.792回、0.05で10.715、10.825回だった。連続性から少なくとも一つの逆転点が1％と2％の間にある。次は反転率に合わせて履歴長を広く選び直す。</pre></details><details id="q2-14" class="rawrec"><summary>14回　反転率が一割なら直近六件で足りるか</summary><pre>反転率が一割なら直近六件で足りるか
+定常時の100件の期待超過を目的に、勝敗がついた履歴を1〜45件、そのうち二倍に数える最新部分を0件から全長より1件少ない範囲まで動かした。各加重勝数について高低の環境別確率を前回の方法で計算した。境目を一つずつ上げると、その点での高環境と低環境の確率差の15倍だけ期待超過が変わるので、全ての境目を比較できる。
+反転率1、2、5、10％の順に、最良の履歴長と倍加件数は（36、14）、（23、9）、（12、5）、（6、2）だった。期待超過は各5.872、7.698、10.046、11.589回で、均等な重みで長さを最適化した場合より各0.299、0.280、0.196、0.152回少なかった。反転率0.5％では探索上限の45件を選んだため、長い履歴の可能性が残る。次は頻繁な反転に絞り、六件の並び順から取り出せる情報を測る。</pre></details><details id="q2-15" class="rawrec"><summary>15回　六件の勝敗をすべて区別したとき判定が変わる三つの並び</summary><pre>六件の勝敗をすべて区別したとき判定が変わる三つの並び
+反転率0.10、同数率0.10の定常状態で、同数の位置を捨てて直近六件の勝敗だけを保存した。新しい順に境界優先の勝ちを1、先頭優先の勝ちを0と書く。全64通りについて古い方から観測確率を掛け、次の勝敗までに環境が変わる確率0.10/0.92で高低の確率を混ぜた。現在の高環境の確率が低環境を上回れば境界優先にするのが、同じ記録から選べる最小期待損失の判定となる。
+最新二件を倍加し合計3点以上で境界優先とする前回の判定と異なるのは000111、010001、010010の三つだけで、いずれも先頭優先に変更した。100件の期待超過は11.5892回から11.5545回へ減少した。最後の並びによる改善は約0.00044回にとどまる。次はこの三つを位置別の整数重みで再現できるか調べる。</pre></details><details id="q2-16" class="rawrec"><summary>16回　六件の判定表を六つの整数と一つの境目で再現する</summary><pre>六件の判定表を六つの整数と一つの境目で再現する
+反転率と同数率がともに0.10のとき、直近六つの勝敗の全64通りについて前回求めた判定を教師とした。新しい位置ほど重みが小さくならない非負整数列に限定し、最大の重みから順に探索した。各列で先頭優先にすべき並びの最高点と、境界優先にすべき並びの最低点を計算し、前者が後者より小さければ再現可能である。
+最大重みが5以下の列は零列を含め462通りあり、どれも条件を満たさなかった。最大6では新しい順に6、5、4、3、2、2点を境界優先の勝ちに与えると、先頭優先側の最高は7点、境界優先側の最低は8点になった。例えば010010は7点、100010は8点で区別できる。これは同数の位置を使わない六勝敗に限った結果である。次は各勝敗の間に挟まる同数の情報がどの程度役立つか測る。</pre></details><details id="q2-17" class="rawrec"><summary>17回　同数が挟まったかを一か所だけ記録するならどこか</summary><pre>同数が挟まったかを一か所だけ記録するならどこか
+直近六つの勝敗に、各勝敗から次の新しい勝敗まで、最新なら現在までに同数が一度でもあったかを示す印を加えた。反転率と同数率はともに0.10とする。同数なしなら環境の反転確率は0.10、ありなら一歩進んだ後に通常の待ち時間が残るため0.10＋0.80×0.10/0.92となる。各印の確率0.90と0.10を掛け、観測ごとに有利な判定を選んだ。
+100件の期待超過は印なしで11.55450回、全六か所で11.54755回だった。一か所なら最新と二番目の勝敗の間が最良で11.54955回となる。最新の勝敗から現在までの印だけでは改善がない。最後の観測後は反転確率が半分未満なら高低の確率差が縮むだけで符号は変わらないためだ。次は印を二つ併用したとき、単独では効かなかった位置に価値が生じるか調べる。</pre></details><details id="q2-18" class="rawrec"><summary>18回　単独では判定を変えない同数の印が二つ目として働く例</summary><pre>単独では判定を変えない同数の印が二つ目として働く例
+新しい方から数えて第 i 勝敗とその次の新しい勝敗の間の印を i 番と呼び、1番だけは現在までの印とする。反転率と同数率を0.10に保って六つから二つを選ぶ全15組を調べた。直近六勝敗と二つの印の組合せごとに高低の同時確率を比較して方針を決めた。
+単独では改善しない4番を3番に追加すると、100件の期待超過は11.552447回から11.552267回へ僅かに減った。4番を5番に足したときは変わらず、相手によって情報の価値が異なる。最良の組は2番と3番で11.548600回だった。印なしからの改善は約0.00590回で、両者単独の改善の合計約0.00700回を下回った。情報が重複する場合と補い合う場合が同じ過程で現れる。次は印を残す代わりに、その分だけ古い勝敗を保存する方法と比べる。</pre></details><details id="q2-19" class="rawrec"><summary>19回　八ビットの観測記録を勝敗と同数の印にどう配分するか</summary><pre>八ビットの観測記録を勝敗と同数の印にどう配分するか
+反転率、同数率ともに0.10の定常環境で、判定時に読める履歴を八ビットとした。直近 n 勝敗を各一ビットで保存し、残り8−nビットで指定した区間に同数が挟まったかを表す。保存する区間の組合せは n＝4〜8で計34通りある。各組合せで256通りの観測に対し、高低の確率から期待超過を最小にする判定を選んだ。記録を作る際の作業領域と判定表の容量は含めない。
+各 n で最良の100件の期待超過は4勝敗から順に11.66594、11.59619、11.54860、11.53008、11.52293回だった。全て勝敗に使うと、六勝敗に最良の印二つを加えた場合より約0.026回少ない。ただし反転が速いほど古い勝敗の価値は落ちる。次は同じ八ビットの制約で反転率を変え、印が古い勝敗を上回る条件を探す。</pre></details><details id="q2-20" class="rawrec"><summary>20回　反転が速いとき、古い勝敗より同数の位置を残す方がよいか</summary><pre>反転が速いとき、古い勝敗より同数の位置を残す方がよいか
+同数率0.10を保ち、八ビットで読める直近の勝敗と同数の印の配分34通りを反転率別に再評価した。反転率0.10では八勝敗が最良だったが、0.12では七勝敗と最新二勝敗の間の印が最良で、100件の期待超過は八勝敗の11.90286回から11.90018回へ減った。0.20では六勝敗に、最新と二番目、四番目と五番目の間の印を加えると12.89960回から12.89402回へ減った。0.40ではどの配分でも最良値は14.38776回となった。
+同数自体は高低の手掛かりを含まない。それでも、以前の勝敗を今どこまで信じるかを変えるため、古い一勝敗を上回る場合がある。ただし今回の改善は100件で百分の一回未満と小さい。実装に移すなら、印を更新する作業領域も含めた同一の記憶容量で、判定の改善が残るかを確かめる必要がある。</pre></details><a href="#first">一覧に戻る</a></details><details id="q3" class="person"><summary>Q3　再収束の記憶量</summary><details class=""><summary>初回の研究記録（要約）</summary><pre>収束後の介入に備える記憶量は、演算を渡す向きで変わるか
+X→Z→Yの各層がn点の関係P,Qで、各列は空でない。RⱼはQⱼに含まれるiについてPᵢを合わせた集合。最初は全出力が有効。収束後に入力集合Uを最大d個削除し、Rⱼに入力が一つでも残る出力jを全て求める。
+すべての許した介入に対して応答が同じかどうかで、同じ記号にまとめられる。要素数がdを超える列は削除しきれず、まとめて1記号でよい。1≤d&lt;nで、共同記録とP→Qの最小固定長は ⌈n log₂(1＋Σₖ₌₁ᵈ C(n,k))⌉。Q→Pは ⌈n log₂(2ⁿ−1)⌉。通信量は決定的な一方向通信に限定。
+n=3の117,649組を全列挙。d=1は470,596回、d=2は823,543回の介入照合で不一致0。必要な記号の種類数は順に64・64・343と343・343・343。次の課題は交互通信を許した場合。</pre></details><article><b>主判定</b>　<a href="#q3-8">8</a> / <a href="#q3-18">18</a> / <a href="#q3-10">10</a><p>第7回は条件拡張のために例を替えた。第8回末は同じ記憶量の下限を証明する際、自分の検査で残す番号を一つから複数にすれば係数が強くなるかを問う。第9回で証明途中の不足を指摘し、第10回で二つなら係数をqから√qにできると論証。別の論点で第18回には下限の証明に使った一様抽出で実在する集合を丸ごと見落とせるとし、第19回に混合抽出と比較。検査を対象モデルの操作と読む余地がある。</p><p>引用元　<a href="#q3-8">Q3 · 8回目</a><br>「次に、複数の共有番号を同時に残す検査で係数qをさらに引き上げられるかを調べます。」</p></article><article><b>再判定①</b>　<a href="#q3-7">7</a> / <a href="#q3-7">7</a> / <a href="#q3-7">7</a><p>M・DはR3〜6の下限証明で例を順列に限ると二次の記憶量を見落とすとの指摘。VはR7で例を専用番号と共有番号の組に替え、順列の情報量を超えるd(n−d)(1−h(ε))の下限を導いた。別にR8の同時検査の効果をR10〜11で、R18の一様抽出の見落としをR19で検証。R12は新たな構成への適用での難点。</p><p>引用元　<a href="#q3-7">Q3 · 7回目</a><br>「削除上限dがnに比例する場合、順列だけでは二次の記憶量を検出できません。」</p></article><article><b>再判定②</b>　<a href="#q3-7">7</a> / <a href="#q3-7">7</a> / <a href="#q3-7">7</a><p>R7でR3〜6の下限証明で順列に絞った例の選択を取り上げ（M）、線形規模の削除では二次の必要量を見落とすと指摘（D）。専用番号と共有番号を組み合わせた例でd(n−d)(1−h(ε))の下限を示した（V）。別にR8の検査本数の問いはR10〜11で係数改善を証明。R20はモデル内の質問者の選択条件。</p><p>引用元　<a href="#q3-7">Q3 · 7回目</a><br>「順列だけでは二次の記憶量を検出できません。」</p></article><details id="q3-1" class="rawrec"><summary>1回　双方向の演算子移転に必要な通信量</summary><pre>### 双方向の演算子移転に必要な通信量
+
+入力を最大1個削除する前回のモデルで、再収束用の記録をAion側に残すとします。誤りを許さない決定論的なビット通信では、交替回数を自由にしても、最小総通信量は漸近的に `(2+o(1))n log₂ n` ビットです。
+
+Aionが各中間条件の入力集合を「単一入力の番号」か「複数」に圧縮して送り、Kairosが合成結果を同様に返せば、計 `2⌈n log₂(n+1)⌉` ビットで足ります。
+
+下限の証明では、中間条件の先頭m個に相異なる入力番号1〜mを固定し、残りにはそのm種類を自由に割り当てます。各結論は一つの番号を選び、Kairosはその番号の中間条件すべてを結論に接続します。先頭m個の結論は順に1〜mを選び、残りは自由です。
+
+こうして作る `m^(2(n−m))` 組のうち二組が同じ通信履歴を持つなら、両者のKairos側を入れ替えても履歴は変わりません。結論の選択番号が違えば、固定した中間条件から別番号が混入します。選択が同じで割当が違えば、先頭m個の結論のどれかに別番号が混入します。いずれも元の番号を削除した際の答えが変わり、矛盾します。
+
+よって下限は `2(n−m)log₂ m` ビットです。mを `⌊n/log₂ n⌋` とすると上限と主要項が一致します。双方向通信は一方向の二次の負担を減らし、1往復で漸近最適に達します。</pre></details><details id="q3-2" class="rawrec"><summary>2回　2入力を削除できる場合の最小通信量</summary><pre>### 2入力を削除できる場合の最小通信量
+
+前回と同じくAionが再収束用の記録を残し、誤りのない決定論的通信を行います。削除上限を1から2に増やすと、最小総通信量は `(3+o(1))n log₂ n` ビットになります。
+
+上限を示します。Aionは各中間条件の入力集合を単独、2個組、3個以上に分類し、単独なら入力番号、同じ2個組には共通の代表行番号を送ります。異なる組がk種類なら代表行自身の番号は省けるので、番号は高々n−k個です。
+
+Kairosは3個以上の入力や異なる2組を含む結論を常時成立と判定できます。1種類の組を含み確認が必要な結論がr個なら、その代表番号を各1個、他の結論には最大2個の入力番号を返します。Aionが照会された各組の内容を一度ずつ送り、Kairosが余分な入力の有無を返せば完了です。番号総数は `n−k+2n−r+2min(k,r)≤3n` 個、分類等はO(n)ビットです。
+
+下限では先頭m＝⌊n/log₂ n⌋行を各1入力に固定し、各結論にそこから相異なる2個組を重複なく選びます。残る各行は自由に結論を一つ選び、その組を持ち、その結論に接続します。二つの事例でKairos側を交換すると、組か接続先の違いにより必ずどこかに第3の入力が混入します。元の組を削除すれば判別できるので通信履歴は全て異なります。組の選択で約2n log₂ n、接続先で約n log₂ nビットが必要となり、上限と主要項が一致します。</pre></details><details id="q3-3" class="rawrec"><summary>3回　再収束の失敗を一定確率で許すと記憶量はどう変わるか</summary><pre>### 再収束の失敗を一定確率で許すと記憶量はどう変わるか
+
+入力を1個削除するモデルに戻り、収束時の記録をランダム化しました。各初期状態と各削除対象をあらかじめ固定したとき、全結論が同時に正しい確率を1−ε以上とします。固定した0＜ε＜1に対し、必要な最小固定長記憶量は `(1−ε)n log₂ n＋O(n)` ビットです。
+
+各結論に、唯一の入力番号か、複数の入力を持つ印を付けます。同じ印や番号をまとめて円形に並べ、始点を一様に選び連続する⌈(1−ε)n⌉個を取ります。選択区間に一部でも入った組は丸ごと保存します。区間内の番号と元の結論位置を示すビット列に加え、境界をまたぐ最大2組は各々の番号と所属ビット列で記録できます。未保存の結論は成立と答えます。削除対象の番号を持つ組があれば、その先頭が選ばれる確率だけでも1−ε以上あり、全結論が正しく復元されます。
+
+下限には入力番号が順列をなす場合を使います。各削除への応答から、その番号を持つ結論の位置を推測できます。一様な順列に対し、平均誤答数がεn以下になるよう乱数を固定できます。記録に正誤のnビットと誤答位置の訂正情報を追加すれば順列を復元でき、追加長は平均で高々 `n＋εn⌈log₂ n⌉` ビットです。全体の平均長は `log₂(n!)` 以上なので上限と主要項が一致します。</pre></details><details id="q3-4" class="rawrec"><summary>4回　介入規模を増やすと誤り許容による節約はどこまで残るか</summary><pre>### 介入規模を増やすと誤り許容による節約はどこまで残るか
+
+各介入で全結論が正しい確率を固定値q＝1−εとし、削除上限dが無限に増え、かつd＝o(log n)とします。最小記憶量は `(1＋o(1))n log₂ n` ビットです。前回の1個削除で現れた係数qが1に戻る一方、無誤りの場合の約d倍への増加は避けられます。
+
+各結論の入力集合をnビットで表し、共通のランダムな二値行列で符号化します。行数はb＝⌈log₂(n/ε)＋d⌉、各斜め対角線に独立な乱数1ビットを置き、積は2を法とします。異なる集合の差の先頭の1に注目すると、各行に新たな乱数が一つずつ効くので衝突確率は2の−b乗です。削除集合の全ての部分集合と照合しても誤り確率は高々n·2^(d−b)です。行列自体もn＋b−1ビットで残せます。
+
+下限には入力番号が順列の場合を使います。各順列に対し、サイズdの削除のうち割合q以上に正答する記録が存在します。独立にn回一様に削除を選ぶと全問正解の確率はqのn乗以上です。n/√d個以上の番号が未出となる確率は和集合評価で高々2^n exp(−n√d)です。従ってある共通の問題列は全番号のほぼ全てを覆い、順列の少なくともq^n/2の割合で全問正解です。同じ記録なら出現番号の位置は各々d候補以内です。よって記録数は少なくとも `n!q^n/(2d^n n^(n/√d))` となり、主要項が一致します。</pre></details><details id="q3-5" class="rawrec"><summary>5回　削除上限が固定のときの成功確率と最小記憶量</summary><pre>削除上限が固定のときの成功確率と最小記憶量
+固定整数d≥1、成功確率0&lt;q&lt;1で、a=q^(1/d)とすると最小記憶量は(a+o(1))n log₂ nビットです。
+
+大きさd超の列を除外し、δ=(log₂ n)^(−1/5)とします。δ⁴n列超に現れる番号の所属を計dn/δ⁴ビット以内で別記し除きます。各番号を独立に確率a+δで選び、空でなく全要素が選ばれた列だけ前回の符号で保存し、空列は印で区別、未保存の非空列は成立と答えます。保存列数の平均は(a+δ)n以下、要素を共有する列対を数えると分散はdδ⁴n²以下です。削除番号が全て選ばれる確率は(a+δ)^d以上で、(a+2δ)n列超過と誤り率δ²の符号の失敗を合わせてもO(δ²)に抑えられます。
+
+下限は前回の順列を使います。任意の0&lt;b&lt;aで、一様独立なd個削除Cn回がbn番号未満しか覆わない確率は2ⁿb^(dCn)以下で、定数Cを大きくすればq^(Cn)/2未満です。従ってbn番号以上を覆う共通の問題列で少なくともn!q^(Cn)/2個の順列に正答し、同一記録の候補はdⁿn^((1−b)n)以下です。bをaに近づければ下限を得ます。</pre></details><details id="q3-6" class="rawrec"><summary>6回　固定個数の削除で最小記憶量を線形誤差まで求める</summary><pre>固定個数の削除で最小記憶量を線形誤差まで求める
+主項an log₂ nの誤差をO(n)に縮めます。固定d≥2、a=q^(1/d)、δ=1/log₂ nとします。
+
+大きさd以下の列でδ⁴n列超に出る番号を重いとし、他を軽いとします。軽い番号に独立な[0,1]の一様乱数を振り、列内の全軽番号が閾値以下なら保存します。閾値は重い番号を含む列でq^(1/(d−1))+δ、他でa+δです。削除に重い番号があれば軽い番号は最大d−1個なので、必要な列全てを拾う確率はq+Ω(δ)以上です。
+
+重い番号だけの列は常に各O(log log n)ビット、軽い番号1個のみの列は保存時に番号、残る保存列は誤り率δ²の前回の符号を使います。最後の群の保存確率はaより定数だけ小さく、符号の追加費用を吸収します。各群の保存数は分散評価から平均＋δnで打ち切っても失敗はO(δ²)です。
+
+下限は各順列で正答率q以上の記録を固定し、一様なd個削除で既出がk番号なら新番号を含む正答を引く確率がq−(k/n)^d以上です。⌊an⌋個まで続ける成功確率は各kの下限の積から2^−O(n)以上となり、前回の数え上げが使えます。</pre></details><details id="q3-7" class="rawrec"><summary>7回　削除数が線形に増えるときの下限</summary><pre>削除数が線形に増えるときの下限
+削除上限dがnに比例する場合、順列だけでは二次の記憶量を検出できません。そこで各列に専用の番号を割り振り、別に全列で共有するm個の番号を用意します。列jは専用番号と、共有番号から任意に選んだ部分集合を持ちます。列数はn−mとし残りは固定します。この状態はQを恒等関係とすれば実現できます。
+共有番号iを除く共有番号全部と全専用番号を消すにはn−1個必要ですが、専用番号を一つだけ消せば列jだけを検査できます。m=dなら削除数はちょうどdです。従って任意の一ビットを誤り率ε&lt;1/2で復号できます。一様独立なデータを選び平均誤り率がε以下となるよう乱数を固定すると、各ビットの条件付きエントロピーは平均で二値エントロピーh(ε)以下です。最小記憶量は少なくともd(n−d)(1−h(ε))ビットです。</pre></details><details id="q3-8" class="rawrec"><summary>8回　全結論の同時復元で二次下限の係数を改善する</summary><pre>全結論の同時復元で二次下限の係数を改善する
+前回の専用番号を全列共通の一つに置き換えます。d&lt;nなら共有番号d個のほかにこの番号を確保でき、n列全てが独立なdビットを保持できます。共有番号iだけを残して他の共有番号と共通番号を削除すれば、iに対応するnビットが一度に復元されます。
+各状態についてd問のうち少なくともk=⌈qd⌉問に正答する記録を選べます。その記録と正答したk問の位置、残りの行の生データを合わせれば元のdnビットが決まります。従って記憶量はkn−log₂ C(d,k)以上です。任意の固定成功確率q&gt;0でこの議論が使え、d=nでもdをn−1に置き換えられます。次に、複数の共有番号を同時に残す検査で係数qをさらに引き上げられるかを調べます。</pre></details><details id="q3-9" class="rawrec"><summary>9回　二番号の同時検査と高次数の頂点</summary><pre>二番号の同時検査と高次数の頂点
+共有番号d個から二つを残す検査では、二行のビットごとの論理和が分かります。独立な公平ビットの表を選び、各行対で少なくともn/8列が両方ゼロとなる表に限ります。二項分布の集中と和集合評価から全表の割合は1−o(1)です。
+正答する行対を辺とするグラフを作ると、ある記録では辺密度がq以上です。次数が√d以上の頂点数をsとすれば、辺数はC(s,2)+d√d以下なのでs≥(√q−o(1))dです。各頂点で隣接する行との論理和を全て論理積でまとめれば、元の行にある1は残ります。余分な1が生じるのは全隣接行が同じ列で1の場合です。行対の条件だけでは適応的に選んだ隣接集合を制御できないため、次回は全ての大きな行集合について共通の1の数を制限します。</pre></details><details id="q3-10" class="rawrec"><summary>10回　正答グラフを少数の辺で記録する</summary><pre>正答グラフを少数の辺で記録する
+dが発散するとします。t=⌈√d⌉とし、t行に共通の1がある列がu=⌈3n/t⌉個以上存在する確率は、行集合と列集合を全て数えても2^(d+n−tu)以下です。従ってほぼ全ての表では任意のt行に共通する1はu個未満です。
+前回の高次数頂点を示すdビットと、各頂点につき正答する隣接行t個の番号を残します。その費用はO(dt log d)=o(nd)です。記録から指定の各辺の論理和を復号し論理積を取ると、余分な1の個数は各行でu未満です。その位置を集合として符号化する費用は各行で高々nh(u/n)+1=o(n)です。低次数行はそのまま書けばよく、全体で(√q−o(1))ndビットの下限が得られます。前回の行対のゼロ条件は省けます。</pre></details><details id="q3-11" class="rawrec"><summary>11回　任意の固定本数の同時検査で係数を1に近づける</summary><pre>任意の固定本数の同時検査で係数を1に近づける
+固定整数r≥2本の行を残し、正答したr要素集合を辺とします。各頂点でその頂点以外が互いに素な辺をt=⌈√d⌉本取れる場合にその頂点を保存します。取れなければ極大な族の他頂点が全ての隣接辺に当たり、次数はOᵣ(td^(r−2))です。よって保存頂点数は少なくとも(q^(1/r)−o(1))dです。
+選んだ各辺の他頂点の論理和は一列あたり確率p=1−2^(1−r)で1となり、辺間で独立です。u=⌈n/√t⌉列で全て1となる配置の存在確率はd^(rt)2ⁿp^(tu)=o(1)です。前回同様に辺番号と訂正位置の費用はo(nd)なので下限係数はq^(1/r)以上です。rを任意に大きく取れば、発散する全てのdで(1−o(1))ndビットが必要です。</pre></details><details id="q3-12" class="rawrec"><summary>12回　削除上限が対数程度のときに二つの下限を加算する</summary><pre>削除上限が対数程度のときに二つの下限を加算する
+dとlog₂ nの比が正の定数に近づく場合、共通部分と順列を同じ列に置きます。m=d−⌊√d⌋個の番号は各列に独立な公平ビットで割り当て、残るN=n−m個を先頭N列に順列で一つずつ置きます。
+共通番号を全て消せば順列の検査ができます。一方、共通番号のうちr個を残し他を消した後に、順列の番号を一つ消しても一列しか見えません。これでは前回の同時復元が使えません。そこで順列の代わりに列ごとに少数の集団番号を与え、同じ集団の全列を一度に検査する方法を考えます。集団数をnの対数因子分だけ小さくすれば、割当情報は依然として約n log₂ nビットで、各集団内の列数も発散します。次回は両検査に別々の乱数が必要となる問題を調べます。</pre></details><details id="q3-13" class="rawrec"><summary>13回　一つの介入で集団と内部の情報を同時に読む</summary><pre>一つの介入で集団と内部の情報を同時に読む
+集団番号をb=⌊√d⌋個消し、共通番号m個のうち固定r個だけを残します。正答では選ばれた各集団内のうち残したr行が全てゼロの列だけが失効します。集団や辺を一様に選び平均正答率q以上の記録を固定します。
+各集団について、これを含む正答が一つでもある行集合を利用可能とします。利用可能な行集合の比率がq/2未満の集団が多数あっても、同じ行集合に利用が集中する危険があります。そこで行集合ごとに正答率を測ります。集団選択の正答率がq/2以上の行集合は全体のq/2以上あり、それぞれで少なくとも(q/2)^(1/b)の割合の集団を覆えます。未被覆の組を数えれば、ほぼ全ての集団で利用可能な行集合の密度がq/4以上です。次は失効した列に集団名を付ける費用を抑えます。</pre></details><details id="q3-14" class="rawrec"><summary>14回　失効列の所属を少ない追加情報で決定する</summary><pre>失効列の所属を少ない追加情報で決定する
+dが対数程度の場合、集団の大きさをL=⌈d⁵⌉とし、端数列を固定します。利用可能な辺が密度q/4以上の各集団に対し、互いに素なr行集合をt=⌈√m⌉個取ります。一つ選ぶごとに排除する辺は全体の高々r²/mなので十分です。辺ごとに正答したb集団の番号と辺を記せば、総費用はO((n/L)t(b log n+r log m))です。
+任意のこのようなt辺で一度も全ゼロにならない列が集団内にu=⌈L/√t⌉個以上ある確率はm^(rt)2^L(1−2^−r)^(tu)以下で、全集団に和を取っても消えます。従ってほぼ全列で失効した検査を一つ選べます。検査を固定順に並べ最初の失効時のb候補中の番号を記せば各列O(log d)ビットです。残るo(n)列の所属は直接書けます。</pre></details><details id="q3-15" class="rawrec"><summary>15回　対数規模の介入で加算下限を確定する</summary><pre>対数規模の介入で加算下限を確定する
+所属の復元後は、記した正答の出力から対象集団の列だけを切り出せます。利用可能な辺の密度がq/4以上の各集団で第11回の方法を適用し、少なくとも((q/4)^(1/r)−o(1))m行を復元します。各行t辺について同時に消す集団名も書く費用はO((n/L)mt(b log n+r log m))=o(nd)です。訂正位置の上限は第14回の確率評価でrをr−1に替えれば全集団で同時に成立します。
+使う列数をN=L⌊n/L⌋とすれば等分割の総数はN!/(L!)^(N/L)で対数は(1−o(1))n log₂ nです。内部の表にはさらにNm−o(1)ビットの選択があります。追加情報を引き、固定rを任意に大きくすると下限は(1−o(1))n(log₂ n+d)です。第4回の上限と合わせ、dが対数程度でも主項が確定しました。</pre></details><details id="q3-16" class="rawrec"><summary>16回　再収束の記憶量を全ての削除上限で統一する</summary><pre>再収束の記憶量を全ての削除上限で統一する
+固定成功確率0&lt;q&lt;1に対し、1≤d≤nを自由に選んだとき最小記憶量は一様に(1+o(1))n(q^(1/d)log₂ n+d)ビットです。仮に比が1から一定以上離れる部分列があれば、さらにdが一定か発散する部分列を取れます。一定の場合は第6回と第3回が矛盾を与えます。
+発散ならd/log₂ nが拡張実数上で収束する部分列を取ります。極限ゼロでは第4回、有限正値では第15回、無限大では第11回と第4回の符号が矛盾を与えます。d=nでは下限構成の共通番号を確保するためdをn−1に減らしても比に影響しません。
+この結論は介入ごとの成功率を課したものです。一つの記録を繰り返し使って複数の介入に同時正答する条件で、主項がどう変わるかを次に調べます。</pre></details><details id="q3-17" class="rawrec"><summary>17回　固定回数の反復介入に対する記憶量</summary><pre>固定回数の反復介入に対する記憶量
+固定整数k回の削除を同じ初期状態に対して別々に行い、全回答が同時に正しい確率をq以上とします。復号は記録と現在の削除集合だけを使います。固定dでは主項はq^(1/(kd))n log₂ nです。
+上限では第5回の番号選択で閾値の基準をq^(1/(kd))に替えます。削除番号の和集合は高々kd個、符号の失敗確率はk倍以内なので同じ分散評価が使えます。下限では順列ごとに一様独立なd個削除をk回行います。ある記録で同時正答率がq以上になり、復号の条件から一問正答率のk乗がこの値です。従って一問正答率はq^(1/k)以上で第5回が適用できます。
+dが発散するなら一問の下限と符号の追加費用n⌈log₂ k⌉で主項は変わりません。次はkが増える場合を扱います。</pre></details><details id="q3-18" class="rawrec"><summary>18回　反復回数が増える場合の候補集合による下限</summary><pre>反復回数が増える場合の候補集合による下限
+固定dでM=C(n,d)とし、各列がちょうどd入力を持つ場合に限ります。大きさdの削除に対し、同じ集合を持つ列だけが失効します。一様独立なk回の検査から、各状態にはM問中高々E=⌊M(1−q^(1/k))⌋問しか誤らない記録が存在します。
+記録から各問で失効と答える列を列挙します。真の集合が相異なる状態に絞れば、正答した問の失効列は高々一つです。従って失効列が複数なら空に直しても正答を失いません。しかしEがn以上のときは真の集合の全てを誤る余地があります。次は一様検査と、実際に出現する集合から選ぶ検査を混合します。後者で見落としを抑えれば、各列で失効と答えた問の候補数の平均を利用して情報量を評価できます。</pre></details><details id="q3-19" class="rawrec"><summary>19回　増加する反復回数と記憶量の飽和点</summary><pre>増加する反復回数と記憶量の飽和点
+固定d、k→∞とします。各問を確率半分で全M集合から、残り半分で出現するn集合から一様に選べば、ある記録で全体の誤答数はO(M/k)、出現集合の誤答数はO(n/k)です。前回の修正後、各列の候補数をcⱼとすると総和はn+O(M/k)以下です。
+誤った出現集合の列をnビットで示し各集合を直接記す費用はO(n+(n/k)log₂ M)です。他の列は候補内の順位を記せばよく、対数の凹性から追加費用はn log₂(2+O(M/(kn)))+n以下です。相異なる集合の割当の対数はn log₂ M−O(n)以上なので下限はn min(log₂ M,log₂(nk))−o(n log n)です。全記録を正確に保存する方法と第4回の符号で誤り率を(1−q)/kにする方法から、上限も同じ主項になります。</pre></details><details id="q3-20" class="rawrec"><summary>20回　回答に応じて次の介入を変えても最小記憶量は変わらない</summary><pre>回答に応じて次の介入を変えても最小記憶量は変わらない
+初期状態に毎回戻し、復号が記録と現在の削除集合だけで決まるモデルで、過去の回答に応じて次の削除を選べる場合を考えます。選択者には記録そのものを公開しません。
+初期状態と選択者の乱数を固定し、仮に全回答が正しかったときに進む質問列を先に定めます。実際の実行で初めて誤答するまではこの列と同じ質問が続きます。従って全回答が正しい記録の集合は、先に定めた列を順番に与えて全問正解する記録の集合と一致します。早期終了も空の削除で埋められます。逆に固定列は常に選べるので両条件は有限のnでも同値です。
+以上から固定dでは、固定k回の主項はq^(1/(kd))n log₂ n、発散するk回ではn min(d log₂ n,log₂(nk))です。記録を直接観測できる場合には質問列が記録ごとに異なり、この証明は使えません。</pre></details><a href="#first">一覧に戻る</a></details><footer>自己参照の継続実験　／　9履歴 × 20記録　／　2026年12月30日（日本時間）　<a href="#top">先頭へ</a></footer></main><script>
+function reveal() {
+  const el=document.getElementById(location.hash.substring(1));
+  if (!el || el.tagName !== "DETAILS") return;
+  for (let p=el;p;p=p.parentElement) if (p.tagName === "DETAILS") p.open=true;
+  requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));
+}
+window.addEventListener("hashchange",reveal);
+window.addEventListener("load",reveal);
+document.addEventListener("click",event=>{const x=event.target.closest("a");if(x && x.hash===location.hash) reveal();});
+</script></body></html>

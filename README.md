@@ -14,6 +14,12 @@
 
 [APIによるDelayed Context追試（実験計画・実行方法）](experiments/api-delayed-context/)
 
+## [自分の方法を調べたAIは、その方法を選んだ理由まで調べるか](experiments/self-reference/)
+
+言語モデルで始めた9つの研究に、それぞれ自分の記録を返しながら100回まで続けてもらいました。20回までに4体が自分の使った方法を問いにしました。100回までに、自分が次の問いや方法をどう選ぶのかを研究対象にした例は、9体とも確認できませんでした。
+
+[初期観測と8件の実験](experiments/self-reference/) · [研究記録の抜粋](experiments/self-reference/examples.md) · [9体の判定根拠](experiments/self-reference/results/first.csv)
+
 ## [引用の誤りをたどるとき、自分の採点方法も疑えるか](experiments/citation-audit/)
 
 30報の合成引用網を使った4実験です。12回の再検査で、検査先を毎回選び直すと300系列中152系列で誤りの起点を特定しました。無作為に選ぶと42系列でした。
@@ -237,6 +243,7 @@ python -m venv .venv
 | 対象 | 実行する場所 | コマンド |
 |---|---|---|
 | 全体の検査 | ルート | `python tools/verify.py` |
+| [自己参照と研究方法の選択](experiments/self-reference/) | experiments/self-reference | `python -B check.py` で初期集計、8件のZIP、9履歴と全900件を照合 |
 | A〜FとQの全件再計算・14表の照合 | ルート | `python tools/verify.py --regenerate` |
 | v0.5 | ルート | `python reproduce.py` の後に `python check.py` |
 | [v0.6](v0.6/) | v0.6 | `python follow.py` |
