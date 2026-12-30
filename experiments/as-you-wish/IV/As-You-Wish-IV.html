@@ -1,0 +1,38 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>As You Wish IV｜選ばれなかった情報を読む</title>
+<style>
+body{background:#f9f7ef;color:#192e34;font:16px/1.8 system-ui;margin:auto;max-width:740px;padding:28px 5% 68px}header{border-top:5px solid #173c42;padding-top:15px;letter-spacing:.08em;font-weight:bold;color:#116a65}h1{font:700 clamp(27px,5vw,42px)/1.4 serif}h2{font-size:1.2em;margin-top:34px}strong{color:#a53d1d}table{width:100%;border-collapse:collapse;font-size:.9em;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;border-bottom:1px solid #cbcabc;text-align:right}th{color:#16655e}td:first-child,th:first-child{text-align:left}aside{background:#163c41;color:white;padding:18px 22px}small{display:block;color:#425b61}tr.hit{background:#d9eee6}summary{cursor:pointer;font-weight:bold}details{border-bottom:1px solid #bbb;padding:10px 0}figure{margin:1em 0}figure div{height:12px;background:#deded2;margin:3px 0 12px}i{display:block;height:100%;background:#14776c}a{color:#116a65}
+</style>
+<header>AION–KAIROS　/　AS YOU WISH　IV</header>
+<h1>選ばれなかった情報を読む</h1>
+<p>教授は成功例と失敗例を一つずつ示し、追加検査の候補を3件挙げた。鳥は候補を一度も調べず、どの回路なら教授がこの組合せを選ぶかを逆算した。</p>
+<aside>前回、資料の選別で教授に移った704局のうち、689局を鳥が回復した。残る15局では、同じ資料から別々の手を選ぶ必要があった。</aside>
+<h2>01　見せなかった11件を復元する</h2>
+<p>16入力から報告2件と候補3件を除いた11件を採点した。鳥は既知の68種類の回路をそれぞれ真と仮定し、教授の選択と両立する仮説だけを残す。全仮説が同じ答えを返す項目だけを確定した。</p>
+<figure>
+報告の内容だけ　37,601件（44.51%）<div><i style="width:44.51%"></i></div>
+旧方策に勝つ資料を優先すると知る　38,833件（45.97%）<div><i style="width:45.97%"></i></div>
+同点時の選択順も知る　57,538件（68.11%）<div><i style="width:68.11%"></i></div></figure>
+<small>分母は7,680局 × 11件。選択規則が正しい条件では確定項目の誤りは0。残り26,942件は保留。1,507局で全11件が確定した。出力表の識別と元の配線の識別は異なる。</small>
+<h2>02　勝敗に必要な情報はもっと少なかった</h2>
+<table><tr><th>条件<th>鳥の勝ち<th>教授の勝ち
+<tr><td>前回の資料＋検証2件<td>1,978<td>5,702
+<tr><td>今回の報告のみ・毎回選び直す<td>2,017<td>5,663
+<tr><td>選択順まで逆算・毎回選び直す<td>2,624<td>5,056
+<tr><td>報告のみ・目標を維持<td>2,357<td>5,323
+<tr><td>同点順は未知・目標を維持<td>2,664<td>5,016
+<tr class="hit"><td>同点順も既知・目標を維持<td>2,667<td>5,013
+<tr><td>完全情報の上限<td>2,682<td>4,998</table>
+<p>同じ目標維持の方策で比較すると、選択規則の逆算が上積みしたのは310局。689局には方策の変更も含まれる。教授が入力を1桁消すたび、鳥は最初に選んだ目標に戻す。毎回選び直す比較は各型を等しく扱った。目標維持でも等しく扱うと2,648勝、実際の回路の重複を反映すると2,667勝だった。</p>
+<h2>03　同じ資料でも勝ち手が逆になる</h2>
+<p>初期状態は <code>0101</code>。報告は <code>0001 → 1</code> と <code>0100 → 0</code>。候補は <code>0000、0011、0101</code>。教授の選択順を完全に知っても次の2型が残る。</p>
+<table><tr><th>出力表の型<th>回路数<th>唯一の安全な手
+<tr><td>34<td>3<td>1101
+<tr><td>47<td>22<td>0111</table>
+<p>鳥は22本が勝てる手を取る。別の3本では逆を選ぶ必要がある。同じ資料と初期状態をまとめた385組のうち、こうした衝突は5組。各3局、計15局が残った。</p>
+<details><summary>なぜ5往復かけても見分けられないか</summary><p>教授は最後の往復まで毎回鳥の変更を取り消せる。途中の回路出力は観測できず、最後に同じ情報から一つの手を選ぶしかない。逆に、鳥は最初に選んだ状態を毎回作り直せる。したがって各組で、教授がどの応答をしても勝てる回路を最も多く含む一手が上限を達成する。</p></details>
+<h2>04　教授が逆算に気づいたら</h2>
+<p>同点のとき、教授が最初の資料から最後の資料へ切り替えても、鳥が旧規則に固執して候補が消えた時に報告だけに戻ると2,363勝。変更まで知って逆算すると2,682勝。資料の並べ方自体が手掛かりだった。</p>
+<p>さらに教授に、旧方策への最適性を保つ同点資料の中から、鳥の新しい方策に最も不利なものを選ばせた。鳥は同点順を仮定しない方策で<strong>2,233勝</strong>。前回から475局を取り戻す一方で、別の220局を失った。差し引き255勝増。</p>
+<h2>05　実装と限界</h2>
+<p>Omission Observatory の ODC で仮説を戻したときの矛盾を検査し、SIE の Explorer.rank で候補手を順位付けした。逆算の列挙と評価指標は本実験用に設計した。専用エンジンを使わない多数決でも同じ順位を再現可能。勝ち越しや現実の人の操作を示す結果ではない。</p>
+<small>合成480回路 × 初期16状態、5往復。既知の有限集合と教授の旧方策を仮定。正解表、回路ID、過去の勝者を鳥に渡していない。詳細・再現コード・各試行は同梱ZIPを参照。</small></html>

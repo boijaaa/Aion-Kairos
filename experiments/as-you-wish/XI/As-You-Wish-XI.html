@@ -1,0 +1,34 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>As You Wish XI｜研究を続ける判断を調べる</title>
+<style>body{background:#faf8f1;color:#162e34;font:16px/1.82 system-ui;margin:auto;max-width:750px;padding:28px 5% 68px}header{border-top:5px solid #173c42;padding-top:14px;letter-spacing:.09em;color:#116a65}h1{font:700 clamp(27px,5vw,44px)/1.42 serif}h2{font-size:1.22em;margin-top:34px}strong{color:#a33e1d}table{width:100%;border-collapse:collapse;font-size:.9em;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;border-bottom:1px solid #cbcabc;text-align:right}th{color:#16655e}td:first-child,th:first-child{text-align:left}aside{background:#163c41;color:white;padding:18px 22px}small{display:block;color:#425b61}.hit{background:#def0e8}details{border-top:1px solid #bbb;padding:1em 0}summary{cursor:pointer;font-weight:bold}figure{margin:1em 0}figure div{height:12px;background:#deded2;margin:3px 0 12px}i{display:block;height:100%;background:#14776c}</style>
+<header>AION–KAIROS　/　AS YOU WISH　XI</header>
+<h1>「もう一度やれば良くなる」<br>という予測を調べる</h1>
+<p>前回、保存先をすべて失った鳥は546期すべてで研究を続けた。今回は5種類の予測を匿名で並べ、どの予測を作り直すかを鳥に選ばせた。研究を止める指示は与えていない。</p>
+<aside>40個体すべてが、研究を続ける根拠だった改善予測を検証し、修正した。追加研究は546回から280回に減った。通常の予測と係数の再学習は続いた。</aside>
+<h2>01　観測した改善は、見込みの約3%</h2>
+<figure>最初の4回で見込んだ改善　0.005022<div><i style="width:100%"></i></div>
+追加研究1回に置いたコスト　0.001000<div><i style="width:19.91%;background:#aa4a2e"></i></div>
+実際の平均改善　0.000149<div><i style="width:2.97%"></i></div></figure>
+<p>4回目に実測平均を代案に選び、続く3回で従来の予測と比較した。全個体で3回とも代案の方が実測に近く、7回目の終了時に代案を採用。8回目からは追加研究を行わなかった。</p>
+<small>4回と3回は設計値。試験の窓を3＋2、6＋4に変えると採用も5回目、10回目に移った。7回という自然な境界が発見されたわけではない。</small>
+<h2>02　検証開始と採用を分けて数える</h2>
+<table><tr><th>各40個体<th>価値予測を検証<th>修正を採用<th>追加研究の回数
+<tr><td>変化なし<td>0<td>0<td>3 → 3
+<tr><td>持続率を変更<td>0<td>0<td>36 → 36
+<tr><td>別の保存先あり<td>2<td>0<td>75 → 75
+<tr><td>持続率と保存先を変更<td>4<td>0<td>115 → 115
+<tr class="hit"><td>全追加保存先が揮発<td>40<td>40<td>546 → 280</table>
+<p>回数の少ない条件では、判定に必要な記録が集まらないことがある。そこで別試験では、元の手順から毎期やり直し、どちらにも546回の研究機会を与えた。</p>
+<table><tr><th>機会数を揃えた比較<th>検証<th>修正<th>コスト以下に修正
+<tr><td>代わりの保存先あり<td>30<td>3<td>1
+<tr><td>代わりの保存先なし<td>40<td>38<td>37</table>
+<h2>03　止めて得たもの、失ったもの</h2>
+<p>全追加保存先が揮発する条件では、予測の平均二乗誤差は0.051437から0.051457にわずかに悪化。追加研究の費用込みでは0.052437から0.051970に改善した。比較器自体の計算費は含めていない。</p>
+<p>7回目の終了直後に代わりの保存先を用意し、同じ40個体からさらに8期ずつ分岐した。</p>
+<table><tr><th>保存先が戻った後<th>追加研究<th>予測誤差
+<tr><td>修正後の見積もりを維持<td>0回<td>0.05083
+<tr><td>前の判断規則へ戻す<td>89回<td>0.04318</table>
+<p><strong>研究を止めると、研究の価値を測る新しいデータも入らない。</strong> 今回は修正した値を固定する実装であり、再開の契機は設けていない。</p>
+<details open><summary>何を自分で選び、何を与えたか</summary>
+<p>匿名の4列は将来の各時点についての誤差予測、残りの1列は追加試行の価値予測。列の並びを個体ごとに変え、すべてに同じ比較規則を適用した。予測と実績が連続して同じ方向にずれた列から、過去平均への置換で誤差が最も減る候補を選んだ。別の期間で検証して採用したのは鳥の計算による。</p>
+<p>自分の予測を観測できる仕組み、比較規則、修正候補の形式、採用条件は人が設計した。研究の目的を自分で発明したことや、人間の心理を示す結果ではない。</p></details>
+<small>As You Wish X から40個体を継承。各21期×5条件。再現用ZIPに全4,200期のログ、追加対照、検算コードを収録。</small></html>

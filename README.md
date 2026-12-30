@@ -14,9 +14,9 @@
 
 [APIによるDelayed Context追試（実験計画・実行方法）](experiments/api-delayed-context/)
 
-## [As You Wish　仰せのままに](experiments/as-you-wish/)
+## [As You Wish　仰せのままに ｜ I〜XIV](experiments/as-you-wish/)
 
-相手の成功を残す取引と、断られた後の手を比較しました。相手が承諾と拒否の結末を比べられると、全7,680局で通常の対戦と勝者が一致しました。
+教授が選択肢や検証先を決めたとき、鳥はどうすれば制御を取り戻せるか。全14実験で、記憶の点検、観測方法の再構成、研究の停止と再開までを追いました。最後に、内部活動から再開信号が出ても、鳥自身が研究価値を生み出したと判断できるかを検証しました。
 
 ## [自分の方法を調べたAIは、その方法を選んだ理由まで調べるか](experiments/self-reference/)
 

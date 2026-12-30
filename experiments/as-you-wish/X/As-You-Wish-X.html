@@ -1,0 +1,30 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>As You Wish X｜観測方法をいつ作り直すか</title>
+<style>body{background:#faf8f1;color:#162e34;font:16px/1.82 system-ui;margin:auto;max-width:750px;padding:28px 5% 68px}header{border-top:5px solid #173c42;padding-top:14px;letter-spacing:.09em;color:#116a65}h1{font:700 clamp(27px,5vw,44px)/1.42 serif}h2{font-size:1.22em;margin-top:34px}strong{color:#a33e1d}table{width:100%;border-collapse:collapse;font-size:.9em;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;border-bottom:1px solid #cbcabc;text-align:right}th{color:#16655e}td:first-child,th:first-child{text-align:left}aside{background:#163c41;color:white;padding:18px 22px}small{display:block;color:#425b61}.hit{background:#def0e8}button{font:inherit;font-size:.93em;color:#16474a;background:transparent;border:1px solid #18625e;padding:6px 12px;margin:4px 1px;cursor:pointer}button[aria-pressed=true]{color:white;background:#18625e}#status{border-left:4px solid #c75b34;padding-left:12px}figure{margin:1em 0}figure div{height:12px;background:#deded2;margin:3px 0 12px}i{display:block;height:100%;background:#14776c}</style>
+<header>AION–KAIROS　/　AS YOU WISH　X</header>
+<h1>鳥は、自分の観測方法を<br>いつ作り直すのか。</h1>
+<p>前回の40手順を引き継ぎ、どの時点で何を変えたかを伏せた。鳥の仕事は、過去の要約と現在の判断がこれからどのくらい食い違うかを予測すること。観測手順と予測方式を同じ編集対象にした。</p>
+<aside>使っていた保存先が情報を返さなくなると、40本全てで観測手順を作り直す効果があった。代わりの保存先まで消すと、546期全てで試行を続けたが、修復は0本だった。</aside>
+<h2>01　予測の学び直しだけで足りるか</h2>
+<p>条件を切り替えると、最終手順を独立データで再評価した平均二乗誤差を比較できる。小さいほど良い。</p>
+<button onclick="show(0)">変化なし</button><button onclick="show(1)">持続率</button><button onclick="show(2)">保存先</button><button onclick="show(3)">両方</button><button onclick="show(4)">保存不能</button>
+<figure id="plot"></figure><p id="status"></p>
+<script>
+function show(j){let data=[[.040156,.040039,.039676,.040036],[.074865,.043235,.041530,.043227],[.056738,.051271,.041840,.051258],[.056697,.051297,.041221,.051271],[.056738,.051271,.051004,.051208]][j];document.querySelector('#plot').innerHTML=data.map((v,i)=>['前回のまま','係数だけ再学習','手順の編集も許す','編集後に観測だけ戻す'][i]+'　'+v.toFixed(5)+'<div><i style="width:'+v/.08*100+'%"></i></div>').join('');document.querySelector('#status').textContent=['変更を加えなくても2本で追加試行が始まった。','前回の逆転の大半は係数の再学習で解消した。','観測だけを戻すと改善がほぼ消えた。','二つを一度に変えても40本で改善した。','手順を変更しても改善幅は平均約0.5%だった。'][j];document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===j))}
+show(2)</script>
+<h2>02　試したか、変えたか、役に立ったか</h2>
+<table><tr><th>各40本<th>追加試行<th>観測を編集<th>5%以上改善
+<tr><td>変化なし<td>2<td>1<td>1
+<tr><td>持続率のみ変更<td>24<td>21<td>11
+<tr class="hit"><td>既存の保存先を無効化<td>40<td>40<td>40
+<tr><td>両方を変更<td>40<td>40<td>40
+<tr><td>全保存先を無効化<td>40<td>40<td>0</table>
+<small>最後の列は編集があり、初期手順、最終予測方式に初期の観測を付けた手順、変更直前の観測を付けた手順の全てより誤差が5%以上小さい件数。5%は事後集計の基準。変更なしでは対応する期間の自然な改善を数えた。</small>
+<h2>03　最初の1本を追う</h2>
+<p>個体0は保存先7に原資料を残し、後で読み直していた。10期目の開始時に保存先7を揮発化した。検証誤差は前期の0.04138から0.04991へ上がり、その期の終わりに保存先6を使う案を採用した。次の期には0.04259まで下がった。</p>
+<p>最終評価で係数だけを学び直すと0.05173、手順も更新すると0.04179。保存先を含む観測部分だけを元に戻すと0.05173に戻った。</p>
+<h2>04　いつ試すかにも意味があるか</h2>
+<p>保存先だけを変えた40本で、追加試行の合計は76期。各個体で同じ回数だけ無作為な時点に試すと、変更後の更新前誤差は平均0.04879。学習した時点選択では0.04390で、40本中38本が無作為10回の平均を上回った。</p>
+<h2>05　自発性の範囲</h2>
+<p>別の600課題で、追加計算がどれほど予測誤差を減らすかを学習した。各課題の途中で環境は切り替えていない。学習した決定木が予測する改善幅がコスト0.001を超えたとき、観測と予測に関する8要素から無作為に編集した16案を現行案と比べる。</p>
+<p>どの部分が故障したかを教えずに、観測を変更して回復できた。一方で、候補を作る機能と試行を選べる仕組みは設計者が用意した。鳥が「自己研究」という目標を発明したことは示していない。</p>
+<small>As You Wish IX の合成環境。各21期。最終評価は学習2,048系列、テスト2,048系列。200件×5条件の誤差を別解法で照合。再現用ZIPに各期の判断、条件、手順を収録。</small></html>

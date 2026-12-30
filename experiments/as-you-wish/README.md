@@ -1,4 +1,40 @@
-# As You Wish　仰せのままに
+# As You Wish　仰せのままに ｜ I〜XIV
+
+**鳥が自分で選んだとき、何を選べるかは誰が決めていたのか。** 教授と鳥の対戦から始め、検証先、記憶、観測方法、最後に研究を続ける判断まで、順に調べた。
+
+I〜V は選択肢と情報源、VI〜X は記憶と観測、XI〜XIV は研究の停止と再開を扱う。各段階で課題や与えた機能が異なるため、勝率・識別率・再開率を同じ尺度で比較することはできない。
+
+| 実験 | 主な結果 | 再現用 |
+|---|---|---|
+| [I　相手の成功を残す取引](#part-i) | 承諾と拒否の結末を比較できると、全7,680局で通常対戦と勝者が一致した。 | [コード](as_you_wish.py) |
+| [II　二択を断るか、別の手を作るか](II/) | パスでは戻らなかった288局を、提示外の手で全て取り戻した。 | [ZIP](As-You-Wish-II.zip) ・ [HTML](II/As-You-Wish-II.html) |
+| [III　検証先を誰が選ぶか](III/) | 虚偽がなくても704局が教授側に移った。鳥が検証先を自由に選ぶと全て戻った。 | [ZIP](As-You-Wish-III.zip) ・ [HTML](III/As-You-Wish-III.html) |
+| [IV　提示されなかった情報を読む](IV/) | 選び方の逆算で704局中689局を回復。残る15局では資料だけで手が決まらない。 | [ZIP](As-You-Wish-IV.zip) ・ [HTML](IV/As-You-Wish-IV.html) |
+| [V　選別の目的はどこまで読めるか](V/) | 13系統で目的を推定したが、2〜5往復の先読みは同じ資料を選んだ。 | [ZIP](As-You-Wish-V.zip) ・ [HTML](V/As-You-Wish-V.html) |
+| [VI　記憶が今の判断を疑う](VI/) | 目的が不変のとき、記憶が先に異議を出した803系列中802系列で現在の判断に誤りがあった。 | [ZIP](As-You-Wish-VI.zip) ・ [HTML](VI/As-You-Wish-VI.html) |
+| [VII　変わったのは世界か、記憶か、自分か](VII/) | 過去の要約と今の判断だけでは三つの原因を分離できなかった。 | [ZIP](As-You-Wish-VII.zip) ・ [HTML](VII/As-You-Wish-VII.html) |
+| [VIII　観測経路を組み立てる](VIII/) | 追加経路を二つまで作れると、40回中37回で4状態を識別できた。 | [ZIP](As-You-Wish-VIII.zip) ・ [HTML](VIII/As-You-Wish-VIII.html) |
+| [IX　将来の食い違いだけを予測する](IX/) | 変化の持続時間が異なる条件で、40回中37回が保存した原資料を読み直した。 | [ZIP](As-You-Wish-IX.zip) ・ [HTML](IX/As-You-Wish-IX.html) |
+| [X　観測方法が盲点になったとき](X/) | 代替保存先があれば40手順全てで観測方法の再構成が有効だった。 | [ZIP](As-You-Wish-X.zip) ・ [HTML](X/As-You-Wish-X.html) |
+| [XI　研究を続ける判断を検証する](XI/) | 40個体全てが改善予測を修正し、追加探索は546回から280回に減った。 | [ZIP](As-You-Wish-XI.zip) ・ [HTML](XI/As-You-Wish-XI.html) |
+| [XII　研究を止めた鳥はいつ戻るか](XII/) | 最良の記録を残すと39.99%が再開。回復の有無で再開時点は変わらなかった。 | [ZIP](As-You-Wish-XII.zip) ・ [HTML](XII/As-You-Wish-XII.html) |
+| [XIII　成功を忘れた鳥](XIII/) | 失敗の差を価値に変える比較器を加えると、40羽中1羽が再開条件を満たした。 | [ZIP](As-You-Wish-XIII.zip) ・ [HTML](XIII/As-You-Wish-XIII.html) |
+| [XIV　研究価値を自分で作れるか](XIV/) | 読み出し位置で信号率が13.51〜97.50%に変化。損失を定数にしてもほぼ同じだった。 | [ZIP](As-You-Wish-XIV.zip) ・ [HTML](XIV/As-You-Wish-XIV.html) |
+
+### 結果の読み方
+
+XI で止まったのは追加探索で、通常の予測更新は続く。XII では [Shanti の Yada](https://github.com/boijaaa/shanti-shanti-shanti/tree/main/experiments/yada/Yada-Experiment) の学習済み規則に、記録から期待値を作る仕組みを加えた。再開まで外界から入力がないので、環境の回復を検知することはできない。
+
+XIII と XIV が直接測ったのは再開条件の成立まで。XIV で内部活動を数値として読む位置と費用の閾値は実験者が決めた。**鳥が研究する価値を自分で作ったとは確認できなかった。**
+
+### 再現方法
+
+II〜XIV は各行の ZIP を個別に展開し、同梱の README に従って実行する。入力データ・結果表を含む完全版は ZIP に収録した。各フォルダはコード閲覧用。HTML はダウンロードしてブラウザで開ける。
+
+<a id="part-i"></a>
+
+## I　相手の成功を残す取引
+
 
 相手の成功を残す取引を提案し、断られたときにも別の手を使えたら、勝てる局面は増えるか。
 

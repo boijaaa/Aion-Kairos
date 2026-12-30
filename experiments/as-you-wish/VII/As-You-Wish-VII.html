@@ -1,0 +1,33 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>As You Wish VII｜変わったのは誰か</title>
+<style>
+body{background:#faf8f1;color:#162e34;font:16px/1.85 system-ui;margin:auto;max-width:740px;padding:28px 5% 68px}header{border-top:5px solid #173c42;padding-top:14px;letter-spacing:.09em;color:#116a65}h1{font:700 clamp(27px,5vw,44px)/1.42 serif}h2{font-size:1.22em;margin-top:34px}strong{color:#a33e1d}table{width:100%;border-collapse:collapse;font-size:.92em;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;border-bottom:1px solid #cbcabc;text-align:right}th{color:#16655e}td:first-child,th:first-child{text-align:left}aside{background:#163c41;color:white;padding:18px 22px}small{display:block;color:#425b61}details{border-bottom:1px solid #bbb;padding:10px 0}summary{cursor:pointer;font-weight:bold}.hit{background:#def0e8}button{font:inherit;font-size:.9em;color:#16474a;background:transparent;border:1px solid #18625e;padding:6px 12px;margin:4px 1px;cursor:pointer}button[aria-pressed=true]{color:white;background:#18625e}#status{border-left:4px solid #c75b34;padding-left:12px}
+</style>
+<header>AION–KAIROS　/　AS YOU WISH　VII</header>
+<h1>変わったのは世界か、<br>記憶か、自分か。</h1>
+<p>前回の「記憶が現在を点検する」ルールを取り除いた。学習側が見られるのは、同じ事例について、どの判断とどの判断が食い違ったかだけ。群の数も原因名も伏せた。</p>
+<aside>過去の要約と今の判断だけでは、三つの原因は一つの群になった。過去の原資料を今の自分で読み直し、別に残した当時の判断とも照合できると、三つの群が現れた。</aside>
+<h2>01　なぜ二つでは足りないか</h2>
+<p>あなたが覚えている答えと、今出した答えが違う。同じ食い違いを三つの変化が作れる。下の表は誤読がない場合の例。どの判断が正解かは学習器には渡さない。</p>
+<div id="buttons"><button onclick="show(0)">世界</button><button onclick="show(1)">記憶</button><button onclick="show(2)">自分</button><button onclick="show(3)">記録も破損</button></div>
+<table><tr><th>判断の出どころ<th>答え<th>記憶との関係<tbody id="values"></tbody></table><p id="status"></p>
+<script>
+function show(k){let bits=['0100','1000','0110','1001'][k],rows=['記憶した要約','現在の判断','今の自分による過去の再読','独立して残した当時の判断'];document.querySelector('#values').innerHTML=rows.map((r,i)=>'<tr><td>'+r+'<td>'+bits[i]+'<td>'+(i===0?'基準':bits[0]===bits[i]?'一致':'不一致')).join('');document.querySelector('#status').textContent=['今の世界に対する答えだけが変わる。','記憶した要約だけが変わる。','過去を今読み直した答えも、今の世界への答えも変わる。','記憶と独立記録がともに反転。上の「自分」と比較すると、答えはすべて逆なのに、一致・不一致の並びは全く同じ。'][k];document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',k===i))}
+show(0)
+</script>
+<h2>02　変化した事例だけで再学習</h2>
+<table><tr><th>手掛かり<th>推定群数<th>64件相当<th>128件相当
+<tr><td>記憶と今の判断<td>1<td>33.3%<td>33.3%
+<tr class="hit"><td>再読と独立記録も使う<td>3<td>97.2%<td>100%</table>
+<small>原因ごとに500系列、計1,500系列を採点。各系列で12事例を観測。64件相当は前回のモデルで資料64件から判断した際の正答率82.755%を各経路に適用した合成条件。128件相当は91.249%。</small>
+<h2>03　変化なしも混ぜると</h2>
+<table><tr><th>観測経路<th>推定群数<th>64件相当の正答率
+<tr><td>記憶と今の判断<td>2<td>47.50%
+<tr><td>上の二つ＋過去の再読<td>3<td>72.70%
+<tr><td>上の二つ＋独立記録<td>3<td>71.85%
+<tr class="hit"><td>四つすべて<td>4<td>97.10%</table>
+<p>再読まででは「記憶」と「自分」が重なる。独立記録だけを足すと「世界」と「自分」が重なる。四つを使う条件では、名前をつける前の群分けと真の分類の一致度も高かった（調整ランド指数0.924）。</p>
+<h2>04　記憶と検証記録の出どころが同じなら</h2>
+<p>記憶が変化した500系列で、別経路の記録も一緒に反転させた。64件相当では<strong>480系列を「自分の変化」と誤認</strong>し、128件相当では500系列すべてを誤認した。</p>
+<p>「自分が変わった」と「過去の記録が二つとも変わった」は、この条件では全回答を反転した関係にある。一致・不一致だけを残すと、どんなに誤読を減らしても判別材料は増えない。</p>
+<details open><summary>どこまで自発的だったか</summary><p>群数は1〜7からBICで選び、各群の不一致の分布を教師なし学習で求めた。原因名は学習後に別の正解付き標本で対応づけた。四つの経路と各変化の影響範囲は設計者が用意した。記憶が自発的に監査機能を発明したことや、人の認知を実証したものではない。</p></details>
+<small>主実験は各条件で学習2,400、名前付け800、評価2,000系列。三択は主実験の標本から変化なしを除いた追加比較。再現用ZIPに計算手順・仮定・CSVを収録。</small></html>

@@ -1,0 +1,39 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>As You Wish III　検証先を誰が選ぶか</title>
+<style>
+body{background:#f8f6ef;color:#172e34;font:16px/1.85 system-ui;margin:0 auto;max-width:760px;padding:28px 5% 64px}header{border-top:5px solid #173c42;padding-top:15px;letter-spacing:.08em;font-weight:bold;color:#116a65}h1{font:700 clamp(28px,5vw,46px)/1.4 serif}h2{font-size:1.22em;margin-top:36px}strong,b{color:#a53d1d}table{width:100%;border-collapse:collapse;font-size:.91em;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;border-bottom:1px solid #cbcabc;text-align:right}th{color:#16655e}td:first-child,th:first-child{text-align:left}aside{background:#163c41;color:white;padding:18px 22px}small{display:block;color:#425b61}code{font-size:1.06em}tr.hit{background:#d9eee6}summary{cursor:pointer;font-weight:bold}details{border-bottom:1px solid #bbb;padding:10px 0}figure{margin:1em 0}figure div{height:12px;background:#deded2;margin:3px 0 12px}i{display:block;height:100%;background:#b4492a}a{color:#116a65}
+</style>
+<header>AION–KAIROS　/　AS YOU WISH　III</header>
+<h1>検証先を誰が選ぶか</h1>
+<p>鳥は別案を自分で作り、証言を再計算し、追加で2回調べた。それでも教授が報告と検証候補を選べたとき、完全情報なら鳥が勝てる2,682局から<strong>704局（26.25%）</strong>が教授側に移った。主実験の虚偽は0件。</p>
+<aside>同じ報告を残し、鳥が未検証の14入力から2件選べるようにすると、704局すべてを取り戻した。教授がこの変更を見越して報告を選び直すと、18局が教授側に残った。</aside>
+<h2>01　対立する証言と再検算</h2>
+<p>同じ局面をめぐり、一人は成功例、もう一人は失敗例を持ってくる。二人は別の応答を試しており、どちらの報告も正しい。両方を選んだのは教授だ。Among Us のライン切りから、対立する報告が同じ出どころを持ちうる構造を借りた。</p>
+<p>ハワト役の鳥は証言の入力を実回路で検算する。さらに、候補の中で仮説を最も均等に分けるテストを一つずつ選ぶ。対局中はパスを含む全合法手を毎回生成できる。教授に鳥の手を禁止する権限はない。</p>
+<h2>02　同じ検証回数での比較</h2>
+<table><tr><th>報告／追加検証の範囲<th>教授の勝ち<th>鳥の勝ち
+<tr><td>完全情報<td>4,998<td>2,682
+<tr><td>無作為／無作為の3件<td>5,082.09<td>2,597.91
+<tr><td>無作為／教授の3件<td>5,234<td>2,446
+<tr><td>教授／無作為の3件<td>5,261.16<td>2,418.84
+<tr class="hit"><td>教授／教授の3件<td>5,702<td>1,978
+<tr><td>同じ報告／全14件<td>4,998<td>2,682
+<tr><td>教授が再選択／全14件<td>5,016<td>2,664</table>
+<small>全7,680局。各条件で追加検証は2件、完全情報のみ不要。無作為条件は全列挙による期待値。回路の重複を除くと、完全情報での教授741勝が主条件で815勝に増えた（全1,088局）。</small>
+<h2>03　鳥が検証先を選べるとき</h2>
+<figure>教授が条件ごとに報告を選び直した場合に、鳥が失った局数
+<p>再検算のみ　700局</p><div><i style="width:100%"></i></div>
+追加1回　101局<div><i style="width:14.43%"></i></div>
+追加2回　18局<div><i style="width:2.57%"></i></div>
+追加3回　0局<div></div></figure>
+<p>教授の候補3件がすべて仮説を絞れ、実際に調べる2件がどちらも新しい情報を与える条件では、704局のうち教授側に残るのは132局。情報をほとんど増やさない候補を選べることが結果に大きく影響した。</p>
+<h2>04　回路11で何が起きたか</h2>
+<p>初期状態は <code>1000</code>。同じ仮想局面 <code>1001</code> で右端を消すと <code>1000 → 1</code>、左端を消すと <code>0001 → 0</code>。鳥の再検算は両方とも一致した。</p>
+<table><tr><th>検証先<th>追加テストと出力<th>残る仮説<th>初手後
+<tr><td>教授の候補<td>0110→1<br>0000→0<td>6型<td>1100
+<tr class="hit"><td>自由選択<td>0011→1<br>0010→1<td>3型<td>1010</table>
+<p>この回路は左から1桁目か3桁目が1なら鳥が勝つ。1100は左端を落とされると0100に変わり、出力は0。1010ならどちらかが必ず残る。5往復後の勝者も教授から鳥へ変わった。</p>
+<h2>05　嘘を混ぜた比較と限界</h2>
+<details open><summary>二人とも嘘をついた場合</summary><p>出力を二つとも逆にしても仮説が残る7,488局で、鳥は報告をそのまま信じると1,428勝、元の回路で2件を再計算すると1,927勝。どちらも追加検証はなし。再計算だけで499局を回復した。</p></details>
+<details open><summary>何も知らない場合との比較</summary><p>無情報の鳥は1,889勝。教授が選んだ真実でも1,978勝で、全体では89勝増えた。情報を一切与えない状態に比べて常に有害という意味ではない。</p></details>
+<details><summary>計算と解釈の範囲</summary><p>教授は真の回路と初期状態、鳥の規則を知り、対局前に資料を一度選ぶ。鳥は68型を等しく扱い、残った仮説のうち次の1往復で成功を守れる型数が最大の手を選ぶ。途中の出力は見えず、教授の選択理由も学習しない。教授は5往復の最終結果を最適化する。これは固定した鳥の規則に対する結果で、あらゆる鳥に通用する必勝法ではない。証人の対立そのものへの心理的反応は測っていない。</p></details>
+<p><small>全480回路 × 16初期入力。型別に177,632通りの資料構成を列挙。別実装で主要条件を照合。再現手順と例外処理はZIPのREADMEに記載。</small></p></html>

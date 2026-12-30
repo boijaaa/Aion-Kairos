@@ -1,0 +1,41 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>As You Wish VIII｜失敗から観測経路を組み立てる</title>
+<style>
+body{background:#faf8f1;color:#162e34;font:16px/1.85 system-ui;margin:auto;max-width:740px;padding:28px 5% 68px}header{border-top:5px solid #173c42;padding-top:14px;letter-spacing:.09em;color:#116a65}h1{font:700 clamp(27px,5vw,44px)/1.4 serif}h2{font-size:1.22em;margin-top:34px}strong{color:#a33e1d}table{width:100%;border-collapse:collapse;font-size:.9em;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;border-bottom:1px solid #cbcabc;text-align:right}th{color:#16655e}td:first-child,th:first-child{text-align:left}aside{background:#163c41;color:white;padding:18px 22px}small{display:block;color:#425b61}.hit{background:#def0e8}button{font:inherit;font-size:.93em;color:#16474a;background:transparent;border:1px solid #18625e;padding:6px 12px;margin:4px 1px;cursor:pointer}button[aria-pressed=true]{color:white;background:#18625e}#status{border-left:4px solid #c75b34;padding-left:12px}
+</style>
+<header>AION–KAIROS　/　AS YOU WISH　VIII</header>
+<h1>失敗した鳥は、<br>何を残すようになったか</h1>
+<p>初めに鳥が見られるのは、過去の要約と現在の判断の食い違いだけ。世界・記憶・自分の変化、または変化なしの四択で、どのボタンがどの原因かも知らない。押した後は当たりか外れかだけが返る。</p>
+<aside>追加経路を二つまで組めると、40回中37回で4状態を区別できる手順が残った。前回と同じ方法を作ったのは10回。別の27回は、記憶と一緒に変わる記録も役立てていた。</aside>
+<h2>01　未知の事例での正答率</h2>
+<table><tr><th>手順の選び方<th>32件相当<th>64件相当<th>128件相当
+<tr><td>追加なし<td>40.31%<td>47.08%<td>49.72%
+<tr><td>手順を無作為に選ぶ<td>47.31%<td>56.24%<td>58.99%
+<tr><td>1経路を追加<td>57.36%<td>68.37%<td>71.81%
+<tr class="hit"><td>2経路まで探索<td>78.86%<td>94.80%<td>98.04%
+<tr><td>独立保存なしで再探索<td>60.87%<td>71.87%<td>74.82%</table>
+<small>学習は64件相当。件数は前回の二値判断精度に対応するノイズ水準。40探索 × 各2,000テスト系列。1系列12事例。全条件でボタンの意味は正誤から学ぶ。</small>
+<h2>02　残った三つの解</h2>
+<table><tr><th>実行後に読み解いた手順<th>探索回数<th>64件相当
+<tr><td>独立した当時の判断＋独立した原資料を再読<td>10<td>96.27%
+<tr><td>独立した当時の判断＋記憶と連動する原資料を再読<td>14<td>96.98%
+<tr class="hit"><td>独立した原資料と記憶連動の原資料を両方再読<td>13<td>96.40%
+<tr><td>4状態が分離しない手順<td>3<td>—</table>
+<p>37通りすべてで、追加経路をどちらか一つ消すと区別できる分布は3種類に減った。これはノイズを外して入力の全組合せを調べた結果。</p>
+<h2>03　変わる記録が役立つ理由</h2>
+<p>二つの原資料を今の自分が読み直す解を例にする。片方は要約と一緒に変わる。もう片方は元の状態を保つ。両者の読みが違えば、記録の変化を検出できる。</p>
+<div><button onclick="show(0)">変化なし</button><button onclick="show(1)">世界</button><button onclick="show(2)">記憶</button><button onclick="show(3)">自分</button></div>
+<table><tr><th>観測<th>値<th>過去の要約と比較<tbody id="values"></tbody></table><p id="status"></p>
+<script>
+function show(k){let bits=['0000','0100','1001','0111'][k],rows=['過去の要約','現在の判断','独立した記録を再読','連動する記録を再読'];document.querySelector('#values').innerHTML=rows.map((r,i)=>'<tr><td>'+r+'<td>'+bits[i]+'<td>'+(i===0?'基準':bits[0]===bits[i]?'一致':'不一致')).join('');document.querySelector('#status').textContent=['全ての判断が一致する。','現在の世界についての判断だけが違う。','二つの再読が食い違う。要約と連動する方も一緒に反転する。','二つの再読は一致し、今の判断とも一致する。過去の要約だけが違う。'][k];document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',k===i))}
+show(2)
+</script>
+<small>ノイズなし、固定的な反転をそろえた説明例。原因名と規則は実験後の解釈。</small>
+<h2>04　そもそも保存を選ぶか</h2>
+<p>主実験は追加経路に必ず保存先を含む。そこで現在の情報だけを加工する選択も可能にし、別の40回で再探索した。</p>
+<table><tr><th>選択方法<th>保存なし<th>1経路保存<th>2経路保存<th>正答率
+<tr><td>無作為<td>14<td>18<td>8<td>54.75%
+<tr class="hit"><td>成績で選択<td>0<td>16<td>24<td>82.50%</table>
+<p>保存を使う手順は40回すべてで選ばれた。4状態を区別できたのは17回。記録を残すことと、必要な違いが残る形で記録することには差があった。</p>
+<h2>05　どこまで自発的か</h2>
+<p>判断・反転・保存・読み出しの機能と、性質を伏せた8つのスロットを用意した。手順は最大48候補から正誤成績を使って選択した。正解の原因名、独立保存の指示、再読するという指示は与えていない。記録装置の発明や、自分を監査する目的そのものの獲得は検証していない。</p>
+<small>As You Wish VII の較正値を使った人工モデル。再現コード、観測手順、経路除去の検査はZIPに収録。</small></html>

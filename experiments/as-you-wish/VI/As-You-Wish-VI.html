@@ -1,0 +1,32 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>As You Wish VI｜記憶が先に疑う</title>
+<style>
+body{background:#faf8f1;color:#162e34;font:16px/1.82 system-ui;margin:auto;max-width:740px;padding:28px 5% 68px}header{border-top:5px solid #173c42;padding-top:14px;letter-spacing:.09em;color:#116a65}h1{font:700 clamp(27px,5vw,44px)/1.4 serif}h2{font-size:1.22em;margin-top:34px}strong{color:#a33e1d}table{width:100%;border-collapse:collapse;font-size:.9em;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;border-bottom:1px solid #cbcabc;text-align:right}th{color:#16655e}td:first-child,th:first-child{text-align:left}aside{background:#163c41;color:white;padding:18px 22px}small{display:block;color:#425b61}details{border-bottom:1px solid #bbb;padding:10px 0}summary{cursor:pointer;font-weight:bold}button{background:#fff;color:#133e40;border:1px solid #226460;padding:10px;cursor:pointer}button[aria-pressed=true]{color:white;background:#165957}.trace{display:grid;grid-template-columns:5em repeat(12,1fr);gap:2px;align-items:center;margin:16px 0;font-size:clamp(10px,2.7vw,14px)}.trace span{text-align:center;background:#e8e6dc;padding:6px 0}.trace .m{background:#a44222;color:white}.trace .b{background:#16655e;color:white}
+</style>
+<header>AION–KAIROS　/　AS YOU WISH　VI</header>
+<h1>記憶が先に今の鳥を疑う</h1>
+<p>鳥は新しい資料から教授の狙いを読む。記憶は保存していた別の資料を開き、今の鳥の読み方で過去を説明できるかを確かめる。鳥も新しい資料で、記憶の読み方が今も通用するかを確かめる。</p>
+<aside>教授の目的が変わらないとき、記憶が先に異議を出した803系列のうち802系列で、今の鳥が実際に誤っていた。教授が目的を変えた場合は、518系列のうち517系列で今の鳥が正しかった。</aside>
+<h2>01　どちらが先に異議を出したか</h2>
+<table><tr><th>条件<th>記憶先行<th>鳥先行<th>同時<th>双方沈黙
+<tr><td>変化なし<td>803<td>260<td>55<td>882
+<tr><td>鳥の読み方を反転<td>842<td>503<td>50<td>605
+<tr><td>教授の目的を反転<td>518<td>1,046<td>374<td>62</table>
+<small>各2,000系列 × 12回。両判定は同時。もう一方が最後まで異議を出さない場合も先行に含めた。変化なしで後に鳥も記憶を疑ったのは803系列中122系列、教授が変わった場合は518系列中511系列。</small>
+<h2>02　警告が出た回を追う</h2>
+<button id="s" onclick="show(0)">教授は同じ</button> <button id="c" onclick="show(1)">教授が変化</button>
+<div id="plot" class="trace"></div><p id="note"></p>
+<script>
+function show(k){const a=k?['011111101111','000001100001']:['001010000011','000000000010'];let html='回';for(let i=1;i<=12;i++)html+='<span>'+i+'</span>';a.forEach((v,j)=>{html+=j?'鳥の異議':'記憶の異議';for(const n of v)html+=n==='1'?'<span class="'+(j?'b':'m')+'">●</span>':'<span>·</span>'});document.getElementById('plot').innerHTML=html;document.getElementById('note').textContent=k?'系列5。教授は鳥を助ける方に転じた。記憶は2回目から正しい判断を疑い、6回目に鳥が古い解釈に異議を出した。':'系列6。教授は鳥の勝ちを減らす方針を維持。記憶は3回目に鳥の誤読を指摘した。鳥が記憶に異議を出したのは11回目で、この回は双方が互いを疑った。';['s','c'].forEach((id,i)=>document.getElementById(id).setAttribute('aria-pressed',i===k))}
+show(0)
+</script>
+<small>過去の目的が「鳥の勝ちを減らす」だった実例。●はその回に異議を出したことを示す。時系列から異議の因果関係は推定できない。</small>
+<h2>03　記憶だけが異議を出したら従うか</h2>
+<table><tr><th>目的の判定正答率<th>今の鳥に従う<th>記憶だけが異議なら従う
+<tr><td>変化なし<td>74.78%<td>85.10%
+<tr><td>鳥の読み方を反転<td>25.22%<td>56.49%
+<tr><td>教授の目的を反転<td>75.20%<td>56.23%</table>
+<p>記憶からの警告は「今の説明を過去の資料に当てはめると合わない」という情報を与える。教授が変わった直後には、その食い違いこそ正しい反応になりうる。</p>
+<h2>04　記憶の資料が多いから先行するのか</h2>
+<p>主実験では過去の判断を256件、現在の判断を32件から作った。別標本でどちらも32件に揃え、検査用の過去資料を固定すると、変化なしでは記憶先行636件、鳥先行615件。過去の検査資料を毎回替えると1,049件対515件。記憶が先行する頻度は、どれだけ覚え、どの記録を読み返すかで変わる。</p>
+<details><summary>条件と解釈の範囲</summary><p>旧実験の68型と16初期状態を等確率で使った。現在と過去の検査用資料は推定用とは別に各32件。どちらも相手の説明より自分の説明の尤度が3倍を超えたときだけ異議を出す。現在の読みは各回独立。過去の判断と検査資料は主実験中、固定した。二方向の検査機構を実装した合成実験であり、記憶が自発的に主体になったことや人間の心理は検証していない。</p></details>
+</html>

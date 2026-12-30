@@ -1,0 +1,33 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>As You Wish V｜選ばれた資料から目的を読む</title>
+<style>
+body{background:#faf8f1;color:#162e34;font:16px/1.83 system-ui;margin:auto;max-width:730px;padding:26px 5% 66px}header{border-top:5px solid #173c42;padding-top:14px;letter-spacing:.09em;font-weight:650;color:#116a65}h1{font:700 clamp(28px,5vw,43px)/1.4 serif}h2{font-size:1.22em;margin-top:34px}strong{color:#a33e1d}table{width:100%;border-collapse:collapse;font-size:.9em;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;border-bottom:1px solid #cbcabc;text-align:right}th{color:#16655e}td:first-child,th:first-child{text-align:left}aside{background:#163c41;color:white;padding:18px 22px}small{display:block;color:#425b61}tr.hit{background:#d9eee6}summary{cursor:pointer;font-weight:bold}details{border-bottom:1px solid #bbb;padding:10px 0}figure{margin:1em 0}figure div{height:12px;background:#deded2;margin:3px 0 12px}i{display:block;height:100%;background:#14776c}
+</style>
+<header>AION–KAIROS　/　AS YOU WISH　V</header>
+<h1>選ばれた資料から目的を読む</h1>
+<p>鳥は「自分が負ける資料を教授が優先している」と13系統すべてで推定した。ただし、教授が何往復先を見ているのかまでは分からなかった。</p>
+<aside>同じ資料を選ぶ規則が4つあった。2、3、4、5往復のどの仮説でも、全1,088局面に対する教授の選択は完全に一致した。</aside>
+<h2>01　誰が何を知っているか</h2>
+<p>鳥に渡す学習記録は、初期状態、成功の報告、失敗の報告、候補番号3件。回路の正体、勝敗、教授の狙いは伏せた。鳥は自分の過去の検証手順とゲームの構造を知っている。そこから仮の資料を受け取った自分の反応を計算し、最も提示の偏りを説明できる規則を選ぶ。</p>
+<p>候補は70個。数値の小ささ、仮説の残り方、鳥の手の変化、勝敗の方向、選択順などを組み合わせた。正解を表現できる候補は実験者が用意した。得られたのはこの範囲での推定である。</p>
+<small>4入力の順列で一致する表をまとめて13系統とし、毎回1系統の提示記録を丸ごと外した。構造としては既知の68型を仮想世界に使う。試験で隠すのはその系統の提示例。</small>
+<h2>02　勝敗はどこまで戻ったか</h2>
+<table><tr><th>鳥が使う情報・方法<th>鳥の勝ち<th>教授の勝ち
+<tr><td>報告の真偽だけ<td>2,357<td>5,323
+<tr><td>提示回数から重み付け<td>2,584<td>5,096
+<tr><td>番号・並び方などの規則<td>2,357<td>5,323
+<tr class="hit"><td>自分の反応を含む70仮説<td>2,667<td>5,013
+<tr><td>完全一致する4仮説を除外<td>2,655<td>5,025
+<tr><td>前回、教授の規則が既知<td>2,667<td>5,013
+<tr><td>真の回路まで既知<td>2,682<td>4,998</table>
+<p>同じ目標維持の方策で、報告の内容だけを使う場合から310局増。主条件では未提示84,480項目のうち57,538項目を復元し、誤り0。残りは保留。完全一致する候補を除くと、全13分割で1往復の近似規則を選び、36項目の復元を誤った。</p>
+<h2>03　再現できることと予告できること</h2>
+<p>推定した規則に採点側が真の回路を代入すると、教授の選択を1,088件すべて再現できた。初期状態だけを見て次の資料を一つ予告すると、的中は<strong>133件（12.2%）</strong>。単純な提示頻度では97件だった。これらは68型を同じ重みで数えた値。</p>
+<h2>04　順番の癖を消した検査</h2>
+<p>同じ点数の資料を無作為に選ぶ教授に変更。選別なしも含めた別の21仮説で、20回の抽選ごとに13系統を調べた。</p>
+<figure>鳥を負けさせる方向を検出　248 / 260<div><i style="width:95.38%"></i></div>
+逆に鳥を勝たせる方向を検出　231 / 260<div><i style="width:88.85%"></i></div>
+完全な無作為を正しく検出　187 / 260<div><i style="width:71.92%"></i></div></figure>
+<p>無作為の資料に対しても、73回は目的があると推定した。73回とも鳥を助ける方向だった。無作為との区別には、まだ課題が残る。</p>
+<small>同じ抽選内の13分割は学習資料を共有する。260件は独立試行数ではない。上の方向判定は最悪応答を仮定したときの向きで判定した。</small>
+<details><summary>検算・再現の範囲</summary><p>Omission Observatory の制約整合性検査と SIE の介入順位付けを継続利用。規則探索は今回実装した。別実装で1〜5往復の資料選択、主条件と除外条件の勝敗・誤復元を照合。実装、CSV、実行手順はZIPに同梱。</p></details>
+</html>

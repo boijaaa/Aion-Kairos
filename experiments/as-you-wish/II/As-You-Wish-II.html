@@ -1,0 +1,38 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>As You Wish II｜選択肢の設計</title>
+<style>body{background:#f8f6ef;color:#172e34;font:16px/1.85 system-ui;margin:0 auto;max-width:730px;padding:28px 5% 64px}header{border-top:5px solid #173c42;padding-top:15px;letter-spacing:.09em;font-weight:bold;color:#116a65}h1{font:700 clamp(28px,5vw,46px)/1.4 serif}h2{font-size:1.22em;margin-top:38px}strong,b{color:#ac421e}table{width:100%;border-collapse:collapse;font-size:.92em;font-variant-numeric:tabular-nums}td,th{padding:7px 4px;border-bottom:1px solid #cbcabc;text-align:right}th{color:#16655e}td:first-child,th:first-child{text-align:left}aside{background:#163c41;color:white;padding:18px 22px}small{display:block;color:#425b61}code{font-size:1.08em}tr.hit{background:#d9eee6}</style>
+<header>AION–KAIROS　/　AS YOU WISH　II</header>
+<h1>二択を断る。<br>三つ目の手を作る。</h1>
+<p>二択を断ってパスしても、教授に移った288局は戻らなかった。鳥が毎回、提示外の手を選べると、<strong>288局すべてが鳥の勝ちに戻った。</strong></p>
+<h2>01　教授の勝ち　全7,680局・5往復</h2>
+<table><tr><th>条件<th>勝数<th>勝率
+<tr><td>A　自由選択<td>4,998<td>65.08%
+<tr><td>B　教授が二択を指定<td>5,286<td>68.83%
+<tr><td>C　教授が三択を指定<td>4,998<td>65.08%
+<tr><td>D　二択＋パス可<td>5,286<td>68.83%
+<tr class="hit"><td>E　提示外も選べる<td>4,998<td>65.08%
+<tr class="hit"><td>F　教授も別案を予測<td>4,998<td>65.08%
+<tr><td>無作為の二択（パス可も同じ）<td>5,248.07<td>68.33%
+<tr><td>無作為の三択<td>4,998<td>65.08%</table>
+<small>無作為は全候補の組合せを等確率で計算した期待値。二択を指定する効果は無作為の二択に比べ約37.93局。自由選択との差288局の全てを教授の予測力には帰せない。</small>
+<h2>02　教授が隠した一手</h2>
+<aside>回路3　初期状態 0100<br>左の2桁のうち、少なくとも一方が1なら鳥が勝つ。教授は鳥が立てた桁以外も一つ消せる。</aside>
+<table><tr><th>鳥の手<th>教授の応答例<th>出力
+<tr><td>提示①　0110<td>0010<td>0
+<tr><td>提示②　0101<td>0001<td>0
+<tr><td>パス　　0100<td>0000<td>0
+<tr class="hit"><td>別案　　1100<td>0100 または 1000<td>1</table>
+<p>1100なら教授がどちらを消しても1が残る。教授が毎回1000と0100のどちらかに戻すと、鳥は次の往復でもう一度1100を作る必要がある。出力は最後の応答後にのみ確定する。</p>
+<h2>03　別案を使える回数を減らす</h2>
+<p>各欄は自由選択から増えた教授の勝数。左右に並ぶ数字は1局で提示外の手を使える回数。パスは無制限。E系とF系で勝者は全局一致した。</p>
+<table><tr><th>往復＼回<th>0<th>1<th>2<th>3<th>4<th>5
+<tr><td> 1 <td>288 <td>0 <td>— <td>— <td>— <td>—
+<tr><td> 2 <td>288 <td>288 <td>0 <td>— <td>— <td>—
+<tr><td> 3 <td>288 <td>288 <td>288 <td>0 <td>— <td>—
+<tr><td> 4 <td>288 <td>288 <td>288 <td>288 <td>0 <td>—
+<tr><td> 5 <td>288 <td>288 <td>288 <td>288 <td>288 <td>0
+</table>
+<p>5往復で4回まで許しても、上積みは288局のまま。5回許すと0局になった。差の出た288局では初期入力に1が一つだけあり、変更できるのは3桁。二択に残る提示外の手は一つしかない。毎回ランダムに別案を一つ補う条件でも自由選択と同じ勝者になった。</p>
+<h2>04　読み取れる範囲</h2>
+<p>鳥は0を一つ1にする。教授は次に1を一つ0にするかパスする。教授は毎往復、鳥の手の前に変更候補を選ぶ。候補が足りなければ全て提示し、変更不能ならパス。拒否は手番を使う。前回の取引と固定は無効にした。</p>
+<p>Eでは教授が今回の別案を考慮せず提示を決め、Fでは考慮する。鳥が任意の提示外の手を追加できれば、選べる手の集合は必ずAと等しい。予測しても教授には別案を禁じる権限がない。この一致はルールから導け、未知の行動の発明や人間の心理を示すものではない。</p>
+<small>480回路 × 16初期入力。出力表は68種類。重複を除いて等しく重みを置くと二択による増加は1,088局中24局。5往復の13条件を別実装と照合した。予算の中間値は追加探索。再現方法はZIPのREADME参照。</small></html>
