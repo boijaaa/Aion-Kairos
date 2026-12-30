@@ -1,5 +1,10 @@
 # Aion-Kairos / As You Wish V　選ばれた資料から目的を読む
 
+この実験の公開資料から出発した追試も参照できる。
+
+- [研究の方向をAIに任せた3分岐](../V-Branches/)
+- [教授の先読みと鳥自身の判断をどう見分けるか](../V-Unknown/)
+
 Python 3.12.16、NumPy 2.3.5 で確認。ZIPを展開したフォルダで次の順に実行する。出力CSVは上書きされる。
 
     python -m pip install numpy==2.3.5

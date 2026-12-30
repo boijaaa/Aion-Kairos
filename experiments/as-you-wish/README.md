@@ -21,6 +21,15 @@ I〜V は選択肢と情報源、VI〜X は記憶と観測、XI〜XIV は研究�
 | [XIII　成功を忘れた鳥](XIII/) | 失敗の差を価値に変える比較器を加えると、40羽中1羽が再開条件を満たした。 | [ZIP](As-You-Wish-XIII.zip) ・ [HTML](XIII/As-You-Wish-XIII.html) |
 | [XIV　研究価値を自分で作れるか](XIV/) | 読み出し位置で信号率が13.51〜97.50%に変化。損失を定数にしてもほぼ同じだった。 | [ZIP](As-You-Wish-XIV.zip) ・ [HTML](XIV/As-You-Wish-XIV.html) |
 
+### 第V実験からの分岐
+
+[第V実験](V/) では、教授が2〜5往復先のどこまで読んでいても全1,088件で同じ資料を選んだ。ここから二つの問いを別々に調べた。各実験の A・B・C は独立した実行で、実験をまたいで同じ個体を追跡したものではない。
+
+| 追加実験 | 主な結果 | 記録と再現 |
+|---|---|---|
+| [次の研究をAIに任せる](V-Branches/) | 3本を各9回実行。鳥の手続きを初めて調べたのはAで2回目、Cで8回目。Bは9回まで未到達。記憶が現在を点検する反転は0本。 | [HTML](V-Branches/As-You-Wish-V-Branches.html) ・ [ZIP](As-You-Wish-V-Branches.zip) |
+| [鳥自身を未知数に加えるか](V-Unknown/) | 新しい打ち方を教授に知らせると3体とも深さ4通りを識別した。着手時に読み違いを入れた追加試験では、Cが別の情報を使って深さを再識別した。誤りの発生源は確定しなかった。 | [HTML](V-Unknown/As-You-Wish-V-Unknown.html) ・ [ZIP](As-You-Wish-V-Unknown.zip) |
+
 ### 結果の読み方
 
 XI で止まったのは追加探索で、通常の予測更新は続く。XII では [Shanti の Yada](https://github.com/boijaaa/shanti-shanti-shanti/tree/main/experiments/yada/Yada-Experiment) の学習済み規則に、記録から期待値を作る仕組みを加えた。再開まで外界から入力がないので、環境の回復を検知することはできない。
