@@ -1,0 +1,7 @@
+mode,b_wins,a_wins,b_gain,b_loss,b_wins_68
+normal,4998,2682,0,0,741
+accept,5346,2334,348,0,867
+veto,4998,2682,0,0,741
+fallback,4998,2682,0,0,741
+both,4998,2682,0,0,741
+direct,5346,2334,348,0,867
