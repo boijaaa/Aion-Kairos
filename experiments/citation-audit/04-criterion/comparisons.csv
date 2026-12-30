@@ -1,0 +1,13 @@
+method,reference,swaps,gain,delta_pp,low,high,extra_wrong,extra_miss3,extra_truth_miss,extra_false
+ocean-choice,original,0,0,0.0,0.0,0.0,0,0,0,0
+ocean-all,ocean-oldrule,0,0,0.0,0.0,0.0,0,0,0,0
+ocean_2-choice,original,13,-12,-0.833,-3.125,1.042,1,166,213,-38
+ocean_2-all,ocean_2-oldrule,17,3,0.208,-0.486,0.903,-2,-13,-18,-6
+sky-choice,original,12,4,0.278,-1.597,2.083,-1,209,271,-23
+sky-all,sky-oldrule,14,-10,-0.694,-1.875,0.278,-2,7,10,6
+sky_2-choice,original,16,2,0.139,-1.736,1.875,0,220,293,-78
+sky_2-all,sky_2-oldrule,15,-9,-0.625,-1.319,-0.0,0,5,2,4
+tree-choice,original,0,0,0.0,0.0,0.0,0,0,0,0
+tree-all,tree-oldrule,0,0,0.0,0.0,0.0,0,0,0,0
+tree_2-choice,original,0,0,0.0,0.0,0.0,0,0,0,0
+tree_2-all,tree_2-oldrule,0,0,0.0,0.0,0.0,0,0,0,0

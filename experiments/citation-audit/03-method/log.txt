@@ -1,0 +1,26 @@
+[-0.79350602 -0.45570351 -1.06824849  2.37852412  3.30409162  0.71209124]
+0 learned 12 0 0
+0 random 12 0 0
+0 active 12 0 0
+0 static 12 0 0
+0 no_memory 12 0 0
+1 learned 6 17 1
+1 learned 12 72 3
+1 learned 24 162 1
+1 random 6 16 0
+1 random 12 43 0
+1 random 24 82 1
+1 active 6 68 0
+1 active 12 151 3
+1 active 24 203 1
+1 static 6 17 0
+1 static 12 39 0
+1 static 24 85 0
+1 no_memory 6 18 0
+1 no_memory 12 77 1
+1 no_memory 24 162 2
+2 learned 12 78 14
+2 random 12 49 4
+2 active 12 175 12
+2 static 12 50 3
+2 no_memory 12 85 16
