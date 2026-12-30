@@ -1,4 +1,7 @@
 """Check continuation values directly after fixing A's opening move."""
+if not __debug__:
+    raise SystemExit('Checks require assertions. Disable -O and PYTHONOPTIMIZE.')
+
 from as_you_wish import TABLES, BITS, HERE, solve, summary
 
 def value(t, x, lock):

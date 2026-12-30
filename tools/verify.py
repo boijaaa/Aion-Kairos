@@ -18,6 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'SHA256SUMS.txt'
 NATURAL = Path('v0.7/series-and-parallel/natural-agreement')
 HEADERLESS = {'results/aligned_observations.csv', 'results/final_logos.csv'}
+# Reading copies of code whose data is only in the ZIP next to them. X/check.py runs after unpacking
+# As-You-Wish-X.zip. The three shanti/check.py files are imported as a module and never run alone.
+AS_YOU_WISH = Path('experiments/as-you-wish')
+READ_ONLY = {AS_YOU_WISH / p / 'check.py' for p in ('X', 'XII/shanti', 'XIII/shanti', 'XIV/shanti')}
 
 
 def digest(path):
@@ -105,7 +109,9 @@ if (len(set(map(tuple, a))), len(set(n[0])), len(q)) != (264, 13, 2):
 def run_checks(work, files):
     episodes = work / 'v0.6/original/episodes.csv'
     episodes.write_bytes(gzip.decompress(episodes.with_suffix('.csv.gz').read_bytes()))
-    checks = [p for p in sorted(files) if p.match('check*.py') or p == Path('v0.6/questions/verify.py')]
+    assert READ_ONLY <= set(files), READ_ONLY - set(files)
+    checks = [p for p in sorted(files) if p not in READ_ONLY
+              and (p.match('check*.py') or p == Path('v0.6/questions/verify.py'))]
     for p in checks:
         print(f'Checking {p}', flush=True)
         cwd = work / p.parent
@@ -118,6 +124,7 @@ def run_checks(work, files):
     for p, expected in files.items():
         assert digest(work / p) == expected, f'Check changed saved data in {p}'
     print(f'{len(checks)} check scripts passed', flush=True)
+    print(f'Not run here, data is in the ZIP: {", ".join(p.as_posix() for p in sorted(READ_ONLY))}', flush=True)
 
 
 def regenerate(work, files):
