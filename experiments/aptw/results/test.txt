@@ -1,0 +1,81 @@
+   Compiling generic-array v0.14.7
+   Compiling typenum v1.20.1
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.5
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling aptw v0.1.0
+    Finished `release` profile [optimized] target(s) in 21.70s
+     Running unittests src/lib.rs
+
+running 18 tests
+test http::tests::unavailable_takes_priority_over_every_route ... ok
+test http::tests::exact_get_routes_only ... ok
+test planner::tests::intervention_sets_not_just_feasibility ... ok
+test tests::late_damage_cannot_be_served_after_the_pointer_moves ... ok
+test tests::external_anchor_and_manifest_rechecked ... ok
+test planner::tests::never_assume_the_last_remaining_source_is_good ... ok
+test tests::no_clobber_of_abandoned_generation_or_pointer ... ok
+test tests::external_pointer_never_used_as_a_path ... ok
+test tests::last_byte_can_invalidate_all_sources_then_recover ... ok
+test tests::detect_a_missed_repair_and_unrelated_regression ... ok
+test tests::read_only_audit_and_clean_idempotence ... ok
+test tests::one_intact_replica_preferred_over_two ... ok
+test tests::seed_contract_and_size_bound ... ok
+test tests::stage_is_not_publishable_after_manifest_change ... ok
+test tests::symlinks_do_not_count_as_backups ... ok
+test tests::out_of_capacity_stays_closed ... ok
+test tests::no_second_supervisor ... ok
+test planner::tests::all_states_and_no_duplicate_observations ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/loopback.rs
+
+running 1 test
+GET / -> 200 (22 bytes)
+APTW: WITHHOLD g00000000 damage=0001
+APTW: worlds=3 damage=0001
+APTW: split A/index.txt 2:1 valid=false 3->1
+APTW: confirm B/index.txt 1:0 valid=false 1->0
+APTW: HOLD no verified cover
+APTW: verified snapshot unavailable, returning 503
+GET / -> 503 (12 bytes)
+GET /health -> 503 (12 bytes)
+GET /contact.txt -> 503 (12 bytes)
+APTW: WITHHOLD g00000000 damage=0001
+APTW: worlds=3 damage=0001
+APTW: split A/index.txt 2:1 valid=false 3->1
+APTW: confirm B/index.txt 1:0 valid=true 1->1
+APTW: common=1 route=B===
+APTW: SIE before=0001 want=0000 got=0000 missed=0000 extra=0000
+APTW: SIE before=0000 want=0000 got=0000 missed=0000 extra=0000
+APTW: READY g00000000 -> g00000001 verified=4/4
+GET / -> 200 (22 bytes)
+GET /health -> 200 (3 bytes)
+GET /MANIFEST -> 404 (10 bytes)
+APTW: WITHHOLD g00000001 damage=0100
+APTW: worlds=3 damage=0100
+APTW: split A/status.txt 2:1 valid=true 3->2
+APTW: common=2 route===A=
+APTW: SIE before=0100 want=0000 got=0000 missed=0000 extra=0000
+APTW: SIE before=0000 want=0000 got=0000 missed=0000 extra=0000
+APTW: READY g00000001 -> g00000002 verified=4/4
+idle repair g00000001 -> g00000002 confirmed on disk
+test loopback_suppresses_unverified_bytes_and_resumes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+
+   Doc-tests aptw
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

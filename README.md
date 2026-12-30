@@ -14,6 +14,12 @@
 
 [APIによるDelayed Context追試（実験計画・実行方法）](experiments/api-delayed-context/)
 
+## [応用実験　APTW　候補が一つに絞れたら、もう確かめなくていいか](experiments/aptw/)
+
+「どちらかの控えは正しい」と仮定すると、Aが壊れていればBだけが残ります。Bも壊れていたらどうなるでしょうか。Rustで復旧元の選択と配信前の照合を分け、現用4ファイルと控え2組の全4,096通りを試しました。現用が正常な256件はそのまま維持し、2,145件を復旧、1,695件は配信を保留しました。
+
+簡単な規則でも同じ件数を復旧し、使う控えの種類数も最少にできました。控えの検査は簡単な規則で11,038回、APTWで12,130回です。[対照条件と再現手順](experiments/aptw/RESEARCH.md) · [全件の記録](experiments/aptw/results/cases.csv)
+
 ## [追加実験　数学の証明から、自分と世界の見分け方を変えるまで](experiments/proof-to-self-identification/)
 
 3本のビット列の証明から出発し、失敗を手がかりに演算や観測方法を変えられるかを最初の8実験で調べました。[第7実験](experiments/proof-to-self-identification/07-plan-break/)では、過去の反応が同じときに4,096件中4,039件で予定を変えました。[第8実験](experiments/proof-to-self-identification/08-replacement/)で世界が変更後の出力まで即座にまねると、内部側を選べたのは2,051件。片側にだけ残る履歴を使う方法を学習すると4,086件になりました。

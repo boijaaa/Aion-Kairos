@@ -1,0 +1,12 @@
+{
+  "cases": 4096,
+  "unchanged": 256,
+  "restored": 2145,
+  "held": 1695,
+  "wrong": 0,
+  "used_both": 434,
+  "whole": 721,
+  "saved_source": 302,
+  "probes": 12130,
+  "greedy_probes": 10170
+}

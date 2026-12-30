@@ -1,0 +1,34 @@
+1. 通常配信。4ファイルを確認しました。
+2. 現用の2個が破損。AとBも別々の箇所で破損しています。
+WITHHOLD g00000000 damage=0011
+worlds=9 damage=0011
+split A/index.txt 6:3 valid=false 9->3
+confirm B/index.txt 3:0 valid=true 3->3
+split B/guide.txt 2:1 valid=false 3->1
+confirm A/guide.txt 1:0 valid=true 1->1
+common=1 route=BA==
+SIE before=0011 want=0000 got=0000 missed=0000 extra=0000
+SIE before=0000 want=0000 got=0000 missed=0000 extra=0000
+READY g00000000 -> g00000001 verified=4/4
+probes=4 route=BA==
+
+3. 同じ1個が3か所とも欠落。配信を保留します。
+WITHHOLD g00000001 damage=0100
+worlds=3 damage=0100
+split A/status.txt 2:1 valid=false 3->1
+confirm B/status.txt 1:0 valid=false 1->0
+HOLD no verified cover
+probes=2 route===?=
+
+4. 管理者がBに承認済みの1個を戻すと、次の検査で再開します。
+WITHHOLD g00000001 damage=0100
+worlds=3 damage=0100
+split A/status.txt 2:1 valid=false 3->1
+confirm B/status.txt 1:0 valid=true 1->1
+common=1 route===B=
+SIE before=0100 want=0000 got=0000 missed=0000 extra=0000
+SIE before=0000 want=0000 got=0000 missed=0000 extra=0000
+READY g00000001 -> g00000002 verified=4/4
+probes=2 route===B=
+
+PASS 配信内容は登録時の全バイトと一致しました。
