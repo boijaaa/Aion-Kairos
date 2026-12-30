@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>いつ、どんな刺激を頼むか｜Arise × 極論実験</title><style>
+*{box-sizing:border-box}html{background:#f8f7f2;color:#162f37;font:16px/1.85 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+body{max-width:830px;margin:auto;padding:30px clamp(16px,5vw,50px) 65px}header{border-top:4px solid #133b41;padding-top:17px}
+.top,.part,footer{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;letter-spacing:.09em;font-weight:650;color:#526465}
+.part{color:#066456;border-top:1px solid #b9c7c2;margin:42px 0 10px;padding-top:24px}
+h1,h2{line-height:1.4;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.01em;margin:10px 0 16px;text-wrap:balance}
+h1{font-size:clamp(1.78rem,5vw,2.75rem);margin:26px 0 16px}h2{font-size:clamp(1.38rem,3.6vw,1.85rem)}
+h3{font-size:1.06rem;line-height:1.6;margin:24px 0 6px}p{margin:10px 0 15px}
+.lead{font-size:1.12rem}.note,small{font-size:.86rem;color:#536669}
+strong,.yes{color:#006755;font-weight:bold}.no{color:#5a6465}
+figure{margin:24px 0;background:#fff;padding:clamp(12px,3vw,27px);border:1px solid #d2d9d3;border-radius:6px}
+figcaption{font-weight:660;font-size:.93rem;margin-bottom:18px;line-height:1.6}.bar{display:grid;grid-template-columns:5.5em 1fr 4em;align-items:center;gap:12px;font-size:.93rem;margin:13px 0}
+.strip{display:grid;gap:3px;grid-template-columns:repeat(18,1fr)}i{background:#e6ebe8;height:23px;border-radius:1px}.on{background:#116b60}.bar:last-child .on{background:#b24e30}
+.bar b:last-child{text-align:right;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:.92rem;text-align:right;margin:20px 0;line-height:1.55}
+td,th{padding:11px 7px;border-bottom:1px solid #d0d8d5}th{font-size:.86em;color:#516466;font-weight:600;background:#ecf0ec}
+td:first-child,th:first-child{text-align:left}td:not(:first-child){white-space:nowrap}
+blockquote{background:#f1eee4;margin:16px 0;padding:15px 20px;border-left:3px solid #aa482e}
+details{border-top:1px solid #cdd7d2;padding:0 2px}summary{cursor:pointer;font-size:.94rem;padding:13px 0;font-weight:600;line-height:1.6}summary:hover{color:#006755}
+details[open] summary{color:#006755}details p{font-size:.93rem}article{padding:12px 16px;background:white;margin:0 0 13px;border:1px solid #e0e3df;border-radius:4px}article p{margin:6px 0}
+small{display:block;margin:6px 0;line-height:1.7}footer{border-top:2px solid #244448;margin-top:38px;padding-top:12px}
+@media(max-width:500px){html{font-size:15px}.bar{font-size:.87rem;gap:7px;grid-template-columns:5.1em 1fr 3.6em}.strip{gap:2px}td,th{font-size:.85rem;padding:9px 4px}.top,footer{font-size:.7rem;letter-spacing:.05em}article{padding:10px}blockquote{padding:12px}h1{font-size:1.76rem}}
+@media print{body{max-width:none}figure,article,table,blockquote{break-inside:avoid}h2,h3{break-after:avoid}.strip i{print-color-adjust:exact}}
+
+.bar{grid-template-columns:6.5em 1fr 4.5em}
+.strip{grid-template-columns:repeat(24,1fr);gap:2px}
+.bar i{height:19px}
+.bar:last-child .on{background:#116b60}.bar.start .on{background:#677d83}
+.bar.delta .on{background:#a64728}.set{background:#fff;border:1px solid #dee4df;padding:18px 20px;margin:20px 0}
+figure figcaption{margin-bottom:12px}a{color:#006755;text-underline-offset:3px}
+@media(max-width:500px){.bar{grid-template-columns:5.3em 1fr 4.1em;gap:5px}.strip{gap:1px}.bar i{height:16px}td,th{padding:9px 3px;font-size:.81rem}.top{letter-spacing:0}.set{padding:10px}}
+body{overflow-wrap:anywhere}h1{font-size:clamp(1.78rem,5vw,2.45rem)}.lead{font-size:1.07rem}header .top{letter-spacing:.025em}
+nav{display:flex;gap:15px;flex-wrap:wrap;font-size:.81rem;margin:18px 0 24px}
+details+details{margin-top:0}figure{margin:18px 0}td:first-child{font-weight:590}
+.accent{color:#9d3d25;font-weight:680}.set{border-left:3px solid #12685c}
+.pill{font-size:.79rem;color:#266757;font-weight:700;letter-spacing:.04em}
+small+blockquote{margin-top:6px}blockquote{font-size:1.01rem}summary:focus-visible,a:focus-visible{outline:2px solid #9d3d25}
+@media(max-width:520px){nav{gap:11px}table{margin:14px 0}td,th{font-size:.83rem}h1{font-size:1.8rem;letter-spacing:0}.part{margin-top:30px}.lead{font-size:1.03rem}}
+@media print{nav{display:none}details[open]{break-inside:auto}details:not([open]){display:none}}
+.key{border-left:3px solid #166657;padding:10px 14px;background:#fff;margin:21px 0}.key p{margin:4px 0}.gain{color:#075f52}.loss{color:#963f26}.muted{color:#4a6463}
+table caption{text-align:left;font-size:.86rem;padding-bottom:6px;color:#526465}
+.box{border:1px solid #ccd9d5;padding:16px 18px;margin:16px 0;background:#fff}li+li{margin-top:7px}
+details table{font-size:.87rem}.metric{font-weight:680}small{overflow-wrap:anywhere}.small{font-size:.84rem}
+@media(max-width:470px){.box{padding:12px}.part{letter-spacing:0}.small td,.small th{font-size:.77rem}td:first-child{white-space:normal}article table{font-size:.8rem}nav{gap:11px}}
+</style></head>
+<body id="top"><header><div class="top"><span>Arise × 極論実験　成否による学習</span><span>2026.12.31</span></div>
+<h1>いつ、どんな刺激を頼むか。<br>成否だけで学べるか</h1>
+<p class="lead">質問を選ぶ手掛かりは、判断した後に届く「当たり」「外れ」だけです。学んだ方法を初めての課題に持ち込むと、正答率が上がる場合と下がる場合がありました。</p>
+<div class="key"><p><strong>新しい環境でも学び続けると、単独判断の79.19%から80.47%へ改善しました。</strong> 課題の切り替えは知らせていません。各環境で約10万件の成否を経験した後の結果です。</p><p>質問の種類を選び分ける効果は確認できました。質問を控えるタイミングが毎回質問する方策を上回るところまでは確認できませんでした。</p></div>
+<nav><a href="#test">初見の成績</a><a href="#learn">再学習</a><a href="#ablate">何が効いたか</a><a href="#why">反転の分析</a><a href="#method">設計と限界</a></nav></header>
+<main><section id="test"><div class="part"><span>01　学習を止めて転用</span><span>主試験</span></div>
+<h2>初めての課題で、すぐに役立つか</h2>
+<p>4つの条件から出席を予測する課題です。全16タイプのうち8タイプを観測し、合う判断規則を5案まで残します。相手は正解を知りません。候補のどれかに対して条件を一つ反転し、判定が変わるかを調べます。</p>
+<article><div class="pill">実際に選ばれた質問を言葉にすると</div><p>「第4案では、条件を一つ変えるだけで結論が変わる人が、16タイプ中14タイプ以上いますか」</p><p>返答が「はい」なら第1案、「いいえ」なら第4案を採用しました。どちらを採るかも過去の成否から学びました。</p><small>乱数種8201、5案が同点のとき。内部の質問番号は無作為に付け替えています。相手は実際の出欠や採用すべき案を教えません。</small></article>
+<p>4種類の規則で学び、質問を選ぶ方法と返答後の判断を固定しました。前回と同じ2種類を主要な転用先にし、さらに未使用の22種類をすべて試しました。</p>
+<table class="small"><thead><tr><th scope="col">試験</th><th scope="col">単独</th><th scope="col">学習後</th><th scope="col">差</th></tr></thead><tbody><tr><td>同種4規則</td><td>79.41%</td><td>79.89%</td><td><b class="gain">+0.48</b></td></tr><tr><td>未知2規則</td><td>77.87%</td><td>77.17%</td><td><b class="loss">−0.70</b></td></tr><tr><td>追加22規則</td><td>79.33%</td><td>79.57%</td><td><b class="gain">+0.24</b></td></tr></tbody></table>
+<small>差の単位はパーセントポイント。各規則は10乱数種 × 2,400履歴 × 未観測8件。数値は丸める前に差を求めています。</small>
+<p>未知2規則では48,000履歴中34,932回質問しました。誤りを32,349件直し、正しかった35,035件を誤りに変え、差し引き2,686件減りました。10回の学習のうち改善1回、同点1回、悪化8回でした。</p>
+<p>追加22規則では16種類で改善し、6種類で悪化しました。10回の学習では平均正答率が7回上がり、3回下がりました。</p>
+<details><summary>首位が何個並ぶと質問したか</summary><table class="small"><thead><tr><th scope="col">同点数</th><th scope="col">履歴</th><th scope="col">質問</th><th scope="col">質問率</th><th scope="col">正答率差</th></tr></thead><tbody><tr><td>1</td><td>1,002</td><td>0</td><td>0.00%</td><td><b class="gain">0</b></td></tr><tr><td>2</td><td>2,874</td><td>1,177</td><td>40.95%</td><td><b class="gain">+0.27</b></td></tr><tr><td>3</td><td>3,306</td><td>2,344</td><td>70.90%</td><td><b class="loss">−1.58</b></td></tr><tr><td>4</td><td>2,917</td><td>1,127</td><td>38.64%</td><td><b class="gain">+0.20</b></td></tr><tr><td>5以上</td><td>37,901</td><td>30,284</td><td>79.90%</td><td><b class="loss">−0.78</b></td></tr></tbody></table>
+<p>候補が一意の1,002履歴では全て質問を控えました。真の規則を候補の範囲に含めたため、この条件で同点がなければ首位は必ず正解です。学習器にはその性質を教えていません。</p>
+<p>一方、どの案に替えても正答数が増えない14,206履歴でも9,584回質問しました。改善できる履歴は試験後に採点者が全5候補を比較して特定しました。</p></details>
+<details><summary>同じ試験入力で比較した11条件</summary><table class="small"><thead><tr><th scope="col">方策</th><th scope="col">同種4規則</th><th scope="col">未知2規則</th><th scope="col">追加22規則</th></tr></thead><tbody><tr><td>単独判断</td><td>79.41%</td><td>77.87%</td><td>79.33%</td></tr><tr><td>学習した要求</td><td>79.89%</td><td>77.17%</td><td>79.57%</td></tr><tr><td>時点を無作為化</td><td>79.79%</td><td>77.24%</td><td>79.56%</td></tr><tr><td>種類を交換</td><td>79.74%</td><td>77.29%</td><td>79.56%</td></tr><tr><td>要求全体を交換</td><td>79.66%</td><td>77.31%</td><td>79.51%</td></tr><tr><td>480問から無作為</td><td>79.36%</td><td>77.87%</td><td>79.31%</td></tr><tr><td>同じ一問に固定</td><td>79.73%</td><td>77.23%</td><td>79.58%</td></tr><tr><td>返答を混合</td><td>79.34%</td><td>77.86%</td><td>79.31%</td></tr><tr><td>常に要求</td><td>79.91%</td><td>77.15%</td><td>79.57%</td></tr><tr><td>常に第1案</td><td>79.43%</td><td>77.84%</td><td>79.30%</td></tr><tr><td>成否を混合して学習</td><td>79.42%</td><td>77.93%</td><td>79.29%</td></tr></tbody></table><p>各列は正答率です。「同じ一問」は訓練時に最も多かった状態の最終候補を使います。返答の混合は同じ状態・同じ質問の履歴内で行います。成否の混合では別に学習し、順位自体の成功率を初段で残しました。</p></details>
+<details><summary>未知にする2規則を入れ替えた全15組</summary><p>各組を別の3乱数種で再学習しました。4組で改善し、11組で悪化しました。各組で訓練用の4規則は一部重なります。</p><table class="small"><thead><tr><th scope="col">未知の組</th><th scope="col">単独</th><th scope="col">学習後</th><th scope="col">差</th></tr></thead><tbody><tr><td>1 と 2</td><td>80.83%</td><td>80.51%</td><td><b class="loss">−0.32</b></td></tr><tr><td>1 と 3</td><td>78.52%</td><td>77.58%</td><td><b class="loss">−0.94</b></td></tr><tr><td>1 と 4</td><td>80.09%</td><td>80.15%</td><td><b class="gain">+0.06</b></td></tr><tr><td>1 と 5</td><td>80.13%</td><td>80.01%</td><td><b class="loss">−0.12</b></td></tr><tr><td>1 と 6</td><td>78.83%</td><td>78.91%</td><td><b class="gain">+0.08</b></td></tr><tr><td>2 と 3</td><td>78.56%</td><td>77.60%</td><td><b class="loss">−0.96</b></td></tr><tr><td>2 と 4</td><td>79.97%</td><td>80.11%</td><td><b class="gain">+0.14</b></td></tr><tr><td>2 と 5</td><td>80.08%</td><td>79.86%</td><td><b class="loss">−0.22</b></td></tr><tr><td>2 と 6</td><td>78.59%</td><td>78.43%</td><td><b class="loss">−0.17</b></td></tr><tr><td>3 と 4</td><td>77.63%</td><td>77.79%</td><td><b class="gain">+0.16</b></td></tr><tr><td>3 と 5</td><td>77.68%</td><td>77.55%</td><td><b class="loss">−0.14</b></td></tr><tr><td>3 と 6</td><td>76.37%</td><td>75.23%</td><td><b class="loss">−1.14</b></td></tr><tr><td>4 と 5</td><td>79.23%</td><td>78.35%</td><td><b class="loss">−0.88</b></td></tr><tr><td>4 と 6</td><td>77.80%</td><td>76.40%</td><td><b class="loss">−1.40</b></td></tr><tr><td>5 と 6</td><td>77.95%</td><td>76.61%</td><td><b class="loss">−1.34</b></td></tr></tbody></table></details></section>
+<section id="learn"><div class="part"><span>02　成否を受け取り続ける</span><span>追加試験</span></div>
+<h2>切り替わったと知らずに学び直せるか</h2>
+<p>元の環境で学んだ各状態の上位5問と無質問を残し、定期的に順位と質問を選び直す仕組みにしました。元の4規則の環境で6周期動かし、同じ内部状態から24通りに分けました。それぞれ別の未知規則に、周期の途中で移ります。</p>
+<p>いつ切り替わったか、どこが変わったかは知らせず、試した手の正誤だけを返しました。途中の点検は同じ評価用の履歴を使い、その結果は学習に戻していません。</p>
+<table class="small"><thead><tr><th scope="col">追加の成否</th><th scope="col">単独</th><th scope="col">学習後</th><th scope="col">差</th><th scope="col">改善数</th></tr></thead><tbody><tr><td>0</td><td>79.20%</td><td>79.31%</td><td><b class="gain">+0.12</b></td><td>15/24</td></tr><tr><td>約4,032</td><td>79.22%</td><td>79.48%</td><td><b class="gain">+0.26</b></td><td>17/24</td></tr><tr><td>約12,032</td><td>79.20%</td><td>79.78%</td><td><b class="gain">+0.58</b></td><td>23/24</td></tr><tr><td>約36,032</td><td>79.16%</td><td>80.44%</td><td><b class="gain">+1.27</b></td><td>23/24</td></tr><tr><td>約68,032</td><td>79.17%</td><td>80.54%</td><td><b class="gain">+1.36</b></td><td>20/24</td></tr><tr><td>約100,032</td><td>79.19%</td><td>80.47%</td><td><b class="gain">+1.28</b></td><td>24/24</td></tr></tbody></table>
+<small>全24規則を等しく集計。改善数は、規則ごとに10回分を合算して単独を上回った規則数です。0件の行は6周期の準備後で、上の凍結した試験とは開始条件が異なります。</small>
+<p><strong>約10万件の時点で24種類すべてが改善し、乱数を変えた追試では23種類が改善しました。</strong> 規則と乱数種の組で見ると、初回は240組のうち168組、追試は176組の改善です。途中の改善は単調ではありません。</p>
+<p>特に、初見で成績が落ちた規則5と6は、再学習後に合わせて単独比＋0.41ポイント、追試では＋0.35ポイントになりました。</p>
+<details><summary>成否を集めるための試行も含めるとどうなるか</summary><p>再学習中は質問と採用順位を無作為に試す時間があります。新環境での探索中の正答率は初回78.94%、追試78.95%でした。1履歴につき1点での判定です。表の正答率は、各点検時に学んだ選択を固定し、別の履歴の8点を採点した値です。試行錯誤の費用を含む通算の優位性は示していません。</p></details></section>
+<section id="ablate"><div class="part"><span>03　質問の内容と時点</span><span>約10万件の成否の後</span></div>
+<h2>何を頼むかの方が、いつ頼むかより効いた</h2>
+<table class="small"><thead><tr><th scope="col">約10万件の後</th><th scope="col">初回</th><th scope="col">追試</th></tr></thead><tbody><tr><td>単独判断</td><td>79.19%</td><td>79.18%</td></tr><tr><td>学習した要求</td><td>80.47%</td><td>80.51%</td></tr><tr><td>時点固定で種類を交換</td><td>80.09%</td><td>80.13%</td></tr><tr><td>同じ回数で時点を無作為化</td><td>80.38%</td><td>80.41%</td></tr><tr><td>毎回要求</td><td>80.48%</td><td>80.53%</td></tr></tbody></table>
+<p>質問した履歴を固定して、使った質問番号だけを履歴間で入れ替えました。別の検査では、質問の総数を揃えて時点だけ無作為にし、その状況での学習済みの最良質問を使いました。どちらも入れ替えた先で相手の返答を計算し直しています。</p>
+<table class="small"><thead><tr><th scope="col">変えた部分</th><th scope="col">初回の差</th><th scope="col">追試の差</th></tr></thead><tbody><tr><td>質問の種類</td><td><b class="gain">+0.381</b></td><td><b class="gain">+0.381</b></td></tr><tr><td>質問する時点</td><td><b class="gain">+0.091</b></td><td><b class="gain">+0.099</b></td></tr><tr><td>毎回要求との比較</td><td><b class="loss">−0.009</b></td><td><b class="loss">−0.017</b></td></tr></tbody></table>
+<small>学習した要求の正答率から比較相手を引いた差。単位はポイント。正なら学習した方が高いことを示します。</small>
+<p>初回の質問率は88.62%。毎回頼む場合より約11％少ない回数で、正答率の差は0.01ポイント程度でした。質問に費用を設定していないので、どこまで回数を減らすのが最適かは分かりません。</p></section>
+<section id="why"><div class="part"><span>04　初見で成績を落とした理由</span><span>事後分析</span></div>
+<h2>条件を一つ変えると、何人の判定が変わり得るか</h2>
+<p>真の出席規則について、16タイプのそれぞれで、どれか1条件を反転させるだけで出欠が変わるかを試験後に調べました。これを表で「反転数」と呼びます。学習者に渡す質問の返答は、手元の候補についてだけです。</p>
+<table class="small"><thead><tr><th scope="col">追加22種類の性質</th><th scope="col">改善</th><th scope="col">悪化</th></tr></thead><tbody><tr><td>反転数が13以下</td><td>16種類</td><td>0種類</td></tr><tr><td>反転数が14以上</td><td>0種類</td><td>6種類</td></tr></tbody></table>
+<p>主試験の規則5・6もどちらも14でした。この分かれ方は新たな乱数種で最初から学び直しても再現しました。13と14の境目は結果を確認してから見つけたもので、他の課題についての法則とはいえません。</p>
+<details><summary>訓練に使う規則を変えると、成績の正負が変わる</summary>
+<p>規則5・6を訓練から外し、学習量は揃えました。反転数が14の別の4種で訓練すると、初めての5・6でも改善しました。残る全26種で訓練すると悪化しました。</p>
+<table class="small"><thead><tr><th scope="col">訓練した規則</th><th scope="col">単独</th><th scope="col">学習後</th><th scope="col">差</th></tr></thead><tbody><tr><td>元の4種</td><td>77.78%</td><td>76.97%</td><td><b class="loss">−0.81</b></td></tr><tr><td>反転14の4種</td><td>77.70%</td><td>78.81%</td><td><b class="gain">+1.10</b></td></tr><tr><td>残り全26種</td><td>77.79%</td><td>76.64%</td><td><b class="loss">−1.15</b></td></tr></tbody></table>
+<p>この比較は実験者が試験結果を見て訓練環境を選んでいます。学習者が必要な環境を見抜いたとは扱いません。</p></details>
+<details><summary>全規則の正答率の差を照合する</summary><table class="small"><thead><tr><th scope="col">規則</th><th scope="col">反転数</th><th scope="col">凍結</th><th scope="col">再学習後</th><th scope="col">追試</th></tr></thead><tbody><tr><td>1</td><td>12</td><td><b class="gain">+0.92</b></td><td>—</td><td>—</td></tr><tr><td>2</td><td>12</td><td><b class="gain">+0.92</b></td><td>—</td><td>—</td></tr><tr><td>3</td><td>12</td><td><b class="gain">+0.85</b></td><td>—</td><td>—</td></tr><tr><td>4</td><td>14</td><td><b class="loss">−0.77</b></td><td>—</td><td>—</td></tr><tr><td>5</td><td>14</td><td><b class="loss">−0.57</b></td><td><b class="gain">+0.35</b></td><td><b class="gain">+0.25</b></td></tr><tr><td>6</td><td>14</td><td><b class="loss">−0.82</b></td><td><b class="gain">+0.47</b></td><td><b class="gain">+0.46</b></td></tr><tr><td>N0001</td><td>5</td><td><b class="gain">+0.75</b></td><td><b class="gain">+4.40</b></td><td><b class="gain">+4.50</b></td></tr><tr><td>N0003</td><td>8</td><td><b class="gain">+0.93</b></td><td><b class="gain">+2.47</b></td><td><b class="gain">+2.60</b></td></tr><tr><td>N0007</td><td>10</td><td><b class="gain">+0.91</b></td><td><b class="gain">+1.28</b></td><td><b class="gain">+1.56</b></td></tr><tr><td>N0017</td><td>11</td><td><b class="gain">+0.82</b></td><td><b class="gain">+0.91</b></td><td><b class="gain">+1.06</b></td></tr><tr><td>N001F</td><td>13</td><td><b class="gain">+0.29</b></td><td><b class="gain">+0.06</b></td><td><b class="loss">−0.01</b></td></tr><tr><td>N007F</td><td>15</td><td><b class="loss">−1.41</b></td><td><b class="gain">+1.43</b></td><td><b class="gain">+1.40</b></td></tr><tr><td>N00FF</td><td>16</td><td><b class="loss">−1.72</b></td><td><b class="gain">+2.81</b></td><td><b class="gain">+2.73</b></td></tr><tr><td>N0117</td><td>10</td><td><b class="gain">+1.04</b></td><td><b class="gain">+1.63</b></td><td><b class="gain">+1.94</b></td></tr><tr><td>N011F</td><td>12</td><td><b class="gain">+0.68</b></td><td><b class="gain">+0.19</b></td><td><b class="gain">+0.48</b></td></tr><tr><td>N013F</td><td>13</td><td><b class="gain">+0.24</b></td><td><b class="gain">+0.17</b></td><td><b class="gain">+0.22</b></td></tr><tr><td>N017F</td><td>14</td><td><b class="loss">−0.48</b></td><td><b class="gain">+0.32</b></td><td><b class="gain">+0.35</b></td></tr><tr><td>N01FF</td><td>15</td><td><b class="loss">−1.31</b></td><td><b class="gain">+2.00</b></td><td><b class="gain">+2.16</b></td></tr><tr><td>N035F</td><td>14</td><td><b class="loss">−0.57</b></td><td><b class="gain">+0.16</b></td><td><b class="gain">+0.38</b></td></tr><tr><td>N037F</td><td>13</td><td><b class="gain">+0.44</b></td><td><b class="gain">+0.05</b></td><td><b class="gain">+0.15</b></td></tr><tr><td>N0777</td><td>14</td><td><b class="loss">−0.96</b></td><td><b class="gain">+0.25</b></td><td><b class="gain">+0.47</b></td></tr><tr><td>N077F</td><td>12</td><td><b class="gain">+0.81</b></td><td><b class="gain">+0.60</b></td><td><b class="gain">+0.30</b></td></tr><tr><td>N07FF</td><td>13</td><td><b class="gain">+0.29</b></td><td><b class="gain">+0.04</b></td><td><b class="gain">+0.21</b></td></tr><tr><td>N177F</td><td>10</td><td><b class="gain">+1.23</b></td><td><b class="gain">+1.79</b></td><td><b class="gain">+1.70</b></td></tr><tr><td>N17FF</td><td>11</td><td><b class="gain">+1.01</b></td><td><b class="gain">+0.78</b></td><td><b class="gain">+0.62</b></td></tr><tr><td>N1FFF</td><td>10</td><td><b class="gain">+0.80</b></td><td><b class="gain">+1.94</b></td><td><b class="gain">+1.34</b></td></tr><tr><td>N3FFF</td><td>8</td><td><b class="gain">+0.71</b></td><td><b class="gain">+2.17</b></td><td><b class="gain">+2.54</b></td></tr><tr><td>N7FFF</td><td>5</td><td><b class="gain">+0.84</b></td><td><b class="gain">+4.36</b></td><td><b class="gain">+4.38</b></td></tr></tbody></table>
+<small>単位はポイント。規則1〜4が訓練用、5〜6が主試験、Nで始まる行が既存と置換で重ならない22種類です。最後の2列は約10万件の成否の後です。同じ分類の10回を先に合算しています。</small></details></section>
+<section id="method"><div class="part"><span>05　実験者が用意したもの</span><span>適用範囲</span></div>
+<h2>基準を教えない範囲</h2>
+<p>以前のAriseの質問生成と極論実験の出席規則・刺激の仕組みを再使用しました。学習側が見るのは、上位5案の中で首位に並ぶ案の数、意味を伏せた質問番号、返答1ビット、採用順位、成否1ビットです。どの入力で当たったか、他の案の成否、真の規則、いつ何を求めるべきかを渡していません。</p>
+<p>候補166通り、質問480通り、状態の表し方、成功の定義、探索の回数と更新の手順は実験者が決めました。質問の文章をゼロから発明できるか、他者の助けが不可欠か、人間でも同様に学ぶかは測っていません。</p>
+<details><summary>学習手順と、結果を読むときの注意</summary>
+<p>各学習は120万件の無作為試行で返答ごとの採用順位を推定し、上位24問を選びます。別の24万件で5問、14万4千件で1問まで絞り、9万6千件でその質問と無質問を比較します。計168万件です。各段階で成否を一括処理します。</p>
+<p>再学習では1周期8,000件、前半4,800件で順位を、後半3,200件で質問を再評価します。直近4周期を保持します。追試も最初の5問の候補は共通です。質問内容と質問時点の効果は別々に壊した比較で、足し合わせることはできません。</p>
+<p>同じ有限個の規則から反復抽出しています。未使用の規則も仮説候補には入っています。数字はこの計算実験での記述で、独立した被験者への効果ではありません。改善と悪化の小さい差には乱数による変動もあります。</p>
+</details><p class="note">同梱の再現用一式に、実行計画、何を追加したかの記録、全方策、規則別の集計、検算コードが入っています。</p></section></main>
+<footer><span>Arise × Extreme Claims</span><a href="#top">先頭に戻る ↑</a></footer></body></html>

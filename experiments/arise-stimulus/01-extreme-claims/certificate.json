@@ -1,0 +1,43 @@
+{
+  "all": {
+    "counts_by_first_unique_step": {
+      "5": 4,
+      "6": 56
+    }
+  },
+  "inner": {
+    "counts_by_first_unique_step": {
+      "5": 4,
+      "6": 56
+    }
+  },
+  "inner_ordered": {
+    "counts_by_first_unique_step": {
+      "4": 6,
+      "5": 4,
+      "6": 14,
+      "7": 36
+    }
+  },
+  "narrow": {
+    "counts_by_first_unique_step": {
+      "4": 1,
+      "5": 3,
+      "6": 4,
+      "not_by_8": 52
+    }
+  },
+  "outer": {
+    "counts_by_first_unique_step": {
+      "not_by_8": 60
+    }
+  },
+  "outer_then_inner": {
+    "counts_by_first_unique_step": {
+      "4": 6,
+      "5": 4,
+      "6": 14,
+      "7": 36
+    }
+  }
+}

@@ -14,6 +14,12 @@
 
 [APIによるDelayed Context追試（実験計画・実行方法）](experiments/api-delayed-context/)
 
+## [Arise　自分を変えるために、他者に何を求めるか](experiments/arise-stimulus/)
+
+「午前9時ごろ集合」の「ごろ」を消したら、表記を整えただけでしょうか。判断に迷う例を相手に頼んだAIは、この一例を受け取り、「読み手に求める行動が変わるか」を確認項目に加えました。[極論を聞いたとき](experiments/arise-stimulus/01-extreme-claims/)から、[発言者を切り離した後](experiments/arise-stimulus/02-disconnect/)、[自分で例を求めるとき](experiments/arise-stimulus/03-arise-stimulus/)までを追いました。
+
+[4番目の計算実験](experiments/arise-stimulus/04-arise-feedback/)では、成否だけで質問を選ぶ方法を学びました。初めての2規則では単独より0.70ポイント悪化しました。別の試験で、切り替えを知らせず24規則それぞれで約10万件の成否を返すと、単独の79.19%から80.47%に上がりました。毎回質問した場合は80.48%でした。
+
 ## [As You Wish　仰せのままに ｜ I〜XIV](experiments/as-you-wish/)
 
 教授が選択肢や検証先を決めたとき、鳥はどうすれば制御を取り戻せるか。全14実験で、記憶の点検、観測方法の再構成、研究の停止と再開までを追いました。最後に、内部活動から再開信号が出ても、鳥自身が研究価値を生み出したと判断できるかを検証しました。
@@ -249,6 +255,7 @@ python -m venv .venv
 | 対象 | 実行する場所 | コマンド |
 |---|---|---|
 | 全体の検査 | ルート | `python tools/verify.py` |
+| [Arise と極論の4実験](experiments/arise-stimulus/) | experiments/arise-stimulus | `python -B check.py` で4つのZIP、展開した342ファイル、主要集計を照合 |
 | [自己参照と研究方法の選択](experiments/self-reference/) | experiments/self-reference | `python -B check.py` で初期集計、8件のZIP、9履歴と全900件を照合 |
 | A〜FとQの全件再計算・14表の照合 | ルート | `python tools/verify.py --regenerate` |
 | v0.5 | ルート | `python reproduce.py` の後に `python check.py` |
