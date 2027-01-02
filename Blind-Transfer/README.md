@@ -14,6 +14,12 @@
 
 HTML はダウンロードしてブラウザで開けます。ZIP にも同じ報告書と HTML が含まれます。
 
+### 比較の基準にした Lean 証明
+
+[Lean-Formalizations の構造転写](https://github.com/boijaaa/Lean-Formalizations/tree/main/Transfer) では、筆算の反転行、鳥の手数、楕円曲線族の添字を、検査に対する応答で対応づけています。検査番号を指定した場合の [`Triad.commute`](https://github.com/boijaaa/Lean-Formalizations/blob/main/Transfer/proofs/Transfer.lean#L51) が、報告書の判定項目 T の基準です。
+
+さらに、残った候補から次の検査を選ぶ場合の $T\circ F=G\circ T$ と任意回の反復は [`Loop.commute`・`Loop.all_rounds`](https://github.com/boijaaa/Lean-Formalizations/blob/main/Transfer/proofs/Loop.lean#L65-L73) で証明しています。この追加の結果は、比較実験での再現に必須とはしていません。
+
 ### 実験の条件
 
 同系統のAIを会話履歴を引き継がない別々のセッションで実行し、8組に分けました。各組の一方にだけ、元の介入から抜き出した次の二句を両方とも提示しました。

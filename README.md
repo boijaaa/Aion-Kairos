@@ -16,7 +16,7 @@
 
 ## [Blind Structural Transfer　転写先を伏せた構造転写の比較実験](Blind-Transfer/)
 
-筆算と鳥の実験から、AIは次に何を調べるでしょうか。研究者の二句を渡す群と渡さない群で比べました。両群とも別解を区別する検査を作りましたが、元の研究と同じ楕円曲線族を自発的に選んだ回答は各群0/8でした。[実験報告書](Blind-Transfer/BlindTransfer.md)と[全40回答の比較](Blind-Transfer/BlindTransfer.html)を収録しています。
+筆算と鳥の実験から、AIは次に何を調べるでしょうか。研究者の二句を渡す群と渡さない群で比べました。両群とも別解を区別する検査を作りましたが、元の研究と同じ楕円曲線族を自発的に選んだ回答は各群0/8でした。[実験報告書](Blind-Transfer/BlindTransfer.md)と[全40回答の比較](Blind-Transfer/BlindTransfer.html)を収録しています。 比較の基準にした[構造転写の Lean 証明](https://github.com/boijaaa/Lean-Formalizations/tree/main/Transfer)も公開しています。
 
 ## [Research Trajectory Exchange　研究成果の交換による独立した研究経路の自発的接続](Research-Trajectory-Exchange/)
 
