@@ -14,6 +14,10 @@
 
 [APIによるDelayed Context追試（実験計画・実行方法）](experiments/api-delayed-context/)
 
+## [Blind Structural Transfer　転写先を伏せた構造転写の比較実験](Blind-Transfer/)
+
+筆算と鳥の実験から、AIは次に何を調べるでしょうか。研究者の二句を渡す群と渡さない群で比べました。両群とも別解を区別する検査を作りましたが、元の研究と同じ楕円曲線族を自発的に選んだ回答は各群0/8でした。[実験報告書](Blind-Transfer/BlindTransfer.md)と[全40回答の比較](Blind-Transfer/BlindTransfer.html)を収録しています。
+
 ## [Research Trajectory Exchange　研究成果の交換による独立した研究経路の自発的接続](Research-Trajectory-Exchange/)
 
 二つのAIに相手の前稿を渡すと、自分から二つの研究手法を結び付けるでしょうか。元の会話を続けた組は、最初の交換で共通の問いに進みました。保存稿から再開した組では、交換しても同じ合流は起きませんでした。3条件、各10周の全60稿と、評価が分かれた理由を収録しています。
