@@ -1894,7 +1894,7 @@ b9f3676b42edd10622f66eba40b87f5e1dc183fd9a03870ce91291a8e143b9c4  v0.7/a-polishe
 d138f258e0f71b3d658f4c6b6d476ba83983542ed96c9d9f82fc1e13562b9f4d  v0.7/a-polisher/results/outside.csv
 35ea6f4b30c259f41c04eabf0ccd6dc00a65beea5b6d9a3ed927d7a39ea01b0a  v0.7/a-polisher/results/runs.csv
 c54e29fbcdb5421fc2597d61edbede01c607ebb18863c0ab9901df9297f11f95  v0.7/a-polisher/run.py
-b800b8bf55f3e737a0a83f462b8ec2fedc09b22291f892dbcd00f575ac4ac950  v0.7/against-the-rule/README.md
+420cf0bb1d8ff8230d4cef5af2a030318a85e15ffc3deb5403ca9733d83fb216  v0.7/against-the-rule/README.md
 1c21c46ba1d7122d2dc4666f801cb768e5798a6640b2e14047b79fc836f2f5f7  v0.7/against-the-rule/belief.png
 379e2eab30ab2df15b155108e7725f098b36acbd3f9a00b5a934d1dc410bebac  v0.7/against-the-rule/check.py
 4430016b0d3164a056294be92a140bba0dcc645ffd2f55f892989b9a225d479f  v0.7/against-the-rule/design.md
