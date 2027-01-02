@@ -6,6 +6,8 @@ Aは一人です。相手はいますが、返事は独立した発話として�
 介入 → 観測 → 増幅 → 介入 → (くり返す)
 ```
 
+[続編　Against the Researcher — 研究者自身の盲点](https://github.com/boijaaa/Epistemic-Exoskeleton/tree/main/experiments/v23_against_the_researcher) では、この増幅操作を二つの仮説に適用し、[規則73の研究](https://github.com/boijaaa/Epistemic-Exoskeleton/tree/main/experiments/v12_against_the_rule)を引き継いだAIが、過去の方針を自分で見直すか調べました。下の回路実験と、続編のAI実験は別々に集計しています。
+
 **分かったこと**
 
 - **規則は一度も破れていないのに、Aは「破れた」と信じて終わる。** 基本設定で、読めない反応を予想で補うと1万回すべてでそうなりました。補わない対照でも99.92%でした。両者の差は0.08ポイントです。
