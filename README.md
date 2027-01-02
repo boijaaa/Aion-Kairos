@@ -14,6 +14,10 @@
 
 [APIによるDelayed Context追試（実験計画・実行方法）](experiments/api-delayed-context/)
 
+## [Research Trajectory Exchange　研究成果の交換による独立した研究経路の自発的接続](Research-Trajectory-Exchange/)
+
+二つのAIに相手の前稿を渡すと、自分から二つの研究手法を結び付けるでしょうか。元の会話を続けた組は、最初の交換で共通の問いに進みました。保存稿から再開した組では、交換しても同じ合流は起きませんでした。3条件、各10周の全60稿と、評価が分かれた理由を収録しています。
+
 ## [Arise　自分を変えるために、他者に何を求めるか](experiments/arise-stimulus/)
 
 「午前9時ごろ集合」の「ごろ」を消したら、表記を整えただけでしょうか。判断に迷う例を相手に頼んだAIは、この一例を受け取り、「読み手に求める行動が変わるか」を確認項目に加えました。[極論を聞いたとき](experiments/arise-stimulus/01-extreme-claims/)から、[発言者を切り離した後](experiments/arise-stimulus/02-disconnect/)、[自分で例を求めるとき](experiments/arise-stimulus/03-arise-stimulus/)までを追いました。
