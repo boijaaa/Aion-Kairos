@@ -14,6 +14,10 @@
 
 [APIによるDelayed Context追試（実験計画・実行方法）](experiments/api-delayed-context/)
 
+## [離散状態更新の連続時間モデル](experiments/continuous-time-model/)
+
+閾値受理と二主体の候補交換を、元の更新順序・各更新境界の状態を保存する連続時間モデルへ拡張しました。任意の細分化からの収束、導関数の連続性、固定した加速度上限を Lean で証明しています。[形式化と再現用資料](https://github.com/boijaaa/Lean-Formalizations/tree/main/ContinuousCognition)
+
 ## [Blind Structural Transfer　転写先を伏せた構造転写の比較実験](Blind-Transfer/)
 
 筆算と鳥の実験から、AIは次に何を調べるでしょうか。研究者の二句を渡す群と渡さない群で比べました。両群とも別解を区別する検査を作りましたが、元の研究と同じ楕円曲線族を自発的に選んだ回答は各群0/8でした。[実験報告書](Blind-Transfer/BlindTransfer.md)と[全40回答の比較](Blind-Transfer/BlindTransfer.html)を収録しています。 比較の基準にした[構造転写の Lean 証明](https://github.com/boijaaa/Lean-Formalizations/tree/main/Transfer)も公開しています。
