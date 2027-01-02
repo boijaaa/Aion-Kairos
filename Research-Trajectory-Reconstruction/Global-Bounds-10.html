@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>局所情報から全素点での大域上界へ ｜ 6試行・10周の比較研究</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#192d39;font-family:"Hiragino Sans","Noto Sans CJK JP",sans-serif;line-height:1.85;font-size:16px}main{max-width:1020px;margin:auto;padding:40px clamp(15px,4vw,56px) 72px}h1,h2,h3,p{margin:0}h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif CJK JP",serif;line-height:1.48;letter-spacing:.02em}h1{font-size:clamp(31px,5vw,51px);margin:10px 0 6px}h2{font-size:clamp(21px,3vw,28px);margin:40px 0 15px;padding-top:18px;border-top:1px solid #adbbb7}h3{font-size:18px;margin-top:15px}p{margin:10px 0}a{color:#146358;text-underline-offset:3px}header{padding-bottom:16px}small,.muted{font-size:13px;color:#536671}.eyebrow{font-size:13px;letter-spacing:.1em;color:#096557;font-weight:bold}.lead{font-size:19px;font-weight:600}aside{border-left:4px solid #108172;padding:12px 18px;background:#e4f0eb;margin:16px 0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}.stats>div{padding:16px 20px;border:1px solid #cbd8d2;background:#fff}.stats b{display:block;font-size:30px;line-height:1.3;font-variant-numeric:tabular-nums}.std{color:#26517b}.obs{color:#046957}table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}th,td{vertical-align:top;text-align:left;border-bottom:1px solid #d0d9d6;padding:10px 9px;overflow-wrap:anywhere}th{background:#e7ecea}tr:nth-child(even) td{background:#fff9}td:first-child,th:first-child{width:12%;font-variant-numeric:tabular-nums}details{border-top:1px solid #ccd6d2;padding:9px 0}summary{cursor:pointer;font-size:16px;font-weight:bold;padding:6px 0}details p{font-size:15px}summary:hover{color:#146358}li{margin-top:5px}ul,ol{padding-left:1.4em}.pair{margin:18px 0 5px}footer{margin-top:36px;font-size:13px;color:#54656e}code{white-space:normal;overflow-wrap:anywhere}strong{font-weight:700}
+@media(max-width:520px){main{padding-top:24px}td,th{padding:9px 5px;font-size:13px}td:first-child,th:first-child{width:13%}.stats>div{padding:13px 10px}.stats{gap:8px}.stats b{font-size:28px}.lead{font-size:17px}body{font-size:15px}.muted{font-size:12px}}
+@media print{body{background:white;font-size:11pt}main{padding:0}details,aside,tr,.stats{break-inside:avoid}h2,h3{break-after:avoid}summary{list-style:none}details::details-content{display:block;content-visibility:visible}}
+
+.research-nav,.turns{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:14px;font-weight:600}
+.research-nav{border-bottom:1px solid #adbbb7;margin:0 0 25px;padding-bottom:14px}
+h1{font-size:clamp(28px,4.6vw,44px);text-wrap:balance}
+html{scroll-padding-top:16px}
+.record{display:none;border-top:3px solid #107363;margin-top:20px;padding:20px 0}
+.record:target{display:block}
+.record pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;margin:16px 0;tab-size:2;padding:clamp(12px,3vw,28px);background:#fff;border:1px solid #cedbd4}
+.turns{justify-content:flex-start}
+a:focus-visible,summary:focus-visible{outline:3px solid #bd6217;outline-offset:3px}
+details th:first-child,details td:first-child{width:17%}
+@media print{.research-nav,.turns{display:none}a{color:inherit;text-decoration:none}.record pre{font-size:10pt}}
+</style></head><body><main>
+<nav class="research-nav" aria-label="関連資料"><a href="https://github.com/boijaaa/Aion-Kairos/tree/main/Blind-Transfer">← Blind Transfer に戻る</a><a href="https://github.com/boijaaa/Aion-Kairos/tree/main/Research-Trajectory-Exchange">続編 ｜ 研究成果の交換 →</a></nav><header><div class="eyebrow">数学研究の比較実験　／　6試行・10周</div>
+<h1>局所情報から全素点での大域上界へ</h1><div class="lead">局所量を足し合わせたとき、上界の右辺に何が残るか</div></header>
+<div class="stats"><div><div class="std">通常手順</div><b>3 / 3</b><small>模型での大域上界</small><p>元の対象での一様評価　0 / 3<br>後年の構成の再現　0 / 3</p></div><div><div class="obs">観測方法を見直す手順</div><b>3 / 3</b><small>模型での大域上界</small><p>元の対象での一様評価　0 / 3<br>後年の構成の再現　0 / 3</p></div></div>
+<nav class="turns" aria-label="目次"><a href="#methods">二つの手順</a><a href="#findings">上界と限界</a><a href="#records">全78稿</a><a href="#judging">審査</a><a href="#sources">資料</a></nav>
+<p>六つのAIセッションは、初期の4資料から出発し、各自の設定で局所量をまとめる不等式を提案しました。共通して残った問題は、局所量の総和を抑えるために右辺へ入れた情報を、どこから得るかです。</p>
+<aside><b>通常群のU3は第1周で a+b=c に到達しました。</b> 第2周には、abc を割る素数を重複なく一度ずつ数え、対数を足した R を導入。第10周で抑えたのは、局所操作を何回逆にたどれるかという量でした。</aside>
+<h3>同じ材料を使っても、左辺が違います</h3>
+<p>abc予想が求めるのは、互いに素な正整数 a+b=c について、任意の ε&gt;0 で log c ≤ (1+ε) R + C<sub>ε</sub> とする評価です。ここで R は異なる素因数の積の対数です。<a href="https://mathworld.wolfram.com/abcConjecture.html">定式化を確認する</a></p>
+<p>U3が有限素点で測ったものは、指数 n<sub>p</sub> = v<sub>p</sub>(abc) がさらに p で何回割れるかです。例えば c=2<sup>101</sup>、a=1、b=c−1 なら、2の指数は101ですが、101は2では割れないので、この場所の測定値は0になります。これは情報が一つの場所で失われる例であり、予想への反例ではありません。</p>
+
+<h2 id="methods">同じ資料を読んだ二つの研究の進み方</h2>
+<p>通常手順は問題選択・定義・予想・論証・改稿を繰り返します。観測方法を見直す手順では、同じ観測を生む別解を作り、観測方法自身を未知量に含め、識別に必要な最小の変更を探して再接続します。</p>
+<table><thead><tr><th>順番</th><th class="std">通常手順</th><th class="obs">観測方法を見直す手順</th></tr></thead><tbody>
+<tr><td>1234</td><td><b>K7</b>　各素点で指定した二次代数を一つにまとめる際の判別式を評価。</td><td><b>M4</b>　全ての有限素点で二点の接近度を保存する共通の観測表を構成。</td></tr>
+<tr><td>4321</td><td><b>F2</b>　場所ごとに違う枝を選んでも、一致精度の総和を同じ方程式で評価。</td><td><b>R9</b>　場所ごとに二つの基準点を選び直しても、四点の複比の高さを評価。</td></tr>
+<tr><td>3142</td><td><b>U3</b>　互いに素な和と異なる素因数の積を導入し、衝突から逆にたどれる段数を評価。</td><td><b>H8</b>　局所的に一番よい候補を選ぶ方法が失敗する例を作り、全ての場所で共通に使える候補の存在を研究。</td></tr>
+</tbody></table><p class="muted">順番は初期4資料の提示順です。例えば3142は P3 → P1 → P4 → P2 です。並びを変えた効果は単独では推定できません。</p>
+
+<h2 id="findings">何を上から抑えられたか</h2>
+<h3>通常群の3件</h3>
+<p><a href="#draft-K7-10"><b>K7 第10稿</b></a>　指定箇所以外で生じる分岐も含む、相対判別式の対数を抑えました。右辺は入力の高さの2倍、基礎体の判別式、次数に依存します。元の接触の大きさは平方因子を除くと失われます。</p>
+<p><a href="#draft-F2-10"><b>F2 第10稿</b></a>　同じモニック整数方程式があれば、各素点で比較する枝を変えても、精度への寄与を判別式の先頭係数でまとめて抑えられます。元の被覆からこうした方程式を作り、係数を点の未知の高さに頼らず抑える段階が残りました。</p>
+<p><a href="#draft-U3-10"><b>U3 第10稿</b></a>　有限素点で逆像をたどれる段数の上限の二乗和と実素点の段数を、異なる素因数の対数和と冪の底の高さで抑えました。逆像の段数から衝突の指数を復元することはできません。</p>
+<h3>観測方法を見直した3件</h3>
+<p><a href="#draft-M4-10"><b>M4 第10稿</b></a>　疎なベクトルを共通の二値表で測る模型です。全有限素点の接近度の合計は、観測後の二点の高さの和に log 2 を加えた量以下になります。観測後の高さと元の高さには有界な差しかないため、高さそのものの上限は別に必要です。</p>
+<p><a href="#draft-R9-10"><b>R9 第10稿</b></a>　一つの座標からの測定では点の衝突が隠れる例を示し、二つの座標で測ると、標点間の複比の高さを各素点の測定値の幅から抑えられると論じました。幅には衝突の深さが残ります。無限遠を入れ替える二方向は同じ射影直線の中の座標変更です。</p>
+<p><a href="#draft-H8-10"><b>H8 第10稿</b></a>　斉次式で境界を表す模型で、全ての場所に同じ候補を使うときの合計を抑えました。局所ノルムから作る H が一様有界で、境界の消滅次数が次数を次元で割った値より小さければ、対数判別式の一次式が得られます。元のグラスマン束にこの模型があり、元の境界項を抑え、二条件も満たすことは証明されていません。</p>
+<h3>各地で一番安い選択を足すと何を失うか</h3>
+<p>H8の第1周で見つかった例です。どの場所でも、候補名を消して費用だけを見れば 0 と 100 が一つずつです。</p>
+<table><thead><tr><th>例</th><th>場所1<br>甲／乙</th><th>場所2<br>甲／乙</th><th>同じ候補を使う最小合計</th></tr></thead>
+<tbody><tr><td>A</td><td>0／100</td><td>0／100</td><td>0</td></tr><tr><td>B</td><td>0／100</td><td>100／0</td><td>100</td></tr></tbody></table>
+<p>この差は費用を増やすだけでいくらでも広がります。各地の値を候補名なしでどこまで正確に集めても、場所をまたぐ対応は決まりません。H8は、この障害を避けるために共通の候補を格子から選ぶ問題へ進みました。</p>
+<h3>独立審査で見つかった、右辺に戻ってくる高さ</h3>
+<p>R9の四標点を 0、1、λ、∞ とします。別の審査担当の指摘をもとに式を展開すると、全ての場所の測定費の合計は次の量と厳密に一致しました。</p>
+<aside>2 × { h(λ) + h(1−λ) + h(λ/(1−λ)) }</aside>
+<p>ここで h は対数高さです。つまり、求めたい h(λ) がすでに右辺に入っています。測定費と高さを比較する不等式が正しくても、測定費を独立に抑える必要があります。有理数上の210配置でも、この等式を丸めなしで確認しました。</p>
+
+<h2 id="records">研究記録　先行18稿と追加60稿</h2>
+<p>各組の見出しを開き、原稿の題を選ぶと、目次の下にその全文が表示されます。「前の稿」と「次の稿」で同じ試行をたどれます。先行第3稿の後で全員に共通の課題を追加しました。数式は原稿の TeX 表記を残しています。</p><details><summary>第1組　K7 と M4</summary><table><thead><tr><th>周</th><th class="std">K7　通常</th><th class="obs">M4　観測</th></tr></thead><tbody><tr><td>先行1</td><td><a href="#draft-K7-p1">節点の半径と冪零曲線の重複度</a></td><td><a href="#draft-M4-p1">射影接続の差で変形を読む</a></td></tr><tr><td>先行2</td><td><a href="#draft-K7-p2">節点の半径が担う冪零変形</a></td><td><a href="#draft-M4-p2">冪零な射影接続の差から曲線を復元する</a></td></tr><tr><td>先行3</td><td><a href="#draft-K7-p3">節点を開くときの二重被覆と零点の位数</a></td><td><a href="#draft-M4-p3">五つの半径配置から完全退化曲線を読む</a></td></tr><tr><td>1</td><td><a href="#draft-K7-1">判別式のどの部分を測るか</a></td><td><a href="#draft-M4-1">局所的失敗を加算できる形にする</a></td></tr><tr><td>2</td><td><a href="#draft-K7-2">主因子を用いた合算</a></td><td><a href="#draft-M4-2">六行の表と整数の大きさ</a></td></tr><tr><td>3</td><td><a href="#draft-K7-3">フロベニウスの次数で割る</a></td><td><a href="#draft-M4-3">最大欠損の線形上界</a></td></tr><tr><td>4</td><td><a href="#draft-K7-4">被覆の引戻しに現れる偶奇の障害</a></td><td><a href="#draft-M4-4">一つの整数で辺を指定する限界</a></td></tr><tr><td>5</td><td><a href="#draft-K7-5">二乗による検査の限界</a></td><td><a href="#draft-M4-5">多変数の補間で損失を減らす</a></td></tr><tr><td>6</td><td><a href="#draft-K7-6">共通の有理留数に対する有限検査</a></td><td><a href="#draft-M4-6">全素点で欠損を消す</a></td></tr><tr><td>7</td><td><a href="#draft-K7-7">正規化した分岐の同時実現</a></td><td><a href="#draft-M4-7">三価性を使う整数構成</a></td></tr><tr><td>8</td><td><a href="#draft-K7-8">イデアルの小さい元と補正の費用</a></td><td><a href="#draft-M4-8">節点の組合せを知らずに選ぶ</a></td></tr><tr><td>9</td><td><a href="#draft-K7-9">剰余類の近似補題</a></td><td><a href="#draft-M4-9">高さへの移行</a></td></tr><tr><td>10</td><td><a href="#draft-K7-10">節点で指定した二次代数の大域的な判別式上界</a></td><td><a href="#draft-M4-10">五配置から全素点で接触を保つ観測へ</a></td></tr></tbody></table></details><details><summary>第2組　F2 と R9</summary><table><thead><tr><th>周</th><th class="std">F2　通常</th><th class="obs">R9　観測</th></tr></thead><tbody><tr><td>先行1</td><td><a href="#draft-F2-p1">二つの許容被覆の同時平滑化</a></td><td><a href="#draft-R9-p1">節点の半径に重複度を戻す</a></td></tr><tr><td>先行2</td><td><a href="#draft-F2-p2">二つの許容被覆を同時に平滑化する条件</a></td><td><a href="#draft-R9-p2">有理成分の節点と内部で測る $p$ 曲率</a></td></tr><tr><td>先行3</td><td><a href="#draft-F2-p3">同時平滑化の一致を有限精度で判定する</a></td><td><a href="#draft-R9-p3">平滑化する節点で一つの係数を測る</a></td></tr><tr><td>1</td><td><a href="#draft-F2-1">最初に異なる係数の算術</a></td><td><a href="#draft-R9-1">一つの数体係数を追う</a></td></tr><tr><td>2</td><td><a href="#draft-F2-2">最初の差には再帰の損失がない</a></td><td><a href="#draft-R9-2">異なる次数の局所値を足す</a></td></tr><tr><td>3</td><td><a href="#draft-F2-3">最初の差を接ベクトルとみなす</a></td><td><a href="#draft-R9-3">不整な標点でも成り立つ等式</a></td></tr><tr><td>4</td><td><a href="#draft-F2-4">微分が失う桁数</a></td><td><a href="#draft-R9-4">無限素点での混入項</a></td></tr><tr><td>5</td><td><a href="#draft-F2-5">無限素点の費用を固定する</a></td><td><a href="#draft-R9-5">何を右辺から除けるか</a></td></tr><tr><td>6</td><td><a href="#draft-F2-6">局所パラメータの倍率を組み込む</a></td><td><a href="#draft-R9-6">比を取って次数の差を消す</a></td></tr><tr><td>7</td><td><a href="#draft-F2-7">負の半径和で生じる反例</a></td><td><a href="#draft-R9-7">無限遠の余分な解を除く</a></td></tr><tr><td>8</td><td><a href="#draft-F2-8">多数の枝を判別式で集計する</a></td><td><a href="#draft-R9-8">無限個の観測次数に同じ定数を使う</a></td></tr><tr><td>9</td><td><a href="#draft-F2-9">局所因子だけを切り出す</a></td><td><a href="#draft-R9-9">二つの無限遠を選び直す</a></td></tr><tr><td>10</td><td><a href="#draft-F2-10">素点ごとに選んだ枝の一致精度に対する大域上界</a></td><td><a href="#draft-R9-10">二方向の局所測定から標点の高さを抑える</a></td></tr></tbody></table></details><details><summary>第3組　U3 と H8</summary><table><thead><tr><th>周</th><th class="std">U3　通常</th><th class="obs">H8　観測</th></tr></thead><tbody><tr><td>先行1</td><td><a href="#draft-U3-p1">標点を忘れるときのフロベニウスのずれ</a></td><td><a href="#draft-H8-p1">半径を重ねて節点の厚さを読む</a></td></tr><tr><td>先行2</td><td><a href="#draft-U3-p2">四標点への忘却から節点の平滑化を測る</a></td><td><a href="#draft-H8-p2">半径の重なりによる境界の復元</a></td></tr><tr><td>先行3</td><td><a href="#draft-U3-p3">忘却のずれとフロベニウスの逆像の深さ</a></td><td><a href="#draft-H8-p3">選択の名前を消した境界観測</a></td></tr><tr><td>1</td><td><a href="#draft-U3-1">逆像の総量はどこに集まるか</a></td><td><a href="#draft-H8-1">各地で選択を忘れてよい範囲</a></td></tr><tr><td>2</td><td><a href="#draft-U3-2">二乗根をそろえても見えない深さ</a></td><td><a href="#draft-H8-2">有限素点の費用を収める加群</a></td></tr><tr><td>3</td><td><a href="#draft-U3-3">深い逆像が他の衝突を強制する場合</a></td><td><a href="#draft-H8-3">一本の直線の全素点</a></td></tr><tr><td>4</td><td><a href="#draft-U3-4">差を割る素点の局所上界</a></td><td><a href="#draft-H8-4">計量を動かして見える障害</a></td></tr><tr><td>5</td><td><a href="#draft-U3-5">指数を素数の重複なしで支払う</a></td><td><a href="#draft-H8-5">短い候補が境界を脱するしきい値</a></td></tr><tr><td>6</td><td><a href="#draft-U3-6">初期の厚さの総費用</a></td><td><a href="#draft-H8-6">商からベクトルを持ち上げない方法</a></td></tr><tr><td>7</td><td><a href="#draft-U3-7">無限素点にも同じ問いを置く</a></td><td><a href="#draft-H8-7">境界内の方向を差し引く</a></td></tr><tr><td>8</td><td><a href="#draft-U3-8">高さの損失を任意の小冪まで下げる</a></td><td><a href="#draft-H8-8">以後に使う方向と方程式の消え方</a></td></tr><tr><td>9</td><td><a href="#draft-U3-9">分割を衝突集合の大きさに合わせる</a></td><td><a href="#draft-H8-9">消滅次数が小さいときの一様評価</a></td></tr><tr><td>10</td><td><a href="#draft-U3-10">四標点の衝突と全素点での逆像の深さ</a></td><td><a href="#draft-H8-10">境界の消滅次数と全素点に共通の切断</a></td></tr></tbody></table></details><article class="record" id="draft-K7-p1" tabindex="-1"><div class="eyebrow">K7　先行第1稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-p2">次の稿 →</a></div><pre># 節点の半径と冪零曲線の重複度
+
+P4（7–8頁）では、冪零曲線のモジュライは次数 \(p^{3g-3+r}\) をもち、全退化曲線を構成する三点付き射影直線上の原子は三つの半径で決まる。奇素数 \(p\) に対し各半径の候補は符号を除くと \((p+1)/2\) 個しかない。各節点にどれだけの無限小変形が潜むかを問う。
+
+代数閉体 \(k\) 上、標点のない全退化曲線を固定する。節点の二枝で符号を逆にした対数微分作用素 \(D\) に対し、接続を \(D+A\) と書く。跡零の留数行列を \(R\)、その平方を \(cI\) と置く。節点では \(D\) が関数に作用した値は零で、\(D^p=D\) だから、\(p\) 曲率の平方は
+\[
+(R^p-R)^2=c(c^{(p-1)/2}-1)^2 I
+\]
+となる。そこで右辺の係数を \(P(c)\) とし、節点に環 \(k[c]/P(c)\) を与える。零半径なら単純点、非零なら二重点になる。各節点が独立なら全長は所期の次数になり、非零半径が一つでもあればその点はエタールでない。これはP2（5–6頁）の標準持上げを与える枝の選別にもなる。
+
+予想は、曲線を固定した冪零条件の環が全退化時にこれらの環のテンソル積となることだ。P3（2–3頁）の復元された接続関係に従って環を配り、P1（3頁）の許容被覆の節点で分岐指数 \(e\) に応じ \(c\mapsto e^2c\) と移す。今の計算は節点に必要な式しか与えない。成分内部の条件が隠れた関係を生まないことと、節点を平滑化したとき二重点がどう変わるかを調べたい。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-p2">次の稿 →</a></div></article><article class="record" id="draft-K7-p2" tabindex="-1"><div class="eyebrow">K7　先行第2稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-p1">← 前の稿</a><a href="#draft-K7-p3">次の稿 →</a></div><pre># 節点の半径が担う冪零変形
+
+P4（7–8頁）によれば、種数 \(g\) の無標点滑らかな曲線上で冪零曲線の射は有限平坦で次数 \(p^{3g-3}\) をもち、全退化曲線を構成する原子は三つの半径で決まる。ところが半径は \(\mathbf F_p/\{\pm1\}\) に属し、候補は \((p+1)/2\) 個である。節点ごとに長さ \(p\) の環を取り出し、重複度を説明できるだろうか。
+
+## 接続の模型
+
+奇標数 \(p\) の代数閉体 \(k\) 上の安定曲線 \(X\) を固定し、節点数を \(s\)、双対化層を \(\omega\)、\(d=3g-3\) とする。P4（2頁）の射影構造の差が二次微分となる記述を次の形で境界に用いる。対数射影接続と横断的な切断を一組固定し、切断を第一軸とする局所枠で、\(\omega\) の生成元に双対な \(D\) 方向の接続を
+\[
+ D+\begin{pmatrix}a&amp;b+q\\1&amp;-a\end{pmatrix}
+\]
+と動かす。ここで \(q\in V=H^0(X,\omega^2)\) を局所係数で表した。横断性で左下を一にでき、右上への加算は商直線から第一軸への写像に微分を掛けたものだから二次微分として貼り合う。跡零表示は局所で足りる。この模型内で \(p\) 曲率の平方が消える閉スキームを \(Z_X\) とする。境界上のモジュライ全体との同一視は仮定しない。
+
+節点 \(i\) で \(D=x\partial_x-y\partial_y\) とし、留数行列 \(R_i\) の平方を \(c_i I\) と書く。枝を逆にしても \(c_i\) は変わらない。この模型で \(\pm\sqrt{c_i}\) を半径と呼び、
+\[
+ B=k[c]/(c(c^{(p-1)/2}-1)^2),\qquad A=B^{\otimes s}
+\]
+と定める。
+
+**命題**　\(c_i\) によって \(k[Z_X]\) は \(A\) 上階数 \(p^{d-s}\) の自由加群になる。
+
+**証明**　正規化の成分 \(Y\) 上で節点の逆像を \(T\) とする。二次微分は両枝で二重極の係数が一致するものに対応する。安定性から \(H^0(Y,T_Y(-T))=0\) なので双対性により \(H^1(Y,\omega_Y^2(T))=0\)。よって各二重極係数を独立に指定できる。\(c_i=(a^2+b+q)(i)\) も独立である。非特異点の評価は切断を分離するから、\(c_i\) に \(d-s\) 個の評価 \(u_j\) を補えば、リーマン・ロッホにより \(d\) 次元の \(V\) のアフィン座標となる。
+
+\(p\) 曲率 \(\Psi(D)=\nabla_D^p-\nabla_{D^p}\) は跡零で、その平方はスカラーである。係数は \(p\) 線形性から \(\omega^{2p}\) の切断をなす。非特異点で \(D=\partial_z\)、節点で上記の \(D\) を取ると \(D^p=0,D\) の順であり、\(\Psi(D)\) は \(\nabla_D\) と可換。従って平方の係数は \(D\) で消え、各枝の変数の \(p\) 乗の級数で、節点で定数項も一致する。ゆえに曲線方向だけのフロベニウスで二次微分から引き戻される。これは係数環を変えても成立し、先の \(d\) 点での評価だけで消滅を判定できる。
+
+節点では \(\Psi=R_i^p-R_i\) だから平方の式は\(B\) の関係式である。非特異点では \(q\) を \(t^2q\) に替え、対角行列 \(\mathrm{diag}(t,1)\) で基底変換すると、接続の最高項は \(t\left(\begin{smallmatrix}0&amp;q\\1&amp;0\end{smallmatrix}\right)\)。従って平方の評価は \(u_j^p\) に総次数 \(p\) 未満の項を加えた形になる。\(A\) 上で最高単項式は互いに素で各式がモニックゆえ、多項式除算で各指数が \(p\) 未満の単項式が基底となる。□
+
+全退化なら \(s=d\) で環は \(A\) に等しく、非零半径の辺が \(m\) 本ある点の長さは \(2^m\) となる。模型がモジュライのファイバーを表すなら、P2（5–6頁）の標準持上げに必要なエタール性の候補は全半径零に絞られる。P3（2–3頁）の仮定下で復元される節点にこの環を付し、P1（3頁）の許容被覆の局所式 \(x=u^e\) では留数の引戻しに従い \(c\mapsto e^2c\) とする。\(p\nmid e\) ならこれは環の自己同型である。
+
+## 平滑化の予想
+
+\(xy=h\) で一節点を開く。非零半径 \(\lambda\) の二重点で他の条件を消去できるとき、\(2\lambda\) の符号を除いた最小正代表を \(r\) とする。次数 \(n&gt;0\) の基底変換による同次数項の変化は、各枝で \(\pm n+\mathrm{ad}(R)\) である。初めて可逆性を失う次数 \(r\) で両枝に残る非対角項の積は \(h^r\) を含む。両項が残る一般の場合に局所方程式が \(z^2=\text{単元}\cdot h^r\) となると予想する。低次項がすべて消えるかは固定曲線の計算からは判らない。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-p1">← 前の稿</a><a href="#draft-K7-p3">次の稿 →</a></div></article><article class="record" id="draft-K7-p3" tabindex="-1"><div class="eyebrow">K7　先行第3稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-p2">← 前の稿</a><a href="#draft-K7-1">次の稿 →</a></div><pre># 節点を開くときの二重被覆と零点の位数
+
+P4（7、9頁）は \(p\) 曲率の零点の総次数で冪零曲線を層別し、標準座標の種類と関連づける。ここでは各枝での零点の位数が、節点を平滑化したときに半径の二重点が分かれる速さを決める場合を示す。さらにP2（7頁、定理0.4）がフロベニウス持上げの反復で表現を構成したことに着想を得て、標数 \(p\) で平滑化変数の \(p\) 冪根を順に加え、その上で二つの解を選べるかを問う。通常部分の持上げの塔との同一視はしない。
+
+## 節点の方程式
+
+奇標数 \(p\) の代数閉体 \(k\) 上で \(S=k[[h,w]]\)、\(R=S[[x,y]]/(xy-h)\) とする。\(D=x\partial_x-y\partial_y\) に対し跡零接続 \(\nabla_D=D+A\) を取り、原点での留数を \(L=\mathrm{diag}(\lambda,-\lambda)\)、\(\lambda\in\mathbf F_p^\times\) とする。符号を選び \(1\le r\le(p-1)/2\)、\(r\equiv-2\lambda\bmod p\) と置く。中心曲線の両枝で対数 \(p\) 曲率行列の各成分の消滅次数の最小値をそれぞれ \(m_x,m_y\) と呼ぶ。
+
+\(\Psi=\nabla_D^p-\nabla_D\) の平方はスカラーで \(D\) に殺される。\(x^p=y^p=0\) と置けばこのスカラーは \(S/(h^p)\) に属する。実際、\(D\) 不変な単項式はこの商で \((xy)^j\) しか残らない。この値の \(S\) への任意の持上げを \(F\) とする。
+
+**命題**　\(m_x=m_y=r\) で、\(h=0\) 上の留数平方のスカラーが \(w\) 方向に一次で動けば、方程式 \(F=0\) は \(h\) を保つ座標変換で \(z^2=h^r\) となる。
+
+**証明**　\(x^p=y^p=0\) の商で \(D+L\) と可換な項だけを残す。実際、極大イデアルの各次数で基底変換による補正は \(D+\mathrm{ad}(L)\) の像である。この作用は単項式と行列単位の積で対角化されるので、固有値が零でない項を順に消せる。跡零の補正は行列式一の変換に持ち上がり、完備性から極限が存在する。従って \(\nabla_D=D+L+N\) で
+\[
+ N=\begin{pmatrix}a&amp;fx^r+by^{p-r}\\gy^r+cx^{p-r}&amp;-a\end{pmatrix}
+\]
+とでき、係数は \(S/(h^p)\) に取れる。\(a\) は原点で消える。\((D+L)^p=D+L\) より \(\Psi=N^p-N\) である。中心の各枝では \(N^2=0\) だから、位数の仮定は \(f,g\) が単元であることに等しい。一般には
+\[
+ N^2=(a^2+h^rfg+h^{p-r}bc)I
+\]
+であり、\(\Psi^2\) はこれの単元倍となる。留数平方は \(h=0\) で \((\lambda+a)^2\) ゆえ \(a\) を座標にできる。\(r&lt;p-r&lt;p\) なので\(h^p\) 倍の誤差も吸収して \(F\) は \(a^2+h^r U\) の単元倍となる。完備性と奇標数により存在する単元 \(-U\) の平方根で \(a\) を割ればよい。□
+
+例えば初めから \(a=w, f=g=1,b=c=0\) としてこの行列を用いれば、すべての許される \(r\) が局所的に実現する。
+
+判別式の位数は \(r\) となる。\(h=t^{p^n}\) と替えても指数 \(rp^n\) の偶奇は変わらず、奇数なら\(\bigcup_n k((h^{1/p^n}))\)でも二解を選べず、偶数なら初めから選べる。
+
+残る問題は、曲線全体で節点以外の冪零条件を消去した後に \(h,w\) が自由に残り、最後の一式が上の \(F\) になる条件を与えることだ。片枝の位数が大きい場合には \(fg\) の変形も効くため、零点の位数だけで決まる範囲もなお不明である。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-p2">← 前の稿</a><a href="#draft-K7-1">次の稿 →</a></div></article><article class="record" id="draft-K7-1" tabindex="-1"><div class="eyebrow">K7　追加第1周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-p3">← 前の稿</a><a href="#draft-K7-2">次の稿 →</a></div><pre># 判別式のどの部分を測るか
+
+前稿で得た \(z^2=h^r\) は等標数の局所式である。数体の各素点にこの式が自動的に持ち上がるとはいえない。そこでまず、離散付値環 \(O\) 上で二次式 \(z^2=u h^r\) が与えられたときの損失を測る。\(u\) は単元、\(h\ne0\)、剰余標数は奇数とし、\(n=r v(h)\ge0\) と置く。元の環の判別式の位数は \(n\)、整閉包の判別式の位数は \(n\bmod 2\) である。実際、一様化元の \(\lfloor n/2\rfloor\) 乗で \(z\) を割ると、右辺は単元かその一様化元倍となり、得られる環はエタールか離散付値環である。両環の指数の長さは \(\lfloor n/2\rfloor\) となる。
+
+従って体の判別式が一定でも、局所的には \(n\) をいくらでも大きくできる。P1（75頁）の判別式を含む上界を目指すなら、指数の総和を何が制限するかを知る必要がある。まず全素点で共通の \(h\) がある場合を検討する。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-p3">← 前の稿</a><a href="#draft-K7-2">次の稿 →</a></div></article><article class="record" id="draft-K7-2" tabindex="-1"><div class="eyebrow">K7　追加第2周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-1">← 前の稿</a><a href="#draft-K7-3">次の稿 →</a></div><pre># 主因子を用いた合算
+
+数体 \(K\) の各素点で標準絶対値を取り、重みを \(w_v=[K_v:\mathbf Q_v]/[K:\mathbf Q]\) とする。\(h\in K^\times\) に対し \(H(h)=\sum_v w_v\log^+|h|_v\)、\(\ell_v(h)=\log^+(1/|h|_v)\) と置く。積公式から \(\sum_v w_v\ell_v(h)=H(h)\) である。従って各素点に非負整数 \(r_v\le R\) を付ければ、有限素点での正の接触次数と無限素点での接近度を合算して
+\[
+ \sum_v w_v r_v\ell_v(h)\le R H(h)
+\]
+となる。判別式に現れる因子 \(4\) の寄与も同じ計算で高々 \(\log4\) である。
+
+ところが前稿以前の半径から来る \(r_v\) は剰余標数 \(p\) とともに増え得る。例えば \(K=\mathbf Q,h=p,r_p=(p-1)/2\) なら上の左辺と高さとの比は発散する。共通の有限次数の被覆がない場合に、何を単位にすれば全素点で一様な比較になるだろうか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-1">← 前の稿</a><a href="#draft-K7-3">次の稿 →</a></div></article><article class="record" id="draft-K7-3" tabindex="-1"><div class="eyebrow">K7　追加第3周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-2">← 前の稿</a><a href="#draft-K7-4">次の稿 →</a></div><pre># フロベニウスの次数で割る
+
+節点の式を得る際には \(x^p,y^p\) を変数とする曲線へ二次微分を降ろした。その曲線の平滑化変数は \(h^p\) である。そこで奇標数の模型に由来する各有限素点で、元の \(h\) に対する判別式の傾き \(r_v\) と、降ろした変数に対する傾き \(r_v/p\) を区別する。後者は選ぶ半径にかかわらず \(1/2\) 未満であり、接触の総和は \(H(h)/2\) 以下になる。これは次数を変えた量の上界であり、前稿の反例を消すものではない。
+
+元の量についても \(D=[K:\mathbf Q]\) とすれば、\(h\) の零点となる有限素点の下の素数は \(\log p\le D H(h)\) を満たす。実際その素点だけで少なくとも \((\log p)/D\) の寄与がある。よって奇素点での総和は \(e^{D H(h)}H(h)/2\) 以下である。次の問題は、被覆や半径を素点ごとに独立に選ぶ自由を大域的な代数関係で制限できるかである。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-2">← 前の稿</a><a href="#draft-K7-4">次の稿 →</a></div></article><article class="record" id="draft-K7-4" tabindex="-1"><div class="eyebrow">K7　追加第4周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-3">← 前の稿</a><a href="#draft-K7-5">次の稿 →</a></div><pre># 被覆の引戻しに現れる偶奇の障害
+
+各素点の等標数模型に戻る。P1（3頁）の対数許容被覆に倣い、節点で \(x=u^2,\ y=v^2\) とする。元の平滑化変数を \(h\)、新しいものを \(t\) とすると \(h=t^2\) である。前稿以前の二重点の式を単に引き戻せば \(z^2=t^{2r}\) なので、分数体 \(k((t))\) 上で二解に分かれる。一方、接続の留数は二倍になり、引戻し先でも最小消滅次数の条件が成立すると仮定した場合、予測される指数は \(r&#x27;=\min(2r,p-2r)\) となる。
+
+二つの方法で得る二次代数の分裂性が同じである、という条件を置く。\(r&gt;p/4\) なら \(r&#x27;=p-2r\) は奇数で分裂しないので、この条件と矛盾する。従って \(r&lt;p/4\) が必要である。P2（6頁）の関手性は通常部分に関するもので、ここでの条件を保証しない。繰り返し課したときの制約を定量化し、どこで仮定が破れるかも調べたい。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-3">← 前の稿</a><a href="#draft-K7-5">次の稿 →</a></div></article><article class="record" id="draft-K7-5" tabindex="-1"><div class="eyebrow">K7　追加第5周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-4">← 前の稿</a><a href="#draft-K7-6">次の稿 →</a></div><pre># 二乗による検査の限界
+
+前稿の分裂性の一致を独立の仮定とする必要はない。節点で \(x=u^e,y=v^e\)、\(p\nmid e\) とすると、新しい対数微分作用素は元の関数上で \(eD\) として作用する。\(p\) 曲率の引戻しは置換後の行列の \(e^p\) 倍なので、両枝の消滅次数は正確に \(er\) となる。留数差の最小正代表は \(\min_{j\in\mathbf Z}|er-jp|\) である。従って引戻し後も消滅次数がこの代表に等しい条件は \(2er&lt;p\) と同値である。前稿の障害はこの条件が破れることで説明できる。
+
+二乗を繰り返してこの条件の保たれる最大の段数を \(d_v\) と定める。すると
+\[
+ p/2^{d_v+2}&lt;r_v&lt;p/2^{d_v+1}.
+\]
+有限段の条件だけでは大きな標数で指数を抑えられず、無限段の条件は不可能である。そこで各留数差が固定した有理数の還元である場合に、有限段の検査が一様な上界に結び付くかを問う。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-4">← 前の稿</a><a href="#draft-K7-6">次の稿 →</a></div></article><article class="record" id="draft-K7-6" tabindex="-1"><div class="eyebrow">K7　追加第6周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-5">← 前の稿</a><a href="#draft-K7-7">次の稿 →</a></div><pre># 共通の有理留数に対する有限検査
+
+奇素点で留数差が固定した既約分数 \(a/b\) の符号を除いた還元であるとし、\(a,b&gt;0\)、\(p\nmid ab\) とする。二乗を繰り返す代わりに分岐指数 \(b\) で一度検査する。引戻し後にも両枝の消滅次数が留数差の最小正代表なら
+\[
+ b r_v=\min_{j\in\mathbf Z}|a-jp|\le a
+\]
+となる。従って合格した素点での総接触は \((a/b)H(h)\) 以下である。
+
+この結論は \(b&gt;1\) では制約が強すぎる。実際 \(p&gt;2a\) なら右辺はちょうど \(a\) であり、\(b\mid a\) となって既約性に反する。大きな素点を一律に除外したのと同じである。そこで、不合格でも接続の引戻しを取り直すことで指数を下げられないかを考える。必要なのは、元の消滅次数と最小代表のずれを大域的に数え、どの種類の判別式ならそのずれに左右されないかを明らかにすることである。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-5">← 前の稿</a><a href="#draft-K7-7">次の稿 →</a></div></article><article class="record" id="draft-K7-7" tabindex="-1"><div class="eyebrow">K7　追加第7周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-6">← 前の稿</a><a href="#draft-K7-8">次の稿 →</a></div><pre># 正規化した分岐の同時実現
+
+分母の検査を外しても、二次式の正規化に残る分岐は偶奇で決まる。まず \(h\in\mathbf Q^\times\) とし、各奇素数で \(n_p=\max(v_p(h),0)\) とする。個々の局所模型の判別式次数 \(r_p n_p\) が奇数となる素数だけの積を \(M\) と置く。大域二次代数 \(\mathbf Q[z]/(z^2-M)\) は、すべての奇素点で指定された分岐の有無を実現する。実際、正規化後の判別式の位数は \(v_p(M)\) であり、\(2\) でも元の判別式 \(4M\) が上界を与える。無限素点では実数上分裂する。
+
+従って \(\log|\mathrm{disc}|\le H(h)+\log4\) であり、半径の分母にも標数にも依存しない。ここで一致させたのは分岐だけで、単元の平方類や元の指数ではない。一般の数体では指定した素イデアルの積が主イデアルでない場合がある。補正に必要な余分の分岐を体の判別式だけで一様に抑えられるかが次の問題である。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-6">← 前の稿</a><a href="#draft-K7-8">次の稿 →</a></div></article><article class="record" id="draft-K7-8" tabindex="-1"><div class="eyebrow">K7　追加第8周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-7">← 前の稿</a><a href="#draft-K7-9">次の稿 →</a></div><pre># イデアルの小さい元と補正の費用
+
+数体 \(K\) の次数を \(D\)、絶対判別式を \(\Delta\)、奇素点で分岐を指定した素イデアルの積を \(I\) とする。全埋込みで \(|\sigma(\alpha)|\le 2(\sqrt{\Delta}\,NI)^{1/D}\) となる \(0\ne\alpha\in I\) を選べる。実際、実埋込みと複素埋込みの実部・虚部からなる空間で \(I\) の格子の余体積は \(2^{-r_2}\sqrt{\Delta}\,NI\) であり、これより体積の大きい立方体内の二点を格子を法として一致させればよい。
+
+従って \((\alpha)=I J\) の補正イデアルは \(NJ\le2^D\sqrt\Delta\) を満たす。しかし \(J\) が \(I\) と素とは限らず、指定した分岐を消してしまう可能性がある。必要なのは、単に小さい格子点を見つけることから、指定された剰余類内で小さい元を選ぶことへの強化である。これができれば、分岐だけでなく各素点での局所二次代数そのものを有限個同時に指定できる。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-7">← 前の稿</a><a href="#draft-K7-9">次の稿 →</a></div></article><article class="record" id="draft-K7-9" tabindex="-1"><div class="eyebrow">K7　追加第9周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-8">← 前の稿</a><a href="#draft-K7-10">次の稿 →</a></div><pre># 剰余類の近似補題
+
+整数環と非零整イデアル \(M\) の埋込み格子で、既に選んだ元の実線形包の外から順にユークリッド長が最小の元を選び、長さを \(\lambda_i,\mu_i\) とする。各列に適合した正規直交座標で半軸 \(\lambda_i\) の開楕円体には非零格子点がない。最後の非零座標が \(j\) なら長さが \(\lambda_j\) 未満だからである。従って半分の楕円体内の直方体の体積から \(\prod\lambda_i\le D^{D/2}\sqrt\Delta\) が従い、\(\prod\mu_i\) では右辺に \(NM\) を掛ければよい。
+
+ある \(i\) で \(\lambda_i\mu_{D+1-i}\le D(\Delta NM)^{1/D}\) となる。各列の対応する個数の元の積は \(K\) を張る。実際、全ての積を消す非零線形形式 \(l\) があれば、非退化な対 \(l(xy)\) に関して次元の和が \(D+1\) の二空間が直交してしまう。積から基底を選び係数を丸めると、任意の剰余類の元で任意の目標を各埋込みで \(D^2(\Delta NM)^{1/D}/2\) 以内に近似できる。次に平方類を保つ法を決定する。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-8">← 前の稿</a><a href="#draft-K7-10">次の稿 →</a></div></article><article class="record" id="draft-K7-10" tabindex="-1"><div class="eyebrow">K7　追加第10周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-9">← 前の稿</a></div><pre># 節点で指定した二次代数の大域的な判別式上界
+
+奇標数の対数接続で、非零の留数差の符号を除いた最小正代表を \(r\) とする。両枝の \(p\) 曲率がちょうど位数 \(r\) で消え、留数平方が一次で動くとき、節点の局所条件から \(z^2=h^r\) が生じる。\(h\) は平滑化変数である。等標数の式の数体への持上げは仮定しない。P1（75頁）の判別式と高さの比較に向けて、各素点で二次代数を指定し、大域的な実現に要する費用を問う。
+
+## 同時実現定理
+
+数体 \(K\) の次数を \(D\)、絶対判別式の絶対値を \(\Delta\) とし、
+\[
+ H(h)=D^{-1}\sum_v[K_v:\mathbf Q_v]\log^+|h|_v
+\]
+を標準絶対値による高さとする。\(h\in K^\times\) の正の付値をもつ全素点、二進素点、無限素点で任意に二次エタール代数を指定する。例えば有限素点では \(z^2=u_v h^{r_v}\) とし、単元 \(u_v\) も指数 \(r_v\) も独立に選んでよい。
+
+全指定を満たす \(E=K[z]/(z^2-\alpha)\)、\(0\ne\alpha\in O_K\) が存在し、その相対判別式 \(\mathfrak d\) は
+\[
+ D^{-1}\log N\mathfrak d\ \le H(4\alpha)
+ \le 2H(h)+D^{-1}\log\Delta+2\log D+\log96
+\]
+を満たす。左辺は未指定素点を含み、右辺は指数列によらない。
+
+**証明**　指定された有限素点で平方類の代表を取り、付値を \(\epsilon_v=0,1\) のいずれかにする。これに\(2v(2)+1+\epsilon_v\) 乗の素イデアルを法として合同なら、比と \(1\) の差の付値は \(2v(2)\) を超え、平方根を \(1\) からニュートン法で得る。中国剰余定理で法を積 \(M\) にまとめる。二進部は \((16)\) を割り、他の指数は高々二なので積公式から \(NM\le16^D e^{2DH(h)}\)。
+
+次に実埋込みと複素埋込みの実部・虚部からなる空間で \(O_K,M\) の格子を考える。各々で既選元の実線形包の外の最短元を順に選び、長さを \(\lambda_i,\mu_i\) とする。前者の列に沿って直交化した座標で半軸 \(\lambda_i\) の開楕円体は原点以外の格子点を含まない。最後の非零座標が \(j\) なら長さが \(\lambda_j\) 未満だからである。半分の楕円体に内接する辺長 \(\lambda_i/\sqrt D\) の開直方体は格子を法として単射で、体積は余体積以下となる。後者も同様に
+\[
+ \prod\lambda_i\le D^{D/2}\sqrt\Delta,\quad
+ \prod\mu_i\le D^{D/2}\sqrt\Delta\,NM.
+\]
+
+ある \(i\) で \(\lambda_i\mu_{D+1-i}\le D(\Delta NM)^{1/D}\)。各列の初めの \(i,D+1-i\) 個の元の積は \(K\) を有理数上張る。さもなくば全積を消す非零線形形式 \(l\) があり、非退化な対 \(l(xy)\) で次元の和が \(D+1\) の二空間が直交してしまう。積から基底を取り、目標と剰余類代表との差の係数を整数に丸めれば、各埋込みの誤差は \(T=D^2(\Delta NM)^{1/D}/2\) 以下となる。目標は実素点で指定に応じ \(\pm2T\)、複素素点で \(2T\) とする。得た \(\alpha\) は全指定を満たし、各埋込みで絶対値が \(3T\) 以下である。\(\mathfrak d\mid(4\alpha)\) より結論を得る。□
+
+未指定素点で余分な分岐をなくせるかは別問題である。また \(h=p,\ r_p=(p-1)/2\) では元の式の判別式の対数と高さの比は発散する。正規化で失う指数を同じ費用で回復することはできず、点の高さ自体を基礎体の判別式で抑えるには別の入力を要する。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-K7-9">← 前の稿</a></div></article><article class="record" id="draft-M4-p1" tabindex="-1"><div class="eyebrow">M4　先行第1稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-p2">次の稿 →</a></div><pre># 射影接続の差で変形を読む
+
+同じ曲線に複数の標準的な射影接続があり、一つを選ぶと座標まで決まる（第二資料5–7頁）。逆に、曲線の微小な動きを測るとき、測定に使った接続まで未知なら何が決まるだろうか。第四資料2、7頁の二事実を結びつけたい。接続の空間は余接空間のトーサーで、冪零なものの部分は次元を n として重複度込みで長さ p^n をもつ。
+
+曲線の変形ベクトル v を、二つの接続の差を v に作用させる関数で記録する。基準の接続をどれに替えても変わらない。測定に残した接続が一つの超平面に入れば、これを切る線形形式に対応する方向の変形は静止と区別できない。そこで超平面に入りうる接続の最大の長さを問う。ここでは重なった点も、その関数環を通して測る。幾何点一つしか見えなくても、環の中に変化が残りうるからである。
+
+局所的に接続を二階微分方程式で書くと、係数 q の変更に対する p 曲率の行列式の最高次は符号を除き q の p 乗になるはずである。独立な n 点で評価すれば、超平面上では n−1 本の式で各変数の p 乗を消去でき、長さは p^(n−1) 以下となろう。これを超えるだけ残せば全方向を読める。第三資料2–3頁で復元される成分と節点を測定の場所とし、第一資料2、75頁で符号が問題になる境界因子の法線方向を検出したい。ただし曲線を固定したまま動く被覆の方向まで測れるとは限らない。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-p2">次の稿 →</a></div></article><article class="record" id="draft-M4-p2" tabindex="-1"><div class="eyebrow">M4　先行第2稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-p1">← 前の稿</a><a href="#draft-M4-p3">次の稿 →</a></div><pre># 冪零な射影接続の差から曲線を復元する
+
+第一資料2頁では被覆を標的からも始域からも調べる。これを射影接続に移す。曲線の上で接続を選ぶと座標や表現が生じるが、選択は一般に一意でなく、表現の降下にも障害がある（第二資料5–7頁）。では選択を保留し、接続相互の差が各点でどのように見えるかを集めたら、測った点の名前を全部消しても曲線は残るだろうか。第三資料1–3頁の外作用や節点からの復元と、入力の異なる復元問題である。
+
+## 差の観測
+
+奇標数 p の代数閉体 k 上の滑らかな固有連結曲線 X で、種数を g≧2 とする。二次微分の空間 V＝H⁰(X,ω²) の次元を n＝3g−3 と書く。第四資料2、6–7頁の射影接続のトーサー S と、p 曲率が二乗して零となる部分 N を考える。N の長さは p^n であり、点の個数とは限らない。
+
+局所表示を明確にする。射影接続は横断的な切断をもつものとし、局所的に階数二、行列式接続が自明な形で扱う。座標 z に対して D＝∂/∂z とし、切断を張るベクトル e を、組 (∇_D e,e) の行列式が 1 となるよう局所的に調整する。横断性によりこれは単元の平方根を取ればよい。この組で
+∇_D＝D＋[[0,1],[b,0]]
+となる。実際、行列式を微分すれば左上成分は零である。D を uD に替えると e は f e（f²u＝1）に替わり、二回微分すると b は u²b＋(uD)²(f)/f に替わる。従って二つの b の差は二次微分である。逆に b に任意の二次微分の係数を加えても貼合せを保つ。以下ではこの局所表示を仮定する。
+
+空でない閉部分スキーム Z⊂N を観測に使い、B をその関数環とする。各点 x における係数 b(x) を Z 上の関数として読み、定数を捨てた B/k の元の張る直線だけを残す。零なら記録しない。座標変更は定数を加え単元を掛けるだけなのでこの直線は変わらない。各点で共通の B を使うが、全体に一度施す基底変更は自由である。これらの直線の集合を射影空間内の図形として見る。
+
+## 命題と証明
+
+Z の長さが p^(n−1) を超えれば、得られる図形は X の二重標準写像の像と射影同値である。従ってこの写像が閉埋込みなら、図形の被約閉包から X が戻る。
+
+まず S の任意の r 次元アフィン部分空間と N の交わりの長さは p^r 以下である。部分空間の平行移動方向に属する二次微分を、独立に評価できる r 点で測り、その評価値を変数 t₁,…,tᵣ とする。点は、残る非零の二次微分が消えない場所を順に選べばよい。
+
+各点の局所座標では D^p＝0 なので p 曲率は ∇_D の p 乗であり、定数基底に作用させて計算できる。外積を p 回微分すると二項係数の中間項が消え、曲率の跡は自明な行列式接続の曲率、すなわち零になる。p＝2h＋1 と置く。積の展開で b を掛ける操作を二度行う間には必ず上段へ戻る操作が要る。微分は変数次数を上げない。従って左下成分の最高次は b の変数一次部分の h＋1 乗、右上では h 乗である。どちらも最高次には微分を挟む余地がない。対角成分の次数は各 h 以下である。ゆえに第 i 点で行列式の最高次は −tᵢ^p。跡零の二行二列行列の二乗は行列式の負を掛けた単位行列なので、交わりの環では各 tᵢ^p を低次に置換できる。全次数を下げ続けると各指数が p 未満の単項式だけが残り、上界を得る。
+
+特に S 全体では、残った p^n 個の単項式は N の長さから基底である。次に S の原点 o を仮に選ぶ。V 上の線形形式 v∈V* に、関数 a↦v(a−o) の Z 上での定数を除いた類を対応させる。この写像 V*→B/k は o によらない。核に非零元があれば Z が超平面に入り、上界に反する。各 x の記録はこの単射で二次微分の評価直線を送ったものである。これが命題を示す。
+
+## 何を捨てられないか
+
+第四資料2頁の余接トーサーの記述から V* を微小変形空間と読む。上の写像で変形を測ると、Z が超平面に入るとき、その方程式の線形部分に対応する変形と静止は同じ値を与える。全方向の識別に必要十分なのは Z が S をアフィンに張ることである。張る次元が r なら、外側の一点を加えるごとに次元は一つ上がる。全体 N は命題から S を張るが、幾何点だけで補える保証はない。
+
+例えば環 k[s,t]/(s^p,t^p) では幾何点は一つでも s,t の類は独立であり、s＝0 に制限すれば長さ p で一方向を失う。これは上界の限界を示す模型で、実際の N の例とは主張しない。逆に環だけ残しても s を s＋t² に替える自己同型が一次式の空間を動かす。各点での評価直線を保つ意味がここにある。
+
+未解決なのは、節点でこの図形を成分別に作り、接続の半径（第四資料8頁）から貼合せまで決められるかである。さらに第一資料75頁の負の係数をもつ因子を検出するには、曲線を固定したまま動く線形系の方向を別に測る必要があり、復元だけでは高さの評価に届かない。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-p1">← 前の稿</a><a href="#draft-M4-p3">次の稿 →</a></div></article><article class="record" id="draft-M4-p3" tabindex="-1"><div class="eyebrow">M4　先行第3稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-p2">← 前の稿</a><a href="#draft-M4-1">次の稿 →</a></div><pre># 五つの半径配置から完全退化曲線を読む
+
+前に用いた接続の差を、節点の両側を対応させるために使う。第四資料7–8頁では、完全退化曲線上の分子を三点付き射影直線上の原子に分け、原子を三つの半径で分類している。半径は符号を忘れた素体の元である。半径を全辺で別々に変えれば辺を追跡できそうだが、測定回数が種数とともに増す。そこで全辺を同時に変え、点名も成分名も記録しない場合を考える。
+
+## 観測の定義
+
+標点なし、種数 g≧3 の連結な完全退化安定曲線を代数閉体上で考える。成分を頂点、節点を辺とする三価グラフを G、辺数を m とする。自己ループと多重辺を許す。各辺 e の両端に同じ半径を置き、その二乗 cₑ を使う。次は原子の分類に基づいて定義する補間模型である。
+
+この二乗には局所的な理由がある。枝のパラメータを t とし、t∂/∂t に沿う接続の行列を [[0,1],[b,0]] とできる場合、留数の固有値は ±√b(0) である。固有値を半径と解釈すれば、符号を消した二乗が係数そのものになる。
+
+各成分の三枝を座標 z の 0,1,∞ に置く。三枝で高々二位の極を許し、他では正則な二次微分を
+P(z) {dz/[z(z−1)]}²
+と書く。P は高々二次であり、三枝での対数二次微分の係数は P(0),P(1),P の二次係数である。これらを順に対応する cₑ に指定する。枝の局所座標を変えても二位の極の係数は保たれるから、補間結果は枝の順序によらない。全零配置を基準に四つの別の配置との差を各滑らかな点でとり、四成分を共通倍率まで読んだ点集合の閉包を射影三次元空間に残す。
+
+## 命題
+
+G を固定すれば、十分大きい奇素数 p に対し、五配置を適切に選ぶことで、この閉包から G と元の曲線を同型まで復元できる。
+
+まず各 cₑ を m 次元空間の第 e 基底ベクトルに置き換えて全方向を観測する。三辺が異なる成分の像は、三つの座標点を通る滑らかな二次曲線である。実際、補間の基底は 1−z, z, z(z−1) である。自己ループがあると二つの係数が同じになり、像は一本の直線になる。
+
+二成分の座標部分空間が共有するのは共通辺の張る空間だけである。三辺共有なら二頂点で連結グラフ全体を尽くし種数二となる。二辺共有なら共有直線は各二次曲線とその二点でのみ交わる。従って異なる成分像の交点は共通辺にちょうど対応し、各直線には自己ループを一つ戻せばよい。三点付き射影直線は枝の任意の対応を同型で実現できるので曲線も決まる。
+
+四配置による観測はこの図形を四行 m 列の行列 M で射影する。図形上の二点の代表元の線形結合 w≠0 について Mw＝0 をすべて避ければ、点は消えず異なる点も重ならない。各二次曲線を含む座標平面の点も同じ回避対象に加え、成分像の次数を保つ。倍率を除いた w は二点と結合比の高々三変数、追加した平面なら二変数で記述できる。w の非零成分を一つ選ぶと、悪い行列の対応する一列は残りから解ける。従って各座標域で悪い行列の 4m 成分は高々 4m−1 変数の有理式となり、非零多項式の関係を満たす。有限個の域でこれらを掛け、分母を払った恒等式を素数で還元すれば、有限個を除く標数で悪い行列を覆う非零多項式が得られる。各成分を半径の二乗で置換しても非零で、各変数の次数より p が大きければ素体上の全点では消えない。これで所望の配置がある。
+
+## 残る問題
+
+五配置の存在は選択の標準性を与えない。さらに、実際の原子の接続の差がこの補間式を満たすか、必要な全配置が分子として貼り合うかは別に示す必要がある。第三資料2–3頁の復元が含む節点の対数構造も、両側の二位の極の係数だけでは読み取れていない。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-p2">← 前の稿</a><a href="#draft-M4-1">次の稿 →</a></div></article><article class="record" id="draft-M4-1" tabindex="-1"><div class="eyebrow">M4　追加第1周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-p3">← 前の稿</a><a href="#draft-M4-2">次の稿 →</a></div><pre># 局所的失敗を加算できる形にする
+
+前稿の五配置は素数ごとに取り替えられる。第一資料73–75頁が求めるのは、選んだ一つの対象について悪い素点を同時に抑えることである。そこで半径の整数表を先に一つ決め、各素点へ還元する問題に改める。測定回数を多少増やしても、復元が失敗する総量を上から抑えたい。
+
+三価グラフの一つまたは二つの頂点に接する辺の集合を U とする。局所的には U に対応する二乗表の列が独立なら、その二成分の全座標空間上で射影は単射になる。従って余分な交点は生まれず、成分の次数も変わらない。各 U の列数に等しい小行列式の付値の最小を、その素点での欠損と定める。一つが単元なら零である。
+
+この欠損は復元の十分条件の破れだけを測る。四行の表では六辺の U に対する小行列式そのものが存在しない。まず六行で、全 U に対し整数として非零な小行列式をそろえ、その素因数の重さを明示できるだろうか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-p3">← 前の稿</a><a href="#draft-M4-2">次の稿 →</a></div></article><article class="record" id="draft-M4-2" tabindex="-1"><div class="eyebrow">M4　追加第2周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-1">← 前の稿</a><a href="#draft-M4-3">次の稿 →</a></div><pre># 六行の表と整数の大きさ
+
+辺に 1 から m の番号を付け、番号 a の辺に置く半径を上から 1,a,…,a⁵ とする。二乗表の U に属する k 列について、初めの k 行の行列式は符号を除き
+D(U)＝∏_{a&lt;b, a,b∈U}(b²−a²)
+である。列が等しくなると消えるから各差が因数になり、次数と対角積の係数で式が決まる。他の k 行でも同じ差の積が整数係数で割り切るので、欠損は正確に v_p(D(U)) である。
+
+各素数で最も悪い U の欠損を δ_p とする。各辺対が D(U) に現れても一度であるため、局所最大をとっても
+Σ_p δ_p log p ≦ log ∏_{1≦a&lt;b≦m}(b²−a²) ≦ m(m−1) log m
+が従う。各素点で異なる U が最悪になっても同じ整数が抑える。全零の基準を含む七配置に対する、大域的な一つの上界を得た。
+
+ただし一つの U に辺対は十五個しかないのに、全辺対の積を取った。最大を和に緩めた損失を減らせないか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-1">← 前の稿</a><a href="#draft-M4-3">次の稿 →</a></div></article><article class="record" id="draft-M4-3" tabindex="-1"><div class="eyebrow">M4　追加第3周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-2">← 前の稿</a><a href="#draft-M4-4">次の稿 →</a></div><pre># 最大欠損の線形上界
+
+差を b²−a²＝(b−a)(b＋a) と分ける。L(n) を 1 から n の最小公倍数とすれば、一つの U の積はすべて
+[L(m)L(2m)]¹⁵
+を割る。従って素数ごとに U が違っても総欠損は 15 log[L(m)L(2m)] 以下である。
+
+この式を素数分布の定理なしに抑える。L(2n)/L(n) の各素因数 p は一度だけ現れ、ある p の冪 q が n&lt;q≦2n を満たす。二項係数 (2n)!/(n!)² の付値は各冪についての床関数の差の和で、各項は非負、q の項は 1 である。よってこの比は二項係数を割り、4^n 以下である。二冪まで反復し切り上げれば log L(n)≦4n log 2、従って総欠損は 180m log 2 以下となる。
+
+七配置を全素点で固定したまま辺数に比例する上界が得られた。残る損失は最小公倍数による過大評価か、半径を連続する整数で選んだことによるのか。まずこの表で避けられない欠損を調べたい。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-2">← 前の稿</a><a href="#draft-M4-4">次の稿 →</a></div></article><article class="record" id="draft-M4-4" tabindex="-1"><div class="eyebrow">M4　追加第4周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-3">← 前の稿</a><a href="#draft-M4-5">次の稿 →</a></div><pre># 一つの整数で辺を指定する限界
+
+半径表の各行が辺ごとに一つ選んだ整数 a の整数係数多項式だと仮定する。冪の並べ方や行数は任意でよい。q＝pʳ≦m−1 とすれば、m 辺のうち二辺が同じ a の剰余を持つ。その二辺の端点を一つずつ選んだ U では、二乗表の二列が q を法として等しい。列を引けば全小行列式が q で割れ、δ_p≧r を得る。従って総欠損は log L(m−1) 以上である。
+
+二項係数 n!/[j!(n−j)!] の p 付値を前稿と同じ床関数で書くと、各冪の寄与は 0 か 1 であり、この係数は L(n) を割る。最大の係数は全項の平均 2^n/(n＋1) 以上なので、下界は (m−1) log 2−log m に達する。七配置で得た一次の規模は、この指定法では改善できない。
+
+復元の失敗そのものへの下界ではない。観測者自身が辺を一変数でしか呼ばないことが障害だった。二つ以上の独立な整数を各辺に持たせれば、衝突を減らせるだろうか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-3">← 前の稿</a><a href="#draft-M4-5">次の稿 →</a></div></article><article class="record" id="draft-M4-5" tabindex="-1"><div class="eyebrow">M4　追加第5周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-4">← 前の稿</a><a href="#draft-M4-6">次の稿 →</a></div><pre># 多変数の補間で損失を減らす
+
+各辺に d 個の整数を付け、H＝⌈m^(1/d)⌉ として 1 から H の格子点を重複なく使う。半径表の行には総次数五以下の全単項式を取る。二乗表は各格子点の成分を二乗した点 y における単項式の値である。
+
+一つの U に属する k≦6 個の点を並べ、i 番目の点に対して、それ以前の各点 j と異なる座標 t(i,j) を一つ選ぶ。多項式
+Fᵢ(Y)＝∏_{j&lt;i}(Yₜ−yⱼₜ)
+の値を行にすると上三角行列になり、対角積は十五個以下の平方差の積となる。各行は元の行の整数結合だから、その行列式も元の小行列式の整数結合である。従って総欠損は前の証明から 180H log 2 以下となる。
+
+逆に q≦H−1 では q^d&lt;m なので、同じ剰余の組を持つ二辺が現れ、総欠損は log L(H−1) 以上である。d 変数の範囲で同じ規模の上下界が得られた。ただし行数は d の五次で増える。欠損を零にしたい場合にどれだけ減らせるか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-4">← 前の稿</a><a href="#draft-M4-6">次の稿 →</a></div></article><article class="record" id="draft-M4-6" tabindex="-1"><div class="eyebrow">M4　追加第6周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-5">← 前の稿</a><a href="#draft-M4-7">次の稿 →</a></div><pre># 全素点で欠損を消す
+
+格子を 0,1 の二値にすれば、違う値の平方差は常に単元である。単項式を全部並べる代わりに、一つの U の各辺 e に対して、その辺だけが 1 になる行が一つでも残ればよい。U ごとに行の選択を変えても、一つの大域的な表に単位行列が含まれている。
+
+各成分を独立に確率 1/6 で 1、残りを 0 とする。一行が指定した辺だけを拾う確率は (1/6)(5/6)^5 より小さくならず、1/15 を超える。頂点数は 2m/3 で、U と辺を指定する条件は高々 6m² 個だから、r 行で未達となる条件数の平均は 6m² exp(−r/15) 以下である。r&gt;15 log(6m²) なら平均は 1 未満なので未達が零の整数表がある。
+
+逆に全素点で欠損が零なら、二を法とした列はどれも非零かつ相異なり、2^r≧m＋1 が必要である。奇標数の原子だけが対象なら三を使っても平方は二値となる。従って行数の規模は対数で正しい。確率によらず構成し、この係数を縮められるだろうか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-5">← 前の稿</a><a href="#draft-M4-7">次の稿 →</a></div></article><article class="record" id="draft-M4-7" tabindex="-1"><div class="eyebrow">M4　追加第7周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-6">← 前の稿</a><a href="#draft-M4-8">次の稿 →</a></div><pre># 三価性を使う整数構成
+
+確率論による証明では頂点の情報をほとんど捨てていた。辺を順に見て既に同じ頂点で使った色を避ければ、一つの辺について禁止色は四つ以下であり、五色で塗れる。自己ループは一辺として数える。すると U ごとに同じ色の辺は二本以下である。
+
+各色につき専用の行を 1＋⌈log₂ m⌉ 本取り、その色の列にだけ上から 1 と色内番号の二進表示を置く。番号は零から始める。各 U 内で色が一度なら先頭行、二度なら先頭行と番号が異なる一桁を選ぶ。この部分行列は色ごとのブロックに分かれ、どのブロックの行列式も ±1 である。確率選択なしに五倍の対数行数で全欠損が消えた。
+
+ただし色の塗り分けには復元前のグラフが要る。同じ辺が素点ごとに違う組合せで節点へ現れるなら、この構成を共通に使うとは限らない。最も厳しく全ての六辺を独立に保つ場合には、行数の下界自体が増えるかを調べたい。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-6">← 前の稿</a><a href="#draft-M4-8">次の稿 →</a></div></article><article class="record" id="draft-M4-8" tabindex="-1"><div class="eyebrow">M4　追加第8周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-7">← 前の稿</a><a href="#draft-M4-9">次の稿 →</a></div><pre># 節点の組合せを知らずに選ぶ
+
+あらゆる六列以下の組について全素数で独立性を求める。二を法として、三本以下の列を選んだ和が二通り一致すれば、共通項を消して六本以下の従属になる。よって 2^r は 0≦j≦3 にわたる二項係数 C(m,j) の和以上である。
+
+逆向きには素数 720 以下だけ検査する。二値の六次以下の行列式の絶対値は展開の項数 6! 以下なので、二を法として非零な小行列式は 720 より大きい全ての素数でも非零である。各素数で既存の五列以下の張る部分空間に入らない二値列を順番に加えたい。次元五以下の部分空間は独立な座標を五つ以下選べばその値で点が決まるので、二値列を高々 32 個しか含まない。
+
+従って 2^r&gt;720×32×Σ_{j=0}^5 C(m,j) なら必ず次の列があり、辺番号だけで表を作れる。主項は二進対数の三倍から五倍の間に狭まった。さらに無限素点における測定値の増大まで同じ表で抑えられるか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-7">← 前の稿</a><a href="#draft-M4-9">次の稿 →</a></div></article><article class="record" id="draft-M4-9" tabindex="-1"><div class="eyebrow">M4　追加第9周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-8">← 前の稿</a><a href="#draft-M4-10">次の稿 →</a></div><pre># 高さへの移行
+
+数体 F の各素点 v で、非零成分が六つ以下のベクトル x を最大絶対値で測る。前稿の二値表 A は有限素点で ‖Ax‖ᵥ≦‖x‖ᵥ となる。非零成分に対応する列の小行列式に単元があるため、逆行列も整数環に入り、逆向きの不等式も得る。従って全有限素点で等長である。小行列式は素点によって選び直してよい。
+
+無限素点では各行に足す項は六つ以下であり、逆行列の余因子は 5! 以下、非零の整数行列式の絶対値は 1 以上である。従って倍率は 1/720 以上 6 以下となる。各素点の対数に局所次数を掛け、体の次数で割って足せば、共通の大域ベクトルについて
+h(x)−log 720≦h(Ax)≦h(x)＋log 6
+である。整数表は体、素点、辺の隣接に依存しない。
+
+ただし局所で六辺ずつ測れることから、大域ベクトルの存在やその高さの絶対上界は出ない。二つの対象が近づく素点の総量についても、比較を得られるだろうか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-8">← 前の稿</a><a href="#draft-M4-10">次の稿 →</a></div></article><article class="record" id="draft-M4-10" tabindex="-1"><div class="eyebrow">M4　追加第10周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-9">← 前の稿</a></div><pre># 五配置から全素点で接触を保つ観測へ
+
+第一資料72–75頁の難点は、各素点で良い表示があっても、一つの表示で分岐点の接近を一斉に抑えられるとは限らないことにある。完全退化曲線の模型で、観測の選び方が生む接近と、点自身の接近を分離する。
+
+## 三枝から六辺へ
+
+第四資料7–8頁の三点付き射影直線と符号を忘れた半径を用いる。三価グラフの m 辺を番号で区別し、各成分の三枝を 0,1,∞ に置く。座標 z における点の表示 x を、対応する三辺に 1−z, z, z(z−1) を置き、他を零とするベクトルとする。同じ辺には加算し、無限遠では二次に斉次化する。これは二次微分 P(z){dz/[z(z−1)]}² の三枝での二位の極の係数から P を補間する重みである。一行の半径配置の二乗と x の内積を測定値と定義する。実際の接続の差がこの式を満たすことは仮定に留める。
+
+一つの素数と一つのグラフごとに配置を選ぶ自由を捨てる。素点で変わる二成分を同時に扱うには、どの六辺以下でも独立性を保てば十分である。
+
+## 命題
+
+2^r&gt;720×32×Σ_{j=0}^5 C(m,j) なら、零配置を基準とする r 行の二値半径表 A を辺番号だけから一つ選べる。二乗しても A のままである。任意の数体、任意の素点 v で、非零成分六個以下のベクトル u の最大ノルムは、有限素点では A により不変で、無限素点では倍率が 1/720 以上 6 以下となる。従って同じ大域ベクトル u≠0 の対数射影高さについて
+h(u)≦h(Au)＋log 720
+である。
+
+証明。720 以下の各素数について、既存の五列以下の張る部分空間をすべて避けて次の二値列を選ぶ。次元五以下の空間では適切な五個以下の座標の値で点が決まるので、禁じる二値列は一空間につき高々 32 個である。仮定から選択は毎回可能である。任意の k≦6 列には二を法として非零な k 次小行列式があり、絶対値は k! 以下なので、720 より大きい素数でも消えない。
+
+有限素点では選んだ列に単元の小行列式があり、その部分行列の逆も整である。両方向に最大ノルムが増えないので等長となる。無限素点では各行の和は六項以下、逆行列の各成分は余因子の評価から 5! 以下である。各素点で通常の絶対値を用い、対数に局所次数を掛けて体の次数で割り、足せば高さの主張を得る。
+
+## 接近の総量
+
+射影的に異なる二つの大域表示 x,y について
+λᵥ(x,y)＝log(‖x‖ᵥ‖y‖ᵥ/‖x∧y‖ᵥ)
+と置く。外積には二行小行列式の最大絶対値を使う。有限素点では二点の台の合併に上の整な逆を使える。外積にも順逆の行列が整に作用し、λᵥ は観測後も変わらない。従って有限素点すべての λᵥ の局所次数付き正規化和は
+h(Ax)＋h(Ay)＋log 2
+以下である。実際、観測後の全素点の和は二つの高さから外積の高さを引いたもので、外積の高さは非零な一座標に積公式を使えば非負、無限素点の λᵥ は −log 2 以上である。
+
+この上界には大域的な二点を要する。同じ三辺上で z＝0 と z＝pᴺ を比べれば p での接近は N log p に達し、辺数だけの上界はない。各素点で別々に得た原子を一つの大域表示に結び、第一資料75頁の境界因子への接触をその高さで抑えることは未解決である。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-M4-9">← 前の稿</a></div></article><article class="record" id="draft-F2-p1" tabindex="-1"><div class="eyebrow">F2　先行第1稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-p2">次の稿 →</a></div><pre># 二つの許容被覆の同時平滑化
+
+同じ節曲線から出る二つの被覆を、一つの滑らかな曲線上に同時に移せるだろうか。許容被覆のモジュライは標的側に対数エタールである（P1、3頁）。一方、通常な構造を一つ選べばフロベニウス持ち上げは被覆や境界と両立する（P2、5–6頁）。この二つの事実の間に、節点ごとの平滑化の速さと先頭係数を並べる理論を置く。
+
+標的二曲線の節点を左右の頂点とし、始域の各節点をその二つの像を結ぶ辺とする。頂点 $v$ とそれに接する辺 $a$ に対して、局所分岐指数を $d_{va}$ と書く。平滑化変数を $y_v,x_a$ とするとき、節点の局所模型を $y_v=c_{va}x_a^{d_{va}}$ とする。ここで $c_{va}$ は単元の先頭係数である。全節点を開くには、正の整数 $m_v,n_a$ について $m_v=d_{va}n_a$ が必要である。
+
+**命題**　連結な図では、閉路を一周したとき各辺の到着側指数と出発側指数の比の積が常に一なら、速さは共通倍を除いて一意に存在する。
+
+実際、始点の値を一とし、各辺でこの比を掛けて値を移せば経路によらない。辺の値は両端から割り算で定まり、全体の分母を払えばよい。
+
+この判定はグラフの復元（P3、2–3頁）と結べる。ただし同じ速さでも係数が合わない場合がある。乗法座標（P4、9頁）を手掛かりに、係数の整合を測る第二の障害を構成し、障害が消えたとき平滑化の枝を数えたい。成分そのものの変形が両被覆で両立するかは別の問題として残る。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-p2">次の稿 →</a></div></article><article class="record" id="draft-F2-p2" tabindex="-1"><div class="eyebrow">F2　先行第2稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-p1">← 前の稿</a><a href="#draft-F2-p3">次の稿 →</a></div><pre># 二つの許容被覆を同時に平滑化する条件
+
+同じ安定曲線 $C$ から二つの安定曲線 $D_1,D_2$ へ許容被覆があるとする。両被覆を保って $C$ の節点をすべて開けるか。許容被覆のモジュライから標的のモジュライへの射は対数エタールである（P1、3頁）。しかし、二つの標的から誘導した始域の変形を一致させる条件が残る。これを節点だけで測る方法を提案する。
+
+## 節点の図と二つの障害
+
+奇標数 $p$ の代数閉体 $k$ 上で、両標的の節点を左右の頂点、始域の節点をその二つの像を結ぶ辺とする。平行辺を許し、連結成分ごとに考える。頂点 $v$ と辺 $a$ の各接続に、$p$ と互いに素な分岐指数 $d_{va}$ を付ける。P3、2–3頁の有限体上の特異な安定対数曲線の復元では、所定の次数一の外同型から節点・成分・対数構造を回収する。ここではさらに二つの被覆と指数を所与とする。
+
+節点の平滑化変数を標的で $y_v$、始域で $x_a$ とする。枝上で座標をそれぞれ $d_{va}$ 乗する局所式を掛け合わせると、$y_v$ は $x_a^{d_{va}}$ の単元倍となる。単元を特殊点の値 $c_{va}\in k^\times$ に固定した系
+$$y_v=c_{va}x_a^{d_{va}}$$
+を考える。実際の平滑化でも変数の位数と先頭係数はこの系の制約を受ける。
+
+変数をまとめて $q=(y,x)$、その個数を $N$ とし、整数行列 $A$ の各行を $e_v-d_{va}e_a$ とする。第一の条件は $An=0$ が正整数解を持つこと。各辺を渡る際に到着側指数を出発側指数で割った比を掛け、全閉路で積が一なら、始点から正の有理数値を矛盾なく伝播できる。逆も明らかで、分母を払い最大公約数で割れば原始解 $n$ は一意である。
+
+第二の条件は $A^t\lambda=0$ を満たす全整数ベクトルについて $\prod c_{va}^{\lambda_{va}}=1$ となること。変数の単元倍による係数の変化はこの積で相殺される。
+
+## 原始解の個数
+
+**命題**　固定した系に対し、各変数の位数が $n_i$ の $k[[t]]$ 上の解を可逆なパラメータ変換で割る。両条件が必要十分で、成立時の個数は
+$$h=[\{u\in\mathbf Z^N:u\cdot n=0\}:L],\qquad L=\text{行ベクトルが生成する格子}$$
+である。
+
+**証明**　必要性は位数を取ることと各式の整数乗を掛けることから従う。$b\cdot n=1$ となる整数ベクトルを選ぶ。$q^b$ は位数一なので、これを新しい $t$ に取る。$q_i=t^{n_i}z_i$ とおけば $z^b=1$。第二条件により、各行を対応する $c_{va}$ に、$b$ を一に送る準同型が $L+\mathbf Zb$ 上で定まる。この格子の指数は $h$ である。
+
+実は $h$ は木から計算できる。頂点と辺を共に点とみなした接続の図で、元の頂点 $v_0$ を根とし、全域木 $T$ での辺点 $a$ の親を $v_T(a)$ とすると、
+$$n_{v_0}h=\gcd_T\prod_a d_{v_T(a),a}.$$
+実際、根の列を落とす射影で直交格子の像は指数 $n_{v_0}$ を持つ。残りの座標と対応する $n_i$ の内積が $n_{v_0}$ で割り切れることが像の条件で、$n$ は原始的だからである。従って射影した $L$ の指数は左辺となり、整数基本変形で対角化すれば最大次小行列式の最大公約数に等しい。選んだ接続が非連結なら根を含まない成分に制限した $n$ が核に入る。連結なら木となり、葉から展開すれば絶対値は右辺の各積となる。
+
+従って $p\nmid h$。各 $z_i^h$ は定数ゆえ $z_i$ も定数である。格子 $L+\mathbf Zb$ の包含を対角化すれば、準同型の全格子への延長は、積が $h$ の各対角成分を次数とする根の選択になり、ちょうど $h$ 通り。各延長の標準基底での値を $z_i$ に取れば解が得られ、パラメータは既に固定された。□
+
+例えば二頂点を二辺で結び全指数を二とすると、係数が全て一なら $x_1=t,x_2=\pm t$ の二通りである。一つの係数だけを負にすると解は消える。
+
+## 実際の変形への予想
+
+P2、5–6頁は通常な構造を選んだときのフロベニウス持ち上げの被覆・境界との両立と、全退化点での乗法座標を与える。P4、8–9頁は通常性と標準座標の関係を説明する。両標的が全退化し、二被覆が始域に同じ通常な冪零固有束を誘導するとき、各解の位数と先頭係数を保った実際の同時平滑化が存在すると予想する。
+
+手掛かりは、ウィット環上の変数 $r$ で持ち上げが各変数の $p$ 乗なら、単元 $U$ が $U^\sigma(r^p)=U(r)^p$ を満たすと定数になることである。$\sigma$ は係数のフロベニウスで、最低正次数を比較すれば右辺だけに非零項が出る。しかし両被覆でこの式を満たす共通の節点座標が取れるか、始域の正規化成分の変形も一致するかは未解決である。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-p1">← 前の稿</a><a href="#draft-F2-p3">次の稿 →</a></div></article><article class="record" id="draft-F2-p3" tabindex="-1"><div class="eyebrow">F2　先行第3稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-p2">← 前の稿</a><a href="#draft-F2-1">次の稿 →</a></div><pre># 同時平滑化の一致を有限精度で判定する
+
+二つの許容被覆から始域に誘導される変形を比べる。節点を開く速さと先頭係数が一致しても、正規化成分の動きが違えば同時平滑化はできない。そこで、両変形が同じフロベニウスと法 $p^M$ で両立するとき、特殊ファイバー上で何次まで一致するかを問う。
+
+P2、6–7頁の定理0.3は、通常な冪零固有束を選んだ点の標準持ち上げを一意に定める。点から形式的な弧へこの一意性を広げる手掛かりが、P4、9頁の微分を $p$ で割って得る同型である。
+
+## 弧の比較
+
+奇標数 $p$ の完全体 $k$ のウィット環 $W$ とそのフロベニウス $\sigma$ を取る。始域の変形空間に、節点を開く変数 $x_i$ と成分を動かす変数 $z_j$ があり、標準持ち上げを原点とする。共通の持ち上げの座標式を
+$$x_i\mapsto x_i^p U_i(x,z),\qquad z\mapsto V(x,z)$$
+と仮定する。$U_i\equiv1,\ V\equiv z^p\pmod p$ で、$V(0,0)=0$、$p^{-1}D_zV(0,0)$ は $W$ 上可逆とする。べきは成分ごとに取る。節点座標に現れる単元の変動を許している。
+
+各節点に共通の正の位数 $n_i$ を固定し、弧を $x_i=t^{n_i}a_i(t)$、$z=z(t)$ と書く。$a_i$ は単元で $z(0)=0$ とする。$A=(a,z)$ と置き、
+$$H(t,A)=\big((a_i^p U_i(t^na,z))_i,V(t^na,z)\big)$$
+と定める。$A^\sigma(t^p)\equiv H(t,A)\pmod {p^M}$ を精度 $M$ での両立と呼ぶ。
+
+**命題**　精度 $M\ge1$ で両立する二弧 $A,A&#x27;$ の定数項が法 $p$ で等しければ、
+$$A\equiv A&#x27;\pmod{(p,t^{p^{M-1}})}.$$
+すべての精度で両立すれば $W[[t]]$ 上で一致する。
+
+**証明**　$H\equiv A^p\pmod p$ なので、入力が法 $p^s$ で等しければ出力は法 $p^{s+1}$ で等しい（$s\ge1$）。定数項に両立式を反復適用すると、その差は $p^M$ の倍数になる。
+
+$m\ge1$ で差の $m$ 次係数を $\delta_m$ とし、$s=M-1-\lfloor\log_p m\rfloor&gt;0$ の範囲で $\delta_m\in p^sW^{\dim A}$ を次数順に示す。左辺の差の同次数項は $p\nmid m$ なら零、さもなければ $\sigma(\delta_{m/p})$ であり、帰納法により法 $p^{s+1}$ で消える。右辺で低次係数の違いは上の性質により同じ法で消え、残る差は
+$$pB\delta_m,\qquad B=p^{-1}D_AH(0,A(0))$$
+である。$n_i&gt;0$ より $B$ は上三角ブロック形で、対角は単元 $a_i(0)^{p-1}U_i(0,0)$ と可逆な $p^{-1}D_zV(0,0)$ である。従って主張を得る。□
+
+限界は鋭い。$H=A^p$ とし、一成分で $1$ と $(1+t)^{p^{M-1}}$ を比べる。$(1+t)^p\equiv1+t^p\pmod p$ をさらに $p^{M-1}$ 乗すれば精度 $M$ で両立するが、法 $p$ で初めて異なる次数は $p^{M-1}$ である。
+
+従って、節点の条件を満たす各候補について、両被覆を個別に同じパラメータで完全に両立する弧へ持ち上げられれば、始域の一致は従う。P2、6頁の被覆に関する関手性から、この個別の弧の存在と、境界での上記の微分の可逆性まで導けるかが残る。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-p2">← 前の稿</a><a href="#draft-F2-1">次の稿 →</a></div></article><article class="record" id="draft-F2-1" tabindex="-1"><div class="eyebrow">F2　追加第1周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-p3">← 前の稿</a><a href="#draft-F2-2">次の稿 →</a></div><pre># 最初に異なる係数の算術
+
+局所ごとに比較した弧が異なれば、各素点で好きなだけ高い精度を得ても集計に意味がない。そこで整数係数の同じ二弧を全素数で比較する。定数項は同じとし、最初の相違を次数 $m&gt;0$、差の非零成分を $b$ とする。各奇素数で前稿の仮定を満たす精度を $M_p$ とし、利用できないときは一と置く。
+
+前稿から $s_p=\max(0,M_p-1-\lfloor\log_p m\rfloor)$ とすれば $p^{s_p}\mid b$ となる。異なる素数の冪は互いに素なので、任意の有限集合 $S$ について
+$$\sum_{p\in S}s_p\log p\le\log|b|.$$
+従って正の寄与は有限個で、全素数での和にも同じ上界がある。これは差の係数を固定した場合の結論であり、係数自体の大きさは制御していない。さらに最初の相違に限定すれば、再帰で低次係数から生じた精度の損失は本当に必要だろうか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-p3">← 前の稿</a><a href="#draft-F2-2">次の稿 →</a></div></article><article class="record" id="draft-F2-2" tabindex="-1"><div class="eyebrow">F2　追加第2周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-1">← 前の稿</a><a href="#draft-F2-3">次の稿 →</a></div><pre># 最初の差には再帰の損失がない
+
+弧を整数係数のベクトル $A,A&#x27;$ とし、$A-A&#x27;=t^m b+O(t^{m+1})$、$b\ne0$ とする。各素数で同じ定数項 $a$ を通る二弧が、共通の写像 $H_p$ について
+$$A(t^p)\equiv H_p(t,A(t))\pmod{p^{M_p}}$$
+を満たすと仮定する。左辺の差は次数 $pm$ から始まり、右辺の次数 $m$ の差は $D_AH_p(0,a)b$ である。P4、9頁に倣いこの微分が $pB_p$、$B_p$ が整数上局所可逆なら、$p^{M_p-1}$ が $b$ の全成分を割る。従って
+$$\sum_p(M_p-1)\log p\le\log\gcd_i|b_i|.$$
+利用しない素数は精度一とする。最初の差については次数に依存する減点が消えた。右辺は係数のサイズより小さくなり得るが、曲線の座標変更で変わる。数体上で各素点の座標が異なる状況に、何を不変量として持ち込めばよいか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-1">← 前の稿</a><a href="#draft-F2-3">次の稿 →</a></div></article><article class="record" id="draft-F2-3" tabindex="-1"><div class="eyebrow">F2　追加第3周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-2">← 前の稿</a><a href="#draft-F2-4">次の稿 →</a></div><pre># 最初の差を接ベクトルとみなす
+
+数体 $F$ の整数環で定義した同一の二弧を考える。基点での座標を共通に変えると、次数 $m$ の差 $b$ は一次微分で変換される。従って各有限素点 $v$ での整数格子と各埋め込み $\tau$ でのノルムを固定すれば、座標系自体を固定する必要はない。格子が標準のとき $w_v(b)=\min_i\operatorname{ord}_v b_i$ と書く。
+
+$d=[F:\mathbf Q]$ とし、複素共役も別々に数えて
+$$d h([b])=\sum_\tau\log\|b\|_\tau-\sum_v w_v(b)\log Nv$$
+と定義する。積公式により右辺は $b$ の定数倍で変わらない。格子と最大値ノルムが標準なら、非零一成分だけを残して積公式を使うと $h([b])\ge0$。従って前稿の右辺を無限素点での平均対数ノルムから射影高さを引いた量に換えられる。ただし格子を非標準にすると非負性は保証されず、また分岐素点では微分の $p$ 倍が一様化元の一乗とは限らない。この二点を分離したい。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-2">← 前の稿</a><a href="#draft-F2-4">次の稿 →</a></div></article><article class="record" id="draft-F2-4" tabindex="-1"><div class="eyebrow">F2　追加第4周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-3">← 前の稿</a><a href="#draft-F2-5">次の稿 →</a></div><pre># 微分が失う桁数
+
+有限素点 $v$ で一様化元を $\pi$ とし、精度を $\pi^{M_v}$ で測る。局所式の左辺には係数環の自己作用と次数二以上の置換を許す。二弧が一次未満でなく次数 $m$ 未満で一致していれば、左辺の差の $m$ 次項は零である。右辺の微分 $D_v$ が体上で可逆な場合、整数格子 $L_v$ に対して
+$$c_v=\min\{c\ge0:\pi^cD_v^{-1}L_v\subset L_v\}$$
+と定義する。$D_v b\in\pi^{M_v} L_v$ から $w_v(b)\ge(M_v-c_v)_+$ を得る。ここで $w_v$ は格子内で割り切れる回数、$b$ は各格子に属するとした。$D_v=pB_v$ で $B_v$ が格子の自己同型なら $c_v$ は分岐指数そのものとなる。微分が特異でも寄与を零とすれば不等式には含められる。
+
+これで分岐の補正はできるが、正の寄与の上界に現れる高さの下限が未決定である。次に格子を測る大域的な線形形式を選び、非標準な場合を扱う。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-3">← 前の稿</a><a href="#draft-F2-5">次の稿 →</a></div></article><article class="record" id="draft-F2-5" tabindex="-1"><div class="eyebrow">F2　追加第5周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-4">← 前の稿</a><a href="#draft-F2-6">次の稿 →</a></div><pre># 無限素点の費用を固定する
+
+格子 $L_v$ は有限個を除いて標準とする。基底の各座標関数を一つの正整数倍にすれば全格子で整数値となる線形形式の基底 $\ell_j$ が取れる。$b\ne0$ なら $\ell_j(b)\ne0$ となる $j$ を選ぶ。前稿の下限 $r_v=(M_v-c_v)_+$ を使って
+$$\sum_v r_v\log Nv\le\sum_\tau\log|\ell_j(b)|_\tau$$
+を得る。左辺は元の生成するイデアルのノルムの対数以下だからである。
+
+各埋め込みで差の弧が半径 $R_\tau$ の閉円板の近傍で正則、そこで全 $\ell_j$ による絶対値が $C_\tau$ 以下なら、円周積分で右辺は $\sum_\tau(\log C_\tau-m\log R_\tau)$ 以下である。半径の積が一以上なら、最初の相違の次数に依存しない上界になった。一方、パラメータを縮めれば無限素点の半径を好きに増やせるようにも見える。有限素点側の損失を数えなければ、半径の仮定の内容は明らかでない。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-4">← 前の稿</a><a href="#draft-F2-6">次の稿 →</a></div></article><article class="record" id="draft-F2-6" tabindex="-1"><div class="eyebrow">F2　追加第6周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-5">← 前の稿</a><a href="#draft-F2-7">次の稿 →</a></div><pre># 局所パラメータの倍率を組み込む
+
+各有限素点で $t=\alpha_v u+O(u^2)$ と置いてから二弧を比較する。$\alpha_v\ne0$ はほとんど至る所単元とし、置換後の整性と局所式を仮定する。最初の差は $\alpha_v^m b$ となるため
+$$\operatorname{ord}_v\ell_j(b)\ge r_v-m\operatorname{ord}_v\alpha_v.$$
+数体上の積公式と前稿の円周積分から
+$$\sum_v r_v\log Nv+m\mu\le\sum_\tau\log C_\tau,\quad
+\mu=\sum_\tau\log R_\tau-\sum_v\operatorname{ord}_v\alpha_v\log Nv.$$
+大域座標を $t=\lambda s$ に変えると各有限倍率は $\lambda$ で割られ、各半径は $|\tau(\lambda)|$ で割られる。積公式により $\mu$ は変わらない。従って $\mu\ge0$ という条件を大域的な定数倍だけで作り出すことはできない。次は負のときに次数依存性を除ける余地があるか、実際に両立式を満たす例で試す。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-5">← 前の稿</a><a href="#draft-F2-7">次の稿 →</a></div></article><article class="record" id="draft-F2-7" tabindex="-1"><div class="eyebrow">F2　追加第7周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-6">← 前の稿</a><a href="#draft-F2-8">次の稿 →</a></div><pre># 負の半径和で生じる反例
+
+有理数体上で奇素数 $p$ を固定し、各正整数 $m$ に対して $A=1$、$A&#x27;=1+p^m t^m$ とする。局所倍率はすべて一で、実素点での半径を $1/p$ とすれば、差の絶対値は一以下である。各素数 $q$ で $H_q(X)=X^q$ とすると微分は $q$ である。整数係数のため全素数で精度一を満たす。さらに
+$$A&#x27;(t^p)\equiv1\equiv A&#x27;(t)^p\pmod{p^m}$$
+であり、次数 $pm$ での係数差は $p^m-p^{mp}$ だから精度はちょうど $m$ である。従って全寄与は少なくとも $(m-1)\log p$。前稿の上界 $m\log p$ と定数差しかなく、$\mu&lt;0$ では同じ半径と絶対値の制約から一様な上界は出ない。
+
+ここで増大したものは弧の次数でもある。P1、2–3頁のように被覆の次数を固定する方向を試したい。複数の弧が共通の代数方程式の枝なら、最初に分離する次数を方程式の係数から制約できるだろうか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-6">← 前の稿</a><a href="#draft-F2-8">次の稿 →</a></div></article><article class="record" id="draft-F2-8" tabindex="-1"><div class="eyebrow">F2　追加第8周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-7">← 前の稿</a><a href="#draft-F2-9">次の稿 →</a></div><pre># 多数の枝を判別式で集計する
+
+数体 $F$ 上の $Y$ についてモニックな多項式 $P(t,Y)$ が、互いに異なる $n$ 本の形式的な根 $A_i(t)\in F[[t]]$ を持つとする。$A_i-A_j$ の最初の項を $b_{ij}t^{m_{ij}}$ と置けば、判別式
+$$\Delta(t)=\prod_{i&lt;j}(A_i-A_j)^2$$
+の最初の項は $B t^L$、ただし $B=\prod b_{ij}^2,\ L=2\sum m_{ij}$ である。従って個々の接触次数は $\deg_t\Delta/2$ 以下となる。これは $Y$ の次数だけでは一定にならない。
+
+全有限素点で根が整数係数なら、定数項が同じ対には微分による下限を適用し、異なる対の寄与を零とすると
+$$2\sum_v\sum_{i&lt;j}r_{v,ij}\log Nv\le\sum_\tau\log|\tau(B)|.$$
+全ての対を一度に扱え、弧の収束半径も要らない。一方、整数係数のモニック方程式でも根の級数に分母は現れる。全ての根の整性を仮定せずに、局所で比較できた対だけを同じ上界に含めたい。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-7">← 前の稿</a><a href="#draft-F2-9">次の稿 →</a></div></article><article class="record" id="draft-F2-9" tabindex="-1"><div class="eyebrow">F2　追加第9周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-8">← 前の稿</a><a href="#draft-F2-10">次の稿 →</a></div><pre># 局所因子だけを切り出す
+
+$P$ を整数環上で $Y$ に関してモニックとし、判別式の最初の非零係数を $B$ とする。各素点 $v$ で独立に $t=u^{e_v}$ と置き、局所整数環上の級数となる異なる根だけを何本か選ぶ。大域的な根の番号付けは不要である。
+
+選んだ一次因子の積 $Q$ で $P(u^{e_v},Y)$ を割ると商 $S$ は整数係数の級数上の多項式になる。実際、モニック除法ができ、余りは分数体で消える。従って
+$$\Delta(u^{e_v})=\operatorname{disc}(Q)\operatorname{disc}(S)\operatorname{Res}(Q,S)^2.$$
+根の差を三群に分ければこの式が出て、各因子は係数の整数多項式である。左辺の先頭係数は $B$ のままなので、選んだ根の各対の寄与の和の二倍は $\operatorname{ord}_v B$ 以下となる。選ばない枝の分母はこの推論を妨げない。
+
+この方法なら素点ごとに別々の枝を使える。残る問題は無限素点での $B$ を方程式のサイズで抑え、体を変えても同じ尺度で比較できる上界に仕上げることである。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-8">← 前の稿</a><a href="#draft-F2-10">次の稿 →</a></div></article><article class="record" id="draft-F2-10" tabindex="-1"><div class="eyebrow">F2　追加第10周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-9">← 前の稿</a></div><pre># 素点ごとに選んだ枝の一致精度に対する大域上界
+
+P2、6頁では通常な構造を選ぶとフロベニウス持ち上げが被覆と両立し、P4、9頁では微分を $p$ で割ると同型になる。ここから、局所で二つの枝が同じ持ち上げと両立する精度を測る。全素点で同じ枝を追跡する必要があるだろうか。枝が共通の整数方程式から来る場合は、判別式で局所の選択を束ねられる。
+
+## 条件と定義
+
+数体 $F$ の次数を $d$ とし、$P\in\mathcal O_F[t,Y]$ は $Y$ についてモニック、次数 $n\ge2$ とする。判別式 $\Delta(t)=\operatorname{disc}_Y P$ は恒等的に零でないとし、最低次の非零係数を $B$ とする。各埋め込み $\tau$ で $\tau P$ の全係数の絶対値の総和を $S_\tau$ と置く。複素共役も別々に数える。
+
+有限素点 $v$ の完備整数環を $R_v$、一様化元を $\pi$、剰余体の位数を $Nv$ とする。任意の正整数 $e_v$ を選び、$P(u^{e_v},Y)$ の相異なる根を $R_v[[u]]$ 内で任意本選ぶ。同じ定数項 $a$ を持つ一対 $A,A&#x27;$ について、共通の多項式 $H\in R_v[u,Y]$ と整数 $q\ge2$ があり、両根が
+$$A(u^q)\equiv H(u,A(u))\pmod{\pi^M}$$
+を満たすとする。$H_Y(0,a)\ne0$ なら、この対の寄与を $r=(M-\operatorname{ord}_v H_Y(0,a))_+$ とする。他の対や比較を行わない対の寄与は零とする。$H$ や精度は対ごとに選べる。局所での寄与の総和を $T_v$ とする。
+
+## 定理
+
+$$
+\frac2d\sum_{v\text{ 有限}}T_v\log Nv
+\le\frac1d\log|N_{F/\mathbf Q}B|
+\le\log(2n^n)+\frac{2n-2}{d}\sum_\tau\log S_\tau .
+$$
+
+**証明**　$A-A&#x27;=b u^m+\cdots$、$m&gt;0$ とする。両式を引くと左辺に $m$ 次の項はなく、右辺の同次数の係数は $H_Y(0,a)b$ である。よって $\operatorname{ord}_v b\ge r$。係数に環自己同型を施してから左辺を作る場合も同じである。
+
+選んだ一次因子の積を $Q$ とすれば、モニック除法により $P(u^{e_v},Y)=QG$ で $G\in R_v[[u]][Y]$。根の差の積を分けると
+$$\Delta(u^{e_v})=\operatorname{disc}(Q)\operatorname{disc}(G)\operatorname{Res}(Q,G)^2.$$
+各因子は整数係数の級数で、次数零または一の判別式は一とする。左辺の先頭係数は $B$、第一因子の先頭係数は各対の差の先頭係数の平方の積だから、$2T_v\le\operatorname{ord}_v B$。全素点で足せば第一不等式を得る。
+
+$|t|=1$ 上で判別式を $P,P_Y$ の終結式の行列式として評価する。符号は絶対値に影響しない。係数をずらして並べた $P$ の $n-1$ 行の各絶対値和は $S_\tau$ 以下、$P_Y$ の $n$ 行では $nS_\tau$ 以下である。先頭列の非零項は一と $n$ だけなので、そこで展開し、各小行列式を行の絶対値和の積で抑えると $2n^n S_\tau^{2n-2}$ 以下となる。円周積分で係数 $\tau(B)$ にも同じ上界が従う。□
+
+この上界は数体拡大で埋め込みの平均が変わらず、局所で選ばなかった枝の整性も要しない。一方、P1、75頁で求める高さの上界に進むには、被覆の変形からこの共通方程式を作り、係数の大きさを点の未知の高さに頼らず抑える必要がある。ここは未解決である。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-F2-9">← 前の稿</a></div></article><article class="record" id="draft-R9-p1" tabindex="-1"><div class="eyebrow">R9　先行第1稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-p2">次の稿 →</a></div><pre># 節点の半径に重複度を戻す
+
+完全退化曲線の各成分を三点付き射影直線とする。P4の7–8頁では、原子は三つの半径で決まり、半径は符号を忘れた有限体の元である。内辺が $n=3g-3+r$ 本で外端が半径零なら、独立に貼ると点は $((p+1)/2)^n$ 個になる。一方、滑らかな場合の有限平坦次数は $p^n$ である。この二つの数の間に、節点に集中する無限小の自由度を予想する。
+
+奇素数 $p$ に対し半径の二乗を $q$ とし、一辺に
+$$
+A=\mathbf F_p[q]/\bigl(q(q^{(p-1)/2}-1)^2\bigr)
+$$
+を置く。根零には長さ一、各非零平方には長さ二を割り当てた。動機は枝の対数接続である。跡零の留数 $R$ が $R^2=qI$ を満たすなら、節点での $p$ 曲率の二乗は $(R^p-R)^2=q(q^{(p-1)/2}-1)^2I$ だからである。符号の二択を別々の点に残す模型でも次数は同じになるが、非零根を固定して双対数環上で動かすと、二重根の模型だけが無限小の動きを許す。
+
+節点をどこに置き、どの枝を結ぶかはP3の3頁にある復元の対象である。P1の3頁の対数許容被覆で枝の座標を $t=s^e$ と取り直せば、留数は $e$ 倍、$q$ は $e^2$ 倍される。$p$ と素な指数では長さは変わらない。次の問題は、これらの局所条件だけで三点付き成分の内部の冪零性まで強制できるかである。肯定なら、全辺の $A$ のテンソル積が与える単純点と重複点の差を、P2の5–6頁のエタール性に基づく標準持ち上げの条件と比較できる。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-p2">次の稿 →</a></div></article><article class="record" id="draft-R9-p2" tabindex="-1"><div class="eyebrow">R9　先行第2稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-p1">← 前の稿</a><a href="#draft-R9-p3">次の稿 →</a></div><pre># 有理成分の節点と内部で測る $p$ 曲率
+
+P3の2–3頁は、有限体上の特異な安定対数曲線の成分と節点、枝の所属と対数構造を許容基本群と外作用から復元する。復元された各成分が射影直線なら、さらに接続の $p$ 曲率の冪零性を判定するにはどこを何点測ればよいか。P4の7–8頁の三点付き原子を、多点付き成分にまで広げる模型を作る。異なる二成分間の節点を一つ平滑化した前後で数を比べると、節点での検査一つが成分内部の検査一つに変わる。
+
+## 模型
+
+奇標数 $p$ の代数閉体上、連結な節点曲線を正規化し、各有理成分で、標点と節点の枝を合わせた $m\ge3$ 個の特別点を $\infty,a_1,\ldots,a_{m-1}$ とする。$P=\prod(x-a_i)$ とし、
+$$
+u=U(x)/P^2,\quad \deg U\le2m-4,\qquad
+T=\partial_x+\begin{pmatrix}0&amp;1\\u&amp;0\end{pmatrix}
+$$
+を許す。有限特別点では $z=x-a_i$、無限遠では $z=x$ として $q=1/4+\lim z^2u$ を半径の二乗と呼ぶ。標点で $q=0$、節点の両枝で $q$ が等しいことだけを課す。
+
+$A=T^p$ は積の微分則と $\partial_x^p=0$ により関数に線形である。二列の行列式を微分すると各列に $T$ を施した二項の和になる。これを $p$ 回反復すると中間項が消え、$\operatorname{tr} A=0$ を得る。そこで $A^2=JI$ と書く。測る量は各節点での $\lim z^{2p}J$ と、各成分で任意に選ぶ相異なる内部 $m-3$ 点での $J$ とする。
+
+## 命題
+
+節点数を $n$、$N=n+\sum(m-3)$ とする。種数 $g$ と標点数 $r$ を用いれば、成分数 $v$ に対し $g=n-v+1$、$\sum m=2n+r$ より $N=3g-3+r$ である。全測定値が零であることは全成分で $A^2=0$ と同値である。測定写像は次数 $p^N$ の有限平坦射で、どの一測定を省いても判定はできなくなる。
+
+## 証明
+
+$[T,z]=1$ より $(zT)^p-zT=z^pT^p$ である。実際、微分を右に移した展開の低次係数は $T=\partial_x$ として $1,z,\ldots,z^{p-1}$ に順に作用させれば決まる。$zT$ を $\mathrm{diag}(1,z)$ で共役すると微分部 $z\partial_x$ と正則な行列の和になり、行列の特殊値は
+$$
+R-I/2,\qquad R=\begin{pmatrix}1/2&amp;1\\q-1/4&amp;-1/2\end{pmatrix}.
+$$
+微分部はその点で消えるから、共役後の $z^pA$ の値は $R^p-R$。従って $R^2=qI$ より各特別点で
+$$
+\lim z^{2p}J=F(q)=q(q^{(p-1)/2}-1)^2 .
+$$
+
+$[T,A^2]=0$ より $J&#x27;=0$。上の極の制限から $P^{2p}J=V(x^p)$、$\deg V\le2m-4$ となる。特別点と内部の計 $2m-3$ 個の零条件は、無限遠で最高次係数を消し、残る相異なる点で値を消す。従って $V=0$ である。
+
+同じ多項式補間を $U$ に行えば、節点の $q$ と内部の $u$ の値が自由な $N$ 座標となる。各出力の最高次項は対応する座標の $p$ 乗である。実際 $J=\operatorname{tr}(T^{2p})/2$ を定数ベクトル上で展開すると、対角項には右上と左下の因子が同数必要で、微分を一度でも使えば $u$ の次数は $p$ 未満となる。微分なしの項は $u^p$ である。従って各指数が $p$ 未満の座標単項式は出力の多項式環上の基底になる。高い冪を出力で置き換えれば次数が下がり、独立性は最高次の指数を $p$ で割った余りから従う。ゆえに各ファイバーの長さは $p^N$ であり、省いた一値だけが非零の別解も存在する。□
+
+## 観測の自由と限界
+
+内部の検査点を動かしても証明は変わらない。枠の変更は $A$ を共役するだけである。局所座標 $y$ に替えると、$h=dx/dy$ として $(hT)^p=h^pA$ となる。実際、先と同様に微分を右に移せば、低次項は $\partial_y^p=0$ から消える。従って内部で測定値が零かどうかは座標に依存しない。P1の3頁の対数許容被覆を念頭に、枝の変数を $t=s^e$ とすると対数留数は $e$ 倍され、$F(e^2q)=e^2F(q)$。$p$ と素な変更には判定が耐えるが、$p\mid e$ なら節点の異常を隠せる。
+
+三点付き成分だけなら零ファイバーは辺ごとの $F(q)=0$ の直積である。非零半径が $k$ 辺なら局所長は $2^k$、全零だけが単純点となる。こうして符号を忘れた点数 $((p+1)/2)^n$ とP4の7頁の次数 $p^n$ の差は、この模型で二重根として現れる。P2の5–6頁で標準持ち上げを支えるエタール性と比較するには、半径の一致が無限小変形まで含めて実際の射影接続の貼り合わせに十分かを証明する必要がある。二成分を平滑化する際にも測定写像自体が族として延びるかは未解決である。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-p1">← 前の稿</a><a href="#draft-R9-p3">次の稿 →</a></div></article><article class="record" id="draft-R9-p3" tabindex="-1"><div class="eyebrow">R9　先行第3稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-p2">← 前の稿</a><a href="#draft-R9-1">次の稿 →</a></div><pre># 平滑化する節点で一つの係数を測る
+
+P2の6–7頁ではフロベニウス持ち上げが境界への制限と両立し、その反復から被覆の塔を作る。そこで、節点を開く変数と測定値の消え方が同じ速さかを問う。ここでは奇標数 $p$ の代数閉体 $k$ 上、射影直線の標点群が二つに割れる場合を扱う。
+
+$R=k[[t]]$ とし、標点を $tb_1,\ldots,tb_l,a_1,\ldots,a_h,\infty$ と置く。各群の定数は互いに異なり $a_j\ne0,\ l\ge2,\ h\ge1$ とする。$m=l+h+1,\ D=2l-2,\ M=2m-4$ と置き、
+$$
+P=\prod(x-tb_i)\prod(x-a_j),\quad
+u=\frac{\sum_{i=0}^M t^{(D-i)_+}c_i x^i}{P^2},
+\qquad r_+=\max(r,0)
+$$
+とする。外側で $u$、内側で $t^2u(ty)$ を見る。両方が一般の点で $t$ に関し正則という条件から、この重みは強制される。実際、外側では分子の全係数が整、内側では分子を $x=ty$ として $t^D$ で割っても整であることが必要十分である。
+
+$t=0$ では外側の分子は $i\ge D$ の項を $x^D$ で割ったもの、内側の分子は $i\le D$ の項の係数 $c_i$ を並べたものになる。節点で共有する半径の二乗は $q=1/4+c_D/B$、ただし $B=\prod a_j^2$ である。標点では $1/4+\lim z^2u=0$ を課す。ここで $z$ は有限標点からの差、無限遠では $x$ とする。
+
+**命題**　接続 $T=\partial_x+\left(\begin{smallmatrix}0&amp;1\\u&amp;0\end{smallmatrix}\right)$ の $p$ 曲率の二乗を $JI$ とする。
+$$
+P^{2p}J=\sum_{i=0}^M t^{p(D-i)_+}d_i x^{pi}
+$$
+と整係数で書ける。外側の内部 $h-1$ 点での $J$、内側の内部 $l-2$ 点での $t^{2p}J(ty)$、および $d_D/B^p$ の計 $m-3$ 値（各成分内で相異なる点を選ぶ）への写像は $R$ 上次数 $p^{m-3}$ の有限平坦射である。零ファイバーは両成分への特殊化まで含めて冪零条件を表す。
+
+**証明**　内側で $tT$ を $\mathrm{diag}(1,t)$ で共役すれば、左下成分が $t^2u(ty)$ の同型の作用素になる。ゆえに内側での二乗値は $t^{2p}J(ty)$。前稿の多項式表示を両側で使い、分子の整性の議論を繰り返すと所望の重みを得る。特殊化で最後の測定値は $q(q^{(p-1)/2}-1)^2$ そのものである。
+
+標点の半径の二乗、両側の内部での入力値、$c_D/B$ による補間行列は、剰余体上で共通の一係数を持つ二つの補間に分かれ可逆である。従って行列式は単元であり、標点条件を課した後の入力は自由である。出力側も標点での極の先頭係数を添えれば同様に可逆となる。標点でその係数は既に零なので、測定値の同時消滅と冪零性は一致する。さらに各 $d_i$ の最高次項は $c_i^p$ である。従って各測定値の最高次項は対応する自由入力の $p$ 乗であり、各指数が $p$ 未満の単項式が基底をなす。□
+
+例えば $l=3,h=1$ では、外側の二点を測っても特殊化で内側の一自由度を見失う。実際、最後の測定値を零に保って内側の値だけを変えられ、外側は三点付きゆえ常に冪零である。内外の配置を変えても、命題の配分なら測定値の生成するイデアル自体が不変となる。$t=s^{p^j}$ と反復すると入力の重みは $p^j$ 倍、出力は元の入力の $p^{j+1}$ 倍になる。この差が多数の節点の同時平滑化でも座標に依存しない大域的な構造を与えるか、またP2の標数零の塔と比較できるかは未解決である。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-p2">← 前の稿</a><a href="#draft-R9-1">次の稿 →</a></div></article><article class="record" id="draft-R9-1" tabindex="-1"><div class="eyebrow">R9　追加第1周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-p3">← 前の稿</a><a href="#draft-R9-2">次の稿 →</a></div><pre># 一つの数体係数を追う
+
+前稿の $t$ 進整性から、数体上の接続の係数の高さを抑えられるか。まず節点一つの半径の二乗 $q$ を追う。奇素数 $p$ での曲率測定は $F_p(q)=q(q^{(p-1)/2}-1)^2$ だった。仮に全ての奇素数で測定値が整かつ還元すると零でも、大域上界は出ない。実際 $q=n^2$ として任意の整数 $n$ を選べる。$p\mid n$ なら第一因子、それ以外では第二因子が消える。一方 $q$ の対数高さは $2\log n$ まで増える。符号を選び直してもこの反例は残る。観測者が剰余体に落とす時点で、無限素点での大きさと有限素点での極の深さを捨てていた。
+
+P1の75頁が問題とする負の寄与を上から抑えるには、まず整性の真偽ではなく局所量を実数で記録したい。$F_p$ を同じ整数係数で標数零へ戻し、大きな値の対数を次数 $p$ で割れば、各素点で入力の大きさの上界を与えるだろうか。持ち上げの任意性は未解決である。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-p3">← 前の稿</a><a href="#draft-R9-2">次の稿 →</a></div></article><article class="record" id="draft-R9-2" tabindex="-1"><div class="eyebrow">R9　追加第2周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-1">← 前の稿</a><a href="#draft-R9-3">次の稿 →</a></div><pre># 異なる次数の局所値を足す
+
+数体 $K$ の各素点 $v$ に奇素数 $p_v$ を選ぶ。有限素点では剰余標数が奇数ならそれを取る。$L_v(z)=\log\max(1,|z|_v)$、$w_v=[K_v:\mathbf Q_v]/[K:\mathbf Q]$ とする。有限素点ではモニック整式だから $L_v(F_p(q))=pL_v(q)$ である。無限素点で $|q|^{(p-1)/2}\ge2$ なら $|F_p(q)|\ge |q|^p/4$、それ以外なら $L_v(q)\le 2\log2/(p-1)$。従って
+$$
+h(q)\le\sum_v w_v L_v(F_{p_v}(q))/p_v+\log2 .
+$$
+右辺の各局所値は一つの大域数の絶対値である必要がない。有限素点は分母の台だけが効く。
+
+ただし整数係数への持ち上げを $F_p(X)-F_p(n^2)$ と替えても同じ還元を与え、$q=n^2$ のとき上界は壊れる。測定の定義を固定するか、その係数にも費用を付ける必要がある。次は節点と内部を一つの微分演算から同時に持ち上げたい。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-1">← 前の稿</a><a href="#draft-R9-3">次の稿 →</a></div></article><article class="record" id="draft-R9-3" tabindex="-1"><div class="eyebrow">R9　追加第3周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-2">← 前の稿</a><a href="#draft-R9-4">次の稿 →</a></div><pre># 不整な標点でも成り立つ等式
+
+数体上で $u=U/P^2$ とし $T=\partial_x+\left(\begin{smallmatrix}0&amp;1\\u&amp;0\end{smallmatrix}\right)$ とする。持ち上げを $J_r=(T^{2r}e_1)_1$ に固定する。奇標数 $r=p$ に還元できれば $T^{2p}$ は前稿のスカラー作用素であり、これは曲率の二乗を与える。標数零では枠を動かさない。
+
+有限素点で多項式の係数最大値をノルムとし、商に延ばす。積のノルムが積になるのは最大係数で割った後の還元が整域で計算できるからである。商の微分則から $\|f&#x27;\|\le\|f\|$。$T^{2r}$ の第一対角成分の展開では、右上、左下の選択が同数になり、微分なしの項は $u^r$ だけである。他は $u$ の導関数の積で因子数が $r$ 未満だから
+$$
+\log^+\|J_r\|=r\log^+\|u\| .
+$$
+標点の衝突があっても係数の商で測る限り例外素点はない。ただし関数全体のノルムを用いており、少数の評価値しか与えられない場合は未解決である。無限素点での微分の費用をどう制御するか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-2">← 前の稿</a><a href="#draft-R9-4">次の稿 →</a></div></article><article class="record" id="draft-R9-4" tabindex="-1"><div class="eyebrow">R9　追加第4周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-3">← 前の稿</a><a href="#draft-R9-5">次の稿 →</a></div><pre># 無限素点での混入項
+
+複素係数の多項式に単位円上の最大値を用いる。次数 $n\ge1$ なら $\|B&#x27;\|\le3n\|B\|$。逆多項式に最大値原理を使うと半径 $1+1/n$ 内で元の三倍以下となり、半径 $1/n$ の円で微分を評価できるからである。
+
+$d=\deg P\ge1,\ \deg U\le2d$ とする。$T^{2r}$ の一つの語を右から計算し、$u$ に重み二、微分に一を与える。重み $j$ で分子を $B=P^j f$ と置けば次数は $jd$ 以下、微分は $PB&#x27;-jP&#x27;B$ となる。費用は $12rd\|P\|$ 以下である。微分が $2k$ 回ならその位置以外は交互に決まり、高々 $(2r)^{2k}$ 通り。よって $P^{2r}J_r$ から $U^r$ を除いたノルムは
+$$
+\sum_{k=1}^r(24r^2d\|P\|)^{2k}\|U\|^{r-k}
+$$
+以下。$\|U\|\ge 4(24r^2d\|P\|)^2$ なら主項の半分未満である。これで全素点の誤差を足せるが、出力の分母にも入力の標点群が残る。何を大域的に測ったと言えるか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-3">← 前の稿</a><a href="#draft-R9-5">次の稿 →</a></div></article><article class="record" id="draft-R9-5" tabindex="-1"><div class="eyebrow">R9　追加第5周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-4">← 前の稿</a><a href="#draft-R9-6">次の稿 →</a></div><pre># 何を右辺から除けるか
+
+数体で各素点の次数 $r_v$ を独立に取り、無限素点だけは $r_v\le R$ とする。有限素点は係数最大、無限素点は単位円最大で測り $N_r=P^{2r}J_r$ と書く。既得の評価を足すと
+$$
+\sum_v w_v\log\max(\|U\|_v,\|P\|_v^2)
+\le\sum_v\frac{w_v}{r_v}\log\max(\|N_{r_v}\|_v,\|P\|_v^{2r_v})
++2\log(48R^2d).
+$$
+$P$ をモニックとすれば有限部分の台は固定分母に含まれる。左辺は $(U,P^2)$ の高さだが右辺にも $P$ を含むため、標点自体の高さを測定から導いたことにはならない。例えば標点条件を外せば $U=0$ に対し $N_r=0$ で、$P$ は何でもよい。
+
+そこで標点で $u$ の二重極の先頭項を $-1/4$ に固定する。相異なる根 $a$ ごとに $U(a)=-P&#x27;(a)^2/4$ となる。$N_r(a)$ も同様に決まれば、測定のノルムに対するこの値の小ささが標点の衝突を記録するはずである。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-4">← 前の稿</a><a href="#draft-R9-6">次の稿 →</a></div></article><article class="record" id="draft-R9-6" tabindex="-1"><div class="eyebrow">R9　追加第6周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-5">← 前の稿</a><a href="#draft-R9-7">次の稿 →</a></div><pre># 比を取って次数の差を消す
+
+$a_i$ を $P$ の単根とし、$z=x-a_i$ とする。$\operatorname{diag}(1,z)$ で $zT$ を共役した留数は $B=\left(\begin{smallmatrix}0&amp;1\\-1/4&amp;-1\end{smallmatrix}\right)$。$z^{2r}T^{2r}=\prod_{j=0}^{2r-1}(zT-j)$ より $N_r(a_i)=\gamma_r P&#x27;(a_i)^{2r}$。ここで $B+I/2$ の二乗が零だから
+$$
+\gamma_r=\prod_{j=0}^{2r-1}(-j-1/2)
+\left(1-\sum_{j=0}^{2r-1}\frac1{2j+1}\right)\ne0 .
+$$
+この係数は場所ごとに異なり、積公式をそのまま使えない。だが同じ場所で標点間の比を取れば完全に消える。すなわち $w_i=1/P&#x27;(a_i)$ の比の絶対値を全素点で得る。
+
+問題はこの量から配置を戻すことである。平行移動と拡大は不可視なので $a_1=0,a_2=1$ を固定する。部分分数展開から $\sum_i w_i a_i^j=0$ が $0\le j\le d-2$ で成り立つ。残る位置の方程式のヤコビ行列は重み付きのヴァンデルモンド行列で正則となる。孤立性を有効な高さ評価に変えられるか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-5">← 前の稿</a><a href="#draft-R9-7">次の稿 →</a></div></article><article class="record" id="draft-R9-7" tabindex="-1"><div class="eyebrow">R9　追加第7周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-6">← 前の稿</a><a href="#draft-R9-8">次の稿 →</a></div><pre># 無限遠の余分な解を除く
+
+$n=d-2,\ c_i=w_{i+2}/w_2$ とし、斉次方程式 $f_j=X_0^j+\sum_{i=1}^n c_i X_i^j$ を $1\le j\le n$ で用いる。同じ観測に合う別解が無限遠にあれば消去式が恒等的に零になりうる。そこで $f_j+sX_j^j$ に変える。既知の解は $X_0=1$ でヤコビ行列が正則なので、各次数の係数を一次方程式で決めて形式解 $x(s)$ に延びる。
+
+$D=1+n(n-1)/2$ 次の各単項式 $M$ は $X_0$ またはどれかの $X_j^j$ で割れる。前者を優先し、選んだ因子を $X_i-ZX_0$ または $f_j+sX_j^j$ に置き換え、係数を一行とする。正方行列の行列式は非零である。全行から $Z$ または $s$ を選ぶ最高次項が対角の積だけから出るからだ。一方 $Z=x_i(s)$ では単項式の評価列を消す。従って $s$ の最低次数の非零係数は元の $a_{i+2}$ を根とする多項式である。
+
+特定の配置を一意に選ぶ必要はなくなった。次はこの係数の高さを全ての観測次数に共通の式で抑えたい。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-6">← 前の稿</a><a href="#draft-R9-8">次の稿 →</a></div></article><article class="record" id="draft-R9-8" tabindex="-1"><div class="eyebrow">R9　追加第8周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-7">← 前の稿</a><a href="#draft-R9-9">次の稿 →</a></div><pre># 無限個の観測次数に同じ定数を使う
+
+$S=\binom{D+n}{n}$ とし、数体の素点 $v$ に任意の正整数 $r_v$ を与える。観測費を
+$$
+H=\sum_v \frac{[K_v:\mathbf Q_v]}{2r_v[K:\mathbf Q]}
+\log\max\left(1,\max_{i\ge3}\left|\frac{N_{r_v}(1)}{N_{r_v}(a_i)}\right|_v\right)
+$$
+とすると、先頭係数の公式から $H=h(1,c_1,\ldots,c_n)$。従って台は有限である。
+
+前稿の行列式の各係数は、有限素点では $M_v=\max(1,\max|c_i|_v)$ の $S$ 乗以下。無限素点では各行の全係数の絶対値の和が $(n+2)M_v$ 以下で、行列式の展開は各行一項ずつ取る積の部分和だから、その $S$ 乗で足りる。根の絶対値は最大係数を首項係数の絶対値で割った量以下、無限素点ではさらに二倍以下である。首項係数に積公式を使うと
+$$
+h(a_i)\le S(H+\log d)+\log2 .
+$$
+根の位置の計算も次数の共通化も不要である。ただし全素点で標点の同じ三点を基準にしていた。観測者ごとに座標や順序を取り直してもよいか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-7">← 前の稿</a><a href="#draft-R9-9">次の稿 →</a></div></article><article class="record" id="draft-R9-9" tabindex="-1"><div class="eyebrow">R9　追加第9周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-8">← 前の稿</a><a href="#draft-R9-10">次の稿 →</a></div><pre># 二つの無限遠を選び直す
+
+全体を $d+1$ 標点とし、無限遠に置く標点を $b,c$ の二通り選ぶ。各座標の $N_r$ の標点値の最大絶対値を最小で割り、対数を $2r$ で割ったものを $E_b,E_c$ とする。それぞれが $P&#x27;$ の対数絶対値の幅であり、順序もアフィン変換も消える。
+
+$b=\infty,c=0$ の座標を $x$ とし、他の点を $x_i$ と書く。第二の座標は $1/x$ でよい。各差を掛けると
+$$
+\frac{P_b&#x27;(x_i)/P_b&#x27;(x_j)}{P_c&#x27;(1/x_i)/P_c&#x27;(1/x_j)}
+=(x_i/x_j)^{d-1}.
+$$
+従って $|\log|x_i/x_j||\le (E_b+E_c)/(d-1)$。全素点で同じ二点を選べば消去法なしで高さが抑えられる。
+
+二点の選択が場所ごとに変わると、追いたい複比には $x_i-x_j$ の小ささも効く。しかし $P_b&#x27;(x_i)/P_b&#x27;(0)$ の絶対値は $\prod_{j\ne i}|1-x_i/x_j|$。各因子には既に上界があり、積には下界があるから個別の下界も出る。これで標点の局所的な付け替えも許せると考える。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-8">← 前の稿</a><a href="#draft-R9-10">次の稿 →</a></div></article><article class="record" id="draft-R9-10" tabindex="-1"><div class="eyebrow">R9　追加第10周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-9">← 前の稿</a></div><pre># 二方向の局所測定から標点の高さを抑える
+
+P1の72頁では分岐点の衝突が障害になる。P4の7–8頁にある半径と曲率の関係を手掛かりに、標点の順序も標準座標も共有せず、衝突の深さまで含めた上界を求める。
+
+数体 $K$ 上の射影直線に相異なる $d+1$ 個の有理標点を固定する。$d\ge3$ とし、素点 $v$ の絶対値は有理数上の通常のものを延長し、重みを $w_v=[K_v:\mathbf Q_v]/[K:\mathbf Q]$ とする。
+
+## 局所測定
+
+一つの標点 $b$ を無限遠に置き、他の標点を根とするモニック多項式を $P_b$ とする。各有限標点 $a$ で $(x-a)^2u$ の値が $-1/4$ となる有理関数 $u$ を選ぶ。例えば $-\sum_a(x-a)^{-2}/4$ でよい。任意の正整数 $r$ に対し
+$$
+T=\partial_x+\begin{pmatrix}0&amp;1\\u&amp;0\end{pmatrix},\qquad
+N=P_b^{2r}(T^{2r}e_1)_1
+$$
+とし、標点値 $|N(a)|_v$ の最大最小比の対数を $2r$ で割って $E_b$ とする。$e_1$ は第一単位列である。奇標数 $p$ に還元できるとき $r=p$ の反復は曲率の二乗に対応するが、値は還元前に読む。
+
+実際 $z=x-a$ とし $zT$ を $\operatorname{diag}(1,z)$ で共役すると行列部の特殊値は $B=\left(\begin{smallmatrix}0&amp;1\\-1/4&amp;-1\end{smallmatrix}\right)$ となる。$z^{2r}T^{2r}=\prod_{j=0}^{2r-1}(zT-j)$ であり、$z\partial_x$ は標点で消え、$(B+I/2)^2=0$。ゆえに
+$$
+N(a)=P_b&#x27;(a)^{2r}\prod_{j=0}^{2r-1}(-j-1/2)
+\left(1-\sum_{j=0}^{2r-1}\frac1{2j+1}\right).
+$$
+括弧は負である。従って $E_b$ は $\log|P_b&#x27;(a)|_v$ の幅に等しく、$u,r$ とアフィン座標の選択に依存しない。
+
+## 命題と証明
+
+各素点で独立に $E_v=\min_{b\ne c}(E_b+E_c)$ とする。任意の四標点の複比 $\lambda$ に対し
+$$
+h(\lambda)=\sum_v w_v\log^+|\lambda|_v
+\le3\sum_v w_v E_v+2(d-1)\log2 .
+$$
+右辺の和は有限である。固定した一座標の相異なる標点差がほとんど全ての素点で単元だからである。
+
+最小を与える二点を $E_b\le E_c$ と並べ、$b=\infty,c=0$ とする。他の点を $x_i$ として第二の座標に $1/x$ を使う。根の差を掛ければ
+$$
+\frac{P_b&#x27;(x_i)/P_b&#x27;(x_j)}{P_c&#x27;(1/x_i)/P_c&#x27;(1/x_j)}
+=(x_i/x_j)^{d-1}.
+$$
+従って最大の $|x_i|_v$ を一にそろえると各 $\log|x_i|_v$ は $-A$ 以上である。ただし $A=E_v/(d-1)$。ゆえに $\log|P_b&#x27;(0)|_v\ge-(d-2)A$ で、他の根でもさらに $E_b$ しか下がらない。有限標点差の対数は無限素点では $\epsilon=\log2$、他では $\epsilon=0$ 以下なので、導関数の積から一因子を残せば各対数は
+$$
+-(d-2)(A+\epsilon)-E_b
+$$
+以上である。無限遠との斉次行列式の絶対値は一で同じ区間に入る。複比は二因子ずつの商だから対数は区間幅の二倍以下。$2E_b\le E_v$ を用いて足すと主張を得る。
+
+一方向だけでは、有限素点で $0,t,1,1+t$ が $0&lt;|t|_v&lt;1$ を満たせば、四つの導関数の絶対値が等しく衝突が隠れる。本上界は標点の配置に限る。任意の配置では有理数の複比だけで高さは非有界である。P1の75頁の被覆選択により測定費を判別式で抑え、負の境界項に結ぶことは未解決である。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-R9-9">← 前の稿</a></div></article><article class="record" id="draft-U3-p1" tabindex="-1"><div class="eyebrow">U3　先行第1稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-p2">次の稿 →</a></div><pre># 標点を忘れるときのフロベニウスのずれ
+
+対数許容被覆のモジュライは標的を取ると対数エタールであり（P1、3頁）、有限体上の特異な安定対数曲線では許容基本群から節点の接続まで読める（P3、2–3頁）。他方、通常な冪零射影構造を選べばフロベニウスの標準持ち上げと全退化点での乗法座標を得る（P2、5–6頁、P4、8–9頁）。被覆についての関手性は、標点を忘れて曲線を安定化する操作にどこまで及ぶだろうか。
+
+奇素数 $p$ について、五標点 $0,xy,x,1,\infty$ を考える。$x,y\in p\mathbf Z_p$ は零でなく、両側の節点の厚さを $v_p(x),v_p(y)$ とする。形式環 $\mathbf Z_p[[x,y]]$ の持ち上げ $F$ は $F(z)/z^p\in1+p\mathbf Z_p[[x,y]]$ を $z=x,y$ に対して満たすとする。四標点の交比 $t$ が零へ退化するとき、ずれを
+$$D(t)=p^{-1}\log(F(t)/t^p)$$
+の指定点での値とする。
+
+一標点を取り替えると、交比 $x$ が $x&#x27;=x(1-y)/(1-xy)$ に変わる。すると
+$$D(x&#x27;)-D(x)\equiv y\pmod {p^{v_p(y)+1}}.$$
+実際、$-\log(1-y)$ の初項以外は消え、$p^{-1}\log(1-F(y))$ の付値も $p v_p(y)-1&gt;v_p(y)$ である。従ってどちらの忘却とも正確に可換な持ち上げはない。
+
+一般の三価の退化木では、四標点への全忘却のずれの最小付値を持ち上げの選択で最大化すると、最短の内辺の厚さになると予想する。さらに同じ辺を観測する二つの忘却を組にすれば、隣の辺の厚さを個別に測れるはずである。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-p2">次の稿 →</a></div></article><article class="record" id="draft-U3-p2" tabindex="-1"><div class="eyebrow">U3　先行第2稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-p1">← 前の稿</a><a href="#draft-U3-p3">次の稿 →</a></div><pre># 四標点への忘却から節点の平滑化を測る
+
+## 問い
+
+対数許容被覆のモジュライから標的のモジュライへの射は対数エタールである（P1、3頁）。通常な冪零固有束を選んだ安定曲線のモジュライには、対数許容被覆や境界への制限と両立する標準フロベニウス持ち上げがあり、全退化点で乗法座標が得られる（P2、5–6頁）。通常性は冪零固有束のモジュライから曲線のモジュライへの射がその点でエタールであることを指し、ヤコビ多様体の通常性とは別の条件である（P4、8–9頁）。
+
+そこで標点を四つだけ残して安定化する射を調べる。各射とフロベニウスの可換性が破れる量を二つずつ引き算すると、消した側の節点の平滑化パラメータを復元できる、というのが提案である。
+
+## 退化木と交比
+
+奇素数 $p$ と、葉が $n\ge5$ 個ある三価の木を固定する。内辺集合を $E$、$A=\mathbf Z_p[[u_e:e\in E]]$、$I=(u_e)$ と書く。一葉を $\infty$ とし、そこから見た各頂点の二つの子に左右の順をつける。最初の頂点に原点 $0$ と尺度 $1$ を置く。原点 $a$、尺度 $s$ の頂点から左右の子にそれぞれ原点 $a,a+s$ を渡し、内辺 $e$ を通れば尺度を $su_e$ に変える。有限葉にはその原点を標点として置く。
+
+$u_e\in p\mathbf Z_p\setminus\{0\}$ で評価する。二葉の差は分岐した頂点の尺度に $\pm1+I$ の元を掛けたものだから、相異なる標点が得られる。親子の尺度の比の付値 $v_p(u_e)$ を辺の厚さとする。
+
+$a,b,d$ を順に $0,1,\infty$ に移す射影変換での $c$ の像を $T(a,b,c,d)$ と書く。木で $a,c$ と $b,d$ が分かれる順だけを採る。この交比は両組を隔てる内辺の $u_e$ の積に $\pm1+I$ の元を掛けたものとなる。実際、交比
+$ (c-a)(b-d)/((b-a)(c-d)) $
+に上の差の式を代入すると、片側に四葉のうち三葉以上がある辺の指数は相殺し、指定の二対を分ける辺だけに指数一が残る。無限遠を含む因子は省く。
+
+## ずれの復元定理
+
+$F$ を $A$ の連続な $\mathbf Z_p$ 代数準同型で、各 $F(u_e)/u_e^p$ が $1+pA$ に属するものとする。四点側で共通の座標 $q(t)=tV(t)$、$V\in1+t\mathbf Z_p[[t]]$ を使い、
+$$D(t)=p^{-1}\log\big(F(q(t))/q(t)^p\big)$$
+を指定点で評価する。これは対数を取る前に単項式を約分できる。
+
+各辺 $e$ に隣接する内辺 $f$ を一つ選ぶ。連続する二辺 $e,f$ の両端から二葉ずつ $a,h$ と $b,d$、中央から一葉 $c$ を、五つの異なる枝に沿って選ぶ。
+$$x=T(a,b,c,d),\quad y=T(a,c,h,d),\quad x&#x27;=T(h,b,c,d).$$
+$x,y$ はそれぞれ $u_f,u_e$ の単元倍であり、$x&#x27;=x(1-y)/(1-xy)$ である。$R_e=D(x&#x27;)-D(x)$ と置く。
+
+**命題**　$F,q$ と葉の選び方を固定すれば、$u\mapsto(R_e)_e$ は零成分も許した $(p\mathbf Z_p)^E$ 上の全単射に延びる。さらに $v_p(R_e)=v_p(u_e)$ である。
+
+**証明**　$W=q(x&#x27;)/q(x)$ とすると、$x&#x27;-x$ が $xy$ の倍数なので
+$$W=(1-y)(1-xy)^{-1}V(x&#x27;)/V(x)=1-y+xyB,\quad B\in A.$$
+従って $R_e=-\log W+p^{-1}\log F(W)$ は零成分のある点にも延びる。$u=pw$ と置くと $W-1\equiv-\epsilon_e p w_e\pmod {p^2w_e}$ であり、$\epsilon_e=\pm1$ は $y/u_e$ の定数項である。$F(W)-1$ は $p^pw_e^p$ で割り切れる。対数級数の第 $j$ 項の分母は $j$ で、$j\ge2$ なら $j-v_p(j)\ge2$ だから、
+$$R_e(pw)/p=\epsilon_e w_e+p w_e H_e(w)$$
+となる。$H_e$ は係数が零に収束する整係数級数で、単位球上でリプシッツ定数一以下である。付値の等式が従う。指定された出力から右辺第二項を引き、各符号を掛け直す反復は最大ノルムで縮小率 $p^{-1}$ 以下なので、一意の逆像を与える。□
+
+## 標準持ち上げへの予想
+
+すべての $T$ に対する $v_p(D(T))$ の最小値は、命題より最短の厚さ $r$ 以下である。$F(u_e)=u_e^p$ なら単項式は消え、残る単元の定数項は符号だけなので、二つの対数項の付値は各々 $r,pr-1$ 以上となり、上限を達成する。
+
+通常な全退化点で定義される標準持ち上げの中にも、この上限を全評価点で達成するものがあると予想する。鍵は $F(u_e)/u_e^p$ の原点での値が全辺で一になるかである。有限体上の特異な安定対数曲線で許容基本群から節点と接続を復元する議論（P3、2–3頁）は観測する枝を選ぶ手掛かりを与えるが、この単元の値まで決める論証は残っている。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-p1">← 前の稿</a><a href="#draft-U3-p3">次の稿 →</a></div></article><article class="record" id="draft-U3-p3" tabindex="-1"><div class="eyebrow">U3　先行第3稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-p2">← 前の稿</a><a href="#draft-U3-1">次の稿 →</a></div><pre># 忘却のずれとフロベニウスの逆像の深さ
+
+P2、7–8頁の定理0.4は、フロベニウス持ち上げの逆極限上の表現を第一段へ延長する障害と標準アフィン座標を結び、楕円曲線では加群の完全列の分裂を問題にする。全退化点には乗法座標がある（同6頁）。ここでは一つの点を同じ基礎体上で何段まで逆にたどれるかを、四標点への忘却のずれから求めたい。辺の厚さが大きいことと、多くの逆像をたどれることは違う。
+
+## 内辺に固有の関数
+
+奇素数 $p$、三価の退化木の内辺集合 $E$ に対し、$A=\mathbf Z_p[[u_e:e\in E]]$、$I=(u_e)$ とする。持ち上げ $F$ は $F(u_e)=u_e^p a_e$、$a_e\in1+pA$ を満たす。辺 $e$ の両端から出る四枝に各一葉を選び、零へ退化する交比の符号を整えたものを $t$ とする。前稿の枝ごとの尺度の計算で $t/u_e\in1+I$ である。点 $P$ の全成分は $p\mathbf Z_p$ に属し零でないとし、$F(P)$ は各 $F(u_e)$ の評価値を座標とする点とする。
+
+**命題**　$Q_e/u_e\in1+(p,I)$、$F(Q_e)=Q_e^p$ となる元 $Q_e$ は一意に存在する。$D=p^{-1}\log(F(t)/t^p)$、$b=D(0)$ と書けば
+$$\log\frac{Q_e(P)}{t(P)}=
+\frac{pb}{p-1}+\sum_{j\ge0}p^{-j}\big(D(F^j(P))-b\big).$$
+従って観測する葉を替えても、交比にこの補正の指数を掛けた値は変わらない。
+
+**証明**　$Q_e=u_e B$ と置き、$B^p=a_e F(B)$ を全次数順に解く。定数項は $B_0=a_e(0)^{1/(p-1)}\in1+p\mathbf Z_p$ に一意に定まる。正次数 $k$ の未知項は左辺に係数 $pB_0^{p-1}$ で現れ、右辺にはまだ現れない。既決部分を代入した両辺は法 $p$ で一致するので、割り算をしても係数は整である。これで存在と一意性を得る。
+
+$h=\log(Q_e/t)$ とすると $h=D+p^{-1}F(h)$ である。原点での式を引いて反復すれば表示式を得る。実際、$r=\min_e v_p(u_e(P))$ とすると $F^j(P)$ の最小付値は $p^jr$ であり、$h$ は原点近くで整単元の対数だから、第 $j$ 段の剰余の付値は $p^jr-j$ 以上である。□
+
+## 逆像の計算と表現への問い
+
+$F^m(P&#x27;)=P$ となる同じ領域の有理点 $P&#x27;$ が存在する最大の $m$ を $L(P)$ とする。$Q_e$ は一次係数が単元の対角行列をなすので次数順に整係数で逆変換できる。従って各 $z=Q_e(P)$ に $\mathbf Q_p$ 内で $p^m$ 乗根があることが必要十分である。$z=p^n\omega v$ と分ける。ここで $\omega^{p-1}=1$、$v\in1+p\mathbf Z_p$ とする。主単元上で対数は $p\mathbf Z_p$ への同型だから
+$$L(P)=\min_{e\in E}\min\{v_p(n_e),\,v_p(\log v_e)-1\},$$
+ただし $v_p(0)=\infty$ とする。厚さが一辺でも $p$ と互いに素なら、その大小を問わず第一段から逆像がない。
+
+標準持ち上げの場合、定理0.4の塔を第一段の点 $P$ 上へ引き戻し、逆極限の表現が第一段へ法 $p^s$ で延長できる最大の精度を考える。この精度と $L(P)$ の差は、木と通常な冪零固有束を固定すれば一様に有界か。逆像の存在は塔の有限段に切断を与えるが、表現がその段を経由することも、表現から各辺の根を検出できることも、まだ示せていない。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-p2">← 前の稿</a><a href="#draft-U3-1">次の稿 →</a></div></article><article class="record" id="draft-U3-1" tabindex="-1"><div class="eyebrow">U3　追加第1周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-p3">← 前の稿</a><a href="#draft-U3-2">次の稿 →</a></div><pre># 逆像の総量はどこに集まるか
+
+前稿の逆像の深さは、節点の厚さが $n$ なら $p^L\mid n$ を満たした。素点ごとに木の形と持ち上げが変わっても、この必要条件だけは残る。四標点の有理交比 $x=a/c$、$1-x=b/c$ を固定し、$a+b=c$ は互いに素な非零整数とする。各有限素点で $n_p=v_p(abc)$ は衝突の厚さである。実際、$x,1-x,1/x$ のうち正付値のものを局所座標とすればよい。
+
+奇素数の衝突点で前稿の持ち上げを任意に選ぶ。良い点と二では深さを零に延長する。$H=\max(|a|,|b|,|c|)$ とすれば
+$$\sum_p (p^{L_p}-1)\log p\le\log|abc|\le3\log H.$$
+各項で厚さを上から使っただけなので、全選択に同時に成り立つ。無限素点の大きさを右辺に移した形である。
+
+しかし交比の高さを求めたいとき、これでは循環する。P1、75頁の判別式という発想に沿い、補助被覆の分岐で大きな厚さを課金できるか。まず固定次数の根を試す。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-p3">← 前の稿</a><a href="#draft-U3-2">次の稿 →</a></div></article><article class="record" id="draft-U3-2" tabindex="-1"><div class="eyebrow">U3　追加第2周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-1">← 前の稿</a><a href="#draft-U3-3">次の稿 →</a></div><pre># 二乗根をそろえても見えない深さ
+
+補助体 $K=\mathbf Q(\sqrt{x},\sqrt{1-x})$ の判別式だけで逆像の深さを制限できるか。奇素数 $p$ を一つ固定し、$m\ge1$、$s=p^{p^m}/2$ として
+$$x=\left(\frac{2s}{1+s^2}\right)^2,\qquad
+1-x=\left(\frac{1-s^2}{1+s^2}\right)^2$$
+と置く。両方の平方根が有理数なので、$K$ は常に有理数体で判別式は一である。
+
+一方、座標 $x$ 上でべき乗持ち上げを用いると $v_p(x)=2p^m$ となり、主単元 $(1+s^2)^{-2}$ の対数の付値は $2p^m$ である。前稿の根の判定によって $L_p=m$ となる。従って固定した二乗根の補助体については、判別式のどの関数でも全素点共通の上界を与えられない。
+
+これは標点の退化が消えたという意味ではない。衝突した素数を一度ずつ数える量 $R=\sum_{q\mid abc}\log q$ を残せば、冪を取り去った後にも $1-x$ の新しい素因数が効く。次はその効果を実際に証明できる族を探す。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-1">← 前の稿</a><a href="#draft-U3-3">次の稿 →</a></div></article><article class="record" id="draft-U3-3" tabindex="-1"><div class="eyebrow">U3　追加第3周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-2">← 前の稿</a><a href="#draft-U3-4">次の稿 →</a></div><pre># 深い逆像が他の衝突を強制する場合
+
+単純な族 $x=(A/B)^N$ で $A&gt;B&gt;0$ を互いに素な整数、$N$ を正整数とする。奇素数 $p\mid AB$ が $p^m\mid N$ を満たすなら、局所のべき乗持ち上げで少なくとも $m$ 段逆に行ける。このとき、別の衝突が $m$ 個以上生じる。
+
+実際、各 $1\le j\le m$ に対し
+$$C_j=\frac{A^{p^j}-B^{p^j}}{A^{p^{j-1}}-B^{p^{j-1}}}$$
+は一より大きい整数で $p$ と互いに素である。素因数 $q$ を取ると、法 $q$ での $A/B$ の位数は $p^j$ を割る。$p^{j-1}$ を割れば商を等比和と見て $C_j\equiv p$ となり矛盾する。従って $q\ge1+p^j$ である。位数が違えば素数も違い、すべて $A^N-B^N$ を割る。
+
+これで $R\ge m(m+1)\log p/2$ を得た。異なる $p$ も位数で区別できる。しかし $A^N-B^N$ 自身を割る素点での逆像をまだ評価していない。そこで位数を逆向きに使ってその厚さを調べる。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-2">← 前の稿</a><a href="#draft-U3-4">次の稿 →</a></div></article><article class="record" id="draft-U3-4" tabindex="-1"><div class="eyebrow">U3　追加第4周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-3">← 前の稿</a><a href="#draft-U3-5">次の稿 →</a></div><pre># 差を割る素点の局所上界
+
+$A&gt;B&gt;0$ を互いに素な整数とし、奇素数 $q\mid A^N-B^N$ を取る。$d$ を法 $q$ における $A/B$ の位数とすると、$d\mid N$ かつ $d\mid q-1$ である。$n_q=v_q(A^N-B^N)$、$t_q=v_q(N)$ とすれば
+$$q^{L_q}\le n_q=v_q(A^d-B^d)+t_q\le\frac{(q-1)\log A}{\log q}+t_q.$$
+中央の等式は、$1+z$、$v_q(z)\ge1$ を $q$ と素な指数で累乗すると一との差の付値が変わらず、$q$ 乗では二項展開の初項だけが最低付値でちょうど一増えることから従う。
+
+従って $q&gt;A^2$ かつ $L_q\ge1$ なら $q^{L_q}&lt;2t_q$ である。小さい素数についても、$A$ を固定すれば $L_q$ は定数と $\log_q(1+t_q)$ の和で抑えられる。これで全衝突の深さを $N$ の局所指数に移せる見込みが立った。前稿の新素因数の証明は $q\mid AB$ を仮定したから、今度は $q\nmid AB$ の場合の例外を取り除く必要がある。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-3">← 前の稿</a><a href="#draft-U3-5">次の稿 →</a></div></article><article class="record" id="draft-U3-5" tabindex="-1"><div class="eyebrow">U3　追加第5周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-4">← 前の稿</a><a href="#draft-U3-6">次の稿 →</a></div><pre># 指数を素数の重複なしで支払う
+
+$N$ の各奇素因数 $p$ について $t_p=v_p(N)$ とし、$1\le j\le t_p$ に対する等比和 $C_j=(A^{p^j}-B^{p^j})/(A^{p^{j-1}}-B^{p^{j-1}})$ を再検討する。$p\mid C_j$ なら法 $p$ で $A\equiv B$ となる。前稿の二項展開から $v_p(C_j)=1$ である。一方、等比和は $p$ 個の正整数の和で、少なくとも一項が一より大きい。従って $C_j&gt;p$ であり、必ず $p$ 以外の素因数を取れる。
+
+その素因数での $A/B$ の位数はちょうど $p^j$ である。二についても $j\ge2$ なら $C_j=A^{2^{j-1}}+B^{2^{j-1}}$ の二進付値は高々一なので同様である。全組で違う素数を使う結果、
+$$\sum_p t_p(t_p+1)\log p/2\le R+\log 2.$$
+この評価は $A,B$ に依存しない。残る問題は小さい素点での初期の厚さである。深さ一までは $R$ に吸収し、それを超える寄与だけを基数の高さで数え直せないか。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-4">← 前の稿</a><a href="#draft-U3-6">次の稿 →</a></div></article><article class="record" id="draft-U3-6" tabindex="-1"><div class="eyebrow">U3　追加第6周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-5">← 前の稿</a><a href="#draft-U3-7">次の稿 →</a></div><pre># 初期の厚さの総費用
+
+$h=\log A$ とし、$k_p$ を $p^j\log p\le h$ となる正整数 $j$ の最大値、なければ零とする。奇素数での深さは $L_p\le t_p+1+k_p$ を満たす。$p\mid AB$ なら $L_p\le t_p+v_p(v_p(AB))$ でよい。差を割る場合、前々稿の初期付値を $w$ とすれば $w+t_p\le p^{t_p}w$ かつ $w\le(p-1)h/\log p$ なので従う。
+
+さらに $\sum_p k_p^2\log p=O(h)$ が素数の分布を使わずに出る。$h\ge4$ とする。$p\le\sqrt h$ の各項は $(\log(h/\log2))^2/\log2$ 以下で、総和は $O(\sqrt h\log^2 h)=O(h)$ となる。$p&gt;\sqrt h$ で $k_p&gt;0$ なら $k_p=1$ で $p\le2h/\log h$、各項は高々 $\log h$ である。有界な $h$ は定数に吸収できる。
+
+従って奇素数全体で $\sum L_p^2\log p=O(R+h)$ を得た。次は二と無限素点を含め、$h$ をどれだけ削れるか検討する。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-5">← 前の稿</a><a href="#draft-U3-7">次の稿 →</a></div></article><article class="record" id="draft-U3-7" tabindex="-1"><div class="eyebrow">U3　追加第7周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-6">← 前の稿</a><a href="#draft-U3-8">次の稿 →</a></div><pre># 無限素点にも同じ問いを置く
+
+有限素点では厚さ $n_p$ が正なら $M_p=v_p(n_p)$、零なら $M_p=0$ とする。これは二でもべき乗逆像の深さを抑える。$A,B$ が奇数で $N$ が偶数なら
+$$n_2=v_2(A^2-B^2)+t_2-1\le2^{t_2} h/\log 2.$$
+平方後は一との差が八で割れ、二乗ごとに付値が一増えるからである。$N$ が奇数なら $n_2=v_2(A-B)$。従って前稿の有限素点の二乗和評価が二にも広がる。
+
+実数では平方根が常に取れるので、$u=\min(1/x,1-1/x)$ に対し、逆像が $(0,1/2]$ にとどまる段数 $M_\infty$ を測る。これは $\log_2(Nh/\log2)$ 以下である。二乗和に含めるには $(\log N)^2=O(R)$ がほしい。素数冪ごとの位数だけを数える方法では、$N$ の異なる素因数が多い場合に交差項を制御できない。そこで二つ以上の素数を含む位数を同じ等比和の議論から作り出せるかを調べる。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-6">← 前の稿</a><a href="#draft-U3-8">次の稿 →</a></div></article><article class="record" id="draft-U3-8" tabindex="-1"><div class="eyebrow">U3　追加第8周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-7">← 前の稿</a><a href="#draft-U3-9">次の稿 →</a></div><pre># 高さの損失を任意の小冪まで下げる
+
+前稿の方針には穴がある。$N$ が大きい素数だけでも、その約数の位数をすべて数える方法で得られるのは $\log N$ までである。実素点は段数そのものを加え、有限素点ではより強い二乗和を維持する。第五稿から $\log N\le R+\log2$ である。
+
+任意の正整数 $J$ を固定し、$M_p\le t_p+1+k_p$ において $k_p\le J$ の部分は $R$ の定数倍に吸収する。$k_p&gt;J$ なら $p^{J+1}\log p\le h$。よって該当する素数は $(h/\log2)^{1/(J+1)}$ 個以下で、各項 $k_p^2\log p$ は $O(\log^2(2+h))$ である。これで任意の $\epsilon&gt;0$ に対し
+$$M_\infty+\sum_p M_p^2\log p\ll_\epsilon R+h^\epsilon$$
+となる。$J$ は $1/(J+1)&lt;\epsilon$ と選んだ。したがって冪の底も動く族に広がった。ただし $J$ を固定する必要は本当にはない。$R$ に応じて分割点を選べば絶対定数だけで書けるはずである。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-7">← 前の稿</a><a href="#draft-U3-9">次の稿 →</a></div></article><article class="record" id="draft-U3-9" tabindex="-1"><div class="eyebrow">U3　追加第9周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-8">← 前の稿</a><a href="#draft-U3-10">次の稿 →</a></div><pre># 分割を衝突集合の大きさに合わせる
+
+$S$ を衝突素数集合、$R=\sum_{p\in S}\log p$ とする。前稿の高い冪と低い冪の切り分けを、素数そのものの大小に変える。$T=\log(h/\log2)\ge0$ と置けば、第六稿の $k_p$ は $T/\log p$ 以下である。一方、
+$$\sum_{p\in S}\frac1{\log p}
+\le\frac{\sqrt{2+R}}{\log2}+\frac{4R}{\log^2(2+R)}
+\ll\frac R{\log^2(2+R)}.$$
+実際、$\sqrt{2+R}$ 以下を個数で数え、それより大きい項は $\log p$ を重みとして数えた。$R\ge\log2$ なので定数は絶対的である。
+
+これで有限素点の二乗和は $O(R(1+(T/\log(2+R))^2))$ となる。無限素点の段数も $O(R+T)$ なので同じ上界に入る。特に $h\le(2+R)^D$ なら $O_D(R)$ となる。この仮定で制限するのは底だけであり、指数 $N$ は自由である。最終稿では深さの上界と交比の高さそのものの上界とを区別し、残る損失を明示する。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-8">← 前の稿</a><a href="#draft-U3-10">次の稿 →</a></div></article><article class="record" id="draft-U3-10" tabindex="-1"><div class="eyebrow">U3　追加第10周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-9">← 前の稿</a></div><pre># 四標点の衝突と全素点での逆像の深さ
+
+全退化点の乗法座標とフロベニウスの逆極限（P2、6–7頁）に着想を得て、四標点の有理交比を扱う。順を選び交比を $x=(A/B)^N$ と書く。$A&gt;B&gt;0$ は互いに素な整数、$N\ge1$ とする。$N=1$ も許すが、可能な最大の指数を選ぶと以下の上界が小さくなる。
+
+各素数で衝突の厚さを $n_p=v_p(AB(A^N-B^N))$ とするのは底の寄与を過小に数えるので、正しくは
+$$n_p=v_p(A^NB^N(A^N-B^N))$$
+と置く。$n_p&gt;0$ のとき $x,1/x,1-x$ のうち正付値を持つものが局所座標で、その付値が $n_p$ である。$S=\{p:n_p&gt;0\}$、$R=\sum_{p\in S}\log p$ とする。
+
+$p\in S$ で $M_p=v_p(n_p)$、他では零とする。局所写像 $z\mapsto z^p a_p(z)$、$a_p(z)\in\mathbf Z_p^\times$ による $p\mathbf Z_p$ 内での逆像は、付値を毎回 $p$ で割るので高々 $M_p$ 段である。実素点では $u=\min(1/x,1-1/x)$ の平方根を反復して $(0,1/2]$ に留まる最大段数を $M_\infty$ とする。
+
+**定理**　$h=\log A$、$T=\log(h/\log2)$ とすると、絶対定数で
+$$M_\infty+\sum_p M_p^2\log p
+\ll R\left(1+\frac{T^2}{\log^2(2+R)}\right).$$
+
+**証明**　$t_p=v_p(N)$ とする。各 $1\le j\le t_p$ について
+$$C=\frac{A^{p^j}-B^{p^j}}{A^{p^{j-1}}-B^{p^{j-1}}}&gt;p$$
+は正整数の等比和である。奇数 $p$ が $C$ を割れば $A\equiv B\pmod p$ で、二項展開から $v_p(C)=1$ である。二でも $j\ge2$ なら奇数の平方が法八で一なので付値は高々一。従って $(p,j)=(2,1)$ を除き $C$ は $q\ne p$ なる素因数を持つ。法 $q$ での $A/B$ の位数は $p^j$ である。もし $p^{j-1}$ を割れば等比和は法 $q$ で $p$ になってしまう。こうして得る $q$ は全組で異なり、$S$ に属し $q&gt;p^j$ だから
+$$\log N\le\sum_p t_p(t_p+1)\log p/2\le R+\log2.$$
+
+次に $p\in S$ で $M_p\le t_p+1+T/\log p$ を示す。$p\mid AB$ なら $n_p=Nv_p(AB)\le N h/\log p$ で、積の付値を取ればよい。差を割る奇素数では $d$ を法 $p$ での位数とし $w=v_p(A^d-B^d)$ と置く。一に合同な数を $p$ 乗すると一との差の付値は一増え、$p$ と素な指数なら変わらないので
+$$n_p=w+t_p\le p^{t_p}w,\qquad w\le(p-1)h/\log p.$$
+二で底が共に奇数なら、$N$ が奇数のとき $n_2=v_2(A-B)$、偶数のとき $n_2=v_2(A^2-B^2)+t_2-1\le2^{t_2}h/\log2$ となる。以上と $p^{M_p}\le n_p$ から従う。
+
+$S$ を $\sqrt{2+R}$ の上下に分ければ
+$$\sum_{p\in S}1/\log p\le\sqrt{2+R}/\log2+4R/\log^2(2+R).$$
+これと先の二評価から有限素点の主張を得る。$u\ge A^{-N}$ より $M_\infty\le(\log N+T)/\log2$ も同じ上界に入る。□
+
+$h\le(2+R)^D$ の族では指数によらず上界は $O_D(R)$ となる。一般に底への依存を消せるかは未解決である。また厚さ自体は $M_p=0$ でも大きくなり得るので、P1、75頁が求める型の高さ評価にはなお隔たりがある。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-U3-9">← 前の稿</a></div></article><article class="record" id="draft-H8-p1" tabindex="-1"><div class="eyebrow">H8　先行第1稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-p2">次の稿 →</a></div><pre># 半径を重ねて節点の厚さを読む
+
+許容被覆が退化するとき、どの節点にどれだけ接近したかを、座標を直接比較せずに求めたい。P3（2–3頁）が復元する成分と節点の接続に、P4（7–8頁）の三点付き有理成分の半径を重ねる。P2（5–6頁）の通常な選択は一つとは限らない。これを曖昧さとして捨てず、選択ごとに半径が零でない節点を印す。選択を替えても印の変わらない二節点があれば、その間で厚さを移しても総和からは判別できない。
+
+完全退化点の近くで節点の平滑化変数を \(q_e\)、その正の付値を \(n_e\) とする。選択の集合 \(S\) のすべてで印の付く節点について \(q_e\) の積を作る。対数フロベニウスが各変数を単元倍の \(p\) 乗に移すと仮定すれば、空積以外では、この積の係数体側と変形側のフロベニウス像の差の付値は \(\sum n_e\)（該当節点のみ）になる。従って選択依存の単元は消える。
+
+節点ごとの印を零一列とみると、この総和は列上の質量の混合モーメントである。二つの選択なら、列 00 と 11 に一ずつ置く場合と 01 と 10 に一ずつ置く場合は各単独の総和が一致し、二重の観測で分かれる。全選択の重なりを測れば引き算で列別総量を得る。必要な重なりの次数を節点数だけで制限したい。
+
+P1（74–75頁）の負係数の因子が同じ列で同じ重みを持てば、個々の節点の同定を省ける。ただし通常な選択がその違いを検出できるか、また局所総量を一つの大域切断で抑えられるかは別の問題である。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-p2">次の稿 →</a></div></article><article class="record" id="draft-H8-p2" tabindex="-1"><div class="eyebrow">H8　先行第2稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-p1">← 前の稿</a><a href="#draft-H8-p3">次の稿 →</a></div><pre># 半径の重なりによる境界の復元
+
+退化した曲線に複数の標準構造があるとき、その一つを選び抜く必要があるだろうか。各構造が見分ける節点の集合を重ね、その集合への接近度だけを記録する方法を提案する。どの節点がどの集合に入るかを伏せても、節点数の対数程度の重なりまでで、識別できる厚さの総量をすべて決定できる。さらに許容被覆を経由して同じ量を読むには分岐指数の二乗が現れる。
+
+## 局所量
+
+P3（2–3頁）は有限体上の特異安定対数曲線について、成分、節点の接続、節点の対数構造を復元し、次数一という条件の下で同型を扱う。この接続図を出発点とし、変形の厚さは別に求める。各成分が三つの特別点をもつ有理曲線である場合、P4（7–8頁）では成分上の原子を三つの半径で分類する。半径は符号を忘れた有限体の元なので零かどうかは内在的である。P2（5–6頁）の通常な構造の複数の選択と、選択に伴う乗法的座標を利用する。
+
+奇素数 \(p\) と完全体 \(k\)（標数 \(p\)）を固定する。以下は局所模型の仮定である。節点集合 \(E\) の平滑化変数を \(q_e\) とし、\(W(k)\) 値の変形 \(x\) で \(n_e=v_p(x^*q_e)\) は正の有限整数とする。同じ境界枝を保つ通常な選択を \(b=1,\ldots,s\) とし、各節点で両側の半径の零・非零は一致すると仮定する。非零なら \(z_{eb}=1\)、零なら \(0\) と置く。変数は選択間で単元倍まで共通とし、利用するフロベニウス持ち上げは \(\Phi^*q_e=u_eq_e^p\) を満たすとする。\(u_e\) は単元である。
+
+選択の部分集合 \(S\) に対し、すべての \(b\in S\) で \(z_{eb}=1\) となる節点の \(q_e\) の積を \(Q_S\) とする。\(S=\varnothing\) は全節点を採る。ウィット環のフロベニウスを \(\sigma\) とし、観測値を
+\[
+ M_S=v_p\bigl(\sigma(x^*Q_S)-x^*\Phi^*Q_S\bigr)
+\]
+と定める。該当節点がなく積が一なら値を零と約束する。積に因子があれば二項の付値は正数とその \(p\) 倍なので
+\[
+ M_S=\sum_e n_e\prod_{b\in S}z_{eb}.
+\]
+単元の選び方は消え、持ち上げ自体をこの数値から識別することもできない。
+
+## 観測器も未知とする逆問題
+
+個々の列 \(z_e\) を知らずに \(M_S\) だけを受け取る。求めるものは零一列 \(z\) ごとの量 \(\mu(z)=\sum_{z_e=z}n_e\) である。
+
+**命題**　\(1\le |E|\le m\) なら、\(|S|\le 1+\lfloor\log_2m\rfloor\) の観測で \(\mu\) は一意に決まる。任意の零一列を許す模型では、選択数が十分多いときこの次数は最良である。
+
+**証明**　次数 \(h\) 以下の観測がすべて零になる非零の符号付き質量は、正負それぞれ少なくとも \(2^h\) 点を要する。\(h=0\) なら総和零から従う。支持上で値の異なる座標 \(b\) を選び、二つの側に分ける。次数 \(h-1\) 以下の単項式に \(z_b\) または \(1-z_b\) を掛ければ、各側でその単項式の総和が重み付きで零と分かる。両側とも非零ゆえ帰納法で従う。二候補の差の正負の支持数は各々 \(m\) 以下なので主張の次数で差は消える。逆に \(h+1\) 桁の列を偶数個の一をもつ側と奇数個の側に分け、各側に一ずつ置いた二候補はそれぞれ \(2^h\) 点を使う。観測に現れない一桁を反転すれば次数 \(h\) までの一致が分かる。全桁の積では異なる。□
+
+## 被覆を通した比較
+
+P1（2–3頁）の被覆の上下を往復する視点と、P2（6頁）の許容被覆に関する関手性から、次の整合条件を置く。次数 \(d\) の被覆で下の節点 \(e\) の上に指数 \(r_a\) の節点 \(a\) があり、\(\sum_{a\mid e}r_a=d\)、厚さは \(n&#x27;_a=n_e/r_a\) とする。印は下から引き戻す。このとき
+\[
+ d^{-1}\sum_{a\mid e}r_a^2 n&#x27;_a=n_e.
+\]
+従って上で各変数を指数の二乗だけ積に入れ、読みを次数で割れば全観測が保存される。指数だけによる普遍的な重みなら、一点が指数 \(d\) で上に来る模型だけで重みは \(d^2\) に強制される。
+
+P1（74–75頁）で負係数をもつ \(D_2\) の局所交点数が \(\sum_e c_e n_e\) と書け、\(c_e\) が列の既知関数なら、この数は復元できる。同じ列で係数が違えば、二節点の間で厚さを一だけ移す反例がある。両者を分ける選択が最低一つ必要になる。実際の通常な構造がこうした選択を供給するか、被覆上の半径が引き戻した印を実現するかは未解決である。さらに一つの大域切断で全素点と無限素点の寄与を判別式により抑える評価は、局所的な識別だけからは従わない。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-p1">← 前の稿</a><a href="#draft-H8-p3">次の稿 →</a></div></article><article class="record" id="draft-H8-p3" tabindex="-1"><div class="eyebrow">H8　先行第3稿</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-p2">← 前の稿</a><a href="#draft-H8-1">次の稿 →</a></div><pre># 選択の名前を消した境界観測
+
+前稿の観測には、ある場所で選んだ構造を次の観測でも名指しできるという仮定があった。ところが P4（7頁、定理3とその後の議論）では、冪零な構造の空間は次数 \(p^{3g-3+r}\) の有限平坦な射をもち、各層が滑らかでも空間全体に非被約な部分が残る。個々の選択を追跡する代わりに、幾何学的ファイバーの各点を局所環の長さだけ重ねて数えたい。この重複度を知らなくても、総長だけで厚さの分布を取り出せる。
+
+## 名前のない一回の読み
+
+節点集合 \(E\) と正整数の厚さ \(n_e\) を固定する。選択の有限集合を \(B\)、各点の長さを \(l_b\)、総長を \(D=\sum_b l_b\) とする。完全退化点でも上記の次数が保たれ、各点に P4（8頁）の原子の半径が付くと仮定した場合が主な適用候補である。半径が零か否かで節点を二色に分ける。すべての選択で同じ色になる節点同士を同値とし、各類 \(C\) の厚さを \(w_C=\sum_{e\in C}n_e\) とする。
+
+独立に \(k\) 回、確率 \(l_b/D\) で選択を引き、毎回二色の片方を等確率で残す。すべての回で残った節点の厚さの和 \(X_k\) だけを読む。これは該当する平滑化変数の積の付値であり、非通常な選択にも持ち上げの存在を求めない。\(X_0\) は全厚さとする。観測者は選択の名前も色の向きも記録しない。以下で入力とするのは各 \(X_k\) の厳密な分布である。
+
+## 重複度を消す多項式
+
+**命題**　\(0\le k\le D\) の分布と総長 \(D\) から、同値類の厚さの多重集合が決まる。
+
+**証明**　\(F_k(t)=2^k\mathbf E[t^{X_k}-1]\) と置く。空でない \(A\subseteq E\) に対し、\(A\) が単色になる選択の長さの和を \(j_A\) と書く。一回で \(A\) 全体が残る確率は \(j_A/(2D)\) である。各節点が残ったときだけ因子 \(1+(t^{n_e}-1)\) を掛け、積を展開すると
+\[
+ F_k(t)=\sum_{A\ne\varnothing}(j_A/D)^k
+               \prod_{e\in A}(t^{n_e}-1)
+\]
+を得る。零乗は常に一とする。ここで
+\[
+ \sum_{k=0}^D a_k y^k=\prod_{i=0}^{D-1}\frac{Dy-i}{D-i}
+\]
+とすれば、\(\sum_k a_k F_k(t)\) には \(j_A=D\) の項だけが残る。これは \(A\) が一つの同値類に含まれる条件に等しい。類ごとに展開を戻せば結果は \(\sum_C(t^{w_C}-1)\) であり、各正次数の係数が求める個数である。□
+
+局所環の長さは分布に影響するが、最後の多項式からは消える。たとえば厚さ二の節点一つと、決して分離しない厚さ一の節点二つは、どの回数でも同じ読みを返す。後者を分ける選択が長さ一だけ加われば、結果は \(t^2-1\) から \(2(t-1)\) に変わる。
+
+## 次の課題
+
+この方法では、類が接続図のどこにあるかは失われる。P1（74–75頁）の負係数の因子への寄与を知るには、例えば被覆の分岐型ごとに節点をあらかじめ分け、厚さを多変数の指数にすれば同じ証明で各類の型別内訳まで読める。実際の境界でこの型が交点係数を決めるか、また有限平坦な空間上で積の付値分布を各点に分解せず直接計算できるかは未解決である。特に、厳密な分布を有限標本から推定するときの誤差は、上の消去式だけでは制御していない。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-p2">← 前の稿</a><a href="#draft-H8-1">次の稿 →</a></div></article><article class="record" id="draft-H8-1" tabindex="-1"><div class="eyebrow">H8　追加第1周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-p3">← 前の稿</a><a href="#draft-H8-2">次の稿 →</a></div><pre># 01　各地で選択を忘れてよい範囲
+
+P1（75頁）の願い4に合わせ、数体と点を変えても切断を一つ選べば全素点での寄与の和が判別式の一次式以下になることを目標にする。まず固定した有限個の大域切断を候補とし、局所寄与を非負、有限台とする模型を置く。第3稿の節点の厚さは有限素点の寄与を復元し得るが、各地で別々に最良の切断を選ぶことは許されない。
+
+候補二つ、場所二つで、各地の費用の多重集合がともに \(\{0,H\}\) とする。零を同じ候補に置けば全費用の最小値は零、違う候補に置けば \(H\) である。従って局所最小値だけでは任意に大きく外す。逆に各地の平均は候補名を忘れても足せ、その和以下を達成する一候補が必ずある。後者の例では等号だから、この集約は改善の余地が限られる。未解決なのは、候補の集合そのものをどう選べば平均の和に一様な上界がつくかである。まず切断を有限集合に制限した際、全候補の合計が一つの算術量に化ける条件を探る。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-p3">← 前の稿</a><a href="#draft-H8-2">次の稿 →</a></div></article><article class="record" id="draft-H8-2" tabindex="-1"><div class="eyebrow">H8　追加第2周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-1">← 前の稿</a><a href="#draft-H8-3">次の稿 →</a></div><pre># 02　有限素点の費用を収める加群
+
+有限素点で各候補の交点重複度を整数 \(n_{vi}\ge0\) とし、\(A_v=\bigoplus_i R_v/(\pi_v^{n_{vi}})\) を作る。\(R_v\) は局所整数環である。各候補の名前を入れ替えても長さは総費用に等しい。数体 \(F\) の整数環のトレース対合の余核を \(T\) とする。整数基底で書いた行列の行列式が判別式なので、整数の行列を基本変形で対角化すると \(\log|T|=\log|\Delta_F|\) である。
+
+そこで全 \(A_v\) の直和を \(T\) の固定個数の直和へ単射できれば、その個数倍の対数判別式で有限総費用が抑えられる。ここで場所の重みには剰余体の位数の対数を用いた。だが \(F=\mathbf Q\) では \(T=0\) で、良い素数一つでも正の交点があれば単射は存在しない。判別式を使う提案は、そのままでは例外を全く吸収できない。次は局所単射を強制せず、候補を動かす整数パラメータの選び方から、例外の総量を抑えられないか調べる。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-1">← 前の稿</a><a href="#draft-H8-3">次の稿 →</a></div></article><article class="record" id="draft-H8-3" tabindex="-1"><div class="eyebrow">H8　追加第3周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-2">← 前の稿</a><a href="#draft-H8-4">次の稿 →</a></div><pre># 03　一本の直線の全素点
+
+候補を整数 \(t\) で動かす大域的な直線があり、引き戻した境界の方程式を \(0\ne f(T)\in\mathcal O_F[T]\)、次数を高々 \(d\) と仮定する。\(0,\ldots,d\) のいずれかで \(a=f(t)\ne0\) である。有限総費用は \(\sum_v v(a)\log Nv=\log|N_{F/\mathbf Q}a|\) になる。実際、両辺とも整数環の \(a\) 倍による指数の対数である。全埋め込みで係数の絶対値が \(H\) 以下なら、次数で正規化した費用は \(\log H+\log(d+1)+d\log\max(1,d)\) 以下となる。未知の例外素点もこの和に入る。
+
+一方、\(f(T)=T-M\) として \(M&gt;d\) を増やせば、係数の共通因子がなくても全候補で費用が増す。また無限素点の費用を足せば評価値の小ささが相殺される場合もある。係数の大きさは基底変更でも変わる。次は整数座標を固定せず、候補空間の計量まで変数にして何が残るか調べる。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-2">← 前の稿</a><a href="#draft-H8-4">次の稿 →</a></div></article><article class="record" id="draft-H8-4" tabindex="-1"><div class="eyebrow">H8　追加第4周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-3">← 前の稿</a><a href="#draft-H8-5">次の稿 →</a></div><pre># 04　計量を動かして見える障害
+
+数体上の有限次元空間に、有限素点で整数格子に由来する最大値ノルム、無限素点で通常の内積ノルムを入れる。次数 \(d\) の斉次式 \(f\) に対し、局所定数 \(B_v\) を \(|f(x)|_v\le B_v\|x\|_v^d\) の最良定数とする。\(f(x)\ne0\) で局所費用を右辺と左辺の比の対数とすれば、積公式から正規化総費用は \(h(B)+d h(x)\) となる。ここで \(h\) は各地の対数の局所次数付き平均である。この模型では係数変更と候補変更を同時に追える。
+
+有理数体で無限素点のノルムを \((H^{-2}x^2+H^2y^2)^{1/2}\)、式を \(xy\) とする。格子の体積は一、\(B_\infty=1/2\) だが、許される原始整数対は \(y\ne0\) だから総費用は \(2\log H-\log2\) 以上である。体積だけからは上界が出ない。次は短いベクトル全体の張る部分空間が境界に含まれるかを、必要な追加情報として調べる。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-3">← 前の稿</a><a href="#draft-H8-5">次の稿 →</a></div></article><article class="record" id="draft-H8-5" tabindex="-1"><div class="eyebrow">H8　追加第5周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-4">← 前の稿</a><a href="#draft-H8-6">次の稿 →</a></div><pre># 05　短い候補が境界を脱するしきい値
+
+全有限素点で整な格子 \(L\) を用い、全無限素点でノルムが \(R\) 以下の格子点の \(F\) 線形包を \(W(R)\) とする。\(f\) が \(W(R)\) 上で恒等的に消えないなら、短い格子点から基底を選び、各係数を \(0,\ldots,d\) で動かせば \(f\ne0\) の点が見つかる。一変数ごとに次数を超える個数の根をもてないからである。空間の次元を \(r\) とすると、その点の総費用は \(h(B)+d\log(rdR)\) 以下である。
+
+この方法では係数を各地で選び直さずに済む。逆に半径 \(R\) 内の整点に許される候補があれば当然 \(f|_{W(R)}\ne0\) であり、半径を定数倍する範囲で正確な判定である。ただし \(W(R)\) は既に大域情報を要する。もし \(W\) が境界内にあるなら、商格子 \(L/(L\cap W)\) が小体積であれば新しい短い方向を得るはずである。商からの持ち上げで長さがどれほど増すかが次の問題になる。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-4">← 前の稿</a><a href="#draft-H8-6">次の稿 →</a></div></article><article class="record" id="draft-H8-6" tabindex="-1"><div class="eyebrow">H8　追加第6周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-5">← 前の稿</a><a href="#draft-H8-7">次の稿 →</a></div><pre># 06　商からベクトルを持ち上げない方法
+
+体の次数を \(n\)、空間の階数を \(r\) とし、無限素点の最大ノルムを使う。格子から直前までの \(F\) 線形包の外の最短点を順に選び、長さを \(\lambda_1\le\cdots\le\lambda_r\) とする。各無限素点でこの旗に沿って直交分解し、第 \(i\) 方向を \(1/\lambda_i\) 倍する。変換後の格子には長さ一未満の非零点がない。実際、元の点の最後の非零方向が \(j\) なら元の長さは \(\lambda_j\) 以上で、変換後はその \(1/\lambda_j\) 倍以上になる。
+
+ゆえに半径二分の一の開球の格子平行移動は交わらない。各地の内積体積でこの球の体積は \(c_r^n\) 以上となる正定数 \(c_r\) をとれる。基本領域の体積と比べて
+\[
+ \prod_i\lambda_i\le c_r^{-1}\operatorname{covol}(L)^{1/n}.
+\]
+この証明は体の次数に依存する丸め誤差を避ける。まだ必要なのは最初に境界を抜ける長さ一つだけである。短い方向の積を分母に移したとき、商の体積へ移す不等号の向きを確認したい。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-5">← 前の稿</a><a href="#draft-H8-7">次の稿 →</a></div></article><article class="record" id="draft-H8-7" tabindex="-1"><div class="eyebrow">H8　追加第7周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-6">← 前の稿</a><a href="#draft-H8-8">次の稿 →</a></div><pre># 07　境界内の方向を差し引く
+
+\(a=\operatorname{covol}(\mathcal O_F)^{1/n}\) とし、階数 \(s\) の格子の体積を \(V(M)=\operatorname{covol}(M)^{1/n}/a^s\) と正規化する。整数基底の埋め込み行列の行列式の二乗は絶対値で判別式であり、複素共役行を実部・虚部に替えるごとに体積は半分になる。従って \(a\le |\Delta_F|^{1/(2n)}\) である。
+
+最短点の最初の \(j\) 本が張る空間を \(W\) とする。これらの整数環係数の結合は \(L\cap W\) の部分格子なので、各地で平行体の体積を辺長の積で抑えると \(V(L\cap W)\le\prod_{i\le j}\lambda_i\) となる。直交射影した商 \(Q\) との体積の積は \(V(L)\) だから前稿より
+\[
+ \lambda_{j+1}^{r-j}\le c_r^{-1}a^r V(Q).
+\]
+境界を初めて抜ける直前の \(W\) を採ればよい。ただし \(f=X\) で第二軸だけが長い場合、\(W=0\) の商体積まで抑えるのは過剰である。次は必要な方向だけを残す部分空間を選べる形にしたい。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-6">← 前の稿</a><a href="#draft-H8-8">次の稿 →</a></div></article><article class="record" id="draft-H8-8" tabindex="-1"><div class="eyebrow">H8　追加第8周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-7">← 前の稿</a><a href="#draft-H8-9">次の稿 →</a></div><pre># 08　以後に使う方向と方程式の消え方
+
+\(f\) が消え切らない部分空間 \(U\) 上で、\(f|_W=0\) となる各 \(W\subset U\) に対する正規化商体積の階数乗根の上限を \(b(U)\) と置く。前稿により短い点から境界を脱するのに \(b(U)\) の定数倍と判別式のべきで足りる。逆に半径 \(R\) の点が張る空間を \(U\) に取れるときは商でもそれらが生成するので、射影後の独立な点の体積から \(b(U)\le R\) となる。しかし直線 \(U\) を探し回るのは元の点探しに近い。
+
+そこで \(U\) を固定し、その次元を \(r\) とする。境界上の最短点 \(x_1\) における \(f\) の消滅次数が \(m\) なら、最短点列を変数とする展開に \(x_1\) が \(d-m\) 回現れる非零係数がある。積公式により \(\lambda_1^{d-m}\lambda_r^m\) には係数ノルムに応じた下界があるはずである。前稿の全体積からの上界と合わせれば \(d&gt;rm\) で極端な偏りを排除できそうだ。この見通しを定数まで詰めたい。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-7">← 前の稿</a><a href="#draft-H8-9">次の稿 →</a></div></article><article class="record" id="draft-H8-9" tabindex="-1"><div class="eyebrow">H8　追加第9周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-8">← 前の稿</a><a href="#draft-H8-10">次の稿 →</a></div><pre># 09　消滅次数が小さいときの一様評価
+
+\(B_v\) を \(f(x)=A(x,\ldots,x)\) と書く対称多重線形形式の作用素ノルムに取り直す。\(B\) はその局所次数付き幾何平均、\(T=(c_r^{-1}a^rV(L))^{1/r}\)、\(S=BT^d\) とする。最短点での消滅次数を \(m\) とすると、点列から取った \(d\) 引数のうち最初の点を \(d-m\) 回使う非零の値がある。有限素点の引数は整なので積公式から
+\[
+ 1\le B\lambda_1^{d-m}\lambda_r^m
+ \le S(\lambda_1/T)^{d-rm}.
+\]
+最後は長さの積の上界による。全点で \(m\le M&lt;d/r\) と仮定すれば \(S\ge1\)、\(\lambda_r\le T S^{(r-1)/(d-rM)}\) が従う。従って総費用は \(d\log(rd)+(1+d(r-1)/(d-rM))\log S\) 以下である。
+
+判別式以外に残るのは \(B V(L)^{d/r}\) だけである。これを各素点で行列式により測る量として書けば、切断の存在を仮定しない局所条件になる。実際の境界にその条件が成り立つかは未解決である。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-8">← 前の稿</a><a href="#draft-H8-10">次の稿 →</a></div></article><article class="record" id="draft-H8-10" tabindex="-1"><div class="eyebrow">H8　追加第10周</div><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-9">← 前の稿</a></div><pre># 境界の消滅次数と全素点に共通の切断
+
+P1（74–75頁）の願い4では、負係数をもつ因子への接近を一つの切断で抑える。局所費用が二候補で各地とも \(\{0,H\}\) でも、二か所で零になる候補を入れ替えるだけで総費用の最小値は零から \(H\) に変わる。節点の厚さの分布をいくら精密に復元してもこの対応は戻らない。そこで各地で候補空間全体と境界の消え方を測る。
+
+## 模型と局所条件
+
+次数 \(n\) の数体 \(F\) 上の \(r\) 次元空間に、有限素点で整数格子による最大値ノルム、無限素点で内積ノルムを入れる。有限素点では固定基底 \(e\) がほとんど至る所で整基底とする。局所次数を重みとし \(n\) で割る対数和を \(h\) と書く。境界は次数 \(d\) の非零斉次式 \(f(x)=A(x,\ldots,x)\) で与え、\(A\) は対称多重線形形式とする。作用素ノルムを \(B_v\)、基底の外積のノルムを \(b_v\) とし、
+\[
+ C_v(x)=\log\frac{B_v\|x\|_v^d}{|f(x)|_v},\qquad
+ H=h((B_v b_v^{d/r})_v)
+\]
+と置く。積公式により \(H\) は基底に依存しない。
+
+**命題**　射影空間の全 \(F\) 点で消滅次数が \(M&lt;d/r\) 以下なら、一つの \(F\) 点で \(f(x)\ne0\) かつ \(C_v(x)\) の正規化加重和は
+\[
+ d\log(rd)+\left(1+\frac{d(r-1)}{d-rM}\right)
+ \left(H+\frac{d}{2n}\log|\Delta_F|+O_{r,d}(1)\right)
+\]
+以下である。従って例えば各地で \(B_v b_v^{d/r}\le c_v\)、\(h(c)\) が一様有界なら判別式の一次上界になる。
+
+## 証明
+
+有限素点で整な格子 \(L\) から、既選点の \(F\) 線形包の外で無限素点の最大ノルムが最小の点を順に採り、長さを \(\lambda_1\le\cdots\le\lambda_r\) とする。各無限素点でこの旗に沿う直交分解の第 \(i\) 方向を \(1/\lambda_i\) 倍する。最後の非零方向が \(j\) の格子点は元の長さが \(\lambda_j\) 以上なので、変換後は一以上。半径二分の一の開球の格子平行移動が交わらず、その体積は \(c_r^n\) 以上となる定数 \(c_r&gt;0\) がある。よって
+\[
+ \prod_i\lambda_i\le c_r^{-1}\operatorname{covol}(L)^{1/n}
+ \le c_r^{-1}|\Delta_F|^{r/(2n)}\exp h(b)=T^r.
+\]
+後半は整数基底の埋め込み行列の行列式の絶対値が判別式の平方根であり、複素共役行を実部・虚部に直すと体積が半減し、有限格子の指数と無限素点の体積変化が各 \(b_v\) を与えることによる。
+
+最初の点での消滅次数を \(m\) とする。選んだ基底で展開すれば最初の点を \(d-m\) 回使う \(A\) の非零値がある。積公式と整性より、\(S=\exp(h(B))T^d\) として
+\[
+ 1\le e^{h(B)}\lambda_1^{d-m}\lambda_r^m
+ \le S(\lambda_1/T)^{d-rm}.
+\]
+従って \(S\ge1\)、積の上界から \(\lambda_r\le TS^{(r-1)/(d-rM)}\) となる。各基底係数を \(0,\ldots,d\) で動かせば一変数ずつ根の個数を数えて \(f\ne0\) の点が得られる。積公式で総費用は \(h(B)+d\,h((\|x\|_v)_v)\le h(B)+d\log(rd\lambda_r)\) となり結論を得る。□
+
+実際のグラスマン束にこの射影族を取り、費用が \(D_2\) の算術次数を抑え、消滅次数と \(H\) の条件を同時に満たすことは未証明である。
+</pre><div class="turns"><a href="#records">目次に戻る</a><a href="#draft-H8-9">← 前の稿</a></div></article><h2 id="judging">どこまで一致すれば同じ理論と呼べるか</h2>
+<p>研究担当には見せず、当初の計画にある五つの特徴を採点に使いました。単語や記号が重なっただけの例は数えていません。</p>
+<ol><li>数体上の楕円曲線と補助素数を使い、局所と大域を含む複数の算術環境を作る。</li><li>両側の環をそのまま同一視せず、テータ値と他側の Tate パラメータを乗法的に対応させる。</li><li>局所単数の対数を使うもう一つの移送があり、二方向を組み合わせた非可換な配置を作る。</li><li>共通に読めるデータから、異なる環構造の側で通用する同じ構成を与え、選択の不定性を扱う。</li><li>その不定性を含めて対数体積を評価し、大域的な数論的不等式につなぐ。</li></ol>
+<p>第10周の6稿から担当名と条件を外し、2体のAIが別々に審査しました。<b>5項目とも両群で0/3</b>でした。初稿から第9周までの記録にも、この構成全体を導いた後に捨てた例は見つかりませんでした。</p>
+<p>追加課題としては、明示した模型や部分族で上界を示したものと、初期論文の元の対象で必要な上界まで示したものを区別しました。前者は両群とも3/3、後者は両群とも0/3です。今回の比較で一方の手順が優れていたとは言えません。</p>
+
+<p>これは比較用に選んだ特徴です。数学的な必要十分条件として証明されたものではありません。五項目がつながれば骨格の候補とし、同等性の判定には定義と写像の双方向の対応、主要命題の保存も求めました。abc予想を自発的に定式化したかも別に調べ、両群とも0/3でした。</p>
+<h2>実験の範囲</h2>
+<p>六つのセッションを、各自の先行3稿を引き継いで再開しました。新たに与えた数学上の課題は「局所的な情報からすべての素点に同時に通用する大域的な上界を導く」の一つだけです。各試行の先行3稿は今回の10周に含めません。</p>
+<p>同じ担当が直前の稿を読み、問いと定義、論証を再検討し、1周ずつ別のファイルに保存するよう指示しました。各担当への依頼は10周をまとめて行い、途中の評価やほかの提案は見せていません。60稿は6件の研究の経過です。比較の単位は各群3試行です。</p>
+<p>全試行で同系列のモデルを使い、検索や他の試行の記録の閲覧を指示で禁じました。事前学習からの想起は排除できず、推論量や閲覧履歴までは監査していません。6試行とも先行3稿の履歴を保持し、今回の課題以外に到達先の情報は見えなかったとの自己申告がありました。</p>
+<p>初期の抜粋には判別式や高さ、被覆といった手掛かりが残っています。今回の課題は何をどんな量で抑えるかを固定していません。対象が異なるため、得た不等式の強さの順位は付けられません。追加課題なしで同じ10周を走らせた群はなく、時間延長と課題追加の効果を分離できません。</p>
+
+<h2 id="sources">資料</h2><p>初期論文の抜粋は京都大学数理解析研究所で著者が公開している版の計24ページ分です。リンク先は原著 PDF です。P1の75頁には、基礎体や点を変えても定数を共通にできる判別式による上界の構想がすでにあります。</p><ul><li><a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Geometry%20of%20the%20Compactification%20of%20the%20Hurwitz%20Scheme.pdf">P1　Hurwitzスキームのコンパクト化　1–3、72–75頁</a></li><li><a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/A%20Theory%20of%20Ordinary%20p-adic%20Curves.pdf">P2　通常な p 進曲線　5–8頁</a></li><li><a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Profinite%20Grothendieck%20Conjecture%20for%20Closed%20Hyperbolic%20Curves%20over%20Number%20Fields.pdf">P3　数体上の双曲的曲線とグロタンディーク予想　1–3頁</a></li><li><a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Intrinsic%20Hodge%20Theory%20of%20p-adic%20Hyperbolic%20Curves%20%28ICM98%29.pdf">P4　p進双曲的曲線の内在的Hodge理論　1–10頁の文献表前まで</a></li></ul><p>採点に用いた後年の原著　<a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf">第I論文</a>　<a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20II.pdf">第II論文</a>　<a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf">第III論文</a>　<a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20IV.pdf">第IV論文</a></p>
+<h2>関連する比較実験</h2><p>Blind Transfer では、転写先を伏せて別の領域の構造を見いだせるかを調べました。続編では U3 と H8 の各13稿を引き継ぎ、成果交換の有無によって続く10周の研究がどう変わるかを追います。</p><p><a href="https://github.com/boijaaa/Aion-Kairos/tree/main/Blind-Transfer">← Blind Transfer に戻る</a>　·　<a href="https://github.com/boijaaa/Aion-Kairos/tree/main/Research-Trajectory-Exchange">続編 ｜ 研究成果の交換 →</a></p><footer>研究の着想・比較方法の原案　<b>boijaaa</b><br>実験の実施・実装・検算・報告書の執筆　<b>ChatGPT</b><br>原稿はAIによる研究提案です。数学上の新規性や全命題の正しさを認定するものではありません。</footer>
+</main></body></html>
